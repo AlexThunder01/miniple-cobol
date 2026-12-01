@@ -1,0 +1,829 @@
+{
+  "thresholds": {
+    "code_5grams": 0.88,
+    "description_3grams": 0.8
+  },
+  "corpus": {
+    "examples": 4804,
+    "sha256": "3b493c51cade24b8e9940d1bd5b939ef237be0f13156a051b38e313f0007d634",
+    "findings": [
+      {
+        "task_id": "FNL-ISBN13-CHECK",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-EVEN-ROUND",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LIMITED-CHANGE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-BUSINESS-SPAN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-INTERVAL-COVER",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PROGRESSIVE-DELTA",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-CYCLE-SORT",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SWING-RUN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-RESERVE-MIN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-HYSTERESIS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-RING-PEAKS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-VERIFY-STACK",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PIPE-ESC",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PATH-DEPTH",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FIRST-UNIQUE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PROPER-PERIOD",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-GRID-ROBOT",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-MISSING-AP",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LOCK-TRIES",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-OVERNIGHT-XOR",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SYNC-OFFSET",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-TIERED-PARCELS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-DUAL-PRINTERS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-WINDOWED-COUPONS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SUPPORT-SPANS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SECOND-CROSSING",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-BALANCED-TRANSFER",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LEVEL-DEBOUNCE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PLATEAU-TURN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-MARKED-TOKENS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-QUOTED-COMMAS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PAIRED-KEYS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-WILDCARD-OFFSET",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LEDGER-CHUNKS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FRAME-LENGTH",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-BOUNDED-TAPE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-NESTING-AREA",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-DIFF-FRAGMENTS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PAIRED-SYMBOL-ID",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-WEIGHTED-WINDOW",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FIRST-FIT-DOCKS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-AGE-BAND-PAIRS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-STOCK-FIFO",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LOCKER-CYCLES",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SIGNAL-SPREAD",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-CHECKPOINT-STEPS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-DEPOT-WEIGHT",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-QUEUE-DEADLINE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PULSE-MAJORITY",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FRAME-BUDGET",
+        "matches": []
+      }
+    ]
+  },
+  "train": {
+    "examples": 1567,
+    "sha256": "e92adedf83e7d92bb63f82fd6579873b8578a01a05e5c18fee1d294464db70a7",
+    "findings": [
+      {
+        "task_id": "FNL-ISBN13-CHECK",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-EVEN-ROUND",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LIMITED-CHANGE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-BUSINESS-SPAN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-INTERVAL-COVER",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PROGRESSIVE-DELTA",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-CYCLE-SORT",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SWING-RUN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-RESERVE-MIN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-HYSTERESIS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-RING-PEAKS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-VERIFY-STACK",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PIPE-ESC",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PATH-DEPTH",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FIRST-UNIQUE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PROPER-PERIOD",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-GRID-ROBOT",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-MISSING-AP",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LOCK-TRIES",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-OVERNIGHT-XOR",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SYNC-OFFSET",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-TIERED-PARCELS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-DUAL-PRINTERS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-WINDOWED-COUPONS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SUPPORT-SPANS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SECOND-CROSSING",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-BALANCED-TRANSFER",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LEVEL-DEBOUNCE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PLATEAU-TURN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-MARKED-TOKENS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-QUOTED-COMMAS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PAIRED-KEYS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-WILDCARD-OFFSET",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LEDGER-CHUNKS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FRAME-LENGTH",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-BOUNDED-TAPE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-NESTING-AREA",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-DIFF-FRAGMENTS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PAIRED-SYMBOL-ID",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-WEIGHTED-WINDOW",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FIRST-FIT-DOCKS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-AGE-BAND-PAIRS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-STOCK-FIFO",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LOCKER-CYCLES",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SIGNAL-SPREAD",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-CHECKPOINT-STEPS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-DEPOT-WEIGHT",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-QUEUE-DEADLINE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PULSE-MAJORITY",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FRAME-BUDGET",
+        "matches": []
+      }
+    ]
+  },
+  "dev": {
+    "examples": 260,
+    "sha256": "9c90d2969ab1ebab13d5618bd110b5421839bc770d20281d513cbd73fd674fc5",
+    "findings": [
+      {
+        "task_id": "FNL-ISBN13-CHECK",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-EVEN-ROUND",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LIMITED-CHANGE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-BUSINESS-SPAN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-INTERVAL-COVER",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PROGRESSIVE-DELTA",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-CYCLE-SORT",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SWING-RUN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-RESERVE-MIN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-HYSTERESIS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-RING-PEAKS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-VERIFY-STACK",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PIPE-ESC",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PATH-DEPTH",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FIRST-UNIQUE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PROPER-PERIOD",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-GRID-ROBOT",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-MISSING-AP",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LOCK-TRIES",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-OVERNIGHT-XOR",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SYNC-OFFSET",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-TIERED-PARCELS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-DUAL-PRINTERS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-WINDOWED-COUPONS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SUPPORT-SPANS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SECOND-CROSSING",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-BALANCED-TRANSFER",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LEVEL-DEBOUNCE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PLATEAU-TURN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-MARKED-TOKENS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-QUOTED-COMMAS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PAIRED-KEYS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-WILDCARD-OFFSET",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LEDGER-CHUNKS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FRAME-LENGTH",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-BOUNDED-TAPE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-NESTING-AREA",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-DIFF-FRAGMENTS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PAIRED-SYMBOL-ID",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-WEIGHTED-WINDOW",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FIRST-FIT-DOCKS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-AGE-BAND-PAIRS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-STOCK-FIFO",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LOCKER-CYCLES",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SIGNAL-SPREAD",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-CHECKPOINT-STEPS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-DEPOT-WEIGHT",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-QUEUE-DEADLINE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PULSE-MAJORITY",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FRAME-BUDGET",
+        "matches": []
+      }
+    ]
+  },
+  "internal": {
+    "examples": 50,
+    "findings": [
+      {
+        "task_id": "FNL-ISBN13-CHECK",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-EVEN-ROUND",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LIMITED-CHANGE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-BUSINESS-SPAN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-INTERVAL-COVER",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PROGRESSIVE-DELTA",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-CYCLE-SORT",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SWING-RUN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-RESERVE-MIN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-HYSTERESIS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-RING-PEAKS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-VERIFY-STACK",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PIPE-ESC",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PATH-DEPTH",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FIRST-UNIQUE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PROPER-PERIOD",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-GRID-ROBOT",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-MISSING-AP",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LOCK-TRIES",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-OVERNIGHT-XOR",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SYNC-OFFSET",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-TIERED-PARCELS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-DUAL-PRINTERS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-WINDOWED-COUPONS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SUPPORT-SPANS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SECOND-CROSSING",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-BALANCED-TRANSFER",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LEVEL-DEBOUNCE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PLATEAU-TURN",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-MARKED-TOKENS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-QUOTED-COMMAS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PAIRED-KEYS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-WILDCARD-OFFSET",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LEDGER-CHUNKS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FRAME-LENGTH",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-BOUNDED-TAPE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-NESTING-AREA",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-DIFF-FRAGMENTS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PAIRED-SYMBOL-ID",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-WEIGHTED-WINDOW",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FIRST-FIT-DOCKS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-AGE-BAND-PAIRS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-STOCK-FIFO",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-LOCKER-CYCLES",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-SIGNAL-SPREAD",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-CHECKPOINT-STEPS",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-DEPOT-WEIGHT",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-QUEUE-DEADLINE",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-PULSE-MAJORITY",
+        "matches": []
+      },
+      {
+        "task_id": "FNL-FRAME-BUDGET",
+        "matches": []
+      }
+    ]
+  }
+}

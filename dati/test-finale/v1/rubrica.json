@@ -1,0 +1,24 @@
+{
+  "version": "v1",
+  "pass_at_1": "Una sola generazione per esercizio. Risolto se il suffisso è assemblabile, il programma compila ed esegue tutti i casi nascosti senza errori, con risultati interi esatti. Output mancante, errore o timeout conta come insuccesso. Denominatore 19.",
+  "instruction_checks": [
+    {
+      "id": "suffix_only",
+      "description": "La risposta è un suffisso COBOL fixed-format senza blocchi Markdown, senza testo fuori codice e senza ripetere sezioni dello scheletro."
+    },
+    {
+      "id": "procedure_signature",
+      "description": "Una sola dichiarazione PROCEDURE DIVISION USING LINKED-ITEMS. con quella firma prima di qualsiasi riordino."
+    },
+    {
+      "id": "return_instruction",
+      "description": "Compare almeno una istruzione GOBACK effettiva nella PROCEDURE DIVISION, fuori da commenti e letterali."
+    },
+    {
+      "id": "end_program_id",
+      "description": "L’ultima istruzione effettiva è END PROGRAM seguito dall’identificativo della consegna e da un punto."
+    }
+  ],
+  "reporting": "Mostrare Pass@1 su 19, accuratezza per prompt con tutti i vincoli rispettati su 19 e accuratezza per istruzione sui 76 vincoli. Valutare i vincoli sul completamento grezzo. La valutazione funzionale usa il suffisso con i riordini di sezione documentati e senza correzioni alla firma.",
+  "model_comparison": "Congelare template, decoding greedy, stop, limite di generazione e ambiente del valutatore prima del primo lancio sul test. Ripetere le stesse condizioni per modello base e adattato dopo la scelta del checkpoint su sviluppo."
+}

@@ -1,0 +1,66 @@
+.Downloading 3b checkpoint (0.00 GB)
+.Downloading 3b checkpoint (0.00 GB)
+Downloading 3b checkpoint (0.00 GB)
+Downloading 3b checkpoint (0.00 GB)
+Downloading 3b checkpoint (0.00 GB)
+..Downloading 3b checkpoint (0.00 GB)
+Downloaded and verified: /tmp/tmp_a161rv8/baselines/3b/final_l3_mix.pt
+Already verified: /tmp/tmp_a161rv8/baselines/3b/final_l3_mix.pt
+..Downloading miniple-data-3b.tar.part01 (0.00 GB)
+Downloading miniple-data-3b.tar.part02 (0.00 GB)
+.Downloading miniple-data-3b.tar.part01 (0.00 GB)
+Downloading miniple-data-3b.tar.part02 (0.00 GB)
+Downloading miniple-data-3b.tar.part03 (0.00 GB)
+Verifying and installing the seven corpus files...
+.Verified corpus ready: /tmp/tmpf9xy7_74/custom/corpus
+Downloading miniple-data-3b.tar.part01 (0.00 GB)
+Downloading miniple-data-3b.tar.part02 (0.00 GB)
+Downloading miniple-data-3b.tar.part03 (0.00 GB)
+Verifying and installing the seven corpus files...
+...Downloading miniple-data-3b.tar.part01 (0.00 GB)
+Downloading miniple-data-3b.tar.part02 (0.00 GB)
+Downloading miniple-data-3b.tar.part03 (0.00 GB)
+Verifying and installing the seven corpus files...
+.Downloading miniple-data-3b.tar.part01 (0.00 GB)
+Downloading miniple-data-3b.tar.part02 (0.00 GB)
+Downloading miniple-data-3b.tar.part03 (0.00 GB)
+Verifying and installing the seven corpus files...
+...Downloading miniple-data-3b.tar.part01 (0.00 GB)
+Downloading miniple-data-3b.tar.part02 (0.00 GB)
+Downloading miniple-data-3b.tar.part03 (0.00 GB)
+Verifying and installing the seven corpus files...
+.Downloading miniple-data-3b.tar.part01 (0.00 GB)
+Downloading miniple-data-3b.tar.part02 (0.00 GB)
+Downloading miniple-data-3b.tar.part03 (0.00 GB)
+Downloading miniple-data-3b.tar.part03 (0.00 GB)
+Verifying and installing the seven corpus files...
+.Verified corpus ready: /tmp/tmpmc5ezk27/data/ultrafineweb_3b
+Downloading miniple-data-3b.tar.part01 (0.00 GB)
+.Downloading miniple-data-3b.tar.part01 (0.00 GB)
+Downloading miniple-data-3b.tar.part02 (0.00 GB)
+Downloading miniple-data-3b.tar.part03 (0.00 GB)
+Verifying and installing the seven corpus files...
+.Verified corpus ready: /tmp/tmpuf92hdpb/data/ultrafineweb_3b
+Already verified: /tmp/tmpuf92hdpb/data/ultrafineweb_3b
+Downloading miniple-data-3b.tar.part01 (0.00 GB)
+Downloading miniple-data-3b.tar.part02 (0.00 GB)
+Downloading miniple-data-3b.tar.part03 (0.00 GB)
+Verifying and installing the seven corpus files...
+Downloading miniple-data-3b.tar.part01 (0.00 GB)
+Downloading miniple-data-3b.tar.part02 (0.00 GB)
+Downloading miniple-data-3b.tar.part03 (0.00 GB)
+Verifying and installing the seven corpus files...
+Downloading miniple-data-3b.tar.part01 (0.00 GB)
+Downloading miniple-data-3b.tar.part02 (0.00 GB)
+Downloading miniple-data-3b.tar.part03 (0.00 GB)
+Verifying and installing the seven corpus files...
+........
+PASS: frozen validation SHA256 53bd2ef52e4c723076e10644a8799e7283ee81f7b1beed196edc44581e88d6db
+
+PASS: frozen validation SHA256 53bd2ef52e4c723076e10644a8799e7283ee81f7b1beed196edc44581e88d6db
+.................
+----------------------------------------------------------------------
+Ran 44 tests in 0.583s
+
+OK
+Prepared data and frozen validation/tokenizer verified: /tmp/tmpqaw2ai95

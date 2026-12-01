@@ -1,0 +1,45 @@
+{
+  "dataset_sha256": "3b493c51cade24b8e9940d1bd5b939ef237be0f13156a051b38e313f0007d634",
+  "inventory_sha256": "86e25b603cf7678886bd21dcd1b320f15d2ce1822a0291595e4964e9efc55022",
+  "rows": 4804,
+  "families": 699,
+  "singletons": 311,
+  "largest_families": {
+    "F-REC2-MULTI-015": 150,
+    "F-REC2-DEDUP-016": 120,
+    "F-REC2-MERGE-000": 120,
+    "F-REC2-RANK--015": 90,
+    "F-CMPM10RCNT180": 84,
+    "F-CMPM20F0M2FEM5RSUM2144": 84,
+    "F-CMPM2F0M5FEM3RCNT2254": 82,
+    "F-CMPM3F0M5FOM3RCNT2100": 82,
+    "F-REC-SORT-K-000": 80,
+    "F-STAT-HIST000": 70
+  },
+  "merge_links_by_reason": {
+    "entry_point": 1328,
+    "corpo_normalizzato": 2382,
+    "template_generatore": 21,
+    "template_algoritmo": 10,
+    "template_statistica": 37,
+    "variante dichiarata": 274,
+    "revisione specifiche": 53
+  },
+  "checked_normalized_bodies": 1192,
+  "unassigned_splits": 4804,
+  "missing_source_variants": [
+    {
+      "task_id": "V-DIGITS",
+      "parent": "DIGITS"
+    }
+  ],
+  "reviewed_pairs": {
+    "unisci": 68,
+    "mantieni_distinte": 28
+  },
+  "initial_family_count": 752,
+  "review_pairs": 0,
+  "review_pairs_by_signal": {},
+  "input_tokens": 3713569,
+  "assistant_targets": 2134419
+}

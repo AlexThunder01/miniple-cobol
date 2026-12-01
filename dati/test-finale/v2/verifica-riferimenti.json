@@ -1,0 +1,455 @@
+{
+  "compiler": "cobc (GnuCOBOL) 3.2.0",
+  "compile_flags": [
+    "-w",
+    "-fixed",
+    "-debug",
+    "-x"
+  ],
+  "exercises": 50,
+  "cases_passed": 529,
+  "max_serialized_tokens": 891,
+  "max_prompt_tokens": 421,
+  "external_coboleval_examples": 146,
+  "external_coboleval_findings": [
+    {
+      "task_id": "FNL-ISBN13-CHECK",
+      "benchmark_id": "HumanEval/97",
+      "signal": "entry_point"
+    },
+    {
+      "task_id": "FNL-LIMITED-CHANGE",
+      "benchmark_id": "HumanEval/120",
+      "signal": "entry_point"
+    },
+    {
+      "task_id": "FNL-SWING-RUN",
+      "benchmark_id": "HumanEval/12",
+      "signal": "entry_point"
+    },
+    {
+      "task_id": "FNL-DIFF-FRAGMENTS",
+      "benchmark_id": "HumanEval/152",
+      "signal": "entry_point"
+    }
+  ],
+  "per_exercise": [
+    {
+      "task_id": "FNL-ISBN13-CHECK",
+      "cases_passed": 8,
+      "assistant_targets": 309,
+      "prompt_tokens": 357,
+      "different_expected_values": 2,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-EVEN-ROUND",
+      "cases_passed": 12,
+      "assistant_targets": 157,
+      "prompt_tokens": 311,
+      "different_expected_values": 7,
+      "max_cases_passed_by_constant": 3
+    },
+    {
+      "task_id": "FNL-LIMITED-CHANGE",
+      "cases_passed": 10,
+      "assistant_targets": 244,
+      "prompt_tokens": 367,
+      "different_expected_values": 2,
+      "max_cases_passed_by_constant": 6
+    },
+    {
+      "task_id": "FNL-BUSINESS-SPAN",
+      "cases_passed": 10,
+      "assistant_targets": 198,
+      "prompt_tokens": 377,
+      "different_expected_values": 7,
+      "max_cases_passed_by_constant": 3
+    },
+    {
+      "task_id": "FNL-INTERVAL-COVER",
+      "cases_passed": 10,
+      "assistant_targets": 204,
+      "prompt_tokens": 362,
+      "different_expected_values": 7,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-PROGRESSIVE-DELTA",
+      "cases_passed": 9,
+      "assistant_targets": 259,
+      "prompt_tokens": 353,
+      "different_expected_values": 8,
+      "max_cases_passed_by_constant": 2
+    },
+    {
+      "task_id": "FNL-CYCLE-SORT",
+      "cases_passed": 9,
+      "assistant_targets": 297,
+      "prompt_tokens": 359,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 3
+    },
+    {
+      "task_id": "FNL-SWING-RUN",
+      "cases_passed": 8,
+      "assistant_targets": 279,
+      "prompt_tokens": 343,
+      "different_expected_values": 7,
+      "max_cases_passed_by_constant": 2
+    },
+    {
+      "task_id": "FNL-RESERVE-MIN",
+      "cases_passed": 9,
+      "assistant_targets": 164,
+      "prompt_tokens": 337,
+      "different_expected_values": 7,
+      "max_cases_passed_by_constant": 3
+    },
+    {
+      "task_id": "FNL-HYSTERESIS",
+      "cases_passed": 8,
+      "assistant_targets": 201,
+      "prompt_tokens": 387,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 3
+    },
+    {
+      "task_id": "FNL-RING-PEAKS",
+      "cases_passed": 9,
+      "assistant_targets": 277,
+      "prompt_tokens": 343,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 5
+    },
+    {
+      "task_id": "FNL-VERIFY-STACK",
+      "cases_passed": 11,
+      "assistant_targets": 366,
+      "prompt_tokens": 340,
+      "different_expected_values": 2,
+      "max_cases_passed_by_constant": 7
+    },
+    {
+      "task_id": "FNL-PIPE-ESC",
+      "cases_passed": 11,
+      "assistant_targets": 166,
+      "prompt_tokens": 344,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 5
+    },
+    {
+      "task_id": "FNL-PATH-DEPTH",
+      "cases_passed": 11,
+      "assistant_targets": 346,
+      "prompt_tokens": 360,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-FIRST-UNIQUE",
+      "cases_passed": 11,
+      "assistant_targets": 249,
+      "prompt_tokens": 336,
+      "different_expected_values": 7,
+      "max_cases_passed_by_constant": 3
+    },
+    {
+      "task_id": "FNL-PROPER-PERIOD",
+      "cases_passed": 11,
+      "assistant_targets": 346,
+      "prompt_tokens": 349,
+      "different_expected_values": 5,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-GRID-ROBOT",
+      "cases_passed": 10,
+      "assistant_targets": 293,
+      "prompt_tokens": 419,
+      "different_expected_values": 5,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-MISSING-AP",
+      "cases_passed": 10,
+      "assistant_targets": 205,
+      "prompt_tokens": 376,
+      "different_expected_values": 7,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-LOCK-TRIES",
+      "cases_passed": 10,
+      "assistant_targets": 202,
+      "prompt_tokens": 353,
+      "different_expected_values": 5,
+      "max_cases_passed_by_constant": 5
+    },
+    {
+      "task_id": "FNL-OVERNIGHT-XOR",
+      "cases_passed": 10,
+      "assistant_targets": 284,
+      "prompt_tokens": 366,
+      "different_expected_values": 8,
+      "max_cases_passed_by_constant": 2
+    },
+    {
+      "task_id": "FNL-SYNC-OFFSET",
+      "cases_passed": 10,
+      "assistant_targets": 195,
+      "prompt_tokens": 401,
+      "different_expected_values": 8,
+      "max_cases_passed_by_constant": 3
+    },
+    {
+      "task_id": "FNL-TIERED-PARCELS",
+      "cases_passed": 10,
+      "assistant_targets": 205,
+      "prompt_tokens": 374,
+      "different_expected_values": 9,
+      "max_cases_passed_by_constant": 2
+    },
+    {
+      "task_id": "FNL-DUAL-PRINTERS",
+      "cases_passed": 10,
+      "assistant_targets": 319,
+      "prompt_tokens": 352,
+      "different_expected_values": 10,
+      "max_cases_passed_by_constant": 1
+    },
+    {
+      "task_id": "FNL-WINDOWED-COUPONS",
+      "cases_passed": 10,
+      "assistant_targets": 263,
+      "prompt_tokens": 363,
+      "different_expected_values": 7,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-SUPPORT-SPANS",
+      "cases_passed": 12,
+      "assistant_targets": 288,
+      "prompt_tokens": 346,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 6
+    },
+    {
+      "task_id": "FNL-SECOND-CROSSING",
+      "cases_passed": 11,
+      "assistant_targets": 266,
+      "prompt_tokens": 395,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 5
+    },
+    {
+      "task_id": "FNL-BALANCED-TRANSFER",
+      "cases_passed": 11,
+      "assistant_targets": 340,
+      "prompt_tokens": 363,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-LEVEL-DEBOUNCE",
+      "cases_passed": 11,
+      "assistant_targets": 255,
+      "prompt_tokens": 340,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-PLATEAU-TURN",
+      "cases_passed": 11,
+      "assistant_targets": 289,
+      "prompt_tokens": 328,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 6
+    },
+    {
+      "task_id": "FNL-MARKED-TOKENS",
+      "cases_passed": 11,
+      "assistant_targets": 356,
+      "prompt_tokens": 340,
+      "different_expected_values": 5,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-QUOTED-COMMAS",
+      "cases_passed": 12,
+      "assistant_targets": 209,
+      "prompt_tokens": 350,
+      "different_expected_values": 5,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-PAIRED-KEYS",
+      "cases_passed": 11,
+      "assistant_targets": 218,
+      "prompt_tokens": 334,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 5
+    },
+    {
+      "task_id": "FNL-WILDCARD-OFFSET",
+      "cases_passed": 12,
+      "assistant_targets": 308,
+      "prompt_tokens": 393,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-LEDGER-CHUNKS",
+      "cases_passed": 11,
+      "assistant_targets": 222,
+      "prompt_tokens": 341,
+      "different_expected_values": 7,
+      "max_cases_passed_by_constant": 5
+    },
+    {
+      "task_id": "FNL-FRAME-LENGTH",
+      "cases_passed": 11,
+      "assistant_targets": 274,
+      "prompt_tokens": 383,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 5
+    },
+    {
+      "task_id": "FNL-BOUNDED-TAPE",
+      "cases_passed": 11,
+      "assistant_targets": 227,
+      "prompt_tokens": 366,
+      "different_expected_values": 5,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-NESTING-AREA",
+      "cases_passed": 11,
+      "assistant_targets": 195,
+      "prompt_tokens": 339,
+      "different_expected_values": 9,
+      "max_cases_passed_by_constant": 2
+    },
+    {
+      "task_id": "FNL-DIFF-FRAGMENTS",
+      "cases_passed": 10,
+      "assistant_targets": 205,
+      "prompt_tokens": 347,
+      "different_expected_values": 5,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-PAIRED-SYMBOL-ID",
+      "cases_passed": 11,
+      "assistant_targets": 213,
+      "prompt_tokens": 332,
+      "different_expected_values": 2,
+      "max_cases_passed_by_constant": 7
+    },
+    {
+      "task_id": "FNL-WEIGHTED-WINDOW",
+      "cases_passed": 11,
+      "assistant_targets": 356,
+      "prompt_tokens": 384,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 7
+    },
+    {
+      "task_id": "FNL-FIRST-FIT-DOCKS",
+      "cases_passed": 11,
+      "assistant_targets": 275,
+      "prompt_tokens": 383,
+      "different_expected_values": 6,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-AGE-BAND-PAIRS",
+      "cases_passed": 11,
+      "assistant_targets": 292,
+      "prompt_tokens": 406,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 4
+    },
+    {
+      "task_id": "FNL-STOCK-FIFO",
+      "cases_passed": 12,
+      "assistant_targets": 505,
+      "prompt_tokens": 363,
+      "different_expected_values": 6,
+      "max_cases_passed_by_constant": 3
+    },
+    {
+      "task_id": "FNL-LOCKER-CYCLES",
+      "cases_passed": 11,
+      "assistant_targets": 327,
+      "prompt_tokens": 378,
+      "different_expected_values": 4,
+      "max_cases_passed_by_constant": 6
+    },
+    {
+      "task_id": "FNL-SIGNAL-SPREAD",
+      "cases_passed": 11,
+      "assistant_targets": 503,
+      "prompt_tokens": 388,
+      "different_expected_values": 5,
+      "max_cases_passed_by_constant": 3
+    },
+    {
+      "task_id": "FNL-CHECKPOINT-STEPS",
+      "cases_passed": 11,
+      "assistant_targets": 291,
+      "prompt_tokens": 385,
+      "different_expected_values": 5,
+      "max_cases_passed_by_constant": 5
+    },
+    {
+      "task_id": "FNL-DEPOT-WEIGHT",
+      "cases_passed": 12,
+      "assistant_targets": 319,
+      "prompt_tokens": 404,
+      "different_expected_values": 10,
+      "max_cases_passed_by_constant": 3
+    },
+    {
+      "task_id": "FNL-QUEUE-DEADLINE",
+      "cases_passed": 12,
+      "assistant_targets": 235,
+      "prompt_tokens": 421,
+      "different_expected_values": 3,
+      "max_cases_passed_by_constant": 5
+    },
+    {
+      "task_id": "FNL-PULSE-MAJORITY",
+      "cases_passed": 11,
+      "assistant_targets": 291,
+      "prompt_tokens": 364,
+      "different_expected_values": 3,
+      "max_cases_passed_by_constant": 6
+    },
+    {
+      "task_id": "FNL-FRAME-BUDGET",
+      "cases_passed": 12,
+      "assistant_targets": 226,
+      "prompt_tokens": 365,
+      "different_expected_values": 5,
+      "max_cases_passed_by_constant": 4
+    }
+  ],
+  "negative_controls": [
+    {
+      "task_id": "FNL-PLATEAU-TURN",
+      "rejected": true,
+      "diagnostic": "FNL-PLATEAU-TURN-01: ottenuto 777, atteso 0"
+    },
+    {
+      "task_id": "FNL-OVERNIGHT-XOR",
+      "rejected": true,
+      "diagnostic": "Firma COBOL inattesa: FNL-OVERNIGHT-XOR"
+    },
+    {
+      "task_id": "FNL-PULSE-MAJORITY",
+      "rejected": true,
+      "diagnostic": "FNL-PULSE-MAJORITY-03: ottenuto 0, atteso 1"
+    }
+  ]
+}

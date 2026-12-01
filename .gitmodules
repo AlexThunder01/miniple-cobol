@@ -1,0 +1,3 @@
+[submodule "miniple-challenge"]
+	path = miniple-challenge
+	url = https://github.com/spindro/miniple-challenge.git

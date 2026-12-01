@@ -1,0 +1,38 @@
+{
+  "version": "v2",
+  "exercises": 50,
+  "inherited_exercises": 19,
+  "new_exercises": 31,
+  "hidden_cases": 529,
+  "instruction_checks": 200,
+  "reviewed_overlap_signals": 4,
+  "confirmed_overlaps": 0,
+  "inputs_sha256": {
+    "dati/test-finale/esercizi.py": "e314a70585326ae435e782a7be86b0ed4250e7e55125b20fd92d4cffb3f7be78",
+    "dati/test-finale/estensione_v2.py": "47e6fbee65818947878b700663403aa484cab1d15f149596ee173e2f1135dd72",
+    "dati/test-finale/esporta_v2.py": "8430603f0e7718590278c298d5b7c67e435c36084fb6f60e4b72f8fc03849d77",
+    "dati/test-finale/valida_ed_esporta.py": "a4116baa449c4e0b1d6e5595f7da35f160921f6a26c17f21355a68a25306371f",
+    "dati/test-finale/revisione_v2.json": "8c6ce44e91c82bf4e06777682e8b5b39f70d59917a82e826839f767852226de7",
+    "dati/test-finale/v1/SHA256SUMS": "5d796004347f39b712e8621a0214eaae300b2dd14e398cd09c4400b1bcca456e",
+    "dati/preparazione/v2/SHA256SUMS": "d0cf123c1db57dbab604bb620393f6756aba6786b9e8f6c4ee51bd8d7c5c3ea1",
+    "dati/preparazione/v2/train.jsonl": "e92adedf83e7d92bb63f82fd6579873b8578a01a05e5c18fee1d294464db70a7",
+    "dati/preparazione/v2/dev.jsonl": "9c90d2969ab1ebab13d5618bd110b5421839bc770d20281d513cbd73fd674fc5",
+    "dati/preparazione/confronta_test_finale.py": "5e2389617f16159b6f15e9fc9f0cd1bd2c12de25e13ef0267f3bf1170834d745",
+    "dati/preparazione/prepara_v2.py": "2a5261511aecdd0a7358cddffa0f545ba1f5bb37ccdf12b96b5084fa441b98b5",
+    "miniple-challenge/baselines/validation/tokenizer.json": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+    "dati/qwen-cobol/out/sft_coboleval.jsonl": "3b493c51cade24b8e9940d1bd5b939ef237be0f13156a051b38e313f0007d634",
+    "dati/qwen-cobol/coboleval_format.py": "f408d4bdbe0cf1498f402f727289a2da5050daf6444005090a3731c83484cba7",
+    "dati/qwen-cobol/decontam_guard.py": "6f4fddb683c33d8e3767cc4df3234cda751a440055d1d81095b57f0a7c0e405e",
+    "riferimenti/coboleval/data/CobolEval.jsonl": "b018d90bdc53b32c3c76b9a67462e3f572f894dd98f0f084fc779992c7d21264",
+    "verifiche-preliminari/verifica_preliminare.py": "59397e83157b6ca70f6b8f295bbdf2bab81f79ce50372bebe0ea8ffb37199239"
+  },
+  "outputs_sha256": {
+    "casi-nascosti.jsonl": "f9d1e782a9479908b9681be0a563550dafafdf418f1a0eaaccae957d5c8c6716",
+    "confronto-con-corpus.json": "1855d095293af4e48b0aa1075ec114fed6b09660317b140cd08046c956a54f53",
+    "prompt.jsonl": "2c997ad522c7ca5a579cec435cd25122537f8b0a4de4f4b5fd98c10e3274db53",
+    "revisione-sovrapposizioni.json": "8c6ce44e91c82bf4e06777682e8b5b39f70d59917a82e826839f767852226de7",
+    "riferimenti.jsonl": "4267b16d71ea2fd426f484aef9b0b48af6652ef6cb5d4ef526494a2940a9ca18",
+    "rubrica.json": "4d75543ca72039ae00bd2d095e00ab446752fb946cdc9ad521f5c2ed83579e32",
+    "verifica-riferimenti.json": "db6b2ae33f86f365144350f1276a9435f7795d1508bb68ef18b64121333ee688"
+  }
+}

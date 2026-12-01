@@ -1,0 +1,305 @@
+{
+  "version": "v2",
+  "source_sha256": "3b493c51cade24b8e9940d1bd5b939ef237be0f13156a051b38e313f0007d634",
+  "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+  "v1_manifest_sha256": "ec36fc3ace24d9d745e4187da67ac36e1facbd2d716c0a203386a8c282e3eb38",
+  "final_references_sha256": "6cb2637450cbb29bd1542bf9f197dc233e545c25b13753ea8b273a27c6d5485e",
+  "compiler": "cobc (GnuCOBOL) 3.2.0",
+  "validated_source_fixtures": 4804,
+  "extra_cases_passed": 580,
+  "comparison_with_final_test": [
+    {
+      "task_id": "FNL-ISBN13-CHECK",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-EVEN-ROUND",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-LIMITED-CHANGE",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-BUSINESS-SPAN",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-INTERVAL-COVER",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-PROGRESSIVE-DELTA",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-CYCLE-SORT",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-SWING-RUN",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-RESERVE-MIN",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-HYSTERESIS",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-RING-PEAKS",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-VERIFY-STACK",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-PIPE-ESC",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-PATH-DEPTH",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-FIRST-UNIQUE",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-PROPER-PERIOD",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-GRID-ROBOT",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-MISSING-AP",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-LOCK-TRIES",
+      "matches": []
+    }
+  ],
+  "overlap_between_splits": {
+    "family": 0,
+    "normalized_body": 0,
+    "normalized_prompt": 0
+  },
+  "splits": {
+    "train": {
+      "examples": 1567,
+      "input_tokens": 824876,
+      "assistant_targets": 350416,
+      "families": 594,
+      "distinct_normalized_bodies": 1037,
+      "max_serialized_tokens": 1294,
+      "examples_by_domain": {
+        "array": 37,
+        "banking": 4,
+        "base_conversion": 15,
+        "binary_search": 11,
+        "bits": 10,
+        "bitwise": 10,
+        "color": 1,
+        "combinatorics": 3,
+        "compound": 88,
+        "conversion": 20,
+        "dates": 7,
+        "decimal.aggregate": 51,
+        "decimal.arithmetic": 76,
+        "decimal.conversion": 100,
+        "decimal.finance": 25,
+        "decimal.money": 50,
+        "decimal.percentage": 51,
+        "digits": 11,
+        "encoding": 7,
+        "finance": 11,
+        "geography": 4,
+        "geometry": 29,
+        "grading": 3,
+        "idiom": 28,
+        "inventory": 4,
+        "linear_algebra": 1,
+        "list": 149,
+        "math": 96,
+        "matrix": 46,
+        "merge": 7,
+        "mirror": 81,
+        "number_theory": 26,
+        "payroll": 2,
+        "physics": 13,
+        "record": 115,
+        "retail": 6,
+        "shipping": 1,
+        "sliding_window": 2,
+        "sorting": 3,
+        "statistics": 3,
+        "stats/histogram": 1,
+        "stats/moving_avg": 5,
+        "stats/normalize": 66,
+        "stats/variance": 1,
+        "stats/weighted_mean": 6,
+        "string": 219,
+        "tax": 3,
+        "temperature": 5,
+        "text": 13,
+        "two_pointer": 11,
+        "units": 26,
+        "validation": 4
+      },
+      "targets_by_domain": {
+        "array": 5961,
+        "banking": 283,
+        "base_conversion": 3661,
+        "binary_search": 3165,
+        "bits": 1041,
+        "bitwise": 2823,
+        "color": 63,
+        "combinatorics": 520,
+        "compound": 52266,
+        "conversion": 5409,
+        "dates": 898,
+        "decimal.aggregate": 3265,
+        "decimal.arithmetic": 5294,
+        "decimal.conversion": 7475,
+        "decimal.finance": 2725,
+        "decimal.money": 3050,
+        "decimal.percentage": 3823,
+        "digits": 1773,
+        "encoding": 1060,
+        "finance": 698,
+        "geography": 339,
+        "geometry": 2084,
+        "grading": 451,
+        "idiom": 5645,
+        "inventory": 310,
+        "linear_algebra": 126,
+        "list": 29274,
+        "math": 19908,
+        "matrix": 11366,
+        "merge": 2024,
+        "mirror": 16898,
+        "number_theory": 3914,
+        "payroll": 129,
+        "physics": 801,
+        "record": 32657,
+        "retail": 378,
+        "shipping": 152,
+        "sliding_window": 367,
+        "sorting": 490,
+        "statistics": 627,
+        "stats/histogram": 274,
+        "stats/moving_avg": 1470,
+        "stats/normalize": 32406,
+        "stats/variance": 305,
+        "stats/weighted_mean": 1806,
+        "string": 72762,
+        "tax": 200,
+        "temperature": 320,
+        "text": 1987,
+        "two_pointer": 3432,
+        "units": 1549,
+        "validation": 712
+      },
+      "removed_repetitions": 2533,
+      "changes_before_selection": {
+        "istruzione_solo_suffisso": 4100,
+        "spazi_significativi": 5,
+        "esempio_senza_argomenti_omesso": 1843,
+        "descrizione_ricomposta": 411,
+        "top_k_senza_sentinella": 36,
+        "rango_a_partire_da_uno": 90,
+        "soglie_istogramma": 70,
+        "varianza_popolazione_esatta": 60
+      },
+      "sha256": "e92adedf83e7d92bb63f82fd6579873b8578a01a05e5c18fee1d294464db70a7"
+    },
+    "dev": {
+      "examples": 260,
+      "input_tokens": 138889,
+      "assistant_targets": 58870,
+      "families": 105,
+      "distinct_normalized_bodies": 155,
+      "max_serialized_tokens": 1256,
+      "examples_by_domain": {
+        "array": 11,
+        "base_conversion": 2,
+        "bits": 1,
+        "compound": 13,
+        "conversion": 4,
+        "dates": 2,
+        "decimal.aggregate": 25,
+        "decimal.arithmetic": 26,
+        "decimal.percentage": 25,
+        "digits": 2,
+        "finance": 5,
+        "geometry": 4,
+        "health": 1,
+        "idiom": 6,
+        "list": 17,
+        "math": 14,
+        "matrix": 7,
+        "merge": 1,
+        "mirror": 10,
+        "number_theory": 5,
+        "payroll": 1,
+        "physics": 1,
+        "record": 12,
+        "retail": 1,
+        "roman_numerals": 1,
+        "sliding_window": 7,
+        "statistics": 1,
+        "stats/median": 7,
+        "string": 41,
+        "text": 1,
+        "units": 6
+      },
+      "targets_by_domain": {
+        "array": 1750,
+        "base_conversion": 461,
+        "bits": 187,
+        "compound": 7829,
+        "conversion": 833,
+        "dates": 485,
+        "decimal.aggregate": 3875,
+        "decimal.arithmetic": 1482,
+        "decimal.percentage": 2625,
+        "digits": 243,
+        "finance": 334,
+        "geometry": 263,
+        "health": 60,
+        "idiom": 1433,
+        "list": 3319,
+        "math": 2733,
+        "matrix": 1847,
+        "merge": 421,
+        "mirror": 2017,
+        "number_theory": 891,
+        "payroll": 58,
+        "physics": 56,
+        "record": 5196,
+        "retail": 81,
+        "roman_numerals": 855,
+        "sliding_window": 2175,
+        "statistics": 273,
+        "stats/median": 3136,
+        "string": 13361,
+        "text": 232,
+        "units": 359
+      },
+      "removed_repetitions": 444,
+      "changes_before_selection": {
+        "istruzione_solo_suffisso": 704,
+        "esempio_senza_argomenti_omesso": 294,
+        "descrizione_ricomposta": 86
+      },
+      "sha256": "9c90d2969ab1ebab13d5618bd110b5421839bc770d20281d513cbd73fd674fc5"
+    }
+  },
+  "decision_log_sha256": "53ae2b3de7417630fa0cb13464b8cd3226fe4add5a4fa624e39e54277705a8e9"
+}

@@ -1,0 +1,24 @@
+{
+  "version": "v2",
+  "pass_at_1": "Una sola generazione per esercizio. Risolto se il suffisso è assemblabile, il programma compila ed esegue tutti i casi nascosti senza errori, con risultati interi esatti. Output mancante, errore o timeout conta come insuccesso. Denominatore 50.",
+  "instruction_checks": [
+    {
+      "id": "suffix_only",
+      "description": "La risposta è un suffisso COBOL fixed-format senza blocchi Markdown, senza testo fuori codice e senza ripetere sezioni dello scheletro."
+    },
+    {
+      "id": "procedure_signature",
+      "description": "Una sola dichiarazione PROCEDURE DIVISION USING LINKED-ITEMS. con quella firma prima di qualsiasi riordino."
+    },
+    {
+      "id": "return_instruction",
+      "description": "Compare almeno una istruzione GOBACK effettiva nella PROCEDURE DIVISION, fuori da commenti e letterali."
+    },
+    {
+      "id": "end_program_id",
+      "description": "L’ultima istruzione effettiva è END PROGRAM seguito dall’identificativo della consegna e da un punto."
+    }
+  ],
+  "reporting": "Riportare successi funzionali su 50, prompt con tutti i vincoli su 50 e istruzioni rispettate su 200. Valutare i vincoli sul completamento grezzo. Assemblare il codice col solo riordino di sezioni, preservando la firma. Nel confronto appaiato riportare guadagni, perdite e differenza in punti.",
+  "model_comparison": "Congelare template, decoding greedy, stop, limite di generazione e ambiente del valutatore prima del primo lancio sul test. Ripetere le stesse condizioni per modello base e adattato dopo la scelta del checkpoint su sviluppo."
+}

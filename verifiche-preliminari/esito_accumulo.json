@@ -1,0 +1,13 @@
+{
+  "torch": "2.12.1+cu130",
+  "device": "cpu",
+  "seed": 1337,
+  "active_per_example": [
+    2,
+    5
+  ],
+  "reference_ce": 3.4782028198242188,
+  "max_abs_gradient_error_weighted": 3.5762786865234375e-07,
+  "max_abs_gradient_error_unweighted": 0.9387177228927612,
+  "checks_passed": true
+}

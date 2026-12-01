@@ -1,0 +1,16 @@
+/.venv/
+/.env
+/.env.*
+/runs/
+/artifacts/
+/MiniPLE_Challenge.pdf
+/Vast Quickstart.pdf
+/vast_quickstart_updated.pdf
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.pt
+*.ckpt
+*.safetensors

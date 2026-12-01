@@ -1,0 +1,45 @@
+{
+  "signals_reviewed": [
+    {
+      "task_id": "FNL-ISBN13-CHECK",
+      "benchmark_id": "HumanEval/97",
+      "matched_word": "multiply",
+      "decision": "funzione_distinta",
+      "reason": "La parola multiply descrive un passaggio del checksum. HumanEval/97 restituisce soltanto il prodotto delle cifre delle unità di due interi."
+    },
+    {
+      "task_id": "FNL-LIMITED-CHANGE",
+      "benchmark_id": "HumanEval/120",
+      "matched_word": "maximum",
+      "decision": "funzione_distinta",
+      "reason": "Maximum indica il limite di disponibilità delle monete. HumanEval/120 restituisce i k elementi più grandi di una lista."
+    },
+    {
+      "task_id": "FNL-SWING-RUN",
+      "benchmark_id": "HumanEval/12",
+      "matched_word": "longest",
+      "decision": "funzione_distinta",
+      "reason": "Longest qualifica la sottosequenza contigua a parità alternata. HumanEval/12 seleziona la stringa più lunga in una lista."
+    }
+  ],
+  "additional_comparisons": [
+    {
+      "task_id": "FNL-VERIFY-STACK",
+      "known_tasks": [
+        "BRACKET-CHECK",
+        "HumanEval/56",
+        "HumanEval/132"
+      ],
+      "decision": "funzione_distinta",
+      "reason": "Il test convalida annidamento e tipo di due delimitatori. BRACKET-CHECK cerca la presenza di parentesi quadre, HumanEval/56 verifica il bilanciamento di un solo tipo e HumanEval/132 cerca una sottosequenza annidata."
+    },
+    {
+      "task_id": "FNL-ISBN13-CHECK",
+      "known_tasks": [
+        "LUHN-CHECK"
+      ],
+      "decision": "funzione_distinta",
+      "reason": "ISBN-13 pesa in modo alternato le cifre per 1 e 3. Luhn raddoppia cifre alternate e riduce i prodotti a somma di cifre."
+    }
+  ]
+}

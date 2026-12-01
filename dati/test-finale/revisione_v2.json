@@ -1,0 +1,44 @@
+{
+  "signals_reviewed": [
+    {
+      "scope": "coboleval",
+      "task_id": "FNL-ISBN13-CHECK",
+      "matched_id": "HumanEval/97",
+      "signal": "entry_point",
+      "decision": "funzione_distinta",
+      "reason": "La parola multiply descrive un passaggio del checksum ISBN-13. HumanEval/97 restituisce il prodotto delle cifre delle unità di due interi."
+    },
+    {
+      "scope": "coboleval",
+      "task_id": "FNL-LIMITED-CHANGE",
+      "matched_id": "HumanEval/120",
+      "signal": "entry_point",
+      "decision": "funzione_distinta",
+      "reason": "Maximum riguarda l'inventario delle monete. HumanEval/120 seleziona i k elementi più grandi di una lista."
+    },
+    {
+      "scope": "coboleval",
+      "task_id": "FNL-SWING-RUN",
+      "matched_id": "HumanEval/12",
+      "signal": "entry_point",
+      "decision": "funzione_distinta",
+      "reason": "Longest qualifica un tratto contiguo a parità alternata. HumanEval/12 seleziona la stringa più lunga in una lista."
+    },
+    {
+      "scope": "coboleval",
+      "task_id": "FNL-DIFF-FRAGMENTS",
+      "matched_id": "HumanEval/152",
+      "signal": "entry_point",
+      "decision": "funzione_distinta",
+      "reason": "Compare introduce un confronto fra caratteri per contare i tratti di disaccordo. HumanEval/152 restituisce una lista delle differenze assolute fra coppie di punteggi interi."
+    }
+  ],
+  "excluded_candidates": [
+    {
+      "task_id": "FNL-PROFILE-CAPACITY",
+      "matched_id": "HA-TWOPT-RAIN-1",
+      "reason": "La ricerca per sinonimi ha individuato lo stesso calcolo del volume di acqua trattenuta nel training v2.",
+      "replacement": "FNL-SUPPORT-SPANS"
+    }
+  ]
+}

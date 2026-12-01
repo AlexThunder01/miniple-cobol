@@ -1,0 +1,63 @@
+{
+  "dataset_sha256": "3b493c51cade24b8e9940d1bd5b939ef237be0f13156a051b38e313f0007d634",
+  "seed": 1337,
+  "python": "3.14.4",
+  "compiler": "cobc (GnuCOBOL) 3.2.0",
+  "domains": 55,
+  "row_split_probe": {
+    "rows": 4804,
+    "distinct_bodies": 1192,
+    "train": 3843,
+    "dev": 480,
+    "test": 481,
+    "dev_body_in_train": 401,
+    "test_body_in_train": 375
+  },
+  "reference_cases": {
+    "IS-LEAP-YEAR": {
+      "state": "executed",
+      "passed": 400,
+      "cases": 400
+    },
+    "NET-PAY": {
+      "state": "executed",
+      "passed": 24,
+      "cases": 24
+    },
+    "NEEDS-REORDER": {
+      "state": "executed",
+      "passed": 36,
+      "cases": 36
+    },
+    "TOTAL-MINUTES": {
+      "state": "executed",
+      "passed": 20,
+      "cases": 20
+    }
+  },
+  "mutations": {
+    "firma": {
+      "state": "compile_error",
+      "diagnostic": "program.cob:27: error: 'BAD-ARG' is not defined",
+      "rejected_as_expected": true
+    },
+    "sintassi": {
+      "state": "compile_error",
+      "diagnostic": "program.cob:28: error: invalid symbol '?' - skipping word",
+      "rejected_as_expected": true
+    },
+    "risposta_costante": {
+      "state": "executed",
+      "passed": 1,
+      "cases": 24,
+      "rejected_as_expected": true
+    },
+    "soglia_inclusiva": {
+      "state": "executed",
+      "passed": 30,
+      "cases": 36,
+      "rejected_as_expected": true
+    }
+  },
+  "checks_passed": true
+}

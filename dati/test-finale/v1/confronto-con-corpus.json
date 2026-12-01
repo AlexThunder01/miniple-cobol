@@ -1,0 +1,89 @@
+{
+  "test_sha256": "6cb2637450cbb29bd1542bf9f197dc233e545c25b13753ea8b273a27c6d5485e",
+  "family_map_sha256": "3142292f69e5a0b1a4301a0e16d430cabb67bcf6b47714e990e265d6de800888",
+  "test_examples": 19,
+  "corpus_examples": 4804,
+  "test_examples_with_matches": 0,
+  "thresholds": {
+    "code_5grams": 0.88,
+    "description_3grams": 0.8
+  },
+  "results": [
+    {
+      "task_id": "FNL-ISBN13-CHECK",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-EVEN-ROUND",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-LIMITED-CHANGE",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-BUSINESS-SPAN",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-INTERVAL-COVER",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-PROGRESSIVE-DELTA",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-CYCLE-SORT",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-SWING-RUN",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-RESERVE-MIN",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-HYSTERESIS",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-RING-PEAKS",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-VERIFY-STACK",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-PIPE-ESC",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-PATH-DEPTH",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-FIRST-UNIQUE",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-PROPER-PERIOD",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-GRID-ROBOT",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-MISSING-AP",
+      "matches": []
+    },
+    {
+      "task_id": "FNL-LOCK-TRIES",
+      "matches": []
+    }
+  ]
+}
