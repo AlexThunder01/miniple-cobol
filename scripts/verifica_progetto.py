@@ -36,6 +36,29 @@ def git_revision(directory, ref):
     ).strip()
 
 
+def verify_dev_cases():
+    with (DATA / "dev.jsonl").open(encoding="utf-8") as file:
+        expected = [json.loads(line)["task_id"] for line in file]
+    path = DATA.parent / "casi-sviluppo-v2.jsonl"
+    with path.open(encoding="utf-8") as file:
+        fixtures = [json.loads(line) for line in file]
+    if [row["task_id"] for row in fixtures] != expected:
+        raise ValueError("I casi funzionali differiscono dagli esercizi di sviluppo")
+    case_ids = set()
+    for row in fixtures:
+        if not row["cases"]:
+            raise ValueError(f"Nessun caso di sviluppo per {row['task_id']}")
+        for case in row["cases"]:
+            case_id = case["case_id"]
+            if case_id in case_ids or not case_id.startswith(row["task_id"] + "-"):
+                raise ValueError(f"ID di sviluppo non valido: {case_id}")
+            case_ids.add(case_id)
+    print(
+        f"Casi di sviluppo associati: {len(case_ids)} per {len(fixtures)} esercizi",
+        flush=True,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -60,6 +83,7 @@ def main():
         manifest = json.loads((TEST / "manifest-v2.json").read_text(encoding="utf-8"))
         verify_files(ROOT, manifest["inputs_sha256"])
         print("Impronte di training, sviluppo e test finale verificate", flush=True)
+        verify_dev_cases()
 
         subprocess.run(
             [sys.executable, "scripts/check_starter.py"], cwd=UPSTREAM, check=True
