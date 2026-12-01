@@ -3,15 +3,13 @@
 from dataclasses import dataclass
 import hashlib
 import json
-from pathlib import Path
 import sys
 
 import torch
 from tokenizers import Tokenizer
 
-ROOT = Path(__file__).resolve().parents[1]
-UPSTREAM = ROOT / "miniple-challenge"
-DATA = ROOT / "dati/preparazione/v2"
+from verifica_progetto import DATA, DEV, UPSTREAM
+
 BASE = UPSTREAM / "baselines/50b/final_l3_mix.pt"
 BASE_SHA = "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898"
 sys.path.insert(0, str(UPSTREAM))
@@ -77,7 +75,8 @@ class Example:
 
 def examples(chat, split):
     result = []
-    for row in read_rows(DATA / f"{split}.jsonl"):
+    directory = {"train": DATA, "dev": DEV}[split]
+    for row in read_rows(directory / f"{split}.jsonl"):
         user, assistant = row["messages"]
         if (user["role"], assistant["role"]) != ("user", "assistant"):
             raise ValueError(row["task_id"])

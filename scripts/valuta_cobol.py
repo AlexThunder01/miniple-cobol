@@ -10,7 +10,7 @@ import re
 import subprocess
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[1]
+from verifica_progetto import DEV, ROOT
 
 CHECKS = ("suffix_only", "procedure_signature", "return_instruction", "end_program_id")
 # Rimuove letterali con escape COBOL e commenti inline prima di cercare istruzioni.
@@ -291,12 +291,12 @@ def main():
     if args.out.exists():
         parser.error("Il file di uscita esiste già")
     if args.split == "dev":
-        data = ROOT / "dati/preparazione"
+        data = DEV
         prompts = [
             (r["task_id"], r["messages"][0]["content"])
-            for r in rows(data / "v2/dev.jsonl")
+            for r in rows(data / "dev.jsonl")
         ]
-        fixtures = rows(data / "casi-sviluppo-v2.jsonl")
+        fixtures = rows(data / "casi.jsonl")
     else:
         data = ROOT / "dati/test-finale/v2"
         prompts = [(r["task_id"], r["prompt"]) for r in rows(data / "prompt.jsonl")]

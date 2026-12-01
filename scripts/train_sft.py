@@ -17,14 +17,14 @@ from miniple_sft import (
     BASE,
     BASE_SHA,
     DATA,
-    ROOT,
+    DEV,
     Chat,
     examples,
     load_model,
     mean_loss,
     sha,
 )
-from verifica_progetto import checksums, verify_files
+from verifica_progetto import ROOT, checksums, verify_files
 
 BUDGET = 1_649_752
 ACCUM = 16
@@ -166,6 +166,7 @@ def main():
     if args.pilot_steps is not None and args.pilot_steps < 1:
         parser.error("--pilot-steps deve essere positivo")
     verify_files(DATA, checksums(DATA / "SHA256SUMS"))
+    verify_files(DEV, checksums(DEV / "SHA256SUMS"))
     if sha(BASE) != BASE_SHA:
         parser.error("Impronta del checkpoint 50B inattesa")
     seed = 1337
@@ -195,7 +196,10 @@ def main():
         ).strip(),
         dirty=bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT)),
         base_sha256=BASE_SHA,
-        data=checksums(DATA / "SHA256SUMS"),
+        data={
+            "train.jsonl": sha(DATA / "train.jsonl"),
+            "dev.jsonl": sha(DEV / "dev.jsonl"),
+        },
         budget=BUDGET,
         inputs=sum(row.inputs for row in sequence),
         targets=sum(row.targets for row in sequence),

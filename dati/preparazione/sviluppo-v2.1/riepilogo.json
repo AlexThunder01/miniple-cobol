@@ -1,0 +1,19 @@
+{
+  "examples": 260,
+  "families": 105,
+  "inputs": 138944,
+  "targets": 58890,
+  "max_serialized": 1256,
+  "cases": 920,
+  "min_cases": 2,
+  "final_matches": 0,
+  "compared_final": 50,
+  "train_shared_ids_families_prompts_bodies": 0,
+  "inputs_sha256": {
+    "dati/preparazione/oracoli-sviluppo.jsonl": "a6a53fef310045242cb907bc23d90c0025685aff764a8a23778333d9ed2c30ac",
+    "dati/preparazione/v2/dev.jsonl": "9c90d2969ab1ebab13d5618bd110b5421839bc770d20281d513cbd73fd674fc5",
+    "dati/preparazione/v2/train.jsonl": "e92adedf83e7d92bb63f82fd6579873b8578a01a05e5c18fee1d294464db70a7",
+    "dati/preparazione/casi-sviluppo-v2.jsonl": "3d221d773c372548050c103eabc5ce3c501cb0e96965dfd21219e85c1ce73d25",
+    "dati/test-finale/v2/riferimenti.jsonl": "4267b16d71ea2fd426f484aef9b0b48af6652ef6cb5d4ef526494a2940a9ca18"
+  }
+}

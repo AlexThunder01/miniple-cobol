@@ -1,0 +1,111 @@
+{"tasks": ["ACRONYM", "V-ACRONYM"], "args": ["blue river park"], "expected": "BRP"}
+{"tasks": ["ANNUAL-SALARY"], "args": [1250], "expected": 15000}
+{"tasks": ["ANNULUS-AREA"], "args": [5, 3], "expected": 50.26548246}
+{"tasks": ["APPEND", "V-APPEND"], "args": ["sky", "line"], "expected": "skyline"}
+{"tasks": ["ARRAY-CONTAINS"], "args": [[4, 7, 9], 2, 9], "expected": 0}
+{"tasks": ["ARRAY-MIN"], "args": [[4, 8, -9], 2], "expected": 4}
+{"tasks": ["ARRAY-PRODUCT"], "args": [[2, 5, 7], 2], "expected": 10}
+{"tasks": ["ARRAY-RANGE"], "args": [[4, 10, 20], 2], "expected": 6}
+{"tasks": ["ARRAY-SUM"], "args": [[4, 7, 9], 2], "expected": 11}
+{"tasks": ["ARRAY-SUM-FLOAT"], "args": [[1.25, 2.5, 8], 2], "expected": 3.75}
+{"tasks": ["AVERAGE-FOUR"], "args": [2, 3, 7, 12], "expected": 6}
+{"tasks": ["AVERAGE-TWO"], "args": [3, 6], "expected": 4.5}
+{"tasks": ["BMI"], "args": [80, 2], "expected": 20}
+{"tasks": ["CLAMP"], "args": [1, 3, 8], "expected": 3}
+{"tasks": ["CONE-VOLUME"], "args": [2, 3], "expected": 12.5663706}
+{"tasks": ["CONTAINS-VALUE"], "args": [[4, 7, 9], 2, 9], "expected": 0}
+{"tasks": ["COUNT-EQUAL"], "args": [[4, 2, 4, 4], 3], "expected": 2}
+{"tasks": ["COUNT-RANGE"], "args": [8, 8], "expected": 1}
+{"tasks": ["COUNT-ZERO"], "args": [[0, 7, 1, 0], 3], "expected": 1}
+{"tasks": ["COUNT-ZEROS"], "args": [[0, 7, 1, 0], 3], "expected": 1}
+{"tasks": ["CSV-LAST-2-0"], "args": ["first,last"], "expected": "last"}
+{"tasks": ["CSV-LAST-3-0"], "args": ["a,middle,end"], "expected": "end"}
+{"tasks": ["CSV-LAST-4-0"], "args": ["aa,b,cc,z"], "expected": "z"}
+{"tasks": ["DAY-OF-YEAR"], "args": [1900, 3, 1], "expected": 60}
+{"tasks": ["DEC-ADD-001", "DEC-ADD-002", "DEC-ADD-003", "DEC-ADD-004", "DEC-ADD-005", "DEC-ADD-006", "DEC-ADD-007", "DEC-ADD-008", "DEC-ADD-009", "DEC-ADD-010", "DEC-ADD-011", "DEC-ADD-012", "DEC-ADD-013", "DEC-ADD-014", "DEC-ADD-015", "DEC-ADD-016", "DEC-ADD-017", "DEC-ADD-018", "DEC-ADD-019", "DEC-ADD-020", "DEC-ADD-021", "DEC-ADD-022", "DEC-ADD-023", "DEC-ADD-024", "DEC-ADD-025", "DEC-ADD-026"], "args": [7.25, 2.25], "expected": 9.5}
+{"tasks": ["DEC-PCTOF-001", "DEC-PCTOF-002", "DEC-PCTOF-003", "DEC-PCTOF-004", "DEC-PCTOF-005", "DEC-PCTOF-006", "DEC-PCTOF-007", "DEC-PCTOF-008", "DEC-PCTOF-009", "DEC-PCTOF-010", "DEC-PCTOF-011", "DEC-PCTOF-012", "DEC-PCTOF-013", "DEC-PCTOF-014", "DEC-PCTOF-015", "DEC-PCTOF-016", "DEC-PCTOF-017", "DEC-PCTOF-018", "DEC-PCTOF-019", "DEC-PCTOF-020", "DEC-PCTOF-021", "DEC-PCTOF-022", "DEC-PCTOF-023", "DEC-PCTOF-024", "DEC-PCTOF-025"], "args": [3, 8], "expected": 37.5}
+{"tasks": ["DEC-WAVG-001", "DEC-WAVG-002", "DEC-WAVG-003", "DEC-WAVG-004", "DEC-WAVG-005", "DEC-WAVG-006", "DEC-WAVG-007", "DEC-WAVG-008", "DEC-WAVG-009", "DEC-WAVG-010", "DEC-WAVG-011", "DEC-WAVG-012", "DEC-WAVG-013", "DEC-WAVG-014", "DEC-WAVG-015", "DEC-WAVG-016", "DEC-WAVG-017", "DEC-WAVG-018", "DEC-WAVG-019", "DEC-WAVG-020", "DEC-WAVG-021", "DEC-WAVG-022", "DEC-WAVG-023", "DEC-WAVG-024", "DEC-WAVG-025"], "args": [3, 11, 1, 3], "expected": 9}
+{"tasks": ["DOLLARS-TO-CENTS"], "args": [3.25], "expected": 325}
+{"tasks": ["FACTORIAL-1", "V-FACTORIAL-1"], "args": [4], "expected": 24}
+{"tasks": ["FILTER-NONZERO", "V-FILTER-NONZERO"], "args": [[0, 6, 0, 9], 3], "expected": [6]}
+{"tasks": ["FIRST-DIGIT-VAL-1", "V-FIRST-DIGIT-VAL-1"], "args": ["no digits"], "expected": -1}
+{"tasks": ["FIRST-VOWEL-POS"], "args": ["rhythm"], "expected": 0}
+{"tasks": ["FT-TO-M"], "args": [2], "expected": 0.6096}
+{"tasks": ["GCD-TWO"], "args": [21, 14], "expected": 7}
+{"tasks": ["HA-BASE-GCD-1"], "args": [21, 14], "expected": 7}
+{"tasks": ["HA-BASE-LCM-1"], "args": [5, 7], "expected": 35}
+{"tasks": ["HA-MERGE-MED-1"], "args": [[2, 8], 2, [4, 6, 10], 3], "expected": 6}
+{"tasks": ["HA-SLIDE-01"], "args": [[3, 1, 2], 3, 3], "expected": 2}
+{"tasks": ["HA-SLIDE-03"], "args": [[2, 4, 7, 2], 4, 2], "expected": 550}
+{"tasks": ["HA-SLIDE-MIN-1"], "args": [[1, 5, 1], 3, 5], "expected": 1}
+{"tasks": ["HA-SLIDE-VAR-1"], "args": [[5, 5, 5], 3, 1], "expected": 0}
+{"tasks": ["HA-SLIDE-VAR-2"], "args": [[5, 5, 5], 3, 2], "expected": 0}
+{"tasks": ["HA-SLIDE-VAR-3"], "args": [[5, 5, 5], 3, 3], "expected": 0}
+{"tasks": ["HA-SLIDE-VAR-4"], "args": [[5, 5, 5], 3, 4], "expected": 0}
+{"tasks": ["ID-CLAMP-ALT1"], "args": [[1, 4, 9], 3, 3, 6], "expected": [3, 4, 6]}
+{"tasks": ["ID-IDX-CH-ALT1", "IDX-CH", "V-IDX-CH"], "args": ["mango", "x"], "expected": 0}
+{"tasks": ["ID-KP-VOW-ALT1", "KP-VOW", "V-KP-VOW"], "args": ["rain"], "expected": "ai"}
+{"tasks": ["ID-RM-DUPL-ALT1", "RM-DUPL", "V-RM-DUPL"], "args": ["boook"], "expected": "bok"}
+{"tasks": ["ID-ROT-R-ALT1", "ROT-R", "V-ROT-R"], "args": ["mango", 2], "expected": "goman"}
+{"tasks": ["ID-RTRIM-ALT1", "RTRIM", "V-RTRIM"], "args": ["sky  "], "expected": "sky"}
+{"tasks": ["ID-RUNNING-MIN-ALT1", "RUNNING-MIN", "V-RUNNING-MIN"], "args": [[8, 6, 7, 3], 4], "expected": [8, 6, 6, 3]}
+{"tasks": ["ID-SUB-STR-ALT1", "SUB-STR", "V-SUB-STR"], "args": ["mango", 3, 2], "expected": "ng"}
+{"tasks": ["INCH-TO-CM"], "args": [5], "expected": 12.7}
+{"tasks": ["INDEX-OF-CHAR"], "args": ["mango", "x"], "expected": 0}
+{"tasks": ["INT-LEAF", "V-INT-LEAF"], "args": ["abc", "123"], "expected": "a1b2c3"}
+{"tasks": ["INT-TO-ROMAN"], "args": [49], "expected": "XLIX"}
+{"tasks": ["INVERT-CASE", "V-INVERT-CASE"], "args": ["bA3"], "expected": "Ba3"}
+{"tasks": ["IS-ALPHA", "V-IS-ALPHA"], "args": ["a1"], "expected": "false"}
+{"tasks": ["KG-TO-TONNES"], "args": [1250], "expected": 1.25}
+{"tasks": ["LAST-DIGIT"], "args": [230], "expected": 0}
+{"tasks": ["LAST-DIGIT-VAL-1", "V-LAST-DIGIT-VAL-1"], "args": ["no digits"], "expected": -1}
+{"tasks": ["LB-TO-OZ"], "args": [3], "expected": 48}
+{"tasks": ["LCM-2", "V-LCM-2"], "args": [5, 7], "expected": 35}
+{"tasks": ["LCM-TWO"], "args": [5, 7], "expected": 35}
+{"tasks": ["LESS-OR-EQUAL-K", "V-LESS-OR-EQUAL-K"], "args": [[3, 6, 1, 8], 3, 3], "expected": [3, 1]}
+{"tasks": ["LOCATE-CHAR"], "args": ["mango", 3, "g"], "expected": 0}
+{"tasks": ["LST-ANYGTK"], "args": [[5, 2, 9], 2, 5], "expected": [0]}
+{"tasks": ["LST-RANGE"], "args": [[6, 9, 2], 2], "expected": [3]}
+{"tasks": ["MAX-TWO"], "args": [12, 9], "expected": 12}
+{"tasks": ["MEDIAN-SIMPLE", "V-MEDIAN-SIMPLE"], "args": [[1, 3, 5, 7, 9], 5], "expected": [5]}
+{"tasks": ["MIR-DIGIT-COUNT", "V-MIR-DIGIT-COUNT"], "args": ["x8y0"], "expected": 2}
+{"tasks": ["MIR-EXACTLY-ONE-ZERO", "V-MIR-EXACTLY-ONE-ZERO"], "args": [[0, 2, 0], 3], "expected": 0}
+{"tasks": ["MIR-MAX-SUM-WINDOW", "V-MIR-MAX-SUM-WINDOW"], "args": [[7, 1, 5, 4], 4, 2], "expected": 9}
+{"tasks": ["MIR-MOD-EACH", "V-MIR-MOD-EACH"], "args": [[4, 5, 9], 3, 4], "expected": [0, 1, 1]}
+{"tasks": ["MIR-SUM-RANGE", "V-MIR-SUM-RANGE"], "args": [[3, 6, 8, 2], 4, 2, 3], "expected": 14}
+{"tasks": ["MOD-EXP-3", "V-MOD-EXP-3"], "args": [3, 4, 7], "expected": 4}
+{"tasks": ["MTX-COLMAX"], "args": [[7, 2, 1, 9, 6, 3, 4, 8, 5], 9, 3, 3], "expected": [9, 8, 5]}
+{"tasks": ["MTX-ROWMAX"], "args": [[7, 2, 1, 9, 6, 3, 4, 8, 5], 9, 3, 3], "expected": [7, 9, 8]}
+{"tasks": ["MTX-TRAN4X2"], "args": [[8, 7, 6, 5, 4, 3, 2, 1], 8, 4, 2], "expected": [8, 6, 4, 2, 7, 5, 3, 1]}
+{"tasks": ["MTX-TRANS-2X3"], "args": [[6, 5, 4, 3, 2, 1], 6, 2, 3], "expected": [6, 3, 5, 2, 4, 1]}
+{"tasks": ["MTX-TRANS-3X2"], "args": [[6, 5, 4, 3, 2, 1], 6, 3, 2], "expected": [6, 4, 2, 5, 3, 1]}
+{"tasks": ["NEXT-PRIME"], "args": [13], "expected": 17}
+{"tasks": ["NTH-EVEN"], "args": [7], "expected": 14}
+{"tasks": ["OFFSET-RANGE"], "args": [4, 2], "expected": [4, 5]}
+{"tasks": ["PARITY-BIT"], "args": [3], "expected": 0}
+{"tasks": ["PLURALIZE", "V-PLURALIZE"], "args": ["box", "es"], "expected": "boxes"}
+{"tasks": ["POWER-INT"], "args": [7, 0], "expected": 1}
+{"tasks": ["PRESENT-VALUE"], "args": [110, 0.1, 1], "expected": 100}
+{"tasks": ["PRESSURE"], "args": [18, 4], "expected": 4.5}
+{"tasks": ["PRIME-FLAG"], "args": [49], "expected": 0}
+{"tasks": ["PROFIT-MARGIN"], "args": [80, 64], "expected": 20}
+{"tasks": ["QUARTER-OF-MONTH"], "args": [12], "expected": 4}
+{"tasks": ["RAD-TO-DEG"], "args": [1.57079632679], "expected": 90}
+{"tasks": ["RANGE-SPAN"], "args": [[4, 10, 20], 2], "expected": 6}
+{"tasks": ["REM-VOWEL", "V-REM-VOWEL"], "args": ["rain"], "expected": "rn"}
+{"tasks": ["REMOVE-SUFFIX-CH", "V-REMOVE-SUFFIX-CH"], "args": ["tomato", "o"], "expected": "tomat"}
+{"tasks": ["REVERSE-DIGITS"], "args": [120], "expected": 21}
+{"tasks": ["SECTOR-AREA"], "args": [3, 2], "expected": 9}
+{"tasks": ["SIMPLE-TOTAL"], "args": [200, 0.1, 2], "expected": 240}
+{"tasks": ["SKIP-FIRST-N", "V-SKIP-FIRST-N"], "args": [[4, 7, 9], 3, 1], "expected": [7, 9]}
+{"tasks": ["SLICE", "V-SLICE"], "args": ["mango", 0, 2], "expected": "ma"}
+{"tasks": ["SQUARE-PERIM"], "args": [7], "expected": 28}
+{"tasks": ["STRAIGHT-LINE-DEP"], "args": [650, 50, 5], "expected": 120}
+{"tasks": ["SUM-RANGE-2", "V-SUM-RANGE-2"], "args": [4, 7], "expected": 22}
+{"tasks": ["THRESHOLD-BINARY", "V-THRESHOLD-BINARY"], "args": [[4, 2, 5], 3, 4], "expected": [1, 0, 1]}
+{"tasks": ["TOTAL-MINUTES"], "args": [1, 45], "expected": 105}
+{"tasks": ["TRIM-LENGTH"], "args": ["ab c  "], "expected": 4}
+{"tasks": ["TWO-DISCOUNTS"], "args": [200, 50, 10], "expected": 90}
+{"tasks": ["V-CLAMP"], "args": [[1, 4, 9], 3, 3, 6], "expected": [3, 4, 6]}
+{"tasks": ["VARIANCE"], "args": [[0, 2, 4, 6], 4], "expected": 5}
+{"tasks": ["WORD-NO-VOW-0", "WORD-NO-VOW-1", "WORD-NO-VOW-2", "WORD-NO-VOW-3", "WORD-NO-VOW-4"], "args": ["blue sky"], "expected": "bl sky"}

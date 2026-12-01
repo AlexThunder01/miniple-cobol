@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from miniple_sft import (  # noqa: E402
     Chat,
-    DATA,
+    DEV,
     Example,
     MiniPLE,
     MiniPLEConfig,
@@ -89,10 +89,10 @@ class Training(unittest.TestCase):
 class Valutatore(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        row = read_rows(DATA / "dev.jsonl")[0]
+        row = read_rows(DEV / "dev.jsonl")[0]
         cls.task = row["task_id"]
         cls.prompt, cls.answer = (m["content"] for m in row["messages"])
-        cls.cases = read_rows(DATA.parent / "casi-sviluppo-v2.jsonl")[0]["cases"]
+        cls.cases = read_rows(DEV / "casi.jsonl")[0]["cases"]
 
     def test_riferimento_e_risposta_errata(self):
         self.assertTrue(

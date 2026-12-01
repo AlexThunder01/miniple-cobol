@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = ROOT / "miniple-challenge"
 DATA = ROOT / "dati/preparazione/v2"
+DEV = DATA.parent / "sviluppo-v2.1"
 TEST = ROOT / "dati/test-finale/v2"
 
 
@@ -37,18 +38,22 @@ def git_revision(directory, ref):
 
 
 def verify_dev_cases():
-    with (DATA / "dev.jsonl").open(encoding="utf-8") as file:
+    verify_files(DEV, checksums(DEV / "SHA256SUMS"))
+    manifest = json.loads((DEV / "riepilogo.json").read_text())
+    verify_files(ROOT, manifest["inputs_sha256"])
+    with (DEV / "dev.jsonl").open(encoding="utf-8") as file:
         expected = [json.loads(line)["task_id"] for line in file]
-    path = DATA.parent / "casi-sviluppo-v2.jsonl"
-    verify_files(DATA.parent, checksums(DATA.parent / "SHA256SUMS-sviluppo"))
+    path = DEV / "casi.jsonl"
     with path.open(encoding="utf-8") as file:
         fixtures = [json.loads(line) for line in file]
     if [row["task_id"] for row in fixtures] != expected:
         raise ValueError("I casi funzionali differiscono dagli esercizi di sviluppo")
     case_ids = set()
     for row in fixtures:
-        if not row["cases"]:
-            raise ValueError(f"Nessun caso di sviluppo per {row['task_id']}")
+        if len(row["cases"]) < 2:
+            raise ValueError(
+                f"Servono almeno due casi di sviluppo per {row['task_id']}"
+            )
         for case in row["cases"]:
             case_id = case["case_id"]
             if case_id in case_ids or not case_id.startswith(row["task_id"] + "-"):

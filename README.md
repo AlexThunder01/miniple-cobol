@@ -4,7 +4,7 @@ Progetto di Fundamentals of Data Science. Misuriamo se il fine-tuning supervisio
 
 ## Stato del progetto
 
-Sono pronti i dati v2, il trainer, la generazione greedy e il valutatore COBOL. Il collaudo CPU comprende un aggiornamento del checkpoint reale e la verifica dei riferimenti su tutti i casi. Il prossimo esperimento è il **pilot sulla RTX 3090 assegnata al gruppo**. Restano da misurare qualità, memoria, durata e mantenimento delle capacità generali. [Guida a pilot e confronto](docs/ESPERIMENTO.md) · [Divisione del lavoro](CONTRIBUTING.md)
+Sono pronti il training v2, lo sviluppo v2.1, il trainer, la generazione greedy e il valutatore COBOL. Il collaudo CPU comprende un aggiornamento del checkpoint reale e la verifica dei riferimenti su tutti i casi. Il prossimo esperimento è il **pilot sulla RTX 3090 assegnata al gruppo**. Restano da misurare qualità, memoria, durata e mantenimento delle capacità generali. [Guida a pilot e confronto](docs/ESPERIMENTO.md) · [Divisione del lavoro](CONTRIBUTING.md)
 
 ## Avvio da un clone
 
@@ -24,16 +24,16 @@ python3 scripts/verifica_progetto.py --checkpoint
 
 Per eseguire i test di integrazione del gruppo servono anche PyTorch, GnuCOBOL 3.2, Bubblewrap e util-linux su Linux. La [guida operativa](docs/ESPERIMENTO.md) include i comandi CPU e GPU. Per la RTX 3090 seguite l’installazione Linux del corso. Per rigenerare e verificare i dati servono GnuCOBOL 3.2.0 e `tokenizers`. [Setup del corso](miniple-challenge/docs/SETUP.md) · [Comandi di verifica dei dati](docs/DATI.md#ripetere-le-verifiche)
 
-## Dati v2 per il fine-tuning
+## Dati per il fine-tuning
 
 | File | Esempi | Famiglie | Posizioni in input senza padding | Target assistant |
 |---|---:|---:|---:|---:|
 | [Training](dati/preparazione/v2/train.jsonl) | 1.567 | 594 | 824.876 | 350.416 |
-| [Sviluppo](dati/preparazione/v2/dev.jsonl) | 260 | 105 | 138.889 | 58.870 |
+| [Sviluppo v2.1](dati/preparazione/sviluppo-v2.1/dev.jsonl) | 260 | 105 | 138.944 | 58.890 |
 
-Caricate il training nel trainer e usate lo sviluppo per scegliere il checkpoint. Ogni riga è una coppia consegna–suffisso COBOL. Il massimo serializzato è 1.294 token su 2.048. I controlli confermano zero famiglie, prompt o corpi COBOL normalizzati in comune fra i due split. [Riepilogo dei dati](dati/preparazione/v2/riepilogo.json)
+Caricate il training nel trainer e usate lo sviluppo per scegliere il checkpoint. Ogni riga è una coppia consegna–suffisso COBOL. Il massimo serializzato è 1.294 token su 2.048. I controlli confermano zero famiglie, prompt o corpi COBOL normalizzati in comune fra i due split. [Riepilogo del training v2](dati/preparazione/v2/riepilogo.json)
 
-Per il pilot sono disponibili **692 casi funzionali di sviluppo**, collegati ai 260 esercizi per `task_id` e verificati sulle soluzioni v2. Per 227 esercizi resta un solo caso e alcuni input riprendono esempi visibili nel prompt. Usate la loss sulle risposte per selezionare il checkpoint e questi casi per collaudare il valutatore. [Casi di sviluppo](dati/preparazione/casi-sviluppo-v2.jsonl)
+Lo sviluppo dispone di **920 casi funzionali per 260 esercizi**, almeno due per esercizio. La revisione v2.1 aggiunge un input indipendente ai 227 esercizi che ne avevano uno solo e corregge il riferimento per la media mobile massima. Usate la loss sulle risposte per selezionare il checkpoint e i casi funzionali per capire gli errori. [Casi di sviluppo](dati/preparazione/sviluppo-v2.1/casi.jsonl) · [Verifiche e limiti](docs/DATI.md#sviluppo-attivo-v21)
 
 <a id="split-train-e-sviluppo-provvisorio"></a>
 <a id="split-train-e-sviluppo"></a>
@@ -49,6 +49,6 @@ Dopo la scelta del checkpoint, date ai modelli base e adattato gli stessi [50 pr
 
 ## Documenti del gruppo
 
-- [Piano operativo](Piano%20operativo%20MiniPLE%20COBOL.docx) con procedura, verifiche e organizzazione del lavoro.
+- [Piano operativo](Piano%20operativo%20MiniPLE%20COBOL.docx) con il piano iniziale e le verifiche storiche. Comandi e dati correnti sono nella [guida operativa](docs/ESPERIMENTO.md).
 - [Materiali del corso](Materiali%20del%20corso.md) con tracce, scadenze e riferimenti.
 - [Consegna e valutazione](miniple-challenge/docs/DELIVERABLES.md) con requisiti per proposta, relazione, artefatti e demo.

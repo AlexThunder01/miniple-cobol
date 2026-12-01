@@ -7,7 +7,8 @@ from pathlib import Path
 
 import torch
 
-from miniple_sft import Chat, DATA, ROOT, load_model, read_rows, resolve_checkpoint, sha
+from miniple_sft import Chat, DEV, load_model, read_rows, resolve_checkpoint, sha
+from verifica_progetto import ROOT
 
 
 @torch.inference_mode()
@@ -55,7 +56,7 @@ def main():
     if min(args.max_new_tokens, args.limit if args.limit is not None else 1) < 1:
         parser.error("I limiti devono essere positivi")
     prompts = (
-        DATA / "dev.jsonl"
+        DEV / "dev.jsonl"
         if args.split == "dev"
         else ROOT / "dati/test-finale/v2/prompt.jsonl"
     )

@@ -18,7 +18,7 @@ python -m unittest discover -s tests -v
 
 I test del gruppo confrontano loss e gradienti del trainer con un batch di riferimento con padding, verificano i confini dei messaggi e ricaricano il checkpoint dopo un aggiornamento. Il test COBOL include una soluzione corretta, un risultato errato che compila, una firma errata e un falso `GOBACK` in un letterale. Il verificatore rapido controlla anche l’impronta delle fixture di sviluppo.
 
-Nel collaudo locale con Python 3.12, PyTorch 2.12.1 e GnuCOBOL 3.2.0, un aggiornamento FP32 del checkpoint reale su `HA-BASE-04` ha consumato 309 posizioni di input e 51 target assistant. La CE sull’esempio di sviluppo `NTH-EVEN` è risultata identica prima e dopo la ricarica dei pesi aggiornati. Il valutatore ha accettato i 260 riferimenti di sviluppo su 692 casi e i 50 riferimenti finali su 529 casi e 200 vincoli. Queste prove misurano il funzionamento del codice. Il Pass@1 dei modelli resta da misurare.
+Nel collaudo locale con Python 3.12, PyTorch 2.12.1 e GnuCOBOL 3.2.0, un aggiornamento FP32 del checkpoint reale su `HA-BASE-04` ha consumato 309 posizioni di input e 51 target assistant. La CE sull’esempio di sviluppo `NTH-EVEN` è risultata identica prima e dopo la ricarica dei pesi aggiornati. Il valutatore ha accettato i 260 riferimenti di sviluppo v2.1 su 920 casi e i 50 riferimenti finali su 529 casi e 200 vincoli. Queste prove misurano il funzionamento del codice. Il Pass@1 dei modelli resta da misurare.
 
 ## 2. Eseguire il pilot sulla RTX 3090
 

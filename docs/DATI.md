@@ -72,7 +72,7 @@ LC_ALL=C.UTF-8 python dati/preparazione/prepara_v2.py --out-dir /tmp/miniple-dat
 (cd /tmp/miniple-dati-v2 && sha256sum -c "$OLDPWD/dati/preparazione/v2/SHA256SUMS")
 ~~~
 
-### Casi funzionali per lo sviluppo
+### Primo export dei casi funzionali di sviluppo (v2)
 
 L’[export di sviluppo](../dati/preparazione/casi-sviluppo-v2.jsonl) contiene una riga per ciascuno dei 260 `task_id` di sviluppo, con dichiarazione COBOL del risultato e lista dei casi. Ogni caso contiene dati in input, atteso e ID delle righe di origine. I 704 casi originali producono 692 input distinti dopo l’accorpamento all’interno di ciascun esercizio. Lo script segnala attesi discordanti e verifica ogni caso eseguendo il riferimento v2 corrispondente con GnuCOBOL.
 
@@ -84,6 +84,21 @@ Da un ambiente con GnuCOBOL e `tokenizers`, generate in un percorso nuovo.
 LC_ALL=C.UTF-8 python dati/preparazione/esporta_casi_sviluppo.py --out /tmp/miniple-casi-sviluppo-v2.jsonl
 cmp dati/preparazione/casi-sviluppo-v2.jsonl /tmp/miniple-casi-sviluppo-v2.jsonl
 ~~~
+
+## Sviluppo attivo v2.1
+
+Il trainer usa [260 esempi di sviluppo](../dati/preparazione/sviluppo-v2.1/dev.jsonl) con 105 famiglie, 138.944 posizioni in input, 58.890 target assistant e massimo 1.256 token serializzati. Il training resta fissato alla v2. Il correttore legge [920 casi](../dati/preparazione/sviluppo-v2.1/casi.jsonl). Ognuno dei 227 esercizi che aveva un solo caso ora include un nuovo input con un risultato atteso diverso. Gli [attesi indipendenti](../dati/preparazione/oracoli-sviluppo.jsonl) sono stabiliti dalla consegna e condivisi tra varianti con la stessa operazione. Ogni caso è stato eseguito sul relativo sottoprogramma.
+
+Un controllo ha individuato un errore in **HA-SLIDE-03**. La consegna chiedeva la massima media su una finestra di K valori, moltiplicata per 100. Il riferimento restituiva la somma. Sul caso originario, la finestra migliore ha somma 8 e K vale 2, quindi l’atteso corretto è 400. La revisione esplicita il dominio rappresentabile e il troncamento, corregge il suffisso e controlla anche i risultati 550 e 433 su due nuovi input. È l’unica coppia consegna–risposta modificata nello sviluppo.
+
+Per **CMPFEM3FOMAF0RSUM2012** il risultato è sempre zero per costruzione. Dopo aver trattenuto i numeri pari e averli triplicati, il filtro dei dispari elimina ogni elemento. I casi verificano la semantica ma non distinguono questa pipeline da una risposta costante. Anche per gli altri esercizi due input offrono una copertura limitata. Usate lo sviluppo per diagnosi e selezione e riservate il test finale al confronto fra modelli.
+
+La rigenerazione controlla tutti i casi, gli ID e le famiglie, i prompt e i corpi normalizzati fra training e sviluppo, poi ripete il confronto dei 50 riferimenti finali con l’intero sviluppo aggiornato. [Riepilogo e impronte delle sorgenti](../dati/preparazione/sviluppo-v2.1/riepilogo.json)
+
+```bash
+LC_ALL=C.UTF-8 python dati/preparazione/aggiorna_sviluppo.py --out-dir /tmp/miniple-sviluppo-v2.1
+(cd /tmp/miniple-sviluppo-v2.1 && sha256sum -c "$OLDPWD/dati/preparazione/sviluppo-v2.1/SHA256SUMS")
+```
 
 ## Test finale COBOL v2
 
