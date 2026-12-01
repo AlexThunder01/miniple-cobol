@@ -40,6 +40,7 @@ def verify_dev_cases():
     with (DATA / "dev.jsonl").open(encoding="utf-8") as file:
         expected = [json.loads(line)["task_id"] for line in file]
     path = DATA.parent / "casi-sviluppo-v2.jsonl"
+    verify_files(DATA.parent, checksums(DATA.parent / "SHA256SUMS-sviluppo"))
     with path.open(encoding="utf-8") as file:
         fixtures = [json.loads(line) for line in file]
     if [row["task_id"] for row in fixtures] != expected:

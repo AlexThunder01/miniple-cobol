@@ -69,7 +69,7 @@ Il [registro per ID](../dati/preparazione/v2/registro.jsonl) traccia modifiche, 
 
 ~~~bash
 LC_ALL=C.UTF-8 python dati/preparazione/prepara_v2.py --out-dir /tmp/miniple-dati-v2
-(cd dati/preparazione/v2 && sha256sum -c SHA256SUMS)
+(cd /tmp/miniple-dati-v2 && sha256sum -c "$OLDPWD/dati/preparazione/v2/SHA256SUMS")
 ~~~
 
 ### Casi funzionali per lo sviluppo
@@ -82,6 +82,7 @@ Da un ambiente con GnuCOBOL e `tokenizers`, generate in un percorso nuovo.
 
 ~~~bash
 LC_ALL=C.UTF-8 python dati/preparazione/esporta_casi_sviluppo.py --out /tmp/miniple-casi-sviluppo-v2.jsonl
+cmp dati/preparazione/casi-sviluppo-v2.jsonl /tmp/miniple-casi-sviluppo-v2.jsonl
 ~~~
 
 ## Test finale COBOL v2
@@ -107,12 +108,12 @@ Dalla radice del progetto, con `cobc` e `tokenizers`, generate in un percorso nu
 
 ~~~bash
 LC_ALL=C python dati/test-finale/esporta_v2.py --out-dir /tmp/miniple-test-finale-v2
-(cd dati/test-finale/v2 && sha256sum -c SHA256SUMS)
+(cd /tmp/miniple-test-finale-v2 && sha256sum -c "$OLDPWD/dati/test-finale/v2/SHA256SUMS")
 ~~~
 
 ## Provenienza dei file
 
-- MiniPLE alla revisione [99aa2da](https://github.com/spindro/miniple-challenge/tree/99aa2da1d91f8873be886a2662cdc4d8d21f2547), sul branch locale `miniple-cobol`.
+- MiniPLE alla revisione [99aa2da](https://github.com/spindro/miniple-challenge/tree/99aa2da1d91f8873be886a2662cdc4d8d21f2547), fissata nel submodule del gruppo.
 - Checkpoint `final_l3_mix.pt` dalla [release v1.1.0](https://github.com/spindro/miniple-challenge/releases/tag/v1.1.0). SHA-256 `957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898`.
 - Dataset e generatori copiati dalla cartella di lavoro Qwen-COBOL usata per l’audit, il cui commit di partenza è `e0e639df039e83b760f1c24f7c3903ba76b1efa3`. La copia include le revisioni locali dei generatori e le loro cache. SHA-256 del JSONL `3b493c51cade24b8e9940d1bd5b939ef237be0f13156a051b38e313f0007d634`.
 - COBOLEval alla revisione [0bb96c3](https://github.com/BloopAI/COBOLEval/tree/0bb96c3114bb2bb28e221e9d6000614781f8609d).

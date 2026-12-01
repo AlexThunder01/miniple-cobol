@@ -1,10 +1,10 @@
 # MiniPLE COBOL — Traccia E
 
-Progetto di Fundamentals of Data Science. Misuriamo se il fine-tuning supervisionato del checkpoint **MiniPLE 50B** migliora il completamento di sottoprogrammi **GnuCOBOL** su esercizi nuovi e come cambia il rendimento sui quattro benchmark originali del corso. [Proposta di esperimento](Proposta%20MiniPLE%20COBOL.md)
+Progetto di Fundamentals of Data Science. Misuriamo se il fine-tuning supervisionato del checkpoint **MiniPLE 50B** (146,5 milioni di parametri preaddestrati su circa 50 miliardi di token) migliora il completamento di sottoprogrammi **GnuCOBOL** su esercizi nuovi e come cambia il rendimento sui quattro benchmark originali del corso. [Proposta di esperimento](Proposta%20MiniPLE%20COBOL.md)
 
 ## Stato del progetto
 
-Sono pronti **dati v2, test finale, verifiche riproducibili e codice del corso** fissato come submodule. Restano da integrare il **trainer SFT** e il **valutatore delle risposte di MiniPLE**, quindi eseguire il confronto tra base e SFT. Le soluzioni COBOL di riferimento sono già state verificate. [Divisione del lavoro](CONTRIBUTING.md)
+Sono pronti i dati v2, il trainer, la generazione greedy e il valutatore COBOL. Il collaudo CPU comprende un aggiornamento del checkpoint reale e la verifica dei riferimenti su tutti i casi. Il prossimo esperimento è il **pilot sulla RTX 3090 assegnata al gruppo**. Restano da misurare qualità, memoria, durata e mantenimento delle capacità generali. [Guida a pilot e confronto](docs/ESPERIMENTO.md) · [Divisione del lavoro](CONTRIBUTING.md)
 
 ## Avvio da un clone
 
@@ -22,7 +22,7 @@ Per valutare MiniPLE base o fare il fine-tuning, scaricate il checkpoint 50B dal
 python3 scripts/verifica_progetto.py --checkpoint
 ~~~
 
-Per la RTX 3090 seguite l’installazione Linux del corso. Per rigenerare e verificare i dati servono GnuCOBOL 3.2.0 e `tokenizers`. [Setup del corso](miniple-challenge/docs/SETUP.md) · [Comandi di verifica dei dati](docs/DATI.md#ripetere-le-verifiche)
+Per eseguire i test di integrazione del gruppo servono anche PyTorch, GnuCOBOL 3.2, Bubblewrap e util-linux su Linux. La [guida operativa](docs/ESPERIMENTO.md) include i comandi CPU e GPU. Per la RTX 3090 seguite l’installazione Linux del corso. Per rigenerare e verificare i dati servono GnuCOBOL 3.2.0 e `tokenizers`. [Setup del corso](miniple-challenge/docs/SETUP.md) · [Comandi di verifica dei dati](docs/DATI.md#ripetere-le-verifiche)
 
 ## Dati v2 per il fine-tuning
 
