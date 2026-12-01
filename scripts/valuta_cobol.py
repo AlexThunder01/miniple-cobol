@@ -1,4 +1,4 @@
-"""Corregge le generazioni grezze con GnuCOBOL in un ambiente Linux isolato."""
+"""Score raw GnuCOBOL completions in an isolated Linux environment."""
 
 import argparse
 import hashlib
@@ -13,7 +13,7 @@ import tempfile
 from verifica_progetto import DEV, ROOT
 
 CHECKS = ("suffix_only", "procedure_signature", "return_instruction", "end_program_id")
-# Rimuove letterali con escape COBOL e commenti inline prima di cercare istruzioni.
+# Remove escaped COBOL literals and inline comments before matching statements.
 LEX = re.compile(r"""(?:"(?:[^"]|"")*"|'(?:[^']|'')*')|(\*>.*)""")
 
 
@@ -47,7 +47,7 @@ def rubrica(answer, task):
         r"(?<![\w-])(?:PROGRAM-ID\s*\.|(?:IDENTIFICATION DIVISION|DATA DIVISION|ENVIRONMENT DIVISION|(?:LINKAGE|INPUT-OUTPUT|WORKING-STORAGE) SECTION)(?![\w-]))",
         body,
     )
-    # Nel campo sorgente un suffisso inizia con una dichiarazione o con la procedura.
+    # A completion starts with a declaration or the procedure division.
     starts_as_cobol = re.match(
         r"(?:[0-9]{1,2}|PROCEDURE|LOCAL-STORAGE|COPY|REPLACE|EXEC|FD|SD)\b", body
     )
@@ -65,8 +65,8 @@ def rubrica(answer, task):
 
 
 def assemble(skeleton, answer):
-    # Il prefisso congelato fornisce i due blocchi da scambiare. La procedura
-    # può avere numeri di sequenza o continuare con DIVISION sulla riga seguente.
+    # Reorder the two sections in the frozen prefix. The procedure can have
+    # sequence numbers or continue with DIVISION on the next line.
     header, linkage = skeleton.split("       LINKAGE SECTION.\n", 1)
     layout, work = linkage.rsplit("       WORKING-STORAGE SECTION.", 1)
     lines = answer.splitlines(keepends=True)
@@ -83,11 +83,11 @@ def assemble(skeleton, answer):
                 + "".join(lines[index:])
                 + "\n"
             )
-    raise ValueError("Inizio della PROCEDURE DIVISION assente")
+    raise ValueError("Missing start of PROCEDURE DIVISION")
 
 
 def sandbox(work, command, timeout):
-    # Il processo vede toolchain, configurazione GnuCOBOL e la sola directory temporanea.
+    # Expose the toolchain, GnuCOBOL configuration, and the temporary directory.
     args = [
         "bwrap",
         "--unshare-all",
@@ -159,7 +159,7 @@ def sandbox(work, command, timeout):
             return "error", error[:500]
         data = stdout.read(65537)
         if len(data) > 65536:
-            return "error", "Output oltre il limite"
+            return "error", "Output exceeds the size limit"
         return "ok", data.decode(errors="replace")
 
 
@@ -203,7 +203,7 @@ def caller(task, layout, cases, count):
         lines.append("           display RESULT")
     lines.append("           stop run.")
     if any(len(line) > 72 for line in lines):
-        raise ValueError(f"Chiamante oltre colonna 72 per {task}")
+        raise ValueError(f"Caller exceeds column 72 for {task}")
     return "\n".join(lines) + "\n"
 
 
@@ -289,7 +289,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.out.exists():
-        parser.error("Il file di uscita esiste già")
+        parser.error("The output file already exists")
     if args.split == "dev":
         data = DEV
         prompts = [
@@ -309,11 +309,11 @@ def main():
         or answers.keys() - ids
         or any(not isinstance(s, str) for s in answers.values())
     ):
-        parser.error("Generazioni duplicate, estranee allo split o di formato errato")
+        parser.error("Duplicate, out-of-split, or malformed generations")
     results = []
     for (task, prompt), fixture in zip(prompts, fixtures, strict=True):
         if task != fixture["task_id"]:
-            raise ValueError("Ordine dei casi disallineato")
+            raise ValueError("Case order does not match prompt order")
         results.append(score(task, prompt, fixture["cases"], answers.get(task)))
     report = dict(
         split=args.split,

@@ -1,31 +1,32 @@
-# Riprendere il lavoro su MiniPLE COBOL
+# Working on MiniPLE COBOL
 
-Progetto di gruppo per la **traccia E** di Fundamentals of Data Science. Misuriamo se il fine-tuning supervisionato del checkpoint MiniPLE 50B migliora il Pass@1 nel completamento di sottoprogrammi GnuCOBOL e quanto cambia il rendimento sui benchmark del corso. Il confronto include il modello base, il SFT con campionamento per famiglia e l’ablazione con campionamento per riga.
+This is a team project for **Track E** of Fundamentals of Data Science. It tests whether supervised fine-tuning from the MiniPLE 50B checkpoint improves Pass@1 on GnuCOBOL subprogram completion and how it affects the original course benchmarks. The comparison covers the base model, SFT with uniform family sampling, and an ablation with uniform row sampling.
 
-## Da dove partire
+## Start here
 
-1. Leggi il [README](README.md) per lo stato e i percorsi attivi. Nella [proposta](Proposta%20MiniPLE%20COBOL.md) trovi ipotesi, budget, criteri di selezione e registro dei run.
-2. Leggi la [guida operativa](docs/ESPERIMENTO.md) per i comandi e il collaudo già eseguito. Per scegliere o riprendere un filone, consulta la [divisione del lavoro](CONTRIBUTING.md) e controlla il branch corrente con `git status --short --branch`.
-3. Dalla radice del progetto, inizializza il submodule e verifica il clone.
+1. Read the [README](README.md) for the current state and active paths and the [proposal](PROPOSAL.md) for the hypothesis, budget, selection criteria, and run ledger.
+2. Read the [experiment guide](docs/EXPERIMENT.md) for commands and completed checks. See the [team workflow](CONTRIBUTING.md) to pick up a workstream and run `git status --short --branch` to check the current branch.
+3. Initialize the submodule and verify the clone from the repository root.
 
    ```bash
    git submodule update --init --recursive
    python3 scripts/verifica_progetto.py
    ```
 
-Per interventi sui dati consulta anche [provenienza e verifiche](docs/DATI.md). Per le regole scientifiche leggi il [protocollo del corso](miniple-challenge/docs/PROTOCOL.md) e la [traccia E](miniple-challenge/docs/TRACKS.md#e-instruction-tune-the-50b-base-model).
+For changes to the data, read the [provenance and audit](docs/DATA.md). Follow the [course protocol](miniple-challenge/docs/PROTOCOL.md) and [Track E brief](miniple-challenge/docs/TRACKS.md#e-instruction-tune-the-50b-base-model).
 
-## Stato al passaggio di consegne
+## Handoff state
 
-- Trainer, generatore e valutatore sono in `scripts/`. Il collaudo su CPU ha verificato la loss sui soli target della risposta, un aggiornamento del checkpoint reale e la ricarica dei pesi.
-- Training v2 in `dati/preparazione/v2/train.jsonl`. Sviluppo v2.1 in `dati/preparazione/sviluppo-v2.1/`, con 260 esercizi e 920 casi funzionali verificati sui riferimenti.
-- Test finale v2 in `dati/test-finale/v2/`, con 50 prompt e 529 casi nascosti. I riferimenti sono stati valutati. Per lo stato delle valutazioni dei modelli, controlla il registro nella proposta e gli eventuali risultati condivisi dal gruppo.
-- Alla stesura di questo passaggio, il prossimo run pianificato è il pilot da 20 aggiornamenti. L’allocazione effettiva della RTX 3090, il tempo e il picco di memoria vanno verificati prima di lanciare i run completi. Memoria, velocità e metriche dei modelli richiedono risultati misurati.
+- The trainer, generator, and scorer are in `scripts/`. CPU checks covered assistant-only loss, one update from the actual base checkpoint, and checkpoint reloading.
+- Training v2 is in `dati/preparazione/v2/train.jsonl`. Development v2.1 is in `dati/preparazione/sviluppo-v2.1/`, with 260 tasks and 920 functional cases verified against the reference solutions.
+- The frozen final test is in `dati/test-finale/v2/`, with 50 prompts and 529 hidden cases. The reference solutions have been evaluated. Check the proposal ledger and results shared by the team for the status of model evaluations.
+- The next planned run is the 20-update pilot. Verify RTX 3090 access, runtime, and peak memory before launching the full runs. Use measured values for model metrics, memory, and throughput.
 
-## Vincoli del confronto
+## Experiment constraints
 
-- Parti dai pesi ufficiali MiniPLE 50B e verifica l’impronta. Mantieni tokenizer, template e criterio di arresto comuni. Nei run SFT usa un nuovo ottimizzatore e registra distintamente posizioni di input e target assistant.
-- Usa lo sviluppo per diagnosi e selezione del checkpoint. Riserva il test finale al confronto successivo. Il generatore riceve i soli prompt e il valutatore usa i casi nascosti e le soluzioni.
-- Conserva gli export congelati e le loro impronte. Se una revisione dei dati è necessaria, usa un nuovo export e documenta il motivo e i controlli.
-- Il codice del gruppo vive fuori dal submodule `miniple-challenge/`. Per lavorare nello starter, segui anche le [istruzioni del corso](miniple-challenge/AGENTS.md). Condividi le modifiche allo starter come patch nella repo del gruppo.
-- Registra comando, revisione, seed, hash, conteggi, tempo GPU ed esito per ogni run. Conserva i log in `runs/` e condividi risultati e riferimenti ai checkpoint nella destinazione concordata dal gruppo.
+- Write new documentation, code comments, and user-facing messages in English. Keep the existing CLI and dataset formats compatible.
+- Start from the official MiniPLE 50B weights and verify their checksum. Use the same tokenizer, chat template, and stopping rule. Initialize a fresh optimizer for each SFT run and record input positions and assistant targets separately.
+- Use development for diagnosis and checkpoint selection. Run the final test after selection. Supply prompts to the generator and reserve hidden cases and reference solutions for scoring.
+- Preserve frozen exports and checksums. If the experiment needs a data revision, create a new export and record the reason and checks.
+- Keep team code outside the `miniple-challenge/` submodule. Follow the [course agent instructions](miniple-challenge/AGENTS.md) when working in the starter. Share changes to the starter as patches in the team repository.
+- Record the command, revision, seed, hashes, token counts, GPU time, and result for each run. Keep logs in `runs/` and share results and checkpoint references in the team's agreed location.

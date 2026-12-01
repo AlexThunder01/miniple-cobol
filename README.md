@@ -1,55 +1,53 @@
-# MiniPLE COBOL — Traccia E
+# MiniPLE COBOL · Track E
 
-Progetto di Fundamentals of Data Science. Misuriamo se il fine-tuning supervisionato del checkpoint **MiniPLE 50B** (146,5 milioni di parametri preaddestrati su circa 50 miliardi di token) migliora il completamento di sottoprogrammi **GnuCOBOL** su esercizi nuovi e come cambia il rendimento sui quattro benchmark originali del corso. [Proposta di esperimento](Proposta%20MiniPLE%20COBOL.md)
+This Fundamentals of Data Science project tests whether supervised fine-tuning of the **MiniPLE 50B checkpoint** improves completion of unseen GnuCOBOL subprograms and how it affects performance on the four original course benchmarks. The model has 146.5 million parameters and was pretrained on approximately 50 billion tokens. [Experiment proposal](PROPOSAL.md)
 
-## Stato del progetto
+## Project status
 
-Sono pronti il training v2, lo sviluppo v2.1, il trainer, la generazione greedy e il valutatore COBOL. Il collaudo CPU comprende un aggiornamento del checkpoint reale e la verifica dei riferimenti su tutti i casi. Il prossimo esperimento è il **pilot sulla RTX 3090 assegnata al gruppo**. Restano da misurare qualità, memoria, durata e mantenimento delle capacità generali. [Guida a pilot e confronto](docs/ESPERIMENTO.md) · [Divisione del lavoro](CONTRIBUTING.md)
+The training data (v2), development data (v2.1), trainer, greedy generator, and COBOL scorer are ready. CPU checks covered an update of the actual base checkpoint and verified the reference solutions on all cases. The next experiment is the **pilot on a single RTX 3090**. Model quality, peak GPU memory, runtime, and retention still need to be measured. [Experiment guide](docs/EXPERIMENT.md) · [Team workflow](CONTRIBUTING.md)
 
-## Avvio da un clone
+## Getting started
 
-Nel clone della repo del gruppo, inizializzate il submodule e lanciate la verifica con Python 3.12. Controlla commit, impronte dei dati, artefatti congelati e avvio dello starter su CPU.
+Run these commands from the root of your clone. The verification checks the course code revision, frozen data and reference artifacts, and the course starter on CPU.
 
-~~~bash
+```bash
 git submodule update --init --recursive
 python3 scripts/verifica_progetto.py
-~~~
+```
 
-Per valutare MiniPLE base o fare il fine-tuning, scaricate il checkpoint 50B dalla release ufficiale e verificate l’impronta.
+Download the official 50B checkpoint before evaluating the base model or running fine-tuning.
 
-~~~bash
+```bash
 (cd miniple-challenge && python3 scripts/download_checkpoints.py --checkpoint 50b)
 python3 scripts/verifica_progetto.py --checkpoint
-~~~
+```
 
-Per eseguire i test di integrazione del gruppo servono anche PyTorch, GnuCOBOL 3.2, Bubblewrap e util-linux su Linux. La [guida operativa](docs/ESPERIMENTO.md) include i comandi CPU e GPU. Per la RTX 3090 seguite l’installazione Linux del corso. Per rigenerare e verificare i dati servono GnuCOBOL 3.2.0 e `tokenizers`. [Setup del corso](miniple-challenge/docs/SETUP.md) · [Comandi di verifica dei dati](docs/DATI.md#ripetere-le-verifiche)
+The project's integration tests require Linux, Python 3.12, PyTorch, GnuCOBOL 3.2, Bubblewrap, and util-linux. Regenerating the data also requires `tokenizers`. Follow the course's Linux setup for the RTX 3090. [CPU and GPU commands](docs/EXPERIMENT.md) · [Course setup](miniple-challenge/docs/SETUP.md) · [Data verification commands](docs/DATA.md#rerun-the-checks)
 
-## Dati per il fine-tuning
+## Fine-tuning data
 
-| File | Esempi | Famiglie | Posizioni in input senza padding | Target assistant |
+| Split | Examples | Families | Non-padding input positions | Assistant targets |
 |---|---:|---:|---:|---:|
-| [Training](dati/preparazione/v2/train.jsonl) | 1.567 | 594 | 824.876 | 350.416 |
-| [Sviluppo v2.1](dati/preparazione/sviluppo-v2.1/dev.jsonl) | 260 | 105 | 138.944 | 58.890 |
+| [Training v2](dati/preparazione/v2/train.jsonl) | 1,567 | 594 | 824,876 | 350,416 |
+| [Development v2.1](dati/preparazione/sviluppo-v2.1/dev.jsonl) | 260 | 105 | 138,944 | 58,890 |
 
-Caricate il training nel trainer e usate lo sviluppo per scegliere il checkpoint. Ogni riga è una coppia consegna–suffisso COBOL. Il massimo serializzato è 1.294 token su 2.048. I controlli confermano zero famiglie, prompt o corpi COBOL normalizzati in comune fra i due split. [Riepilogo del training v2](dati/preparazione/v2/riepilogo.json)
+Each example pairs an instruction with a COBOL completion. The longest serialized example uses 1,294 of the 2,048 available tokens. Checks found no shared families, normalized prompts, or normalized code bodies between training and development. [Training v2 summary](dati/preparazione/v2/riepilogo.json)
 
-Lo sviluppo dispone di **920 casi funzionali per 260 esercizi**, almeno due per esercizio. La revisione v2.1 aggiunge un input indipendente ai 227 esercizi che ne avevano uno solo e corregge il riferimento per la media mobile massima. Usate la loss sulle risposte per selezionare il checkpoint e i casi funzionali per capire gli errori. [Casi di sviluppo](dati/preparazione/sviluppo-v2.1/casi.jsonl) · [Verifiche e limiti](docs/DATI.md#sviluppo-attivo-v21)
+Choose the checkpoint using assistant-token loss on development. The scorer also has **920 functional cases across the 260 development tasks**, at least two per task. Version 2.1 adds an independent input to all 227 tasks that previously had a single case and corrects the reference for maximum sliding-window average. [Development cases](dati/preparazione/sviluppo-v2.1/casi.jsonl) · [Verification and limitations](docs/DATA.md#active-development-split-v21)
 
 <a id="split-train-e-sviluppo-provvisorio"></a>
 <a id="split-train-e-sviluppo"></a>
 <a id="audit-prima-del-training"></a>
 
-L’[audit dei dati](docs/DATI.md) conserva le correzioni, il confronto con la versione iniziale, la provenienza e i comandi di rigenerazione.
+The data audit records provenance, corrections, comparisons with earlier releases, and regeneration commands. [Data audit](docs/DATA.md)
 
-## Test finale COBOL v2
+## COBOL final test v2
 
-Dopo la scelta del checkpoint, date ai modelli base e adattato gli stessi [50 prompt finali](dati/test-finale/v2/prompt.jsonl). Il valutatore usa **529 casi nascosti** e la rubrica dei **200 vincoli**. Un esercizio vale 2 punti percentuali di Pass@1. Tutti i riferimenti compilano e superano i propri casi. I confronti automatici e la revisione delle segnalazioni hanno trovato zero sovrapposizioni confermate con i dati attivi.
+After checkpoint selection, generate one answer per prompt with the same settings for each model. The frozen test contains **50 prompts**, **529 hidden cases**, and **200 instruction checks**. One task accounts for 2 percentage points of Pass@1. All reference programs compile and pass their cases. Automated comparisons and manual review found no confirmed overlap with the active data. [Prompts](dati/test-finale/v2/prompt.jsonl) · [Scoring rubric in English](docs/DATA.md#scoring-rubric) · [Manifest](dati/test-finale/v2/manifest-v2.json) · [Reference checks](dati/test-finale/v2/verifica-riferimenti.json)
 
-[Rubrica](dati/test-finale/v2/rubrica.json) · [Manifest e impronte](dati/test-finale/v2/manifest-v2.json) · [Esiti delle verifiche](dati/test-finale/v2/verifica-riferimenti.json)
+## Team documents
 
-## Documenti del gruppo
-
-- [Istruzioni per gli agenti](AGENTS.md) con stato del lavoro, comandi iniziali e vincoli dell’esperimento.
-- [Piano operativo](Piano%20operativo%20MiniPLE%20COBOL.docx) con il piano iniziale e le verifiche storiche. Comandi e dati correnti sono nella [guida operativa](docs/ESPERIMENTO.md).
-- [Materiali del corso](Materiali%20del%20corso.md) con tracce, scadenze e riferimenti.
-- [Consegna e valutazione](miniple-challenge/docs/DELIVERABLES.md) con requisiti per proposta, relazione, artefatti e demo.
+- Instructions for agents with the current state, startup commands, and experiment constraints. [AGENTS.md](AGENTS.md)
+- Operating plan and historical checks. Use the experiment guide for the current commands and data. [Operating plan](OPERATING_PLAN.docx) · [Experiment guide](docs/EXPERIMENT.md)
+- Track summaries, course dates, and resources. [Course notes](docs/COURSE.md)
+- Requirements for the proposal, report, artifacts, and demo. [Course deliverables](miniple-challenge/docs/DELIVERABLES.md)

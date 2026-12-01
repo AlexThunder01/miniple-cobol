@@ -1,4 +1,4 @@
-"""Verifica un clone MiniPLE COBOL senza GPU o dipendenze Python aggiuntive."""
+"""Verify a MiniPLE COBOL clone without a GPU or extra Python dependencies."""
 
 import argparse
 import hashlib
@@ -20,7 +20,7 @@ def verify_files(root, files):
         with path.open("rb") as source:
             actual = hashlib.file_digest(source, "sha256").hexdigest()
         if actual != expected:
-            raise ValueError(f"SHA-256 inatteso per {path.relative_to(ROOT)}")
+            raise ValueError(f"Unexpected SHA-256 for {path.relative_to(ROOT)}")
 
 
 def checksums(path):
@@ -47,20 +47,20 @@ def verify_dev_cases():
     with path.open(encoding="utf-8") as file:
         fixtures = [json.loads(line) for line in file]
     if [row["task_id"] for row in fixtures] != expected:
-        raise ValueError("I casi funzionali differiscono dagli esercizi di sviluppo")
+        raise ValueError("Functional cases do not match the development tasks")
     case_ids = set()
     for row in fixtures:
         if len(row["cases"]) < 2:
             raise ValueError(
-                f"Servono almeno due casi di sviluppo per {row['task_id']}"
+                f"Expected at least two development cases for {row['task_id']}"
             )
         for case in row["cases"]:
             case_id = case["case_id"]
             if case_id in case_ids or not case_id.startswith(row["task_id"] + "-"):
-                raise ValueError(f"ID di sviluppo non valido: {case_id}")
+                raise ValueError(f"Invalid development case ID: {case_id}")
             case_ids.add(case_id)
     print(
-        f"Casi di sviluppo associati: {len(case_ids)} per {len(fixtures)} esercizi",
+        f"Matched {len(case_ids)} development cases across {len(fixtures)} tasks",
         flush=True,
     )
 
@@ -68,27 +68,27 @@ def verify_dev_cases():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--checkpoint", action="store_true", help="Verifica anche il checkpoint 50B"
+        "--checkpoint", action="store_true", help="Also verify the 50B checkpoint"
     )
     args = parser.parse_args()
     if not (UPSTREAM / "scripts/check_starter.py").is_file():
         parser.error(
-            "Inizializzare il sottoprogetto con git submodule update --init --recursive."
+            "Initialize the submodule with git submodule update --init --recursive."
         )
     try:
         expected = git_revision(ROOT, "HEAD:miniple-challenge")
         revision = git_revision(UPSTREAM, "HEAD")
         if revision != expected:
             raise ValueError(
-                f"MiniPLE è a {revision}, il progetto richiede {expected}."
+                f"MiniPLE is at {revision}, but this project requires {expected}."
             )
-        print(f"MiniPLE verificato al commit {revision}", flush=True)
+        print(f"Verified MiniPLE at commit {revision}", flush=True)
 
         verify_files(DATA, checksums(DATA / "SHA256SUMS"))
         verify_files(TEST, checksums(TEST / "SHA256SUMS"))
         manifest = json.loads((TEST / "manifest-v2.json").read_text(encoding="utf-8"))
         verify_files(ROOT, manifest["inputs_sha256"])
-        print("Impronte di training, sviluppo e test finale verificate", flush=True)
+        print("Verified training, development, and final test checksums", flush=True)
         verify_dev_cases()
 
         subprocess.run(
@@ -105,7 +105,7 @@ def main():
             check=True,
         )
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
-        parser.exit(1, f"Verifica fallita: {error}\n")
+        parser.exit(1, f"Verification failed: {error}\n")
 
 
 if __name__ == "__main__":

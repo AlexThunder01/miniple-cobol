@@ -1,4 +1,4 @@
-"""Esegue la CE congelata del corso e registra i token esatti dei batch SFT variabili."""
+"""Run the frozen course loss and report exact token counts for variable SFT batches."""
 
 import argparse
 import json
@@ -20,7 +20,7 @@ def main():
     parser.add_argument("--batch-size", type=int, default=4)
     args = parser.parse_args()
     if args.out.exists():
-        parser.error("Il file di uscita esiste già")
+        parser.error("The output file already exists")
     path = resolve_checkpoint(args.checkpoint).resolve()
     state = torch.load(path, map_location="cpu", mmap=True, weights_only=False)
     sft = state.get("sft")

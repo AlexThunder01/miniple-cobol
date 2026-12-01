@@ -1,4 +1,4 @@
-"""Confronto appaiato base/SFT sui 50 prompt congelati."""
+"""Compare base and SFT results on the 50 frozen prompts."""
 
 import argparse
 import hashlib
@@ -17,9 +17,9 @@ def successes(directory, name, ids):
         or report["generations_sha256"] != hashlib.sha256(path.read_bytes()).hexdigest()
         or [item["task_id"] for item in report["exercises"]] != ids
     ):
-        raise ValueError(f"{name}: esiti e generazioni disallineati")
+        raise ValueError(f"{name}: scores and generations do not match")
     if not raw:
-        raise ValueError(f"{name}: mancano le condizioni di generazione")
+        raise ValueError(f"{name}: missing generation settings")
     fields = (
         "prompts_sha256",
         "device",
@@ -34,7 +34,9 @@ def successes(directory, name, ids):
     conditions = {tuple(r[k] for k in fields) for r in raw}
     checkpoints = {row["checkpoint_sha256"] for row in raw}
     if len(conditions) != 1 or len(checkpoints) != 1:
-        raise ValueError(f"{name}: più condizioni o checkpoint nello stesso file")
+        raise ValueError(
+            f"{name}: multiple generation settings or checkpoints in one file"
+        )
     return (
         {e["task_id"] for e in report["exercises"] if e["passed"]},
         conditions.pop(),
@@ -57,12 +59,12 @@ def main():
         or compiler != other
         or first[0] != hashlib.sha256(prompt_file.read_bytes()).hexdigest()
     ):
-        parser.error("Condizioni di confronto o impronta dei prompt differenti")
+        parser.error("Comparison settings or prompt hashes differ")
     manifest = json.loads(
         (ROOT / "miniple-challenge/baselines/manifest.json").read_text()
     )
     if base_sha != manifest["50b/final_l3_mix.pt"]["sha256"] or base_sha == tuned_sha:
-        parser.error("Checkpoint base o SFT inatteso")
+        parser.error("Unexpected base or SFT checkpoint")
     print(
         json.dumps(
             dict(

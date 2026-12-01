@@ -1,4 +1,4 @@
-"""Formato dei messaggi e accesso ai pesi condivisi fra training e inferenza."""
+"""Share chat formatting and checkpoint loading between training and inference."""
 
 from dataclasses import dataclass
 import hashlib
@@ -28,7 +28,7 @@ def resolve_checkpoint(path):
     best = json.loads((path / "result.json").read_text())["best"]
     selected = path / best["checkpoint"]
     if sha(selected) != best["sha256"]:
-        raise ValueError(f"Impronta inattesa per il checkpoint selezionato: {selected}")
+        raise ValueError(f"Unexpected checksum for the selected checkpoint: {selected}")
     return selected
 
 
@@ -41,7 +41,7 @@ class Chat:
     def __init__(self):
         path = UPSTREAM / "baselines/validation/tokenizer.json"
         if sha(path) != TOKENIZER_SHA256:
-            raise ValueError("Impronta del tokenizer inattesa")
+            raise ValueError("Unexpected tokenizer checksum")
         self.tokenizer = Tokenizer.from_file(str(path))
         names = ("bos", "user_start", "user_end", "assistant_start", "assistant_end")
         self.markers = [self.tokenizer.token_to_id(f"<|{name}|>") for name in names]
@@ -50,7 +50,7 @@ class Chat:
     def encode(self, text):
         ids = self.tokenizer.encode(text, add_special_tokens=False).ids
         if not ids or set(ids).intersection(self.markers):
-            raise ValueError("Messaggio vuoto o contenente un delimitatore di ruolo")
+            raise ValueError("Message is empty or contains a role delimiter")
         return ids
 
     def prompt(self, text):
@@ -90,13 +90,13 @@ def examples(chat, split):
             or example.targets != row["assistant_targets"]
             or example.inputs != row["input_tokens"]
         ):
-            raise ValueError(f"Conteggio token inatteso per {example.task}")
+            raise ValueError(f"Unexpected token count for {example.task}")
         result.append(example)
     return result
 
 
 def load_model(path, device):
-    # Solo checkpoint del corso o prodotti dal gruppo.
+    # Load trusted checkpoints from the course or the team.
     state = torch.load(path, map_location="cpu", weights_only=False, mmap=True)
     cfg = MiniPLEConfig.from_checkpoint(state["model_config"])
     cfg.attn_backend = "flash" if device == "cuda" else "sdpa"

@@ -1,16 +1,16 @@
-# Lavorare insieme su MiniPLE COBOL
+# Contributing to MiniPLE COBOL
 
-Partite da `main` e aprite una pull request per ogni modifica che il gruppo deve rivedere. Nei comandi della [guida di avvio](README.md#avvio-da-un-clone) trovate la verifica da eseguire su un clone.
+Branch from `main` and open a pull request for each change the team should review. Run the checks in the [setup guide](README.md#getting-started) on a fresh clone. Write new documentation, code comments, and pull request descriptions in English.
 
-| Filone | Prossima attività | Ramo suggerito |
+| Workstream | Next task | Suggested branch |
 |---|---|---|
-| Dati e test | Controllare le impronte di training v2, sviluppo v2.1 e test v2, gestire le revisioni dei dati e documentare eventuali cambiamenti. | `dati/verifica-v2` |
-| Trainer SFT | Ripetere il collaudo CPU, poi misurare memoria, tempo e throughput dei 20 aggiornamenti del pilot sulla GPU assegnata. | `sft/trainer` |
-| Valutatore COBOL | Esaminare gli errori delle generazioni sullo sviluppo, verificare gli esiti automatici e documentare esempi rappresentativi. | `eval/cobol` |
-| Benchmark e integrazione | Verificare l’ambiente dei quattro benchmark e preparare la tabella per CE generale, risultati COBOL e confronto base/SFT. | `eval/benchmark-corso` |
+| Data and tests | Verify training v2, development v2.1, and final test v2 checksums. Document any data revision. | `dati/verifica-v2` |
+| SFT trainer | Rerun the CPU checks, then measure memory, runtime, and throughput on the 20-update pilot on the allocated GPU. | `sft/trainer` |
+| COBOL scorer | Inspect development generation errors, verify automatic scores, and document representative cases. | `eval/cobol` |
+| Benchmarks and integration | Verify the four-benchmark environment and prepare the comparison table for general cross-entropy, COBOL scores, and base versus SFT. | `eval/benchmark-corso` |
 
-Trainer e generatore condividono il formato dei messaggi. Prima di consumare GPU ripetete i test della [guida agli esperimenti](docs/ESPERIMENTO.md). Per il collaudo iniziale usate lo sviluppo con i relativi casi funzionali, collegati per `task_id`, oppure riferimenti di prova come NET-PAY. Per il confronto finale passate esclusivamente i 50 prompt congelati ai modelli dopo aver scelto il checkpoint sullo sviluppo. I casi nascosti e le soluzioni servono al valutatore. [Casi di sviluppo](dati/preparazione/sviluppo-v2.1/casi.jsonl) · [Proposta e registro delle condizioni](Proposta%20MiniPLE%20COBOL.md)
+The trainer and generator use the same chat template. Run the CPU checks before using the GPU. Use development cases linked by `task_id` or fixtures such as NET-PAY for early checks. After checkpoint selection, send only the 50 frozen final prompts to the models. The scorer uses the hidden cases and references. [Experiment guide](docs/EXPERIMENT.md) · [Development cases](dati/preparazione/sviluppo-v2.1/casi.jsonl) · [Proposal and run ledger](PROPOSAL.md)
 
-Mettete il codice nuovo del gruppo al livello della repo di progetto. Il checkout `miniple-challenge/` è il codice del corso fissato a un commit. Se serve correggere un file del corso, condividete la patch nella repo del gruppo e marcate nella relazione la revisione da cui parte. Per il codice del corso valgono anche le istruzioni nel checkout. [Indicazioni MiniPLE](miniple-challenge/AGENTS.md)
+Keep new team code in the main repository. The `miniple-challenge/` submodule pins the course code. Share starter changes as patches in the team repository and cite the starting revision in the report. [Course agent instructions](miniple-challenge/AGENTS.md)
 
-Nella pull request indicate il risultato atteso, il comando eseguito e la prova ottenuta. Registrate per ogni run revisione del codice, configurazione, seed, impronte, token reali, target assistant, GPU e ore, esito e decisione. Tenete le uscite grezze voluminose in `runs/` e i checkpoint nella destinazione concordata dal gruppo o dal corso, registrando URL e SHA-256 nel registro. [Elaborati del corso](miniple-challenge/docs/DELIVERABLES.md)
+In each pull request, record the expected result, the command you ran, and the evidence it produced. For each run, record the code revision, configuration, seed, hashes, actual input and assistant token counts, GPU and time used, outcome, and decision. Keep large raw outputs in `runs/` and store checkpoints in the location agreed with the team or course. Record their URLs and SHA-256 checksums in the ledger. [Course deliverables](miniple-challenge/docs/DELIVERABLES.md)

@@ -1,4 +1,4 @@
-"""Genera un solo suffisso per consegna con decoding greedy riproducibile."""
+"""Generate one COBOL completion per prompt with reproducible greedy decoding."""
 
 import argparse
 import json
@@ -16,7 +16,7 @@ def generate(model, chat, prompt, device, limit, cached=None):
     prefix = chat.prompt(prompt)
     n = min(limit, model.cfg.max_seq_len - len(prefix))
     if n < 1:
-        raise ValueError("Prompt fuori contesto")
+        raise ValueError("Prompt exceeds the context window")
     x = torch.tensor([prefix], device=device)
     if cached is not None:
         tokens = cached.generate(x, n)[0].tolist()
@@ -46,15 +46,17 @@ def main():
     parser.add_argument("--split", choices=["dev", "finale"], required=True)
     parser.add_argument("--device", choices=["cpu", "cuda"], required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--limit", type=int, help="Primi N prompt di sviluppo")
+    parser.add_argument("--limit", type=int, help="Use the first N development prompts")
     parser.add_argument("--max-new-tokens", type=int, default=1024)
     args = parser.parse_args()
     if args.split == "finale" and (
         args.limit is not None or args.max_new_tokens != 1024
     ):
-        parser.error("Il protocollo finale richiede tutti i prompt e limite 1024")
+        parser.error(
+            "The final protocol requires all prompts and a generation limit of 1024"
+        )
     if min(args.max_new_tokens, args.limit if args.limit is not None else 1) < 1:
-        parser.error("I limiti devono essere positivi")
+        parser.error("Limits must be positive")
     prompts = (
         DEV / "dev.jsonl"
         if args.split == "dev"

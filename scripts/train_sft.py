@@ -1,4 +1,4 @@
-"""Fine-tuning completo di MiniPLE sui target assistant del COBOL v2."""
+"""Fine-tune all MiniPLE weights on the assistant targets in COBOL v2."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -45,7 +45,7 @@ def plan(rows, arm, seed, budget):
         result.append(row)
         remaining -= row.inputs
     if not result:
-        raise ValueError("Budget insufficiente per il primo esempio")
+        raise ValueError("Token budget is too small for the first example")
     return result
 
 
@@ -64,7 +64,7 @@ def validation(model, rows, device):
         loss = sum(mean_loss(model, row, device).item() * row.targets for row in rows)
         result = loss / sum(row.targets for row in rows)
         if not math.isfinite(result):
-            raise ValueError("CE di sviluppo non finita")
+            raise ValueError("Non-finite development cross-entropy")
         return result
     finally:
         model.train()
@@ -110,7 +110,7 @@ def train(model, sequence, dev, device, out, meta):
             model.parameters(), 1.0, error_if_nonfinite=True
         )
         if not math.isfinite(loss_sum):
-            raise ValueError("CE di training non finita")
+            raise ValueError("Non-finite training cross-entropy")
         optimizer.step()
         consumed += sum(row.inputs for row in batch)
         supervised += targets
@@ -164,11 +164,11 @@ def main():
     parser.add_argument("--pilot-steps", type=int)
     args = parser.parse_args()
     if args.pilot_steps is not None and args.pilot_steps < 1:
-        parser.error("--pilot-steps deve essere positivo")
+        parser.error("--pilot-steps must be positive")
     verify_files(DATA, checksums(DATA / "SHA256SUMS"))
     verify_files(DEV, checksums(DEV / "SHA256SUMS"))
     if sha(BASE) != BASE_SHA:
-        parser.error("Impronta del checkpoint 50B inattesa")
+        parser.error("Unexpected 50B checkpoint checksum")
     seed = 1337
     torch.manual_seed(seed)
     chat = Chat()
@@ -176,7 +176,7 @@ def main():
     plans = {arm: plan(rows, arm, seed, BUDGET) for arm in ("famiglie", "righe")}
     counts = [sum(row.inputs for row in seq) for seq in plans.values()]
     if max(counts) - min(counts) > min(counts) * 0.001:
-        parser.error("Scarto di budget fra i bracci superiore allo 0,1%")
+        parser.error("Input budget differs by more than 0.1% between arms")
     sequence = plans[args.arm]
     if args.pilot_steps:
         sequence = sequence[: args.pilot_steps * ACCUM]

@@ -1,0 +1,154 @@
+# COBOL data and verification
+
+This guide records corpus provenance, revisions, and commands for reproducing the checks. Run commands from the repository root. See the [README](../README.md) for active exports.
+
+## Initial split preparation
+
+The initial inventory links each corpus row to the specification that reproduces its exact prompt, completion, and reference program. It includes per-row MiniPLE token counts. The family map assigns a `family_id` to all 4,804 examples. Version 1 uses the split below. [Inventory](../dati/preparazione/inventario.jsonl) · [Family map](../dati/preparazione/mappa-famiglie/famiglie.jsonl)
+
+The map identifies 699 families. It groups declared variants, identical normalized completions, and exercises from the same template. The pair review documents 96 similarities and explains each merge or decision to keep examples separate. The summary records counts, hashes, and the sole example whose original specification was absent from the source JSONL. The near-duplicate scan covers the source corpus using text and code 5-grams. [Pair review](../dati/preparazione/revisione-coppie.jsonl) · [Family summary](../dati/preparazione/mappa-famiglie/riepilogo.json)
+
+Install `tokenizers` and choose unused output paths to reproduce the inventory and map.
+
+```bash
+python dati/preparazione/inventaria.py --out /tmp/miniple-inventario.jsonl
+python dati/preparazione/raggruppa_famiglie.py --inventory /tmp/miniple-inventario.jsonl --out-dir /tmp/miniple-mappa-famiglie
+```
+
+<a id="split-train-e-sviluppo-provvisorio"></a>
+
+### Training and development v1
+
+| Split | Examples | Families | Input positions | Assistant targets |
+|---|---:|---:|---:|---:|
+| [Training](../dati/preparazione/split-provvisorio/train.jsonl) | 4,100 | 594 | 3,148,815 | 1,808,962 |
+| [Development](../dati/preparazione/split-provvisorio/dev.jsonl) | 704 | 105 | 564,754 | 325,457 |
+
+The split uses seed 1337. From 512 family samples, it selects the closest to 15% in row count, input positions, assistant targets, and domain distribution. Checks confirmed disjoint normalized prompts, normalized bodies, and families. Each row pairs a user instruction with an assistant COBOL completion. [Split summary and hashes](../dati/preparazione/split-provvisorio/riepilogo.json)
+
+### Pre-training audit of v1
+
+Track E allows a focused domain and calls for removing near duplicates, fixing a development split, and reserving the final test. It specifies no minimum SFT token count. The hypothesis concerns GnuCOBOL subprogram completion in English. Each training example contains one user–assistant exchange and uses the same opening instruction.
+
+The frozen tokenizer reproduces the per-row counts. Training examples have a median of 745 input positions after the shift, a 95th percentile of 1,223, and a maximum of 1,314. All fit the 2,048-token context. Training and development share no IDs, families, exact prompts, or normalized bodies. The family review helps address semantic similarity. Development covers 31 domains, 28 of which appear in training. All 50 median examples are in development.
+
+Training has 1,037 normalized bodies across 4,100 rows. In 271 groups, the extra 2,505 rows share field declarations, the description before the example, and the normalized body. IDs and illustrative examples can vary. The `compound` and `record` domains contain 2,446 rows (59.7%) and 1,448,585 of 1,808,962 assistant targets (80.1%), which directly affects token-weighted loss.
+
+| Training audit finding | Revision |
+|---|---|
+| 411 descriptions use one character per line, plus 86 in development. The affected generators are `gen_decimal` and `gen_hard_algos`. | Pass descriptions to the builder as lists of lines, including when the source provides a string. Regenerate and check both splits. |
+| 1,843 example calls show `(...)` and the result with no arguments, plus 294 in development. | Recover arguments from the specification, distinguish actual values from array padding, and verify illustrative examples. Keep the complete instruction alone if the example is too long. |
+| 90 ranking references return one plus the requested count. On five values with a tie, one reference gives `[2,2,4,1,5]` where the count is `[1,1,3,0,4]`. | Define one-based ranks and shared ranks for ties, or implement the literal count. Align the test with the chosen contract. |
+| 60 variance references use an integer mean. On `[0,1,0,1,0,1]`, a reference returns 50 for population variance times 100. The correct result is 25. Another 70 histogram instructions omit thresholds. | Preserve precision until the final result and add an independent oracle. Specify the four histogram bins with boundaries at 10, 20, and 30 and include negatives in the first bin. |
+| 18 top-k references use a sentinel within the valid range. One top-1 task returns key 0 instead of 11 on five valid values below −999,999. | Start with the first available candidate and check extreme values and ties. |
+
+Of 4,100 references run on their source cases, 4,095 passed. Each case used a fresh GnuCOBOL 3.2.0 process, fixed format, runtime checks, and section reordering alone. The comparison checks the full returned array and preserves leading spaces. `CENTER` and `V-CENTER` add one leading space where the example shows two. `ID-REV-STR-ALT1` reverses the padding and leaves 47 spaces before `cba`. `INDENT-STR` and `V-INDENT-STR` insert the required two spaces and needed corrected expected results. The historical comparison used `strip()`, which concealed these differences. Fixed-point values use exact comparison and COMP-2 uses an absolute tolerance below 0.001. The four targeted checks for ranking, variance, top-k, and centering were counted separately.
+
+The revision starts from the original IDs and family assignments, tracks changes and exclusions by ID, collapses equivalent items, and keeps variants that add meaningful edge cases. Recount tokens, refresh hashes, check overlap, and freeze the export before comparing models. Use assistant loss and verified development cases for the pilot. Record results for families and the two dominant domains. Use the final test after checkpoint selection.
+
+Run the historical audit with `tokenizers`, GnuCOBOL, and the generator caches in place. The complete result includes flagged IDs, outcomes per task, and counterexample outputs. [Audit script](../verifiche-preliminari/audit_training.py) · [Complete v1 audit](../verifiche-preliminari/audit-training-v1.json)
+
+```bash
+LC_ALL=C.UTF-8 python verifiche-preliminari/audit_training.py > /tmp/audit-training-v1.json
+```
+
+## Fine-tuning data v2
+
+| Split | Examples | Families | Input positions after shift | Assistant targets | Longest serialized example |
+|---|---:|---:|---:|---:|---:|
+| [Training v2](../dati/preparazione/v2/train.jsonl) | 1,567 | 594 | 824,876 | 350,416 | 1,294 |
+| [Development v2](../dati/preparazione/v2/dev.jsonl) | 260 | 105 | 138,889 | 58,870 | 1,256 |
+
+V2 repairs broken descriptions, removes example calls that lack arguments, and requests the COBOL completion only. Ranking uses one-based ranks with explicit tie handling. Histograms state their thresholds. Scaled population variance truncates after multiplication by 100 and admits values between −99,999,999 and 99,999,999 to fit `RESULT`. Top-k starts with the first available candidate and handles extreme values and ties. The revision also repairs centering, reversal, and indentation cases.
+
+We collapsed 2,533 training rows and 444 development rows that share the same family, domain, and normalized interface, instruction, and code. Among equivalent rows, we prefer a complete example call, then the shorter token sequence. Pipeline and record tasks decreased from 80.1% to 24.2% of the training assistant targets. All families retained their v1 assignment.
+
+GnuCOBOL verified 4,804 source cases and 580 additional cases, including rows later collapsed. The frozen tokenizer recounted all examples. Training and development share zero families, normalized prompts, and normalized bodies. The final v2 verification compared all 50 references with the active splits. Fixed-format execution uses runtime checks and a fresh process per case. Scoring checks the full output array and preserves leading spaces.
+
+The per-ID ledger tracks changes, collapsed rows, and verification. The summary records domain counts, checksums, test overlap checks, and the compiler version. To regenerate, use `tokenizers`, GnuCOBOL, and the generator caches and choose a new output directory. [Per-ID ledger](../dati/preparazione/v2/registro.jsonl) · [Summary](../dati/preparazione/v2/riepilogo.json) · [Preparation script](../dati/preparazione/prepara_v2.py)
+
+~~~bash
+LC_ALL=C.UTF-8 python dati/preparazione/prepara_v2.py --out-dir /tmp/miniple-dati-v2
+(cd /tmp/miniple-dati-v2 && sha256sum -c "$OLDPWD/dati/preparazione/v2/SHA256SUMS")
+~~~
+
+### First development fixture export
+
+The v2 fixture export has one row for each of the 260 development `task_id` values, with the corresponding COBOL result declaration and a list of cases. Each case contains inputs, the expected result, and source row IDs. The 704 source cases yield 692 distinct inputs after merging within each task. The exporter detects conflicting expected results and runs each case against the matching v2 reference with GnuCOBOL. [Historical development fixtures](../dati/preparazione/casi-sviluppo-v2.jsonl)
+
+There were 227 tasks with a single case. Some inputs are visible in prompt examples. Treat these cases as development diagnostics. The 529 final cases are reserved for the comparison after checkpoint selection.
+
+~~~bash
+LC_ALL=C.UTF-8 python dati/preparazione/esporta_casi_sviluppo.py --out /tmp/miniple-casi-sviluppo-v2.jsonl
+cmp dati/preparazione/casi-sviluppo-v2.jsonl /tmp/miniple-casi-sviluppo-v2.jsonl
+~~~
+
+## Active development split v2.1
+
+The trainer uses 260 development examples from 105 families, totaling 138,944 input positions and 58,890 assistant targets. The longest serialized example has 1,256 tokens. Training uses v2. The scorer loads 920 cases. Each of the 227 previously single-case tasks has a new input with a different expected result. The expected values come from the specifications and may be shared across equivalent variants. Each case was run against its corresponding reference subprogram. [Development data](../dati/preparazione/sviluppo-v2.1/dev.jsonl) · [Cases](../dati/preparazione/sviluppo-v2.1/casi.jsonl) · [Independent expected results](../dati/preparazione/oracoli-sviluppo.jsonl)
+
+A check caught an error in **HA-SLIDE-03**. The instruction asks for the maximum window average multiplied by 100. The old reference returned the sum. In the original case, the best window sums to 8 and K equals 2, so the correct result is 400. Version 2.1 makes the input range and truncation explicit, fixes the completion, and tests results 550 and 433 on two new inputs. This is the only changed instruction–completion pair in development.
+
+**CMPFEM3FOMAF0RSUM2012** always returns zero. Filtering for even values and tripling them leaves even values, all of which the subsequent odd filter removes. The cases verify this behavior but cannot rule out a constant-zero solution. Two cases also give limited coverage on other tasks. Use development for diagnosis and selection, then compare models on the final test.
+
+Regeneration checks all cases and verifies disjoint IDs, families, normalized prompts, and normalized bodies across training and development. It then compares the 50 final references with the updated development split. [Development summary and source hashes](../dati/preparazione/sviluppo-v2.1/riepilogo.json)
+
+```bash
+LC_ALL=C.UTF-8 python dati/preparazione/aggiorna_sviluppo.py --out-dir /tmp/miniple-sviluppo-v2.1
+(cd /tmp/miniple-sviluppo-v2.1 && sha256sum -c "$OLDPWD/dati/preparazione/sviluppo-v2.1/SHA256SUMS")
+```
+
+## COBOL final test v2
+
+The frozen test has **50 tasks and 529 hidden cases**. The 31 new tasks cover scheduling, capacity allocation, text analysis, FIFO processing, obstacle paths, and simulation. The first 19 retain the original prompts, references, and cases. [V1 manifest](../dati/test-finale/v1/manifest-v1.json)
+
+| File | Purpose |
+|---|---|
+| [Prompts](../dati/test-finale/v2/prompt.jsonl) | Model inputs after checkpoint selection. |
+| [References](../dati/test-finale/v2/riferimenti.jsonl) and [hidden cases](../dati/test-finale/v2/casi-nascosti.jsonl) | Solutions and expected results for the scorer. |
+| [Frozen rubric](../dati/test-finale/v2/rubrica.json) | Scoring rules recorded when the test was frozen. See the English reference below. |
+| [Reference verification](../dati/test-finale/v2/verifica-riferimenti.json) | Outcomes per task, token counts, and three checks on deliberately incorrect solutions. |
+| [Overlap checks](../dati/test-finale/v2/confronto-con-corpus.json) and [review](../dati/test-finale/v2/revisione-sovrapposizioni.json) | Comparisons with training v2, development v2, the source corpus, COBOLEval, and other final tasks. |
+| [V2 manifest](../dati/test-finale/v2/manifest-v2.json) | Hashes of the frozen files and their regeneration inputs. |
+
+All 50 references compile in fixed format with GnuCOBOL 3.2.0 and runtime checks. They pass all 529 cases, with 8 to 12 cases per task and expected values from Python oracles independent of the COBOL code. The longest prompt and reference use 891 serialized tokens. The negative controls catch an incorrect output, an incorrect signature, and a sliding-window boundary error.
+
+Automated comparison found no matches with training v2, development v2, the source corpus, or other final tasks. Manual review replaced a candidate on trapped rainwater because training already covered it. The review ledger explains the four lexical matches with COBOLEval, which involve different operations.
+
+### Scoring rubric
+
+Use one raw generation per task and the same chat template, greedy decoding, stop, token cap, and scoring environment for all models.
+
+| Metric or check | Rule |
+|---|---|
+| Functional Pass@1 | The completion can be assembled and compiled, and all hidden cases execute successfully and return the exact expected integer. Missing output, errors, and timeouts count as failures. Score out of 50. |
+| `suffix_only` | A fixed-format COBOL completion with no Markdown, prose outside code, or repeated sections from the skeleton. |
+| `procedure_signature` | Exactly one `PROCEDURE DIVISION USING LINKED-ITEMS.` with that signature before reordering. |
+| `return_instruction` | A `GOBACK` instruction in the procedure body, outside comments and literals. |
+| `end_program_id` | The last effective statement is `END PROGRAM` followed by the prompt's program ID and a period. |
+
+Score instruction checks on the raw completion. Assembly reorders sections while preserving the original signature. Report the count of prompts passing all checks out of 50, and the count of individual checks passed out of 200. One solved task accounts for 2 percentage points of Pass@1. Report the paired change in points and the tasks gained and lost. [Frozen rubric](../dati/test-finale/v2/rubrica.json)
+
+The regeneration command also runs overlap comparisons and requires a review entry for each flagged match. Use `cobc`, `tokenizers`, and an unused output directory.
+
+~~~bash
+LC_ALL=C python dati/test-finale/esporta_v2.py --out-dir /tmp/miniple-test-finale-v2
+(cd /tmp/miniple-test-finale-v2 && sha256sum -c "$OLDPWD/dati/test-finale/v2/SHA256SUMS")
+~~~
+
+## Provenance
+
+- The course submodule pins MiniPLE at revision [99aa2da](https://github.com/spindro/miniple-challenge/tree/99aa2da1d91f8873be886a2662cdc4d8d21f2547).
+- `final_l3_mix.pt` is from [release v1.1.0](https://github.com/spindro/miniple-challenge/releases/tag/v1.1.0). SHA-256 `957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898`.
+- The source dataset and generators were copied from the audited Qwen-COBOL working directory, based on commit `e0e639df039e83b760f1c24f7c3903ba76b1efa3`. The snapshot includes local generator revisions and caches. The source JSONL has SHA-256 `3b493c51cade24b8e9940d1bd5b939ef237be0f13156a051b38e313f0007d634`.
+- COBOLEval is vendored at revision [0bb96c3](https://github.com/BloopAI/COBOLEval/tree/0bb96c3114bb2bb28e221e9d6000614781f8609d).
+
+## Rerun the checks
+
+Install GnuCOBOL and activate the MiniPLE Python environment before running these commands.
+
+```bash
+LC_ALL=C python3 verifiche-preliminari/verifica_preliminare.py dati/qwen-cobol/out/sft_coboleval.jsonl
+python verifiche-preliminari/verifica_accumulo.py miniple-challenge
+(cd miniple-challenge && python3 scripts/verify_artifacts.py --checkpoints 50b)
+```

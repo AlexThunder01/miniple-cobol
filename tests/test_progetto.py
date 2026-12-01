@@ -1,4 +1,4 @@
-"""Collaudo CPU della pipeline del gruppo."""
+"""CPU checks for the team pipeline."""
 
 from pathlib import Path
 import tempfile
@@ -61,7 +61,7 @@ class Training(unittest.TestCase):
         model = MiniPLE(cfg)
         a = Example("A", "A", torch.tensor([1, 2, 3, 4, 5, 6, 7]), 3)
         b = Example("B", "B", torch.tensor([1, 2, 3, 4, 8, 9, 10, 11, 7]), 3)
-        # Riferimento indipendente con padding destro e target ignorati.
+        # Independent right-padded reference with ignored targets.
         packed = torch.nn.utils.rnn.pad_sequence([a.ids, b.ids], batch_first=True)
         labels = packed[:, 1:].clone()
         labels[:, :3] = -100
@@ -94,7 +94,7 @@ class Valutatore(unittest.TestCase):
         cls.prompt, cls.answer = (m["content"] for m in row["messages"])
         cls.cases = read_rows(DEV / "casi.jsonl")[0]["cases"]
 
-    def test_riferimento_e_risposta_errata(self):
+    def test_reference_and_incorrect_answer(self):
         self.assertTrue(
             score(self.task, self.prompt, self.cases, self.answer)["passed"]
         )
@@ -107,7 +107,7 @@ class Valutatore(unittest.TestCase):
         self.assertEqual(outcome["cases"][0]["state"], "mismatch")
         self.assertFalse(outcome["passed"])
 
-    def test_condizioni_del_confronto(self):
+    def test_paired_comparison_settings(self):
         conditions = dict(
             checkpoint_sha256="pesi",
             prompts_sha256="prompt",
@@ -142,7 +142,7 @@ class Valutatore(unittest.TestCase):
             with self.assertRaises(ValueError):
                 successes(out, "base", ["A", "B"])
 
-    def test_formato_grezzo(self):
+    def test_raw_completion_format(self):
         answer = self.answer.replace(" USING LINKED-ITEMS", "")
         self.assertFalse(rubrica(answer, self.task)["procedure_signature"])
         answer = self.answer.replace("GOBACK.", 'DISPLAY "GOBACK". *> GOBACK.')
