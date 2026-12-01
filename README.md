@@ -49,6 +49,7 @@ Dopo la scelta del checkpoint, date ai modelli base e adattato gli stessi [50 pr
 
 ## Documenti del gruppo
 
+- [Istruzioni per gli agenti](AGENTS.md) con stato del lavoro, comandi iniziali e vincoli dell’esperimento.
 - [Piano operativo](Piano%20operativo%20MiniPLE%20COBOL.docx) con il piano iniziale e le verifiche storiche. Comandi e dati correnti sono nella [guida operativa](docs/ESPERIMENTO.md).
 - [Materiali del corso](Materiali%20del%20corso.md) con tracce, scadenze e riferimenti.
 - [Consegna e valutazione](miniple-challenge/docs/DELIVERABLES.md) con requisiti per proposta, relazione, artefatti e demo.
