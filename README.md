@@ -47,6 +47,7 @@ After checkpoint selection, generate one answer per prompt with the same setting
 
 ## Team documents
 
+- Map of every folder and file, with active, frozen, and historical status. [Repository structure](docs/STRUCTURE.md)
 - Instructions for agents with the current state, startup commands, and experiment constraints. [AGENTS.md](AGENTS.md)
 - Operating plan and historical checks. Use the experiment guide for the current commands and data. [Operating plan](OPERATING_PLAN.docx) · [Experiment guide](docs/EXPERIMENT.md)
 - Track summaries, course dates, and resources. [Course notes](docs/COURSE.md)
