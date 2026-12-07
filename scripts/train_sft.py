@@ -162,6 +162,12 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--device", choices=["cuda", "cpu"], required=True)
     parser.add_argument("--pilot-steps", type=int)
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=1337,
+        help="Seeds both the sampler and torch; 1337 is the main experiment",
+    )
     args = parser.parse_args()
     if args.pilot_steps is not None and args.pilot_steps < 1:
         parser.error("--pilot-steps must be positive")
@@ -169,7 +175,7 @@ def main():
     verify_files(DEV, checksums(DEV / "SHA256SUMS"))
     if sha(BASE) != BASE_SHA:
         parser.error("Unexpected 50B checkpoint checksum")
-    seed = 1337
+    seed = args.seed
     torch.manual_seed(seed)
     chat = Chat()
     rows, dev = examples(chat, "train"), examples(chat, "dev")

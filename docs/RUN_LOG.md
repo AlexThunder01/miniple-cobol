@@ -154,6 +154,56 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
   - The zero-shot base result is a floor, not a fair comparison. The planned few-shot base baseline (the 4 anchors in `dati/qwen-cobol/coboleval_format.py`) is the meaningful control. The generator needs a few-shot option first.
   - The next options are the row-sampling ablation (about $0.11 to train), a `--seed` flag for the extra seeds, early stopping in generation to cut evaluation cost, and the final-test evaluation once selection is settled.
 
+### 2026-12-07 22:02 CET · Generator changes: early stopping and few-shot mode (20-prompt checks)
+
+- **Who:** Luca approved, and Claude made the changes and ran the checks.
+- **Goal:** Add a `--seed` flag to the trainer, stop generation when an answer is finished, and add a few-shot mode for the base-model baseline.
+- **Where:** Modal A10G for generation, Modal CPU for scoring and tests.
+- **Revision:** `664e7de` plus uncommitted changes to `genera_cobol.py`, `train_sft.py`, and `modal_app.py`. The repository verifier and all 5 CPU tests passed with the changes.
+- **Changes:**
+  - `train_sft.py --seed` seeds the sampler and torch. The default stays 1337.
+  - `genera_cobol.py` now stops decoding once the answer is finished, checking every 32 tokens, instead of always decoding up to the limit.
+  - `genera_cobol.py --few-shot N --few-shot-format plain|chat` prepends N of the 4 hand-written anchors in `dati/qwen-cobol/coboleval_format.py`, none of which appears in train, dev, or test. `plain` gives complete COBOL programs followed by the target skeleton and stops after `END PROGRAM`. `chat` puts the examples in earlier chat turns.
+- **Commands:** `modal run scripts/modal_app.py::dev_eval --checkpoint <runs/famiglie|base> --name <name> --limit 20 [--few-shot N]`
+- **Results, early stopping:** with the final code (`famiglie-es2-dev20`), all 20 completions are identical to those in the full dev run `famiglie-dev`. Generation took 105 s instead of about 293 s. A full dev evaluation should now cost roughly $0.50 instead of $1.45 (estimate, not yet measured).
+- **Results, few-shot base model (first 20 dev prompts):**
+
+  | Format | Examples | Compiled | Passed | Run folder |
+  |---|---:|---:|---:|---|
+  | chat | 2 | 0 | 0 | `base-fs2-dev20` |
+  | plain | 1 | 0 | 0 | `base-plain1-dev20` |
+  | plain | 2 | 0 | 0 | `base-plain2-dev20` |
+  | plain | 3 | 0 | 0 | `base-plain3-dev20` |
+
+  The base model repeats comment lines or `END-IF` until the limit. A separate probe compared KV-cached and uncached greedy decoding on 4 long prompts. Two agreed on all 48 tokens, one on 37, and one differed from the first token, but both paths produced the same kind of repetitive output. So the failure is not caused by the cache. The cause of the two differences was not investigated (BF16 numerics are a guess).
+- **Reproducibility caveat:** two runs of the *old* generator on the same checkpoint and prompts (`famiglie-dev20` and `famiglie-dev`) differed on 3 of 20 completions. Greedy BF16 generation is not guaranteed to be identical across containers, so small Pass@1 differences should not be over-read.
+- **Time and cost:** about $0.60 in total.
+- **Notes and decision:** The few-shot baseline works mechanically, but in these checks the base model scored 0 on every variant tried. The full 260-prompt few-shot run has not been done.
+
+### 2026-12-07 22:10 CET · `righe` (row-sampling ablation)
+
+- **Who:** Luca approved, and Claude ran the command.
+- **Goal:** Train the ablation arm (uniform row sampling) at the matched input budget.
+- **Where:** Modal A10G (reported as `NVIDIA A10G`, 23,028 MiB, driver 620.70.06; the main run's container reported `NVIDIA A10`).
+- **Revision:** `664e7de`, `dirty: false`. Run from a clean local clone of that commit, so the uncommitted generator changes were not included. `664e7de` was not yet pushed to GitHub.
+- **Command:** `modal run scripts/modal_app.py::pilot --steps 0 --name righe --arm righe`, which runs `python scripts/train_sft.py --device cuda --arm righe --out runs/righe`
+- **Config:** same as `famiglie` except the sampling. Seed 1337, **195 updates, 3,119 sequences (1,375 distinct examples, 551 families), 1,649,593 input positions, and 705,035 assistant targets**, as planned in the proposal.
+- **Outputs:** volume `runs/righe/`.
+- **Results:**
+
+  | Update | Input positions | Train CE (that update) | Dev CE | Checkpoint SHA-256 |
+  |---:|---:|---:|---:|---|
+  | 0 | 0 | – | 1.9050 | official 50B |
+  | 48 | 414,357 | 0.191 | 0.3187 | `step-48.pt` `6246a40f…` |
+  | **98** | **831,379** | 0.046 | **0.2720** | **`step-98.pt` `93727280c5672dd651a9f6646389eac091f2107138e28546e5977f541b051033`** |
+  | 147 | 1,246,755 | 0.058 | 0.2765 | `step-147.pt` `50875680…` |
+  | 195 | 1,649,593 | 0.074 | 0.2764 | `step-195.pt` `146ea02e…` |
+
+  - **Selected: `step-98.pt`.** Its dev CE (0.272) is higher than the family-sampling arm's selected checkpoint (0.246).
+  - Peak allocated memory was 4.32 GB.
+- **Time and cost:** 389 s of container wall time, about $0.15.
+- **Notes and decision:** On dev CE, family sampling is ahead. Dev Pass@1 for this arm has not been measured yet.
+
 ## Cost so far
 
 | Date | Runs | Estimated cost |
@@ -161,4 +211,5 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 | 2026-12-07 | Environment check, weight download, pilot, dev check | about $0.20 |
 | 2026-12-07 | Main SFT run `famiglie`, 20-prompt dev check, environment rechecks | about $0.30 |
 | 2026-12-07 | Full dev evaluation of `step-144.pt` and the base model | about $2.95 |
-| **Total** | | **about $3.45 of the $30 credit** |
+| 2026-12-07 | Generator checks (early stopping, few-shot, probe) and the `righe` ablation | about $0.80 |
+| **Total** | | **about $4.25 of the $30 credit** |

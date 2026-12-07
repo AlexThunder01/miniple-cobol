@@ -64,6 +64,8 @@ Sampling stops before the first full sequence that would exceed the cap. The arm
 
 ## 4. Compare the selected checkpoints
 
+For the base-model baseline, `genera_cobol.py` also accepts `--few-shot N` (0 to 4 hand-written examples) with `--few-shot-format plain` or `chat`. Decoding stops once an answer is finished. `train_sft.py --seed` sets a different seed for repeat runs (default 1337).
+
 The generator reads the frozen final prompts. It uses greedy decoding, stops logically at the first `assistant_end`, and limits responses to 1,024 new tokens. On GPU, the cached generator computes a block and discards tokens after the first end-of-turn marker. Retain the raw JSONL. The scorer compiles in fixed format with runtime checks and runs each case in an isolated process with a timeout.
 
 ```bash

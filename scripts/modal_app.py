@@ -120,7 +120,7 @@ def gpu_report(started, label):
 
 
 @app.function(gpu="A10G", volumes={VOL: volume}, cpu=4, memory=16384, timeout=6 * 3600)
-def train(arm: str = "famiglie", name: str = "pilot", steps: int = 0):
+def train(arm: str = "famiglie", name: str = "pilot", steps: int = 0, seed: int = 1337):
     started = time.monotonic()
     link_weights()
     out = run_dir(name)
@@ -129,6 +129,8 @@ def train(arm: str = "famiglie", name: str = "pilot", steps: int = 0):
     command = f"python scripts/train_sft.py --device cuda --arm {arm} --out runs/{shlex.quote(name)}"
     if steps:
         command += f" --pilot-steps {steps}"
+    if seed != 1337:
+        command += f" --seed {seed}"
     try:
         sh(command)
     finally:
@@ -137,13 +139,15 @@ def train(arm: str = "famiglie", name: str = "pilot", steps: int = 0):
 
 
 @app.function(gpu="A10G", volumes={VOL: volume}, cpu=4, memory=16384, timeout=4 * 3600)
-def generate(checkpoint: str, out: str, split: str = "dev", limit: int = 0):
+def generate(checkpoint: str, out: str, split: str = "dev", limit: int = 0, few_shot: int = 0, few_shot_format: str = "plain"):
     started = time.monotonic()
     link_weights()
     run_dir("")
     command = f"python scripts/genera_cobol.py --device cuda --checkpoint {shlex.quote(checkpoint)} --split {split} --out {shlex.quote(out)}"
     if limit:
         command += f" --limit {limit}"
+    if few_shot:
+        command += f" --few-shot {few_shot} --few-shot-format {few_shot_format}"
     try:
         sh(command)
     finally:
@@ -160,15 +164,16 @@ def score(generations: str, out: str, split: str = "dev"):
 
 
 @app.local_entrypoint()
-def pilot(steps: int = 20, name: str = "pilot", arm: str = "famiglie"):
-    train.remote(arm=arm, name=name, steps=steps)
+def pilot(steps: int = 20, name: str = "pilot", arm: str = "famiglie", seed: int = 1337):
+    # steps=0 runs the full budget.
+    train.remote(arm=arm, name=name, steps=steps, seed=seed)
 
 
 @app.local_entrypoint()
-def dev_eval(checkpoint: str, name: str, limit: int = 0):
+def dev_eval(checkpoint: str, name: str, limit: int = 0, few_shot: int = 0, few_shot_format: str = "plain"):
     # checkpoint: a run folder such as runs/pilot, or "base" for the official weights.
     if checkpoint == "base":
         checkpoint = LINK
     folder = f"runs/{name}-dev{limit or ''}"
-    generate.remote(checkpoint=checkpoint, out=f"{folder}/dev.jsonl", split="dev", limit=limit)
+    generate.remote(checkpoint=checkpoint, out=f"{folder}/dev.jsonl", split="dev", limit=limit, few_shot=few_shot, few_shot_format=few_shot_format)
     score.remote(generations=f"{folder}/dev.jsonl", out=f"{folder}/dev.json", split="dev")
