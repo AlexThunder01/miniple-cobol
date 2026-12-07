@@ -86,6 +86,12 @@ def run_dir(name):
     runs = Path(REPO) / "runs"
     if not runs.exists():
         runs.symlink_to(target)
+        # .gitignore has /runs/, which matches a directory but not a symlink, so
+        # without this the trainer would record the run as dirty.
+        exclude = Path(REPO) / ".git/info/exclude"
+        exclude.parent.mkdir(parents=True, exist_ok=True)
+        with exclude.open("a") as file:
+            file.write("/runs\n")
     return runs / name
 
 

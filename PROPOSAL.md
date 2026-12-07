@@ -70,5 +70,5 @@ The [run log](docs/RUN_LOG.md) has a timestamped entry for every run, with comma
 |---|---|---:|---|---:|---|---|
 | Control | 50B checkpoint | 1337 | 0 and 0 | Pending | Evaluation pending | Measure the starting point |
 | Pilot | Trainer check, 20 updates on Modal A10G | 1337 | 175,819 and 79,546 | 0.03 | Done 2026-12-07 | Peak 4.3 GB, about 6,900 positions/s, dev CE 1.905 to 0.488. [Run log](docs/RUN_LOG.md) |
-| Main | Family sampling | 1337 | To record | Pending | Planned | Select on development |
+| Main | Family sampling, 192 updates on Modal A10G | 1337 | 1,648,930 and 730,125 | 0.08 | Trained 2026-12-07 | Selected `step-144.pt` (dev CE 0.2458, at 1,243,847 positions). [Run log](docs/RUN_LOG.md) |
 | Ablation | Row sampling | 1337 | To record | Pending | Planned | Compare at a matched input budget |

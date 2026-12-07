@@ -86,9 +86,48 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 - **Time and cost:** generation took 316 s, about $0.12 (about 15 s per prompt at the 1,024-token limit). Scoring cost a few cents.
 - **Notes and decision:** The pipeline works end to end: GPU generation, transfer through the volume, GnuCOBOL compilation, the sandboxed run, and the report. After only 20 updates the model has not yet learned to end its answer. The `assistant_end` token never appears in pretraining and is 1 target out of several hundred per example. The full run will show whether stopping is learned. When answers run to the limit, generation (one prompt at a time) dominates cost: a full dev evaluation costs about $1.60 at the limit, or about $0.50 if answers stop normally.
 
+### 2026-12-07 19:17 CET · `famiglie` (main SFT run, family sampling)
+
+- **Who:** Luca approved the run, and Claude ran the commands.
+- **Goal:** Run the main arm of the experiment: full-weight SFT with uniform family sampling over the whole input budget, then select a checkpoint on development CE.
+- **Where:** Modal A10G (`NVIDIA A10`, 23,028 MiB, driver 620.70.06).
+- **Revision:** `0065fb3`. `config.json` records `dirty: true`, but no tracked file differed from the commit. The only untracked path in the container was the `runs` symlink that the launcher creates to reach the volume. `.gitignore` has `/runs/`, which matches a directory but not a symlink. The launcher fix that excludes it is pending.
+- **Command:** `modal run scripts/modal_app.py::pilot --steps 0 --name famiglie`, which runs `python scripts/train_sft.py --device cuda --arm famiglie --out runs/famiglie`
+- **Config:** family sampling, seed 1337, BF16 autocast, flash attention, chunked loss, AdamW (weight decay 0.01, clipping 1.0), peak learning rate 5e-5 with 5% warmup and cosine decay to 5e-6, accumulation 16, microbatch 1. **192 updates, 3,059 sequences (964 distinct examples, 592 families), 1,648,930 input positions, and 730,125 assistant targets**, exactly the counts planned in the proposal.
+- **Outputs:** volume `runs/famiglie/`, containing `config.json`, `metrics.jsonl`, `ordine.txt`, `result.json`, and four checkpoints. The pip freeze is in `runs/famiglie-ambiente.txt`.
+- **Results:**
+
+  | Update | Input positions | Assistant targets | Train CE (that update) | Dev CE (260 examples) | Checkpoint SHA-256 |
+  |---:|---:|---:|---:|---:|---|
+  | 0 | 0 | 0 | – | 1.9051 | official 50B |
+  | 48 | 412,572 | 182,422 | 0.234 | 0.3481 | `step-48.pt` `0f6a5722…` |
+  | 97 | 833,579 | 368,119 | 0.100 | 0.2808 | `step-97.pt` `4f2c0e6d…` |
+  | **144** | **1,243,847** | **551,316** | 0.046 | **0.2458** | **`step-144.pt` `9286cd77473f4dfbca553549219e53f79303e0b96af804d921bf00a2ccaca073`** |
+  | 192 | 1,648,930 | 730,125 | 0.040 | 0.2558 | `step-192.pt` `21070fbe…` |
+
+  - **The selected checkpoint is `step-144.pt`**, the lowest dev CE after at least one update. Dev CE rises slightly in the last quarter while train CE keeps falling, an early sign of overfitting on the second pass through the data.
+  - Loss and gradients were finite throughout. Peak allocated memory was **4.31 GB**.
+  - Throughput was about **7,100 input positions/s**: the 192 updates took 261 s, including three validations with checkpoint writes of about 7.5 s each.
+- **Time and cost:** 290 s of container wall time, about **$0.11**.
+- **Notes and decision:** The training cost is negligible, so the ablation and extra seeds are cheap. Use `step-144.pt` for development and final evaluation of this arm.
+
+### 2026-12-07 19:23 CET · `famiglie-dev20` (quick dev check of the main run)
+
+- **Who:** Claude, as the check after the approved main run.
+- **Goal:** Check whether the trained model learned to stop and produce programs that compile. This is not the full development evaluation.
+- **Where:** Modal A10G for generation, Modal CPU for scoring.
+- **Revision:** `0065fb3`.
+- **Command:** `modal run scripts/modal_app.py::dev_eval --checkpoint runs/famiglie --name famiglie --limit 20`, which runs `genera_cobol.py --split dev --limit 20`, then `valuta_cobol.py --split dev`.
+- **Config:** `runs/famiglie` resolves to `step-144.pt`. Greedy decoding with a limit of 1,024 new tokens, on the first 20 dev prompts.
+- **Outputs:** volume `runs/famiglie-dev20/dev.jsonl` and `dev.json`. Generations SHA-256 `16f42d6e…afe2`.
+- **Results:** 20 received out of 260. **Passed 1, compiled 19**, 18 prompts met all four instruction checks, and 75 of 80 instruction checks passed. 18 of 20 answers ended with `assistant_end`. The other two (`ACRONYM`, `APPEND`) hit the 1,024-token limit. Compare with the pilot: 0 compiled, and 19 of 20 hit the limit.
+- **Time and cost:** generation took 293 s, about $0.11, plus a few cents of scoring.
+- **Notes and decision:** SFT taught the format: the model writes only the missing lines, uses the right signature, ends with `GOBACK` and `END PROGRAM`, and stops. The failures are semantic, not caused by the scorer. For example, `AVERAGE-TWO` computes `L-A * L-B` instead of `(L-A + L-B) / 2`, and `BMI` divides by height instead of height squared. Both compile and fail on wrong values. The first 20 prompts are alphabetical and include a run of similar `CMPF…RSUM` tasks, so this sample does not estimate dev Pass@1. The next steps are the full 260-prompt dev evaluation of `step-144.pt`, and of the base model as a control.
+
 ## Cost so far
 
 | Date | Runs | Estimated cost |
 |---|---|---:|
 | 2026-12-07 | Environment check, weight download, pilot, dev check | about $0.20 |
-| **Total** | | **about $0.20 of the $30 credit** |
+| 2026-12-07 | Main SFT run `famiglie`, 20-prompt dev check, environment rechecks | about $0.30 |
+| **Total** | | **about $0.50 of the $30 credit** |
