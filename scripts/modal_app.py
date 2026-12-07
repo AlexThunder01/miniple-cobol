@@ -61,8 +61,7 @@ image = (
     .add_local_dir(
         LOCAL,
         REPO,
-        # Leave this launcher out so an uncommitted copy does not mark runs as dirty.
-        ignore=["runs", ".venv", "artifacts", "**/__pycache__", "**/*.pt", "scripts/modal_app.py"],
+        ignore=["runs", ".venv", "artifacts", "**/__pycache__", "**/*.pt"],
     )
 )
 
