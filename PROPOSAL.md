@@ -68,7 +68,7 @@ The [run log](docs/RUN_LOG.md) has a timestamped entry for every run, with comma
 
 | Run | Condition | Seed | New input positions and assistant targets | GPU-hours | Status | Decision |
 |---|---|---:|---|---:|---|---|
-| Control | 50B checkpoint | 1337 | 0 and 0 | Pending | Evaluation pending | Measure the starting point |
+| Control | 50B checkpoint | 1337 | 0 and 0 | 1.02 (dev eval) | Zero-shot dev done 2026-12-07 | Dev Pass@1 0/260: zero-shot never produces the format. A few-shot baseline is still needed. [Run log](docs/RUN_LOG.md) |
 | Pilot | Trainer check, 20 updates on Modal A10G | 1337 | 175,819 and 79,546 | 0.03 | Done 2026-12-07 | Peak 4.3 GB, about 6,900 positions/s, dev CE 1.905 to 0.488. [Run log](docs/RUN_LOG.md) |
-| Main | Family sampling, 192 updates on Modal A10G | 1337 | 1,648,930 and 730,125 | 0.08 | Trained 2026-12-07 | Selected `step-144.pt` (dev CE 0.2458, at 1,243,847 positions). [Run log](docs/RUN_LOG.md) |
+| Main | Family sampling, 192 updates on Modal A10G | 1337 | 1,648,930 and 730,125 | 0.08 | Trained 2026-12-07 | Selected `step-144.pt` (dev CE 0.2458, at 1,243,847 positions). Dev Pass@1 32/260 (12.3%), 26 of them in one family; 220/260 compile. [Run log](docs/RUN_LOG.md) |
 | Ablation | Row sampling | 1337 | To record | Pending | Planned | Compare at a matched input budget |

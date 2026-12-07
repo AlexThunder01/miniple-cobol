@@ -124,10 +124,41 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 - **Time and cost:** generation took 293 s, about $0.11, plus a few cents of scoring.
 - **Notes and decision:** SFT taught the format: the model writes only the missing lines, uses the right signature, ends with `GOBACK` and `END PROGRAM`, and stops. The failures are semantic, not caused by the scorer. For example, `AVERAGE-TWO` computes `L-A * L-B` instead of `(L-A + L-B) / 2`, and `BMI` divides by height instead of height squared. Both compile and fail on wrong values. The first 20 prompts are alphabetical and include a run of similar `CMPF…RSUM` tasks, so this sample does not estimate dev Pass@1. The next steps are the full 260-prompt dev evaluation of `step-144.pt`, and of the base model as a control.
 
+### 2026-12-07 19:38 CET · `famiglie-dev` and `base-dev` (full development evaluation)
+
+- **Who:** Luca approved, and Claude ran the commands. The two evaluations ran in parallel on separate containers.
+- **Goal:** Measure Pass@1 on all 260 development tasks (920 cases) for the selected SFT checkpoint and for the base model as the control. Development is for diagnosis and selection only. The final test was not touched.
+- **Where:** Modal A10G for generation, Modal CPU for scoring.
+- **Revision:** `3166d1b`. Scorer SHA-256 `cab5ef41…5e75`, MiniPLE `99aa2da`, GnuCOBOL 3.2.0.
+- **Commands:**
+  - `modal run scripts/modal_app.py::dev_eval --checkpoint runs/famiglie --name famiglie`
+  - `modal run scripts/modal_app.py::dev_eval --checkpoint base --name base`
+  - Each runs `genera_cobol.py --split dev`, then `valuta_cobol.py --split dev`.
+- **Config:** greedy decoding, a limit of 1,024 new tokens, and BF16 weights for generation. `runs/famiglie` resolves to `step-144.pt` (checkpoint SHA-256 `9286cd77…`). The base model is the official 50B checkpoint (`957249a4…`), prompted zero-shot with the same chat template.
+- **Outputs:** volume `runs/famiglie-dev/` and `runs/base-dev/`, each with `dev.jsonl` and `dev.json`. Generations SHA-256: SFT `d08a52d9…014b`, base `45d475a2…b443`.
+- **Results:**
+
+  | Model | Pass@1 | Compiled | All 4 instruction checks | Checks passed | Stopped with `assistant_end` | Mean tokens generated |
+  |---|---:|---:|---:|---:|---:|---:|
+  | Base 50B, zero-shot | **0 / 260 (0.0%)** | 0 | 0 / 260 | 0 / 1,040 | 0 / 260 | 1,024 |
+  | SFT `step-144.pt` | **32 / 260 (12.3%)** | 220 (84.6%) | 250 / 260 | 1,020 / 1,040 | 255 / 260 | 205 |
+
+  - **SFT task outcomes:** 32 pass, 188 compile but fail at least one case, 38 compile errors, and 2 answers whose code cannot be inserted into the template (`MIR-MAX-SUM-WINDOW`, `V-INVERT-CASE`). By case, 81 pass, 603 give a wrong value, and 55 give a runtime error.
+  - **The SFT passes are concentrated in one family.** 26 of the 32 passes come from the 26 tasks of family `F-DEC-ADD-001`, a set of near-identical decimal-addition variants. Outside that family the model passes 6 of 234 tasks (2.6%). Only 7 of 105 families have any pass, and the mean family-level pass rate is 5.2%. The other passes are `ARRAY-SUM-FLOAT`, `CONE-VOLUME`, `FILTER-NONZERO`, `INCH-TO-CM`, `PRESSURE`, and `V-LESS-OR-EQUAL-K`.
+  - **Base model:** zero-shot, the base model never produces the expected format. It echoes the instruction and then repeats a token (after an opening code fence it writes `Cobol powdobol powdobol …`) until the limit, so no answer can be inserted into the template. This is expected for a pretrained-only model that has never seen the chat markers. It shows that zero-shot is not an informative control, which is why the proposal also plans a few-shot baseline.
+  - **SFT compile errors** include a broken fixed-format string continuation (`ACRONYM`), output cut off at the limit (`APPEND`), and an intrinsic function misused (`GCD-TWO`).
+- **Time and cost:** generation took 3,803 s (SFT) and 3,672 s (base), about $1.45 each including CPU and memory, plus a few cents of scoring. The generator decodes all 1,024 tokens for every prompt even when the model stops early, which is why the SFT run is no faster than the base run.
+- **Notes and decision:**
+  - SFT reliably teaches the task format: 96% of answers meet all four instruction checks, and 85% compile. Correctness is the bottleneck, which is plausible for a 146M model.
+  - Report headline dev Pass@1 together with the family-level rate, because one large family dominates the task-level number. The final test has 50 distinct tasks, so it does not have this problem.
+  - The zero-shot base result is a floor, not a fair comparison. The planned few-shot base baseline (the 4 anchors in `dati/qwen-cobol/coboleval_format.py`) is the meaningful control. The generator needs a few-shot option first.
+  - The next options are the row-sampling ablation (about $0.11 to train), a `--seed` flag for the extra seeds, early stopping in generation to cut evaluation cost, and the final-test evaluation once selection is settled.
+
 ## Cost so far
 
 | Date | Runs | Estimated cost |
 |---|---|---:|
 | 2026-12-07 | Environment check, weight download, pilot, dev check | about $0.20 |
 | 2026-12-07 | Main SFT run `famiglie`, 20-prompt dev check, environment rechecks | about $0.30 |
-| **Total** | | **about $0.50 of the $30 credit** |
+| 2026-12-07 | Full dev evaluation of `step-144.pt` and the base model | about $2.95 |
+| **Total** | | **about $3.45 of the $30 credit** |
