@@ -48,6 +48,7 @@ miniple-cobol/
 | `COURSE.md` | Course notes: tracks A–F, dates (orals Dec 14/17/18/23, report Dec 29), resources. |
 | `DATA.md` | Full data audit: v1 split, v1 audit findings, v2 fixes, v2.1 development revision, final test v2, scoring rubric, provenance, regeneration commands. |
 | `EXPERIMENT.md` | Step-by-step commands: CPU checks, RTX 3090 pilot, training both arms, final comparison, benchmark retention. |
+| `RUN_LOG.md` | Timestamped log of every run: command, revision, outputs, results, cost. Add an entry for each run. |
 | `STRUCTURE.md` | This page. |
 
 ## `scripts/`: active pipeline
@@ -56,6 +57,7 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 
 | Script | Role | Used in |
 |---|---|---|
+| `modal_app.py` | Runs training, generation, and scoring on Modal (A10G as the 24 GB stand-in for the RTX 3090). | GPU runs |
 | `miniple_sft.py` | Shared module: chat template, checkpoint loading and SHA check, data loading, masked loss. Imported by the others. | All |
 | `verifica_progetto.py` | Verifies a clone without GPU: submodule revision, frozen data checksums, course starter checks. `--checkpoint` also verifies the 50B weights. | Setup |
 | `train_sft.py` | Full-weight SFT from the 50B checkpoint. `--arm famiglie` (family sampling, main) or `--arm righe` (row sampling, ablation). `--pilot-steps N` for the pilot. Writes `config.json`, `metrics.jsonl`, `ordine.txt`, `result.json`, checkpoints. | Training |

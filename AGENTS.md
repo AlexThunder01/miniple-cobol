@@ -29,4 +29,4 @@ For changes to the data, read the [provenance and audit](docs/DATA.md). Follow t
 - Use development for diagnosis and checkpoint selection. Run the final test after selection. Supply prompts to the generator and reserve hidden cases and reference solutions for scoring.
 - Preserve frozen exports and checksums. If the experiment needs a data revision, create a new export and record the reason and checks.
 - Keep team code outside the `miniple-challenge/` submodule. Follow the [course agent instructions](miniple-challenge/AGENTS.md) when working in the starter. Share changes to the starter as patches in the team repository.
-- Record the command, revision, seed, hashes, token counts, GPU time, and result for each run. Keep logs in `runs/` and share results and checkpoint references in the team's agreed location.
+- Record the command, revision, seed, hashes, token counts, GPU time, and result for each run in a timestamped entry of the [run log](docs/RUN_LOG.md). Keep logs in `runs/` and share results and checkpoint references in the team's agreed location.

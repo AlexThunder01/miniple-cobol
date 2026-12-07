@@ -1,0 +1,169 @@
+"""Run the MiniPLE COBOL pipeline on Modal.
+
+Modal offers no RTX 3090, so training and generation use an A10G (24 GB, Ampere),
+the closest 24 GB equivalent. Scoring runs on CPU containers.
+
+The repository is copied into the image as it is on disk, including `.git`, so
+the trainer and generator record the real revision. The 50B checkpoint and all
+run outputs live on the `miniple-cobol` volume:
+
+    /vol/weights/50b/final_l3_mix.pt   official checkpoint, verified by SHA-256
+    /vol/runs/<name>/                   one folder per run (same layout as runs/)
+
+Examples, from the repository root:
+
+    modal run scripts/modal_app.py::check_env
+    modal run scripts/modal_app.py::fetch_weights
+    modal run scripts/modal_app.py::pilot --steps 20 --name pilot
+    modal run scripts/modal_app.py::dev_eval --checkpoint runs/pilot --name pilot --limit 20
+    modal volume get miniple-cobol runs/pilot runs/
+"""
+
+from pathlib import Path
+import shlex
+import subprocess
+import time
+
+import modal
+
+LOCAL = Path(__file__).resolve().parents[1]
+REPO = "/repo"
+VOL = "/vol"
+WEIGHTS = f"{VOL}/weights/50b/final_l3_mix.pt"
+LINK = f"{REPO}/miniple-challenge/baselines/50b/final_l3_mix.pt"
+FLASH = (
+    "https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3.post1/"
+    "flash_attn-2.8.3.post1%2Bcu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl"
+)
+
+volume = modal.Volume.from_name("miniple-cobol", create_if_missing=True)
+
+image = (
+    modal.Image.from_registry("python:3.12-slim-trixie")
+    .apt_install("git", "bubblewrap", "util-linux", "gnucobol")
+    .pip_install("torch==2.8.0", index_url="https://download.pytorch.org/whl/cu128")
+    .pip_install(
+        "numpy>=1.26",
+        "tokenizers>=0.20",
+        "datasets==5.0.1",
+        "tqdm>=4.66",
+        "huggingface_hub>=0.24",
+        "matplotlib>=3.8",
+        "packaging",
+        "ninja",
+        "psutil",
+        "einops==0.8.2",
+    )
+    .run_commands(
+        "pip install --no-deps liger-kernel==0.8.4 " + FLASH,
+        "git config --global --add safe.directory '*'",
+    )
+    .add_local_dir(
+        LOCAL,
+        REPO,
+        # Leave this launcher out so an uncommitted copy does not mark runs as dirty.
+        ignore=["runs", ".venv", "artifacts", "**/__pycache__", "**/*.pt", "scripts/modal_app.py"],
+    )
+)
+
+app = modal.App("miniple-cobol", image=image)
+
+
+def sh(command, cwd=REPO):
+    print("$", command, flush=True)
+    subprocess.run(command, shell=True, check=True, cwd=cwd)
+
+
+def link_weights():
+    Path(LINK).parent.mkdir(parents=True, exist_ok=True)
+    if not Path(LINK).exists():
+        Path(LINK).symlink_to(WEIGHTS)
+
+
+def run_dir(name):
+    # Runs are written on the volume and reached through the usual runs/ path.
+    target = Path(VOL) / "runs"
+    target.mkdir(parents=True, exist_ok=True)
+    runs = Path(REPO) / "runs"
+    if not runs.exists():
+        runs.symlink_to(target)
+    return runs / name
+
+
+@app.function(cpu=2, memory=4096, timeout=600)
+def check_env():
+    sh("python --version; cobc -V | head -n 2; bwrap --version; git rev-parse HEAD")
+    sh("git status --short | head -n 20")
+    sh("python scripts/verifica_progetto.py")
+    # The scorer tests compile and run COBOL inside the Bubblewrap sandbox.
+    sh("python -m unittest discover -s tests -v 2>&1 | tail -n 25")
+
+
+@app.function(volumes={VOL: volume}, cpu=2, memory=4096, timeout=1800)
+def fetch_weights():
+    if not Path(WEIGHTS).exists():
+        sh("python scripts/download_checkpoints.py --checkpoint 50b", cwd=f"{REPO}/miniple-challenge")
+        Path(WEIGHTS).parent.mkdir(parents=True, exist_ok=True)
+        sh(f"cp {LINK} {WEIGHTS}")
+        volume.commit()
+    sh(f"sha256sum {WEIGHTS}")
+
+
+def gpu_report(started, label):
+    seconds = time.monotonic() - started
+    print(f"[{label}] container wall time {seconds:.0f} s, about ${seconds / 3600 * 1.10:.2f} of A10G time", flush=True)
+
+
+@app.function(gpu="A10G", volumes={VOL: volume}, cpu=4, memory=16384, timeout=6 * 3600)
+def train(arm: str = "famiglie", name: str = "pilot", steps: int = 0):
+    started = time.monotonic()
+    link_weights()
+    out = run_dir(name)
+    sh("nvidia-smi --query-gpu=name,memory.total,memory.used,driver_version --format=csv")
+    sh(f"pip freeze > {out.parent}/{name}-ambiente.txt")
+    command = f"python scripts/train_sft.py --device cuda --arm {arm} --out runs/{shlex.quote(name)}"
+    if steps:
+        command += f" --pilot-steps {steps}"
+    try:
+        sh(command)
+    finally:
+        volume.commit()
+        gpu_report(started, "train")
+
+
+@app.function(gpu="A10G", volumes={VOL: volume}, cpu=4, memory=16384, timeout=4 * 3600)
+def generate(checkpoint: str, out: str, split: str = "dev", limit: int = 0):
+    started = time.monotonic()
+    link_weights()
+    run_dir("")
+    command = f"python scripts/genera_cobol.py --device cuda --checkpoint {shlex.quote(checkpoint)} --split {split} --out {shlex.quote(out)}"
+    if limit:
+        command += f" --limit {limit}"
+    try:
+        sh(command)
+    finally:
+        volume.commit()
+        gpu_report(started, "generate")
+
+
+@app.function(volumes={VOL: volume}, cpu=8, memory=8192, timeout=4 * 3600)
+def score(generations: str, out: str, split: str = "dev"):
+    volume.reload()
+    run_dir("")
+    sh(f"python scripts/valuta_cobol.py --split {split} --generazioni {shlex.quote(generations)} --out {shlex.quote(out)}")
+    volume.commit()
+
+
+@app.local_entrypoint()
+def pilot(steps: int = 20, name: str = "pilot", arm: str = "famiglie"):
+    train.remote(arm=arm, name=name, steps=steps)
+
+
+@app.local_entrypoint()
+def dev_eval(checkpoint: str, name: str, limit: int = 0):
+    # checkpoint: a run folder such as runs/pilot, or "base" for the official weights.
+    if checkpoint == "base":
+        checkpoint = LINK
+    folder = f"runs/{name}-dev{limit or ''}"
+    generate.remote(checkpoint=checkpoint, out=f"{folder}/dev.jsonl", split="dev", limit=limit)
+    score.remote(generations=f"{folder}/dev.jsonl", out=f"{folder}/dev.json", split="dev")

@@ -64,9 +64,11 @@ For general capabilities, measure cross-entropy on the first 262,144 frozen vali
 
 ## Run ledger
 
+The [run log](docs/RUN_LOG.md) has a timestamped entry for every run, with commands, outputs, costs, and notes.
+
 | Run | Condition | Seed | New input positions and assistant targets | GPU-hours | Status | Decision |
 |---|---|---:|---|---:|---|---|
 | Control | 50B checkpoint | 1337 | 0 and 0 | Pending | Evaluation pending | Measure the starting point |
-| Pilot | Trainer check | 1337 | To record | Pending | Planned | Confirm memory, throughput, and budget |
+| Pilot | Trainer check, 20 updates on Modal A10G | 1337 | 175,819 and 79,546 | 0.03 | Done 2026-12-07 | Peak 4.3 GB, about 6,900 positions/s, dev CE 1.905 to 0.488. [Run log](docs/RUN_LOG.md) |
 | Main | Family sampling | 1337 | To record | Pending | Planned | Select on development |
 | Ablation | Row sampling | 1337 | To record | Pending | Planned | Compare at a matched input budget |

@@ -50,5 +50,6 @@ After checkpoint selection, generate one answer per prompt with the same setting
 - Map of every folder and file, with active, frozen, and historical status. [Repository structure](docs/STRUCTURE.md)
 - Instructions for agents with the current state, startup commands, and experiment constraints. [AGENTS.md](AGENTS.md)
 - Operating plan and historical checks. Use the experiment guide for the current commands and data. [Operating plan](OPERATING_PLAN.docx) · [Experiment guide](docs/EXPERIMENT.md)
+- Timestamped record of every GPU run and evaluation, with commands, results, and costs. Add an entry for each run. [Run log](docs/RUN_LOG.md)
 - Track summaries, course dates, and resources. [Course notes](docs/COURSE.md)
 - Requirements for the proposal, report, artifacts, and demo. [Course deliverables](miniple-challenge/docs/DELIVERABLES.md)
