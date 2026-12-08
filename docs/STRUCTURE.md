@@ -50,6 +50,7 @@ miniple-cobol/
 | `DATA.md` | Full data audit: v1 split, v1 audit findings, v2 fixes, v2.1 development revision, final test v2, scoring rubric, provenance, regeneration commands. |
 | `EXPERIMENT.md` | Step-by-step commands: CPU checks, RTX 3090 pilot, training both arms, final comparison, benchmark retention. |
 | `REPLICATE.md` | Step-by-step guide to repeat the experiment by hand on Modal. |
+| `REPORT.md` | Full project write-up: what we did, results, interpretation, validity checks, limitations, notes for the oral. |
 | `RUN_LOG.md` | Timestamped log of every run: command, revision, outputs, results, cost. Add an entry for each run. |
 | `grafici/` | Report figures (PNG, SVG) and their data (CSV), written by `scripts/grafici.py`. |
 | `STRUCTURE.md` | This page. |
