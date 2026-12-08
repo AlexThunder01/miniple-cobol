@@ -16,6 +16,7 @@ Examples, from the repository root:
     modal run scripts/modal_app.py::fetch_weights
     modal run scripts/modal_app.py::pilot --steps 20 --name pilot
     modal run scripts/modal_app.py::dev_eval --checkpoint runs/pilot --name pilot --limit 20
+    modal run scripts/modal_app.py::retention --names base,famiglie,righe
     modal volume get miniple-cobol runs/pilot runs/
 """
 
@@ -38,7 +39,7 @@ FLASH = (
 
 volume = modal.Volume.from_name("miniple-cobol", create_if_missing=True)
 
-image = (
+base_image = (
     modal.Image.from_registry("python:3.12-slim-trixie")
     .apt_install("git", "bubblewrap", "util-linux", "gnucobol")
     .pip_install("torch==2.8.0", index_url="https://download.pytorch.org/whl/cu128")
@@ -58,12 +59,25 @@ image = (
         "pip install --no-deps liger-kernel==0.8.4 " + FLASH,
         "git config --global --add safe.directory '*'",
     )
-    .add_local_dir(
+)
+
+
+def with_repo(base):
+    return base.add_local_dir(
         LOCAL,
         REPO,
         ignore=["runs", ".venv", "artifacts", "**/__pycache__", "**/*.pt"],
     )
-)
+
+
+image = with_repo(base_image)
+# The course benchmarks also need the harness pinned in requirements-eval.txt.
+LM_EVAL = next(
+    line
+    for line in (LOCAL / "miniple-challenge/requirements-eval.txt").read_text().splitlines()
+    if line.startswith("lm_eval")
+) if modal.is_local() else ""
+eval_image = with_repo(base_image.pip_install(LM_EVAL, "datasets==5.0.1"))
 
 app = modal.App("miniple-cobol", image=image)
 
@@ -161,6 +175,42 @@ def score(generations: str, out: str, split: str = "dev"):
     run_dir("")
     sh(f"python scripts/valuta_cobol.py --split {split} --generazioni {shlex.quote(generations)} --out {shlex.quote(out)}")
     volume.commit()
+
+
+@app.function(image=eval_image, gpu="A10G", volumes={VOL: volume}, cpu=4, memory=16384, timeout=4 * 3600)
+def benchmarks(name: str, limit: int = 0):
+    # name: "base", or a training run such as "famiglie" (uses its selected checkpoint).
+    import json
+
+    started = time.monotonic()
+    link_weights()
+    run_dir("")
+    if name == "base":
+        checkpoint = LINK
+    else:
+        best = json.loads((Path(REPO) / "runs" / name / "result.json").read_text())["best"]
+        checkpoint = f"{REPO}/runs/{name}/{best['checkpoint']}"
+    # A limited run is a smoke test, kept apart from reported scores.
+    folder = "runs/smoke" if limit else "runs/finale"
+    try:
+        sh(f"sha256sum {checkpoint}")
+        sh(f"python scripts/valuta_loss.py --device cuda --checkpoint {checkpoint} --out {folder}/{name}-ce.json")
+        command = (
+            f"python miniple-challenge/scripts/evaluate.py --checkpoint {checkpoint} "
+            f"--data-dir miniple-challenge/baselines/validation --batch-size 8 --out {folder}/{name}-benchmark.json"
+        )
+        if limit:
+            command += f" --limit {limit}"
+        sh(command)
+    finally:
+        volume.commit()
+        gpu_report(started, f"benchmarks {name}")
+
+
+@app.local_entrypoint()
+def retention(names: str = "base,famiglie,righe", limit: int = 0):
+    names = names.split(",")
+    list(benchmarks.map(names, kwargs={"limit": limit}))
 
 
 @app.local_entrypoint()

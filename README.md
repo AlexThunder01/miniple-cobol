@@ -4,7 +4,7 @@ This Fundamentals of Data Science project tests whether supervised fine-tuning o
 
 ## Project status
 
-The training data (v2), development data (v2.1), trainer, greedy generator, and COBOL scorer are ready. CPU checks covered an update of the actual base checkpoint and verified the reference solutions on all cases. Training, development evaluation, and the final test were run on a Modal A10G (the 24 GB stand-in for the RTX 3090). On the final test, base and both fine-tuned models pass 0 of 50 tasks; fine-tuned programs compile for 32 (family sampling) and 27 (row sampling). Retention on the course benchmarks still needs to be measured. [Run log](docs/RUN_LOG.md) [Experiment guide](docs/EXPERIMENT.md) · [Team workflow](CONTRIBUTING.md)
+The training data (v2), development data (v2.1), trainer, greedy generator, and COBOL scorer are ready. CPU checks covered an update of the actual base checkpoint and verified the reference solutions on all cases. Training, development evaluation, and the final test were run on a Modal A10G (the 24 GB stand-in for the RTX 3090). On the final test, base and both fine-tuned models pass 0 of 50 tasks; fine-tuned programs compile for 32 (family sampling) and 27 (row sampling). On the course benchmarks, fine-tuning raises validation cross-entropy from 2.80 to 3.29 (family) and 3.19 (row) and changes the four accuracies only a little. [Run log](docs/RUN_LOG.md) [Experiment guide](docs/EXPERIMENT.md) · [Team workflow](CONTRIBUTING.md)
 
 ## Getting started
 

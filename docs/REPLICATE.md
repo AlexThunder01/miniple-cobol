@@ -301,9 +301,32 @@ Our results:
 | `famiglie` | 0 / 50 | 32 | 46 / 50 | 195 / 200 |
 | `righe` | 0 / 50 | 27 | 42 / 50 | 185 / 200 |
 
-## 11. Course benchmarks (still to be set up)
+## 11. Course benchmarks
 
-The project also measures whether fine-tuning hurts the four course benchmarks and the validation loss. The Modal launcher does not run these yet. The commands for a Linux GPU machine are in [section 5 of the experiment guide](EXPERIMENT.md#5-measure-general-capability-retention).
+This measures whether fine-tuning hurts the model's general ability: validation loss and four multiple-choice benchmarks. It takes about 5 minutes per model and runs the three models in parallel.
+
+```powershell
+modal run scripts/modal_app.py::retention --names base,famiglie,righe
+```
+
+Results are written to `runs/finale/` on the volume. If they already exist there, the command refuses to overwrite the loss files. Download and read them:
+
+```powershell
+modal volume get miniple-cobol runs/finale/famiglie-benchmark.json runs/finale/famiglie-benchmark.json
+```
+
+```powershell
+modal volume get miniple-cobol runs/finale/famiglie-ce.json runs/finale/famiglie-ce.json
+```
+
+Report `acc_norm` for HellaSwag and ARC-Challenge, and `acc` for PIQA and ARC-Easy. Our values (accuracies in percent):
+
+| Model | Validation CE (perplexity) | HellaSwag `acc_norm` | PIQA `acc` | ARC-Easy `acc` | ARC-Challenge `acc_norm` |
+|---|---:|---:|---:|---:|---:|
+| Course's published 50B | 2.7997 | 39.23 | 67.95 | 58.38 | 27.65 |
+| Base 50B (our run) | 2.7995 (16.4) | 39.14 | 68.01 | 58.42 | 27.99 |
+| `famiglie` | 3.2912 (26.9) | 38.73 | 65.51 | 56.61 | 31.57 |
+| `righe` | 3.1944 (24.4) | 39.09 | 67.14 | 57.45 | 29.69 |
 
 ## Troubleshooting
 

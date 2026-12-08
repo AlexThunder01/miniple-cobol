@@ -304,6 +304,30 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 - **Time and cost:** 734 s, 188 s, and 264 s of generation, about $0.50 with CPU and memory.
 - **Notes and decision:** **The hypothesis that SFT improves Pass@1 is not supported on the final test.** SFT clearly changes instruction following and compilation (from 0 to most prompts), but no model solves any of the 50 unseen tasks. This fits the development results, where most passes came from one family of near-identical tasks. The final test has now been seen: do not change models or the generator to improve these numbers. The course retention benchmarks are still to be run.
 
+### 2026-12-08 14:34 CET · Course retention benchmarks (base, `famiglie`, `righe`)
+
+- **Who:** Luca approved, and Claude ran the commands.
+- **Goal:** Measure whether SFT hurts the original course metrics: validation cross-entropy on the first 262,144 frozen targets, and zero-shot HellaSwag, PIQA, ARC-Easy, and ARC-Challenge.
+- **Where:** Modal A10G, one container per model, with `lm_eval` at the commit pinned in `miniple-challenge/requirements-eval.txt`.
+- **Revision:** `7a2f4a2` plus the uncommitted `benchmarks` function and `retention` entrypoint in `scripts/modal_app.py`.
+- **Commands:** `modal run scripts/modal_app.py::retention --names famiglie --limit 5` (smoke test, written to `runs/smoke/`), then `modal run scripts/modal_app.py::retention`. Each container runs `scripts/valuta_loss.py` and `miniple-challenge/scripts/evaluate.py --batch-size 8`.
+- **Config:** full benchmark sets (10,042, 1,838, 2,376, and 1,172 items), no truncated requests. Checkpoints: base `957249a4…`, `famiglie` `step-144.pt` `9286cd77…`, `righe` `step-98.pt` `93727280…`.
+- **Outputs:** volume `runs/finale/<name>-ce.json` and `<name>-benchmark.json`.
+- **Results** (accuracies in percent):
+
+  | Model | Validation CE (perplexity) | HellaSwag `acc_norm` | PIQA `acc` | ARC-Easy `acc` | ARC-Challenge `acc_norm` |
+  |---|---:|---:|---:|---:|---:|
+  | Course's published 50B | 2.7997 | 39.23 | 67.95 | 58.38 | 27.65 |
+  | Base 50B (our run) | 2.7995 (16.4) | 39.14 | 68.01 | 58.42 | 27.99 |
+  | `famiglie` | 3.2912 (26.9) | 38.73 | 65.51 | 56.61 | 31.57 |
+  | `righe` | 3.1944 (24.4) | 39.09 | 67.14 | 57.45 | 29.69 |
+
+  - Our base run reproduces the published scores (all within one standard error), so the setup is sound.
+  - **Validation cross-entropy rises clearly after SFT:** +0.49 for `famiglie` and +0.39 for `righe`.
+  - Benchmark changes against our base run, in percentage points: `famiglie` −0.4, −2.5, −1.8, +3.6; `righe` −0.1, −0.9, −1.0, +1.7. Standard errors are about 0.5 (HellaSwag) and 1.0 to 1.4 (the others), so most differences are small relative to the noise. The largest are `famiglie` on PIQA (down) and ARC-Challenge (up).
+- **Time and cost:** about 250 s per model, about $0.40 in total including the smoke test.
+- **Notes and decision:** SFT costs a clear amount of general language-modeling quality (cross-entropy) but changes the multiple-choice benchmarks only a little. The model trained longer (`famiglie`, selected at 1.24M positions) lost more cross-entropy than `righe` (selected at 0.83M), so do not attribute that gap to the sampling method alone. All planned measurements of the experiment are now done.
+
 ## Cost so far
 
 | Date | Runs | Estimated cost |
@@ -315,4 +339,5 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 | 2026-12-08 | Two extra seeds, ablation dev evaluation and its rerun | about $1.40 |
 | 2026-12-08 | Dev evaluation of seeds 1338 and 1339 | about $0.70 |
 | 2026-12-08 | Final test, three models | about $0.50 |
-| **Total** | | **about $6.85 of the $30 credit** |
+| 2026-12-08 | Course retention benchmarks | about $0.40 |
+| **Total** | | **about $7.25 of the $30 credit** |

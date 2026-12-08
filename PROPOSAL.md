@@ -66,6 +66,15 @@ For general capabilities, measure cross-entropy on the first 262,144 frozen vali
 
 The [run log](docs/RUN_LOG.md) has a timestamped entry for every run, with commands, outputs, costs, and notes.
 
+Retention after SFT, measured 2026-12-08 (accuracies in percent):
+
+| Model | Validation CE (perplexity) | HellaSwag `acc_norm` | PIQA `acc` | ARC-Easy `acc` | ARC-Challenge `acc_norm` |
+|---|---:|---:|---:|---:|---:|
+| Course's published 50B | 2.7997 | 39.23 | 67.95 | 58.38 | 27.65 |
+| Base 50B (our run) | 2.7995 (16.4) | 39.14 | 68.01 | 58.42 | 27.99 |
+| `famiglie` | 3.2912 (26.9) | 38.73 | 65.51 | 56.61 | 31.57 |
+| `righe` | 3.1944 (24.4) | 39.09 | 67.14 | 57.45 | 29.69 |
+
 | Run | Condition | Seed | New input positions and assistant targets | GPU-hours | Status | Decision |
 |---|---|---:|---|---:|---|---|
 | Control | 50B checkpoint | 1337 | 0 and 0 | 1.02 (dev eval) | Zero-shot dev done 2026-12-07 | Dev Pass@1 0/260: zero-shot never produces the format. A few-shot baseline is still needed. Final test: 0/50. [Run log](docs/RUN_LOG.md) |
