@@ -257,6 +257,29 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 - **Time and cost:** 1,443 s of generation, about $0.55.
 - **Notes and decision:** Family sampling is clearly better on format and compilation (220 against 151 compiled). The Pass@1 gap is mostly the `DEC-ADD` family (19 of the 22-task difference), so do not present it as a broad gain in correctness. This is one seed per arm.
 
+### 2026-12-08 13:47 CET · `famiglie-s1338-dev` and `famiglie-s1339-dev` (dev evaluation of the extra seeds)
+
+- **Who:** Luca approved, and Claude ran the commands.
+- **Goal:** Dev Pass@1 across three seeds of the main arm.
+- **Where:** Modal A10G for generation, Modal CPU for scoring.
+- **Revision:** `26d8105`. Generator SHA-256 `c656e129…`, the same as `righe-fix-dev`.
+- **Commands:** `modal run scripts/modal_app.py::dev_eval --checkpoint runs/famiglie-s1338 --name famiglie-s1338`, and the same with `1339`.
+- **Config:** each seed's selected checkpoint, greedy decoding, 1,024-token limit, all 260 dev tasks.
+- **Outputs:** volume `runs/famiglie-s1338-dev/` and `runs/famiglie-s1339-dev/`. Generations SHA-256 `51002c57…` and `0823bd3e…`.
+- **Results:**
+
+  | Model | Pass@1 | Compiled | All 4 checks | Passes in `DEC-ADD` | Other passes | Families with a pass | Mean family pass rate |
+  |---|---:|---:|---:|---:|---:|---:|---:|
+  | `famiglie`, seed 1337 | 32 / 260 | 220 | 250 | 26 | 6 | 7 / 105 | 5.2% |
+  | `famiglie`, seed 1338 | 32 / 260 | 213 | 241 | 26 | 6 | 6 / 105 | 5.2% |
+  | `famiglie`, seed 1339 | 28 / 260 | 212 | 233 | 25 | 3 | 4 / 105 | 3.8% |
+  | `righe`, seed 1337 | 10 / 260 | 151 | 189 | 7 | 3 | 4 / 105 | 3.1% |
+
+  - Family sampling over three seeds: **Pass@1 mean 30.7 / 260 (11.8%)**, sample standard deviation 2.3 tasks. Compiled 212 to 220.
+  - 26 tasks pass with all three seeds (25 `DEC-ADD` tasks and `PRESSURE`), and 39 pass with at least one. Outside `DEC-ADD`, which tasks pass changes a lot from seed to seed.
+- **Time and cost:** 907 s and 918 s of generation, about $0.70 together.
+- **Notes and decision:** The task-level result is stable across seeds. All three family-sampling seeds are well above the single row-sampling run on Pass@1 and compilation. The family-level rate (3.8% to 5.2%, against 3.1% for `righe`) shows a much smaller advantage in correctness, and the ablation has only one seed. The seed 1337 result was produced with the generator from before early stopping.
+
 ## Cost so far
 
 | Date | Runs | Estimated cost |
@@ -266,4 +289,5 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 | 2026-12-07 | Full dev evaluation of `step-144.pt` and the base model | about $2.95 |
 | 2026-12-07 | Generator checks (early stopping, few-shot, probe) and the `righe` ablation | about $0.80 |
 | 2026-12-08 | Two extra seeds, ablation dev evaluation and its rerun | about $1.40 |
-| **Total** | | **about $5.65 of the $30 credit** |
+| 2026-12-08 | Dev evaluation of seeds 1338 and 1339 | about $0.70 |
+| **Total** | | **about $6.35 of the $30 credit** |

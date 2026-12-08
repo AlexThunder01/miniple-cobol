@@ -25,7 +25,7 @@ You do **not** need to rebuild the data. Training, development, and test files a
 | Setup (steps 1 to 5) | 20 to 30 min | a few cents |
 | Pilot | 2 min | $0.03 |
 | Each full training run | 5 to 7 min | $0.15 |
-| Full dev evaluation, one model | 25 min for a fine-tuned model, about 1 h for the base (its answers never stop) | $0.50 to $1.50 |
+| Full dev evaluation, one model | 15 to 25 min for a fine-tuned model, about 1 h for the base (its answers never stop) | $0.50 to $1.50 |
 
 New Modal accounts came with free credit when this was written ($30 on ours). Check the current offer and prices on [modal.com/pricing](https://modal.com/pricing), and watch your real spend on the Modal dashboard.
 
@@ -245,7 +245,15 @@ To get their Pass@1, evaluate them as in step 8, for example:
 modal run scripts/modal_app.py::dev_eval --checkpoint runs/famiglie-s1338 --name famiglie-s1338
 ```
 
-We have not run these two evaluations yet.
+Our dev results:
+
+| Seed | Passed | Compiled | Mean family pass rate |
+|---:|---:|---:|---:|
+| 1337 | 32 / 260 | 220 | 5.2% |
+| 1338 | 32 / 260 | 213 | 5.2% |
+| 1339 | 28 / 260 | 212 | 3.8% |
+
+To get the family rate for another run, change the folder name in the one-line script of step 8.
 
 ## 10. Final test (only once, at the end)
 
