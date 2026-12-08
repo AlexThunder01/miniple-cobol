@@ -14,10 +14,10 @@ Both start from the official MiniPLE 50B checkpoint `final_l3_mix.pt`, SHA-256 `
 ## Where they are
 
 - **Modal volume** `miniple-cobol`: `runs/famiglie/step-144.pt` and `runs/righe/step-98.pt`, next to the other checkpoints, `metrics.jsonl`, and `config.json` of each run.
-- **Local copy** on Luca's PC: `artifacts/checkpoints/famiglie-step-144.pt` and `artifacts/checkpoints/righe-step-98.pt`, both verified against the hashes above on 2026-12-08.
-- **Submission storage:** pending until the course names where artifacts go. Upload both files and record the accessible course link here. The original workspace also holds `runs/famiglie-ambiente.txt` and `runs/righe-ambiente.txt` with the historical dependency snapshots.
+- All four team members have both selected checkpoints. The shared ZIP contains `checkpoints/famiglie-step-144.pt` and `checkpoints/righe-step-98.pt`. Extract the ZIP under `artifacts/` from the repository root. Both files matched the SHA-256 values above on 8 December 2026.
+- For the course hand-in, include an accessible link to the two verified files in the submission. The original workspace also holds `runs/famiglie-ambiente.txt` and `runs/righe-ambiente.txt` with the historical dependency snapshots.
 
-Verify SHA-256 after every transfer. On 2026-12-08 one `modal volume get` returned a file of the right size but the wrong hash; a second download matched.
+If recovering the files directly from the original Modal volume, use the commands below. Verify SHA-256 after every transfer. On 2026-12-08 one `modal volume get` returned a file of the right size but the wrong hash; a second download matched.
 
 ```bash
 mkdir -p artifacts/checkpoints

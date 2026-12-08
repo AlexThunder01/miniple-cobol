@@ -45,3 +45,21 @@ The base response repeats fragments and cannot be assembled. The fine-tuned resp
 - **Result.** On the 50 final prompts, the base, family, and row models compiled 0, 32, and 27 programs respectively. Each model scored 0/50 on Pass@1. A single family accounts for 26 of the main model's 32 development passes. [Results](REPORT.md#results-frozen-final-test)
 
 If demonstrating live generation, verify the [selected checkpoint hash](CHECKPOINTS.md) and run the [development inference command](CHECKPOINTS.md#loading-and-inference). GPU decoding can vary across environments. The score replay above uses the exact archived responses.
+
+## Verify both shared checkpoints on CPU
+
+With the two team files under `artifacts/checkpoints/`, run this short inference check from the repository root in the project Python environment. Each command loads one checkpoint and generates up to 16 tokens on the first development prompt, `ACRONYM`. On 8 December both models produced a completion beginning with the working-storage declaration `01 WS-I   PIC 9(4).`. The full-length recorded evaluation uses the decoding settings above.
+
+```bash
+(
+  set -e
+  mkdir -p replications
+  dest=$(mktemp -d replications/checkpoint-test.XXXXXX)
+  for model in famiglie-step-144 righe-step-98; do
+    OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 python3 scripts/genera_cobol.py \
+      --device cpu --checkpoint "artifacts/checkpoints/$model.pt" \
+      --split dev --limit 1 --max-new-tokens 16 --out "$dest/$model.jsonl"
+  done
+  echo "Saved both responses in $dest"
+)
+```

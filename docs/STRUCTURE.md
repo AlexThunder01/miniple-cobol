@@ -61,7 +61,7 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 
 | Script | Role | Used in |
 |---|---|---|
-| `modal_app.py` | Runs training, generation, scoring, and the course benchmarks (`retention`) on Modal (A10G as the 24 GB stand-in for the RTX 3090). | GPU runs |
+| `modal_app.py` | Runs training, generation, scoring, and the course benchmarks (`retention`) on Modal (approved A10G, 24 GB). | GPU runs |
 | `miniple_sft.py` | Shared module: chat template, checkpoint loading and SHA check, data loading, masked loss. Imported by the others. | All |
 | `verifica_progetto.py` | Verifies a clone without GPU: submodule revision, frozen data checksums, course starter checks. `--checkpoint` also verifies the 50B weights. | Setup |
 | `train_sft.py` | Full-weight SFT from the 50B checkpoint. `--arm famiglie` (family sampling, main) or `--arm righe` (row sampling, ablation). `--pilot-steps N` for the pilot. Writes `config.json`, `metrics.jsonl`, `ordine.txt`, `result.json`, checkpoints. | Training |

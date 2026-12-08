@@ -158,16 +158,12 @@ The update counts and input positions must match exactly. Losses can differ in t
 Download the small result files (not the checkpoints) and look at the selection:
 
 ```powershell
-New-Item -ItemType Directory -Force runs\famiglie
-```
-
-```powershell
 New-Item -ItemType Directory -Force replications/famiglie
 modal volume get $env:MINIPLE_MODAL_VOLUME runs/famiglie/result.json replications/famiglie/result.json
 ```
 
 ```powershell
-Get-Content runs\famiglie\result.json
+Get-Content replications/famiglie/result.json
 ```
 
 The `best` entry names the selected checkpoint. Repeat for `righe`.
@@ -201,10 +197,6 @@ Small differences of a few tasks are possible, because greedy decoding on a GPU 
 Check the stop reasons in `dev.jsonl`: without `--few-shot`, every line must say `assistant_end` or `limit`. If you see `end_program`, your copy of the generator has a bug fixed on 2026-12-08; run `git pull`.
 
 **Pass rate per family.** 26 of our 32 passes come from one family of near-identical tasks, so also report the family-level numbers. Download the report, then run the one-line script:
-
-```powershell
-New-Item -ItemType Directory -Force runs\famiglie-dev
-```
 
 ```powershell
 New-Item -ItemType Directory -Force replications/famiglie-dev
