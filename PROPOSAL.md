@@ -66,7 +66,7 @@ For general capabilities, measure cross-entropy on the first 262,144 frozen vali
 
 Recorded after the runs, as the [course deliverables](miniple-challenge/docs/DELIVERABLES.md) ask.
 
-- **GPU.** Modal offers no RTX 3090, so every GPU run used a Modal A10G (24 GB, Ampere). Containers reported either `NVIDIA A10` or `NVIDIA A10G`. Timing is not a claim of this track, but throughput and cost figures are A10G figures.
+- **GPU.** Modal offers no RTX 3090, so every GPU run used an approved Modal A10G (24 GB, Ampere). Containers reported either `NVIDIA A10` or `NVIDIA A10G`. Timing is not a claim of this track, but throughput and cost figures are A10G figures.
 - **Budget.** The pilot measured about 7,000 input positions/s at 4.3 GB peak, so a full arm took about 5 minutes instead of the planned 0.5–1.0 h.
 - **Extra seeds.** The main arm was repeated with seeds 1338 and 1339 and evaluated on development. The ablation has one seed, and the final comparison uses seed 1337 only, so both are preliminary.
 - **Few-shot control.** A few-shot base baseline was added to the generator. It was tried only on 20 development prompts (0 passes for every variant), not on the full development split or the final test.

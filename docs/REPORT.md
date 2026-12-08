@@ -1,6 +1,6 @@
 # MiniPLE COBOL · Track E: what we did, results, and why
 
-8 December 2026 · Luca
+8 December 2026 · MiniPLE COBOL team
 
 ## Summary
 
@@ -10,7 +10,7 @@ Full-weight supervised fine-tuning (SFT) of the 146.5M-parameter MiniPLE 50B che
 - **Format learned:** on the final test, base 0/50 programs compile; SFT 32/50 (family) and 27/50 (row). Prompts meeting all 4 instruction checks go from 0/50 to 46/50 and 42/50.
 - **Correctness not learned:** final-test Pass@1 is 0/50 for all three models. Development Pass@1 is 32/260 for the main arm, but 26 of those 32 come from one family of near-identical tasks.
 - **Sampling ablation:** family sampling beats row sampling on development (Pass@1 32 vs 10; compiled 220 vs 151). The gap in real correctness is small once the dominant family is removed.
-- **Retention:** course validation CE rises from 2.80 to 3.29 (family) and 3.19 (row). It rises steadily during SFT in every run. The four multiple-choice benchmarks move by at most 3.6 points, mostly within noise.
+- **Retention:** course validation CE rises from 2.80 to 3.29 (family) and 3.19 (row). It rises steadily during SFT in every run. The four multiple-choice benchmarks move by at most 3.6 percentage points in either direction.
 - **Cost:** about 5 A10G GPU-hours and $7.35 on Modal for everything, including failed and superseded runs.
 
 ## Research question and hypothesis
@@ -79,7 +79,7 @@ The two seed-1337 arms differ by 663 input positions (0.040%), inside the planne
 
 ### Hardware
 
-Modal offers no RTX 3090, so all GPU work ran on a Modal A10G (24 GB, Ampere), the closest 24 GB equivalent. Peak allocated memory was 4.3 GB and training throughput about 7,000 input positions per second, so a full arm took about 5 minutes.
+All GPU work ran on the approved Modal A10G (24 GB, Ampere). Peak allocated memory was 4.3 GB and training throughput about 7,000 input positions per second, so a full arm took about 5 minutes.
 
 ## Evaluation protocol
 
@@ -155,6 +155,7 @@ No model solves any of the 50 unseen tasks, so the paired Pass@1 difference is 0
 | Row sampling (step-98) | 0 | 27 | 42 | 185 | 46 | 79 |
 
 - **Outcomes:** family sampling has 32 programs that compile and fail at least one case and 18 that do not compile. Row sampling has 27 that compile and fail, 22 that do not compile, and 1 that cannot be assembled.
+- **Scorer replication:** the published row-sampling run scored 185/200 instruction checks. A Linux replay of the archived responses with the original scorer gave 186/200 because compiler warnings pushed the syntax error for `FNL-LEVEL-DEBOUNCE` past the 500-character diagnostic excerpt. The maintained scorer checks the longer bounded diagnostic before shortening it for display. Its replay gave 183/200 instruction checks and 40/50 prompts with all four checks for row sampling. It detected two additional syntax errors. Compilation and functional results matched the original for all three models. See the [run log](RUN_LOG.md#cpu-replay-of-the-archived-final-test) for details.
 - **Hidden cases passed** is a secondary count, not a planned metric. Cases only run for programs that compile, and a trivial program can match some expected values by chance, so it does not show partial correctness and does not rank the two arms.
 - **Consistency with development:** outside the DEC-ADD family the main arm solved only 2.6% of development tasks, so a near-zero result on 50 new and harder tasks is what development predicted. The final test has no large family of near-copies to inflate the score.
 
@@ -177,7 +178,7 @@ SFT clearly costs general language modelling: course validation CE rises from 2.
 | Family sampling (step-144) | 3.2912 (26.9) | 38.73 (−0.4) | 65.51 (−2.5) | 56.61 (−1.8) | 31.57 (+3.6) |
 | Row sampling (step-98) | 3.1944 (24.4) | 39.09 (−0.1) | 67.14 (−0.9) | 57.45 (−1.0) | 29.69 (+1.7) |
 
-Changes in brackets are percentage points against our base run. Standard errors are about 0.5 points for HellaSwag and 1.0–1.4 for the others, so most changes are within noise. The largest are family sampling on PIQA (down 2.5) and ARC-Challenge (up 3.6).
+Changes in brackets are percentage points against our base run. The largest are family sampling on PIQA (down 2.5) and ARC-Challenge (up 3.6). We did not estimate uncertainty for the paired differences, so the benchmark table describes the observed scores.
 
 ## Interpretation
 
@@ -195,7 +196,7 @@ SFT taught the model the form of a COBOL answer, which every training example re
 
 A full audit on 2026-12-08 matched every reported number to its result file and found no leakage. One generator bug was found and shown to change no result.
 
-- **Correctness tests (CPU):** the masked, unpadded, accumulated loss and its gradients match a padded reference batch; message boundaries are exact; a checkpoint reloads with the same dev CE; one real FP32 update from the 50B checkpoint runs. The generator's stopping rule and the comparison script's settings check have their own tests. All 6 pass.
+- **Correctness tests (CPU):** the masked, unpadded, accumulated loss and its gradients match a padded reference batch; message boundaries are exact; a checkpoint reloads with the same dev CE; one real FP32 update from the 50B checkpoint runs. The generator's stopping rule and the comparison script's settings check have their own tests. The original six tests pass. The current suite also checks that compiler warnings before a syntax error do not change the format score.
 - **Token accounting:** non-padding input positions and assistant targets are logged per update and reported separately, and the 50B inherited pretraining tokens are kept apart from the new SFT positions. Repeats are counted as new exposures.
 - **Splits:** training, development and the final test share no families, normalized prompts or normalized code bodies. The final test was checked against the source corpus and COBOLEval too.
 - **One code version per comparison:** the trainer is identical across all runs except for the seed flag. All three final-test generations used the same generator and scorer files, and the comparison script refuses files made with different settings.
@@ -210,7 +211,7 @@ The negative result is solid for this setup, but the comparisons between arms re
 - **Seeds:** the final comparison and the ablation use seed 1337 only, so they are preliminary. Seeds 1338 and 1339 of the main arm were evaluated on development only.
 - **Weak control:** the zero-shot base model cannot produce the format, so "SFT beats base" on compilation is almost guaranteed. A full few-shot base run was planned as a fairer control but only tried on 20 development prompts.
 - **Synthetic data:** every task and solution was written by Claude. Its style and difficulty may differ from real COBOL code.
-- **Hardware:** a Modal A10G replaced the RTX 3090. This affects speed and cost figures, not the conclusions.
+- **Hardware:** the approved A10G runs provide A10G-specific speed and cost figures. The comparison used the same GPU class across the three conditions.
 - **Small test:** with 50 tasks one task equals 2 points, so only large differences could have been detected.
 - **Next steps we would try** (not run): a larger or code-pretrained base model; more varied tasks instead of more epochs; partial-credit metrics such as per-case pass rate on compiled programs; mixing general text into SFT to limit the CE loss; and a lower learning rate or adapters to protect the base model.
 
@@ -235,8 +236,8 @@ Generation, not training, dominated cost: a full arm trains in about 5 minutes, 
 - Data: training v2, development v2.1 and final test v2 in `dati/`, all pinned by SHA-256 and checked by `scripts/verifica_progetto.py`.
 - Run log: `docs/RUN_LOG.md`, one entry per run with command, revision, outputs, results and cost; ledger in `PROPOSAL.md`.
 - Figures: `docs/grafici/` (PNG, SVG, CSV). Course result metadata: `docs/risultati/result-famiglie.json` and `result-righe.json`.
-- Checkpoints: `step-144.pt` (family, SHA-256 `9286cd77…a073`) and `step-98.pt` (row, `93727280…1033`), 586 MB each, on the Modal volume and copied locally; `docs/CHECKPOINTS.md` has hashes and loading commands. Upload to the course storage is pending.
-- Raw outputs (`runs/`) are not in Git yet; they still need to be archived or committed without the checkpoints.
+- Checkpoints: `step-144.pt` (family, SHA-256 `9286cd77…a073`) and `step-98.pt` (row, `93727280…1033`), 586 MB each, on the original Modal volume and shared with all four team members. [Checkpoint folder on Google Drive](https://drive.google.com/drive/folders/17HJ5KFuS9pwh_9JUAwProc-BnqIJ7psN?usp=drive_link) · [Exact hashes and loading commands](CHECKPOINTS.md)
+- The committed [raw outputs](../runs/) include the training curves, generated responses, evaluation JSON, and retention measurements. The original final test and its diagnostic replay are documented in the [run log](RUN_LOG.md).
 
 ## For the oral
 
@@ -252,7 +253,7 @@ The story to tell is a controlled negative result: SFT changed how the model ans
 
 ### Demo
 
-- Show one development prompt answered by the base model (it repeats tokens until the limit) and by the SFT model (well-formed program that stops).
+- Follow the [oral demo](DEMO.md) to show a development prompt answered by the base model and by the SFT model.
 - Score it live with `valuta_cobol.py` to show compile, run and the per-case result.
 - Failure case to discuss: `AVERAGE-TWO`, which compiles and has the right form but computes `L-A * L-B` instead of `(L-A + L-B) / 2`.
 
@@ -264,4 +265,4 @@ The story to tell is a controlled negative result: SFT changed how the model ans
 - **"Is family sampling better?"** For format and compilation, yes (220 vs 151 dev programs compile). For correctness the evidence is weak: most of the Pass@1 gap is one family, and the ablation has one seed.
 - **"Why did validation CE get worse?"** Full-weight updates on a narrow domain shift the model away from general text; it rises at every checkpoint, and the row arm looks better only because it was selected earlier.
 - **"How do you know the seeds don't change the story?"** Three family seeds give dev Pass@1 of 32, 32 and 28 and select the same 75% checkpoint, with dev CE 0.246–0.268.
-- **"Why an A10G?"** Modal has no RTX 3090; the A10G is the closest 24 GB GPU. It changes speed and cost, not the results.
+- **"Why an A10G?"** The A10G was approved for the project. Every compared condition used that GPU class, and the timing and cost figures refer to it.

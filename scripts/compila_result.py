@@ -18,9 +18,9 @@ TEMPLATE = ROOT / "miniple-challenge/templates/result.json"
 INHERITED_TOKENS = 49_999_872_000
 TRAINING_GPU_HOURS = {"famiglie": 0.08, "righe": 0.11}
 ALL_ATTEMPTS = (
-    "About 4.9 A10G container-hours for the whole project up to the final test and "
-    "retention benchmarks (training 0.40 h, generation and benchmarks about 4.5 h), "
-    "about $7.25 in total. Per-run figures in docs/RUN_LOG.md and the PROPOSAL.md ledger."
+    "About 5 A10G GPU-hours for the whole project, including the CE curve, failed "
+    "and superseded runs. Training used about 0.40 h. The estimated total cost "
+    "was $7.35. Per-run figures in docs/RUN_LOG.md and the PROPOSAL.md ledger."
 )
 ARMS = {
     "famiglie": "Main SFT arm: uniform family sampling, then a uniform row within the family.",
@@ -146,7 +146,7 @@ def main():
     for arm in ARMS:
         path = args.out / f"result-{arm}.json"
         path.write_text(json.dumps(fill(arm), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"Wrote {path.relative_to(ROOT)}")
+        print(f"Wrote {path}")
 
 
 if __name__ == "__main__":

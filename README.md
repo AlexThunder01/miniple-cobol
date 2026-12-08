@@ -4,7 +4,7 @@ This Fundamentals of Data Science project tests whether supervised fine-tuning o
 
 ## Project status
 
-The training data (v2), development data (v2.1), trainer, greedy generator, and COBOL scorer are ready. CPU checks covered an update of the actual base checkpoint and verified the reference solutions on all cases. Training, development evaluation, and the final test were run on a Modal A10G (the 24 GB stand-in for the RTX 3090). On the final test, base and both fine-tuned models pass 0 of 50 tasks; fine-tuned programs compile for 32 (family sampling) and 27 (row sampling). On the course benchmarks, fine-tuning raises validation cross-entropy from 2.80 to 3.29 (family) and 3.19 (row) and changes the four accuracies only a little. [Report](docs/REPORT.md) · [Run log](docs/RUN_LOG.md) [Experiment guide](docs/EXPERIMENT.md) · [Team workflow](CONTRIBUTING.md)
+The training data (v2), development data (v2.1), trainer, greedy generator, and COBOL scorer are ready. CPU checks covered an update of the actual base checkpoint and verified the reference solutions on all cases. Training, development evaluation, and the final test were run on the approved Modal A10G (24 GB). On the final test, base and both fine-tuned models pass 0 of 50 tasks; fine-tuned programs compile for 32 (family sampling) and 27 (row sampling). On the course benchmarks, fine-tuning raises validation cross-entropy from 2.80 to 3.29 (family) and 3.19 (row) and changes the four accuracies only a little. [Report](docs/REPORT.md) · [Run log](docs/RUN_LOG.md) · [Raw evidence](runs/) · [Experiment guide](docs/EXPERIMENT.md) · [Team workflow](CONTRIBUTING.md)
 
 ## Getting started
 
@@ -23,6 +23,8 @@ python3 scripts/verifica_progetto.py --checkpoint
 ```
 
 The project's integration tests require Linux, Python 3.12, PyTorch, GnuCOBOL 3.2, Bubblewrap, and util-linux. Regenerating the data also requires `tokenizers`. Follow the course's Linux setup for the RTX 3090. [CPU and GPU commands](docs/EXPERIMENT.md) · [Course setup](miniple-challenge/docs/SETUP.md) · [Data verification commands](docs/DATA.md#rerun-the-checks)
+
+To inspect the results without a GPU, run the [archived development demo](docs/DEMO.md) or compare the saved final scores with `python3 scripts/confronta_esiti.py --dir runs/finale --sft famiglie` (use `righe` for the other arm). New local runs write to `replications/`.
 
 ## Fine-tuning data
 
@@ -52,7 +54,8 @@ After checkpoint selection, generate one answer per prompt with the same setting
 - Operating plan and historical checks. Use the experiment guide for the current commands and data. [Operating plan](OPERATING_PLAN.docx) · [Experiment guide](docs/EXPERIMENT.md)
 - Step-by-step guide to repeat the experiment by hand on Modal. [Replication guide](docs/REPLICATE.md)
 - Timestamped record of every GPU run and evaluation, with commands, results, and costs. Add an entry for each run. [Run log](docs/RUN_LOG.md)
-- The two selected fine-tuned checkpoints: hashes, location, format, and how to load them. [Checkpoints](docs/CHECKPOINTS.md)
+- Short oral demonstration with an exact archived prompt, completion, and scoring command. [Demo](docs/DEMO.md)
+- Download the two fine-tuned checkpoints and verify their hashes before inference. [Checkpoint folder on Google Drive](https://drive.google.com/drive/folders/17HJ5KFuS9pwh_9JUAwProc-BnqIJ7psN?usp=drive_link) · [Hashes and loading instructions](docs/CHECKPOINTS.md)
 - Full write-up of the project: question, data, method, results, interpretation, validity checks, limitations, and notes for the oral. [Report](docs/REPORT.md)
 - Track summaries, course dates, and resources. [Course notes](docs/COURSE.md)
 - Requirements for the proposal, report, artifacts, and demo. [Course deliverables](miniple-challenge/docs/DELIVERABLES.md)

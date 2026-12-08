@@ -5,6 +5,7 @@ import tempfile
 import hashlib
 import json
 import unittest
+from unittest.mock import patch
 import sys
 from types import SimpleNamespace
 
@@ -126,6 +127,18 @@ class Valutatore(unittest.TestCase):
         self.assertTrue(outcome["compiled"])
         self.assertEqual(outcome["cases"][0]["state"], "mismatch")
         self.assertFalse(outcome["passed"])
+
+    def test_format_uses_diagnostic_before_display_truncation(self):
+        def compiler_error(args, *, stderr, **kwargs):
+            stderr.write(b"warning: " + b"x" * 520 + b"\nsub.cob:3: syntax error\n")
+            return SimpleNamespace(returncode=1)
+
+        self.assertTrue(rubrica(self.answer, self.task)["suffix_only"])
+        with patch("valuta_cobol.subprocess.run", side_effect=compiler_error):
+            outcome = score(self.task, self.prompt, self.cases, self.answer)
+        self.assertEqual(outcome["state"], "compile_error")
+        self.assertFalse(outcome["checks"]["suffix_only"])
+        self.assertLessEqual(len(outcome["message"]), 500)
 
     def test_paired_comparison_settings(self):
         conditions = dict(

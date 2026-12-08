@@ -4,9 +4,11 @@ Spinelli introduced the final project on **November 16, 2026**. It calls for a c
 
 ## Team form and deadlines
 
-Siria Sannino posted the team and track form on **November 26**. The first two team members must provide their full names, student IDs, and university email addresses. The third and fourth member fields are optional. If the team chooses a name, include it in the report. The form asks for one of the six tracks and allows optional notes. The form and the November 26 announcement listed no submission deadline for the form. [Teams and track form](https://forms.gle/wosPgqXseHpdaHsA9) · [Classroom stream](https://classroom.google.com/c/MjUzNzI0NDc4MjNa)
+Siria Sannino posted the team and track form on **November 26**. The first two team members must provide their full names, student IDs, and university email addresses. The third and fourth member fields are optional. If the team chooses a name, include it in the report. The form asks for one of the six tracks and allows optional notes. The November 26 announcement, updated on November 30, sets the team and track selection deadline at **December 2, 2026, at 23:59 Italian time**. Sannino also posted a reminder on November 30. [Teams and track form](https://forms.gle/wosPgqXseHpdaHsA9) · [Classroom stream](https://classroom.google.com/c/MjUzNzI0NDc4MjNa)
 
 The **oral presentations** are scheduled for **December 14, 17, 18, and 23, 2026**. The presentation and the team's explanation of its work count toward the grade. The **report and code** are due **December 29, 2026**. [Classroom announcements and exam dates](https://classroom.google.com/c/MjUzNzI0NDc4MjNa)
+
+The team confirmed its Track E registration and acceptance of the Modal A10G for this project. Check Classroom for the assigned oral slot and final submission channel.
 
 ## The six tracks
 

@@ -2,7 +2,7 @@
 
 This page describes the two fine-tuned checkpoints selected on development and used on the frozen final test and the course benchmarks. Checkpoints are not stored in git (`*.pt` and `artifacts/` are ignored).
 
-## The submitted checkpoints
+## The selected checkpoints
 
 | Arm | File | Seed | SFT input positions | Assistant targets | Size (bytes) | SHA-256 |
 |---|---|---:|---:|---:|---:|---|
@@ -14,12 +14,14 @@ Both start from the official MiniPLE 50B checkpoint `final_l3_mix.pt`, SHA-256 `
 ## Where they are
 
 - **Modal volume** `miniple-cobol`: `runs/famiglie/step-144.pt` and `runs/righe/step-98.pt`, next to the other checkpoints, `metrics.jsonl`, and `config.json` of each run.
-- **Local copy** on Luca's PC: `artifacts/checkpoints/famiglie-step-144.pt` and `artifacts/checkpoints/righe-step-98.pt`, both verified against the hashes above on 2026-12-08.
-- **Submission storage:** pending until the course names where artifacts go. Upload both files and record the link here.
+- All four team members have both selected checkpoints. The shared ZIP contains `checkpoints/famiglie-step-144.pt` and `checkpoints/righe-step-98.pt`. Extract the ZIP under `artifacts/` from the repository root. Both files matched the SHA-256 values above on 8 December 2026.
+- The team supplied this folder for the course hand-in. Both files were visible from the team member’s signed-in account on 8 December 2026. A signed-out check redirected to Google sign-in. [Checkpoint folder on Google Drive](https://drive.google.com/drive/folders/17HJ5KFuS9pwh_9JUAwProc-BnqIJ7psN?usp=drive_link)
+- The original Modal workspace also holds `runs/famiglie-ambiente.txt` and `runs/righe-ambiente.txt` with the historical dependency snapshots.
 
-Verify SHA-256 after every transfer. On 2026-12-08 one `modal volume get` returned a file of the right size but the wrong hash; a second download matched.
+If recovering the files directly from the original Modal volume, use the commands below. Verify SHA-256 after every transfer. On 2026-12-08 one `modal volume get` returned a file of the right size but the wrong hash; a second download matched.
 
 ```bash
+mkdir -p artifacts/checkpoints
 modal volume get miniple-cobol runs/famiglie/step-144.pt artifacts/checkpoints/famiglie-step-144.pt
 modal volume get miniple-cobol runs/righe/step-98.pt artifacts/checkpoints/righe-step-98.pt
 sha256sum artifacts/checkpoints/*.pt
@@ -44,7 +46,7 @@ Use the same tokenizer, chat template, and stopping rule as the base model; see 
 Generate a completion for the first development prompt (prompts only; the scorer reads hidden cases separately):
 
 ```bash
-python scripts/genera_cobol.py --device cuda --checkpoint artifacts/checkpoints/famiglie-step-144.pt --split dev --limit 1 --out runs/demo/dev.jsonl
+python scripts/genera_cobol.py --device cuda --checkpoint artifacts/checkpoints/famiglie-step-144.pt --split dev --limit 1 --out replications/demo/dev.jsonl
 ```
 
 Load the model in Python from the repository root (the files are trusted team checkpoints, loaded with `weights_only=False`):

@@ -25,7 +25,7 @@ miniple-cobol/
 ├── verifiche-preliminari/   Early audits plus a helper module the data scripts import
 ├── riferimenti/coboleval/   Vendored COBOLEval benchmark (for decontamination)
 ├── miniple-challenge/       Git submodule: the course starter code (pinned, do not edit)
-└── runs/                    Not in git. Created at run time for logs and checkpoints
+└── runs/                    Archived run outputs and metrics
 ```
 
 ## Top-level files
@@ -38,7 +38,7 @@ miniple-cobol/
 | `PROPOSAL.md` | Experiment proposal: hypothesis, control vs. SFT vs. ablation, budget, stopping rule, run ledger. | Active |
 | `OPERATING_PLAN.docx` | Earlier operating plan and historical checks. `docs/EXPERIMENT.md` supersedes its commands. | Historical |
 | `.gitmodules` | Declares the `miniple-challenge` submodule (`spindro/miniple-challenge`). | Active |
-| `.gitignore` | Ignores `.venv/`, `runs/`, `artifacts/`, checkpoints (`*.pt`, `*.ckpt`, `*.safetensors`), caches, and some course PDFs. | Active |
+| `.gitignore` | Ignores `.venv/`, `replications/`, `artifacts/`, checkpoints (`*.pt`, `*.ckpt`, `*.safetensors`), caches, and some course PDFs. | Active |
 | `.gitattributes` | LF line endings for text, `.docx` as binary. | Active |
 
 ## `docs/`: team documentation
@@ -61,7 +61,7 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 
 | Script | Role | Used in |
 |---|---|---|
-| `modal_app.py` | Runs training, generation, scoring, and the course benchmarks (`retention`) on Modal (A10G as the 24 GB stand-in for the RTX 3090). | GPU runs |
+| `modal_app.py` | Runs training, generation, scoring, and the course benchmarks (`retention`) on Modal (approved A10G, 24 GB). | GPU runs |
 | `miniple_sft.py` | Shared module: chat template, checkpoint loading and SHA check, data loading, masked loss. Imported by the others. | All |
 | `verifica_progetto.py` | Verifies a clone without GPU: submodule revision, frozen data checksums, course starter checks. `--checkpoint` also verifies the 50B weights. | Setup |
 | `train_sft.py` | Full-weight SFT from the 50B checkpoint. `--arm famiglie` (family sampling, main) or `--arm righe` (row sampling, ablation). `--pilot-steps N` for the pilot. Writes `config.json`, `metrics.jsonl`, `ordine.txt`, `result.json`, checkpoints. | Training |
@@ -147,9 +147,9 @@ The official course repository (`spindro/miniple-challenge`), pinned at `99aa2da
 
 **Do not edit or reorganize it.** Team code stays outside. Share any starter changes as patches.
 
-## `runs/` (created at run time)
+## `runs/` and `replications/`
 
-Not in git. Each training or evaluation run gets its own subfolder, for example `runs/pilot/`, `runs/famiglie/`, `runs/righe/`, `runs/finale/`. Checkpoints are large and should be stored where the team agrees, with URL and SHA-256 recorded in the `PROPOSAL.md` ledger.
+The committed `runs/` folders contain the evidence from the original experiment. New local training, scoring, and downloads use `replications/`. The Modal volume still uses its own `runs/` path. Store the checkpoint files separately and record their URL and SHA-256 in [CHECKPOINTS.md](CHECKPOINTS.md).
 
 ## Where to look for…
 

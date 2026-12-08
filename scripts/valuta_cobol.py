@@ -156,7 +156,7 @@ def sandbox(work, command, timeout):
         if result.returncode in (-signal.SIGXCPU, 128 + signal.SIGXCPU):
             return "timeout", error[:500]
         if result.returncode:
-            return "error", error[:500]
+            return "error", error
         data = stdout.read(65537)
         if len(data) > 65536:
             return "error", "Output exceeds the size limit"
@@ -261,7 +261,7 @@ def score(task, prompt, fixtures, answer):
         if status != "ok":
             if "syntax error" in message.lower() and "sub.cob:" in message:
                 result["checks"]["suffix_only"] = False
-            return {**result, "state": "compile_" + status, "message": message}
+            return {**result, "state": "compile_" + status, "message": message[:500]}
         result["compiled"] = True
         for number, case in enumerate(fixtures, 1):
             status, output = sandbox(work, ["./runner", str(number)], 5)
