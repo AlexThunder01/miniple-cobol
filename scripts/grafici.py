@@ -243,6 +243,48 @@ def retention(out):
           "combined_stderr_pp"], data)
 
 
+def course_ce_curve(out):
+    """Course validation CE of every saved checkpoint, against SFT input positions."""
+    folder = RUNS / "ce-curve"
+    if not folder.is_dir():
+        print("Skipping the course CE curve: runs/ce-curve is missing")
+        return
+    base = json.loads((RUNS / "finale" / "base-ce.json").read_text())["loss"]
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    data = [["base", 0, 0, round(base, 6), "", ""]]
+    for label, folder_name, color, line in TRAINING:
+        best = json.loads((RUNS / folder_name / "result.json").read_text())["best"]
+        points = []
+        for path in sorted(folder.glob(f"{folder_name}-step-*.json")):
+            report = json.loads(path.read_text())
+            checkpoint = path.stem.removeprefix(folder_name + "-") + ".pt"
+            points.append((report["sft_input_positions"], report["loss"], checkpoint,
+                           report["checkpoint_sha256"]))
+        if not points:
+            continue
+        points.sort()
+        ax.plot([0] + [p[0] for p in points], [base] + [p[1] for p in points], color=color,
+                linestyle=line, linewidth=2, marker="o", markersize=5,
+                markeredgecolor="white", markeredgewidth=1, label=label)
+        for p in points:
+            if p[2] == best["checkpoint"]:
+                ax.plot(p[0], p[1], marker="o", markersize=10, color=color,
+                        markeredgecolor="white", markeredgewidth=2, linestyle="none")
+            data.append([folder_name, p[0], p[2], round(p[1], 6), p[2] == best["checkpoint"], p[3]])
+    ax.axhline(base, color=AQUA, linewidth=1.5, linestyle="-", zorder=0)
+    ax.annotate(f"Base 50B: {base:.4f}", xy=(0.01, base), xycoords=("axes fraction", "data"),
+                xytext=(0, 4), textcoords="offset points", fontsize=8.5, color=MUTED)
+    style(ax, "Course validation CE during SFT (262,144 frozen targets)")
+    ax.set_ylabel("Cross-entropy (nats)")
+    ax.set_xlabel("SFT input positions (large dot: selected checkpoint)")
+    thousands(ax)
+    ax.legend(frameon=False, fontsize=8.5, loc="lower right")
+    fig.tight_layout()
+    save(fig, out, "5-course-ce-curve",
+         ["run", "sft_input_positions", "checkpoint", "validation_ce", "selected",
+          "checkpoint_sha256"], data)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "docs/grafici")
@@ -253,6 +295,7 @@ def main():
     dev_results(args.out)
     final_results(args.out)
     retention(args.out)
+    course_ce_curve(args.out)
     print(f"Wrote figures and data to {args.out}")
 
 

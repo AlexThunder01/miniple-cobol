@@ -52,5 +52,6 @@ After checkpoint selection, generate one answer per prompt with the same setting
 - Operating plan and historical checks. Use the experiment guide for the current commands and data. [Operating plan](OPERATING_PLAN.docx) · [Experiment guide](docs/EXPERIMENT.md)
 - Step-by-step guide to repeat the experiment by hand on Modal. [Replication guide](docs/REPLICATE.md)
 - Timestamped record of every GPU run and evaluation, with commands, results, and costs. Add an entry for each run. [Run log](docs/RUN_LOG.md)
+- The two selected fine-tuned checkpoints: hashes, location, format, and how to load them. [Checkpoints](docs/CHECKPOINTS.md)
 - Track summaries, course dates, and resources. [Course notes](docs/COURSE.md)
 - Requirements for the proposal, report, artifacts, and demo. [Course deliverables](miniple-challenge/docs/DELIVERABLES.md)

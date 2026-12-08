@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "status": "filled",
+  "track": "E",
+  "run_name": "famiglie",
+  "hypothesis": "Full-weight SFT of the MiniPLE 50B checkpoint on verified GnuCOBOL instruction-completion pairs improves Pass@1 on 50 unseen subprogram tasks over the unmodified base model. Main SFT arm: uniform family sampling, then a uniform row within the family.",
+  "code_revision_or_patch": "0065fb385e925c3aee02ba1a5571b6a9d320ac73 (dirty: True; see docs/RUN_LOG.md)",
+  "command": "python scripts/train_sft.py --device cuda --arm famiglie --out runs/famiglie",
+  "seed": 1337,
+  "starting_condition": "Official MiniPLE 50B checkpoint baselines/50b/final_l3_mix.pt, fresh AdamW and schedule",
+  "base_checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+  "inherited_training_tokens": 49999872000,
+  "parameters": {
+    "unique_total_during_training": 146496016,
+    "trainable": 146496016,
+    "active_per_token": 108748432,
+    "auxiliary": 0,
+    "deployed": 146496016
+  },
+  "data": {
+    "manifest": "dati/preparazione/v2/SHA256SUMS (training), dati/preparazione/sviluppo-v2.1/SHA256SUMS (development)",
+    "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+    "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+    "sources_and_revisions": [
+      "Claude-authored GnuCOBOL tasks (dati/qwen-cobol, source JSONL sha256 3b493c51...), audited and collapsed to training v2: 1,567 examples, 594 families",
+      "train.jsonl sha256 e92adedf83e7d92bb63f82fd6579873b8578a01a05e5c18fee1d294464db70a7",
+      "development v2.1 dev.jsonl sha256 97a2800c2e4ea5ac1fa83b76393bc6a440e918dc8803f3b880c6f6a099451fcf"
+    ],
+    "mixture_by_token_count": "100% COBOL SFT data",
+    "nonpadding_token_exposures": 1648930,
+    "replayed_tokens": "3059 sequences, 964 distinct examples: repeats are counted in the exposures",
+    "auxiliary_prediction_events": 0,
+    "sft_unmasked_response_tokens": 730125
+  },
+  "training": {
+    "effective_batch_tokens": "Variable: up to 16 unpadded sequences per update, about 8,588 input positions on average",
+    "context_length": 2048,
+    "optimizer_and_schedule": "AdamW lr 5e-5, weight decay 0.01 on all parameters, clip 1.0, 5% linear warmup, cosine to 5e-6",
+    "precision": "bf16 autocast",
+    "eval_grid_tokens": "Not the A-D grid: development CE at step 0 and at the first update reaching 25, 50, 75, 100% of 1,649,752 input positions",
+    "all_attempts_gpu_hours": "About 4.9 A10G container-hours for the whole project up to the final test and retention benchmarks (training 0.40 h, generation and benchmarks about 4.5 h), about $7.25 in total. Per-run figures in docs/RUN_LOG.md and the PROPOSAL.md ledger. This arm's training: 0.08 h."
+  },
+  "evaluation": {
+    "final_ce": 3.2911678329110146,
+    "target_ce": "Not applicable to Track E (pretraining target of A-C). Kept from the template.",
+    "target_reached": null,
+    "preceding_evaluation": null,
+    "qualifying_evaluation": null,
+    "actual_evaluation_token_positions": [
+      0,
+      412572,
+      833579,
+      1243847,
+      1648930
+    ],
+    "checkpoint_sha256": "9286cd77473f4dfbca553549219e53f79303e0b96af804d921bf00a2ccaca073",
+    "benchmark_outputs": [
+      "runs/finale/famiglie-benchmark.json",
+      "runs/finale/famiglie-ce.json",
+      "runs/finale/base-benchmark.json",
+      "runs/finale/base-ce.json"
+    ],
+    "task_specific_outputs": [
+      "runs/finale/famiglie.jsonl",
+      "runs/finale/famiglie.json",
+      "Final test: Pass@1 0/50, compiled 32/50, prompts with all checks 46/50, instruction checks 195/200",
+      "Selected checkpoint step-144.pt: development CE 0.2458 after 1,243,847 input positions"
+    ],
+    "test_set_status": "Frozen final test v2 (50 tasks, 529 hidden cases), unchanged since 2026-12-01, run once on 2026-12-08 after checkpoint selection on development CE"
+  },
+  "timing": {
+    "definition": "Not a Track C timing claim. Trainer elapsed time from result.json, including validations and checkpoint writes",
+    "process_to_target_seconds": null,
+    "training_start_to_target_seconds": null,
+    "compile_cache_policy": "No torch.compile in SFT training",
+    "segments_and_interruptions": [
+      "One uninterrupted run"
+    ],
+    "preprocessing_seconds": null,
+    "peak_allocated_gib": 4.013,
+    "peak_reserved_gib": null
+  },
+  "environment": {
+    "gpu_model_and_uuid": "NVIDIA A10 on Modal (A10G, 24 GB) as the RTX 3090 stand-in; UUID not recorded",
+    "gpu_power_clock_policy": "Modal default, not controlled",
+    "driver_cuda_pytorch": "driver 620.70.06, PyTorch 2.8.0+cu128",
+    "package_versions_file": "runs/famiglie-ambiente.txt on the Modal volume",
+    "cpu_ram_storage": "Modal container: 4 CPU, 16 GiB RAM, volume miniple-cobol",
+    "compile_and_thread_settings": "flash attention, chunked loss, microbatch 1"
+  },
+  "correctness_checks": [
+    "tests/test_progetto.py: masked loss and gradients match a padded reference batch; message boundaries; checkpoint reload after one update",
+    "Scorer accepts all 260 development references (920 cases) and all 50 final references (529 cases), and rejects wrong results and signatures",
+    "One FP32 update from the real 50B checkpoint on CPU; development CE matches after reload",
+    "Course loss and benchmarks of the base checkpoint reproduce the published 50B values"
+  ],
+  "limitations": [
+    "Final comparison uses one seed per arm; the ablation has one seed: preliminary",
+    "No model solves any final task (0/50), so the Pass@1 hypothesis is not supported",
+    "Development Pass@1 is dominated by one family of near-identical tasks (F-DEC-ADD-001)",
+    "Base control is zero-shot; a few-shot control was checked on 20 development prompts only",
+    "Runs used a Modal A10G, not an RTX 3090; greedy BF16 generation is not bit-reproducible across containers",
+    "Training data is synthetic, written by Claude"
+  ]
+}

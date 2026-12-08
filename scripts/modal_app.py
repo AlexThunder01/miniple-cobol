@@ -17,6 +17,7 @@ Examples, from the repository root:
     modal run scripts/modal_app.py::pilot --steps 20 --name pilot
     modal run scripts/modal_app.py::dev_eval --checkpoint runs/pilot --name pilot --limit 20
     modal run scripts/modal_app.py::retention --names base,famiglie,righe
+    modal run scripts/modal_app.py::ce_curve --names famiglie,righe
     modal volume get miniple-cobol runs/pilot runs/
 """
 
@@ -205,6 +206,39 @@ def benchmarks(name: str, limit: int = 0):
     finally:
         volume.commit()
         gpu_report(started, f"benchmarks {name}")
+
+
+@app.function(gpu="A10G", volumes={VOL: volume}, cpu=4, memory=16384, timeout=2 * 3600)
+def course_ce(name: str):
+    # Course validation CE for every checkpoint a training run saved, for the
+    # plot of CE against SFT tokens. Existing outputs are kept, not recomputed.
+    import json
+
+    started = time.monotonic()
+    link_weights()
+    run_dir("")
+    folder = Path(REPO) / "runs" / "ce-curve"
+    folder.mkdir(parents=True, exist_ok=True)
+    with (Path(REPO) / "runs" / name / "metrics.jsonl").open() as file:
+        names = [row["checkpoint"] for row in map(json.loads, file) if "checkpoint" in row]
+    try:
+        for checkpoint in names:
+            out = folder / f"{name}-{checkpoint.removesuffix('.pt')}.json"
+            if out.exists():
+                print(f"Keeping {out.name}", flush=True)
+                continue
+            sh(
+                f"python scripts/valuta_loss.py --device cuda --checkpoint runs/{name}/{checkpoint} "
+                f"--out runs/ce-curve/{out.name}"
+            )
+    finally:
+        volume.commit()
+        gpu_report(started, f"course CE {name}")
+
+
+@app.local_entrypoint()
+def ce_curve(names: str = "famiglie,righe,famiglie-s1338,famiglie-s1339"):
+    list(course_ce.map(names.split(",")))
 
 
 @app.local_entrypoint()

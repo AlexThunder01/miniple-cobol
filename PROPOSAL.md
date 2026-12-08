@@ -96,5 +96,6 @@ GPU-hours are A10G container wall time from the [run log](docs/RUN_LOG.md). Trai
 | Repeat | Family sampling | 1338 | 1,648,565 and 709,841 | 0.08 | 0.25 (dev) | Done 2026-12-08 | Selected `step-148.pt` (dev CE 0.2506). Dev Pass@1 32/260, 213 compile. Not run on the final test. [Run log](docs/RUN_LOG.md) |
 | Repeat | Family sampling | 1339 | 1,649,646 and 723,017 | 0.10 | 0.26 (dev) | Done 2026-12-08 | Selected `step-145.pt` (dev CE 0.2680). Dev Pass@1 28/260, 212 compile. Not run on the final test. [Run log](docs/RUN_LOG.md) |
 | Generator checks | Early stopping and few-shot, 20 dev prompts each | – | 0 and 0 | 0 | not recorded (about $0.60) | Done 2026-12-07 | Early stopping gives the same completions as the old generator on 20 prompts. [Run log](docs/RUN_LOG.md) |
+| CE curve | Course CE on all saved checkpoints | – | 0 and 0 | 0 | about 0.07 | Done 2026-12-08 | Course CE rises from 2.80 to 3.13–3.15 after 0.4M positions and to 3.38–3.40 at the end; never improves. [Run log](docs/RUN_LOG.md) |
 
-Total estimated spend: about $7.25 (see the cost table in the run log).
+Total estimated spend: about $7.35 (see the cost table in the run log).

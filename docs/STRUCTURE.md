@@ -45,6 +45,7 @@ miniple-cobol/
 
 | File | What it is |
 |---|---|
+| `CHECKPOINTS.md` | The two selected fine-tuned checkpoints: SHA-256, size, location, format, loading commands. |
 | `COURSE.md` | Course notes: tracks A–F, dates (orals Dec 14/17/18/23, report Dec 29), resources. |
 | `DATA.md` | Full data audit: v1 split, v1 audit findings, v2 fixes, v2.1 development revision, final test v2, scoring rubric, provenance, regeneration commands. |
 | `EXPERIMENT.md` | Step-by-step commands: CPU checks, RTX 3090 pilot, training both arms, final comparison, benchmark retention. |

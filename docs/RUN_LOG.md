@@ -328,6 +328,41 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 - **Time and cost:** about 250 s per model, about $0.40 in total including the smoke test.
 - **Notes and decision:** SFT costs a clear amount of general language-modeling quality (cross-entropy) but changes the multiple-choice benchmarks only a little. The model trained longer (`famiglie`, selected at 1.24M positions) lost more cross-entropy than `righe` (selected at 0.83M), so do not attribute that gap to the sampling method alone. All planned measurements of the experiment are now done.
 
+### 2026-12-08 15:16 CET · `ce-curve` (course validation CE of every saved SFT checkpoint)
+
+- **Who:** Luca approved, and Claude ran the commands.
+- **Goal:** Measure course validation cross-entropy against SFT input positions for the report plot, on every checkpoint the four training runs saved.
+- **Where:** Modal A10G, one container per run (four in parallel), same image as above.
+- **Revision:** `1ad26f2` plus the uncommitted `course_ce` function and `ce_curve` entrypoint in `scripts/modal_app.py`.
+- **Command:** `modal run scripts/modal_app.py::ce_curve`, then `modal volume get miniple-cobol runs/ce-curve runs/` and `python scripts/grafici.py`. Each container runs `scripts/valuta_loss.py --device cuda` on each checkpoint listed in the run's `metrics.jsonl`.
+- **Config:** the first 262,144 frozen course validation targets, full vocabulary, BF16, as in the retention entry. Runs `famiglie`, `righe`, `famiglie-s1338`, `famiglie-s1339`, four checkpoints each.
+- **Outputs:** volume `runs/ce-curve/<run>-step-N.json` (16 files, each with the checkpoint SHA-256, which matches the trainer's record), and `docs/grafici/5-course-ce-curve.png`, `.svg`, `.csv`.
+- **Results** (base 50B: 2.7995; **bold** marks the selected checkpoint):
+
+  | Run | Update | Input positions | Validation CE |
+  |---|---:|---:|---:|
+  | `famiglie` (1337) | 48 | 412,572 | 3.1333 |
+  | `famiglie` (1337) | 97 | 833,579 | 3.2077 |
+  | `famiglie` (1337) | **144** | **1,243,847** | **3.2912** |
+  | `famiglie` (1337) | 192 | 1,648,930 | 3.3844 |
+  | `famiglie-s1338` | 49 | 413,306 | 3.1431 |
+  | `famiglie-s1338` | 98 | 827,226 | 3.2167 |
+  | `famiglie-s1338` | **148** | **1,244,396** | **3.3178** |
+  | `famiglie-s1338` | 195 | 1,648,565 | 3.3853 |
+  | `famiglie-s1339` | 49 | 415,984 | 3.1508 |
+  | `famiglie-s1339` | 97 | 833,330 | 3.2456 |
+  | `famiglie-s1339` | **145** | **1,246,641** | **3.3164** |
+  | `famiglie-s1339` | 193 | 1,649,646 | 3.4025 |
+  | `righe` (1337) | 48 | 414,357 | 3.1514 |
+  | `righe` (1337) | **98** | **831,379** | **3.1944** |
+  | `righe` (1337) | 147 | 1,246,755 | 3.3394 |
+  | `righe` (1337) | 195 | 1,649,593 | 3.3868 |
+
+  - The selected `famiglie` and `righe` checkpoints reproduce the retention values exactly (3.2912 and 3.1944).
+  - Course CE rises monotonically during SFT in every arm: from 2.80 to 3.13 to 3.15 after about 0.41M positions, then slowly to 3.38 to 3.40 at the end. It never improves.
+- **Time and cost:** container wall time 61 s (`famiglie`), 62 s (`righe`), 62 s (`famiglie-s1339`), 64 s (`famiglie-s1338`); about $0.08 in total.
+- **Notes and decision:** At equal input positions the four runs are close (spread about 0.02 at 0.41M and about 0.05 at 0.83M and 1.25M), and `righe` is not consistently below `famiglie` (3.19 against 3.21 at 0.83M, 3.34 against 3.29 at 1.25M). So the retention gap between the selected `famiglie` (3.29) and `righe` (3.19) checkpoints comes mostly from how long each was trained, not from the sampling method. One `modal volume get` of a checkpoint came back corrupted during this session; verify SHA-256 after every transfer (see [checkpoints](CHECKPOINTS.md)).
+
 ## Cost so far
 
 | Date | Runs | Estimated cost |
@@ -340,4 +375,5 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 | 2026-12-08 | Dev evaluation of seeds 1338 and 1339 | about $0.70 |
 | 2026-12-08 | Final test, three models | about $0.50 |
 | 2026-12-08 | Course retention benchmarks | about $0.40 |
-| **Total** | | **about $7.25 of the $30 credit** |
+| 2026-12-08 | Course CE curve (16 checkpoints) | about $0.08 |
+| **Total** | | **about $7.35 of the $30 credit** |
