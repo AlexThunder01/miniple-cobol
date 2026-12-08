@@ -2,6 +2,8 @@
 
 This guide records corpus provenance, revisions, and commands for reproducing the checks. Run commands from the repository root. See the [README](../README.md) for active exports.
 
+Alessandro Catania’s earlier Qwen-COBOL project supplied the source exercises, generators, and initial validation tools archived under `dati/qwen-cobol/`. The family map, versioned splits, corrections, and separate final test documented below were prepared for the MiniPLE experiment. [Source snapshot](../dati/qwen-cobol/README.md) · [Model and experiment attribution](REPORT.md#project-contributions-and-sources)
+
 ## Initial split preparation
 
 The initial inventory links each corpus row to the specification that reproduces its exact prompt, completion, and reference program. It includes per-row MiniPLE token counts. The family map assigns a `family_id` to all 4,804 examples. Version 1 uses the split below. [Inventory](../dati/preparazione/inventario.jsonl) · [Family map](../dati/preparazione/mappa-famiglie/famiglie.jsonl)

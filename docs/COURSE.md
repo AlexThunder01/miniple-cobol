@@ -8,7 +8,7 @@ Siria Sannino posted the team and track form on **November 26**. The first two t
 
 The **oral presentations** are scheduled for **December 14, 17, 18, and 23, 2026**. The presentation and the team's explanation of its work count toward the grade. The **report and code** are due **December 29, 2026**. [Classroom announcements and exam dates](https://classroom.google.com/c/MjUzNzI0NDc4MjNa)
 
-The team confirmed its Track E registration and acceptance of the Modal A10G for this project. Check Classroom for the assigned oral slot and final submission channel.
+The team confirmed its Track E registration and acceptance of the Modal A10G for this project. The published schedule lists the group as entry 4 in the **17 December, 16:00–19:00** session. That time is the session window. [Course presentation roster](https://docs.google.com/spreadsheets/d/1dOEmscPeH5CLTYdn_r71z-vE0Xj9QGYZ9vmF53f98KQ/edit?gid=134142656#gid=134142656)
 
 ## The six tracks
 

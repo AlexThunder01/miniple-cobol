@@ -6,7 +6,7 @@
 
 Full-weight supervised fine-tuning (SFT) of the 146.5M-parameter MiniPLE 50B checkpoint taught the model the GnuCOBOL completion format, but it solved none of the 50 unseen final-test tasks. The hypothesis that SFT improves Pass@1 is therefore not supported.
 
-- **What we ran:** a base-model control, a main SFT arm with uniform family sampling, and an ablation with uniform row sampling. All used the same token budget (about 1.65M input positions, about 2 passes over the data). The main arm was repeated with three seeds.
+- **What we ran:** a base-model control, a main SFT arm with uniform family sampling, and an ablation with uniform row sampling. Each SFT arm used the same input-token cap (about 1.65M positions, roughly two passes by volume). The base control received zero SFT updates. The main arm was repeated with three seeds.
 - **Format learned:** on the final test, base 0/50 programs compile; SFT 32/50 (family) and 27/50 (row). Prompts meeting all 4 instruction checks go from 0/50 to 46/50 and 42/50.
 - **Correctness not learned:** final-test Pass@1 is 0/50 for all three models. Development Pass@1 is 32/260 for the main arm, but 26 of those 32 come from one family of near-identical tasks.
 - **Sampling ablation:** family sampling beats row sampling on development (Pass@1 32 vs 10; compiled 220 vs 151). The gap in real correctness is small once the dominant family is removed.
@@ -25,7 +25,13 @@ We asked whether SFT on verified instruction-completion pairs makes MiniPLE 50B 
 
 ## Model and data
 
-We fine-tuned the unchanged course model on a synthetic, audited COBOL corpus, and evaluated it on a separately built test that was frozen on 2026-12-01, a week before any training.
+### Project contributions and sources
+
+Alessandro Catania brought an existing resource from his earlier Qwen-COBOL fine-tuning project. It comprised 4,804 synthetic GnuCOBOL instruction–completion pairs, their generators, and tools for compiling, running and screening the examples. This gave the team a working corpus and experience with the dialect at the start of Track E. The repository preserves the source snapshot, including the generator revisions and caches used to reproduce it. [Original corpus and tools](../dati/qwen-cobol/README.md) · [Snapshot revision and checksum](DATA.md#provenance)
+
+For MiniPLE, we checked what those examples actually tested. For instance, one group of reference programs computed variance using an integer mean. On inputs 0, 1, 0, 1, 0, 1 they returned 50 for population variance times 100, although the expected answer is 25. We corrected the references, added independent test cases, and kept related exercise variants together when constructing the training and development splits. We also prepared a separate 50-task final test and froze it before training. [Data audit and corrections](DATA.md#pre-training-audit-of-v1) · [Final-test manifest](../dati/test-finale/v2/manifest-v2.json)
+
+The course supplied the pretrained MiniPLE weights, tokenizer, and four retention benchmarks. For Track E we implemented response-only supervised fine-tuning for MiniPLE, trained with two example-sampling strategies, and scored the generated programs against hidden cases. The control was the original MiniPLE checkpoint. Every COBOL score in the comparison comes from that checkpoint or one of its MiniPLE fine-tunes. [Training and evaluation record](RUN_LOG.md)
 
 ### Model
 
@@ -45,6 +51,25 @@ The tasks and solutions were written by Claude in COBOLEval format: a skeleton w
 | Dev v2.1 | Added an independent second case to the 227 single-case tasks, fixed one wrong reference (HA-SLIDE-03) | **Dev: 260 examples, 105 families, 920 functional cases** |
 
 Collapsing duplicates mattered: two domains (compound pipelines and records) held 80.1% of assistant targets in v1 and 24.2% in v2.
+
+### Corpus sources and composition
+
+The MiniPLE training and development examples come from one frozen export of the Qwen-COBOL project. All 4,804 original rows carry the source label `claude_authored_coboleval`. Claude authored the exercises and reference code, and the project builders generated related variants. COBOLEval supplied the task format and a benchmark for overlap screening. Each example is one English instruction with a fixed-format GnuCOBOL skeleton and one reference completion. This corpus covers short, self-contained subprograms. Production applications with copybooks, embedded SQL or CICS fall outside its scope. [Source snapshot and builders](../dati/qwen-cobol/README.md) · [Data audit](DATA.md)
+
+The original export covers 55 domain labels. Training retains 52 after splitting by family and collapsing equivalent examples. The five largest training domains by example count are shown below. The two percentage columns use different denominators because the reference completions vary in length. [All training and development domains (CSV)](risultati/domain-composition.csv)
+
+| Training domain | Examples | Share of examples | Share of assistant targets |
+| --- | ---: | ---: | ---: |
+| string | 219 | 14.0% | 20.8% |
+| list | 149 | 9.5% | 8.4% |
+| record | 115 | 7.3% | 9.3% |
+| decimal.conversion | 100 | 6.4% | 2.1% |
+| math | 96 | 6.1% | 5.7% |
+| Other 47 domains | 888 | 56.7% | 53.7% |
+
+A training example has a median of **501 input positions** and **183 supervised assistant targets**. Over one pass, the loss mask covers 350,416 of 824,876 target positions (42.5%). These counts use the frozen MiniPLE tokenizer and the one-position shift for next-token prediction. The longest training sequence occupies 1,294 tokens including its boundary tokens, within the 2,048-token context. Training-run exposure counts include repeated draws and are reported separately under Method.
+
+Development contains 260 exercises across 105 held-out families and 31 domain labels, with 138,944 input positions, 58,890 assistant targets and 920 executable cases. A domain such as string processing can occur in both splits. Related variants sharing a family stay together. The final set was authored separately and has its own descriptive labels, one per exercise. Its 529 cases test 50 generated programs.
 
 ### Final test
 
