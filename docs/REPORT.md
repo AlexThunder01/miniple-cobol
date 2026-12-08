@@ -155,6 +155,10 @@ Figure files with both curves: `docs/grafici/1-sft-curves.png` (data in the matc
 
 On development, family sampling solves 28–32 of 260 tasks against 10 for row sampling and 0 for the base model, but most of those passes come from one family of near-identical tasks.
 
+![Development Pass@1, compilation and prompt adherence by sampling method and seed](grafici/2-dev-results.png)
+
+*Of the 32 tasks solved by the main run (seed 1337), 26 belong to the same decimal-addition family. The table breaks down the remaining passes.*
+
 | Model | Pass@1 (of 260) | of which F-DEC-ADD-001 | Other passes | Compiles | All 4 checks | Families with a pass (of 105) | Mean family pass rate |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Base 50B, zero-shot | 0 | 0 | 0 | 0 | 0 | 0 | 0.0% |
@@ -173,6 +177,10 @@ On development, family sampling solves 28–32 of 260 tasks against 10 for row s
 
 No model solves any of the 50 unseen tasks, so the paired Pass@1 difference is 0 points for both arms, with no tasks gained or lost. SFT does change behavior: most answers now have the right form and compile.
 
+![Final-test Pass@1, compilation, prompt-level and instruction-level adherence](grafici/3-final-test.png)
+
+*Original final evaluation. Each of the 50 prompts has four instruction checks, giving 200 individual checks. The diagnostic replay is documented below.*
+
 | Model | Pass@1 (of 50) | Compiles (of 50) | Prompts with all 4 checks | Instruction checks (of 200) | Stopped at `assistant_end` | Hidden cases passed (of 529) |
 | --- | --- | --- | --- | --- | --- | --- |
 | Base 50B | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -187,6 +195,10 @@ No model solves any of the 50 unseen tasks, so the paired Pass@1 difference is 0
 ## Results: retention
 
 SFT clearly costs general language modelling: course validation CE rises from 2.80 to 3.29 (family) and 3.19 (row), and it climbs at every checkpoint. The four multiple-choice benchmarks barely move.
+
+![Course validation loss and changes in accuracy on the four retention benchmarks](grafici/4-retention.png)
+
+*Benchmark bars show the change from the base model in percentage points. Whiskers combine the two reported standard errors in quadrature. This approximation omits the correlation between models evaluated on the same questions.*
 
 ![Course validation CE during SFT](grafici/5-course-ce-curve.png)
 
