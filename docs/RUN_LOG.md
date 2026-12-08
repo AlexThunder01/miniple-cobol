@@ -165,12 +165,12 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
   - `genera_cobol.py` now stops decoding once the answer is finished, checking every 32 tokens, instead of always decoding up to the limit.
   - `genera_cobol.py --few-shot N --few-shot-format plain|chat` prepends N of the 4 hand-written anchors in `dati/qwen-cobol/coboleval_format.py`, none of which appears in train, dev, or test. `plain` gives complete COBOL programs followed by the target skeleton and stops after `END PROGRAM`. `chat` puts the examples in earlier chat turns.
 - **Commands:** `modal run scripts/modal_app.py::dev_eval --checkpoint <runs/famiglie|base> --name <name> --limit 20 [--few-shot N]`
-- **Results, early stopping:** with the final code (`famiglie-es2-dev20`), all 20 completions are identical to those in the full dev run `famiglie-dev`. Generation took 105 s instead of about 293 s. A full dev evaluation should now cost roughly $0.50 instead of $1.45 (estimate, not yet measured).
+- **Results, early stopping:** with the first early-stopping version (`famiglie-es-dev20`, generator `9cff4d76…`, correct stopping rule), all 20 completions are identical to those in the full dev run `famiglie-dev`. The later version (`famiglie-es2-dev20`, generator `46fa73bf…`) also gives 20 identical completions, but it has the stopping bug described in the 2026-12-08 entries, so `famiglie-es-dev20` is the valid evidence. *(Corrected in the 2026-12-08 audit.)* Generation took 105 s instead of about 293 s. A full dev evaluation should now cost roughly $0.50 instead of $1.45 (estimate, not yet measured).
 - **Results, few-shot base model (first 20 dev prompts):**
 
   | Format | Examples | Compiled | Passed | Run folder |
   |---|---:|---:|---:|---|
-  | chat | 2 | 0 | 0 | `base-fs2-dev20` |
+  | chat | 2 | – | – | `base-fs2-dev20` (stopped after 15 of 20 prompts, `partial.jsonl` only, never scored; all 15 hit the limit) |
   | plain | 1 | 0 | 0 | `base-plain1-dev20` |
   | plain | 2 | 0 | 0 | `base-plain2-dev20` |
   | plain | 3 | 0 | 0 | `base-plain3-dev20` |
@@ -178,7 +178,7 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
   The base model repeats comment lines or `END-IF` until the limit. A separate probe compared KV-cached and uncached greedy decoding on 4 long prompts. Two agreed on all 48 tokens, one on 37, and one differed from the first token, but both paths produced the same kind of repetitive output. So the failure is not caused by the cache. The cause of the two differences was not investigated (BF16 numerics are a guess).
 - **Reproducibility caveat:** two runs of the *old* generator on the same checkpoint and prompts (`famiglie-dev20` and `famiglie-dev`) differed on 3 of 20 completions. Greedy BF16 generation is not guaranteed to be identical across containers, so small Pass@1 differences should not be over-read.
 - **Time and cost:** about $0.60 in total.
-- **Notes and decision:** The few-shot baseline works mechanically, but in these checks the base model scored 0 on every variant tried. The full 260-prompt few-shot run has not been done.
+- **Notes and decision:** The few-shot baseline works mechanically, but in these checks the base model scored 0 on every variant tried. The full 260-prompt few-shot run has not been done. *(Audit note, 2026-12-08: only `base-plain2-dev20` and the partial `base-fs2-dev20` were downloaded to `runs/`; `base-plain1-dev20` and `base-plain3-dev20` are only on the Modal volume.)*
 
 ### 2026-12-07 22:10 CET · `righe` (row-sampling ablation)
 
@@ -253,7 +253,7 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 
   - `righe` outcomes: 10 pass, 141 fail at least one case, 69 compile errors, 40 answers that cannot be inserted into the template.
   - `righe` passes 7 `DEC-ADD` tasks and 3 others (`AVERAGE-TWO`, `CMPFEM3FOMAF0RSUM2012`, `DOLLARS-TO-CENTS`). `famiglie` passes 26 `DEC-ADD` tasks and 6 others. Compared with `famiglie`, `righe` gains 3 tasks and loses 25.
-  - The scores are the same as in the superseded run.
+  - The scores are the same as in the superseded run, and all 260 completions are byte-identical to it. The bug changed only the recorded stop reason.
 - **Time and cost:** 1,443 s of generation, about $0.55.
 - **Notes and decision:** Family sampling is clearly better on format and compilation (220 against 151 compiled). The Pass@1 gap is mostly the `DEC-ADD` family (19 of the 22-task difference), so do not present it as a broad gain in correctness. This is one seed per arm.
 

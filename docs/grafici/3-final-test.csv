@@ -1,0 +1,4 @@
+model,passed_of_50,compiled_of_50,prompts_all_checks_of_50,checks_passed_of_200
+Base 50B,0,0,0,0
+Family sampling,0,32,46,195
+Row sampling,0,27,42,185

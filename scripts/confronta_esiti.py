@@ -30,8 +30,12 @@ def successes(directory, name, ids):
         "generator_sha256",
         "chat_sha256",
         "miniple_revision",
+        "stopping",
+        "few_shot",
+        "few_shot_format",
     )
-    conditions = {tuple(r[k] for k in fields) for r in raw}
+    # Older generators did not record the last three fields.
+    conditions = {tuple(r.get(k) for k in fields) for r in raw}
     checkpoints = {row["checkpoint_sha256"] for row in raw}
     if len(conditions) != 1 or len(checkpoints) != 1:
         raise ValueError(

@@ -219,7 +219,7 @@ Few-shot gives the base model example programs before the task. `--few-shot` acc
 modal run scripts/modal_app.py::dev_eval --checkpoint base --name base-fewshot2 --few-shot 2 --limit 20
 ```
 
-In our tests with 1, 2, and 3 examples, the base model passed none of the 20 tasks.
+In our tests with 1, 2, and 3 examples in the default `plain` format, the base model passed none of the 20 tasks. A `chat`-format check with 2 examples was stopped after 15 prompts and not scored.
 
 Extra seeds repeat the main training with a different random order:
 

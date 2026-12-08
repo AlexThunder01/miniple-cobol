@@ -4,10 +4,10 @@ Branch from `main` and open a pull request for each change the team should revie
 
 | Workstream | Next task | Suggested branch |
 |---|---|---|
-| Data and tests | Verify training v2, development v2.1, and final test v2 checksums. Document any data revision. | `dati/verifica-v2` |
-| SFT trainer | Rerun the CPU checks, then measure memory, runtime, and throughput on the 20-update pilot on the allocated GPU. | `sft/trainer` |
-| COBOL scorer | Inspect development generation errors, verify automatic scores, and document representative cases. | `eval/cobol` |
-| Benchmarks and integration | Verify the four-benchmark environment and prepare the comparison table for general cross-entropy, COBOL scores, and base versus SFT. | `eval/benchmark-corso` |
+| Data and tests | Done: training v2, development v2.1, and final test v2 are frozen and verified. Keep them unchanged. | `dati/verifica-v2` |
+| SFT trainer | Done: pilot, both arms, and seeds 1338 and 1339 are trained. Next: training and development CE plots from `metrics.jsonl`. | `sft/trainer` |
+| COBOL scorer | Dev and final scores are done. Next: document representative failure cases for the report and demo. | `eval/cobol` |
+| Benchmarks and integration | Done: retention table in the run log. Next: fill `miniple-challenge/templates/result.json` and store checkpoints with their SHA-256. | `eval/benchmark-corso` |
 
 The trainer and generator use the same chat template. Run the CPU checks before using the GPU. Use development cases linked by `task_id` or fixtures such as NET-PAY for early checks. After checkpoint selection, send only the 50 frozen final prompts to the models. The scorer uses the hidden cases and references. [Experiment guide](docs/EXPERIMENT.md) · [Development cases](dati/preparazione/sviluppo-v2.1/casi.jsonl) · [Proposal and run ledger](PROPOSAL.md)
 

@@ -11,6 +11,10 @@ import torch
 
 from miniple_sft import UPSTREAM, resolve_checkpoint
 
+# Pretraining tokens of the official 50B checkpoint, as the course evaluator
+# reports them for final_l3_mix.pt (step 305,175).
+INHERITED_TOKENS = 49_999_872_000
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -46,8 +50,13 @@ def main():
         )
         report = json.loads(raw.read_text())
     if sft is not None:
+        # The course evaluator derives training_tokens from the update count,
+        # which does not fit variable-length SFT batches. Keep the inherited
+        # pretraining tokens and the new SFT exposures apart, as the protocol asks.
         report.update(
-            training_tokens=sft["inputs"],
+            training_tokens=INHERITED_TOKENS + sft["inputs"],
+            inherited_training_tokens=INHERITED_TOKENS,
+            sft_input_positions=sft["inputs"],
             assistant_targets=sft["targets"],
             base_sha256=sft["base_sha256"],
         )

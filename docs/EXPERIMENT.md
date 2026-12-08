@@ -18,9 +18,11 @@ python -m unittest discover -s tests -v
 
 The team tests compare loss and gradients with a padded reference batch, verify message boundaries, and reload a checkpoint after one update. The scorer tests cover a valid reference, a wrong result that compiles, a wrong signature, and `GOBACK` inside a literal. The repository verifier checks development fixture hashes.
 
-In a local test with Python 3.12, PyTorch 2.12.1, and GnuCOBOL 3.2.0, one FP32 update from the real checkpoint on `HA-BASE-04` used 309 input positions and 51 assistant targets. Cross-entropy on development example `NTH-EVEN` matched before and after checkpoint reload. The scorer accepted all 260 development references on 920 cases and all 50 final references on 529 cases and 200 instruction checks. These are pipeline checks. Model Pass@1 remains to be measured.
+In a local test with Python 3.12, PyTorch 2.12.1, and GnuCOBOL 3.2.0, one FP32 update from the real checkpoint on `HA-BASE-04` used 309 input positions and 51 assistant targets. Cross-entropy on development example `NTH-EVEN` matched before and after checkpoint reload. The scorer accepted all 260 development references on 920 cases and all 50 final references on 529 cases and 200 instruction checks. These are pipeline checks. Model results are in the [run log](RUN_LOG.md).
 
 ## 2. Run the RTX 3090 pilot
+
+The team's actual runs used a Modal A10G (24 GB) as the stand-in for the RTX 3090, through `scripts/modal_app.py`. The [replication guide](REPLICATE.md) gives those commands. This section runs the same scripts directly on a Linux machine.
 
 Check the GPU allocation and free memory on the assigned machine. The course installer uses Python 3.12, PyTorch 2.8, and FlashAttention. Use the same environment for all experiment arms. [Course setup](../miniple-challenge/docs/SETUP.md)
 
@@ -87,7 +89,7 @@ Report Pass@1 as `passed / total`, prompt-level adherence as `prompts_all_checks
 
 ## 5. Measure general capability retention
 
-Install evaluation dependencies in the same environment and run the full suite with identical batch sizes for the three checkpoints. The loss wrapper calls the course evaluator on the first 262,144 targets and records the exact token counts for variable-length SFT batches. The original course command's `training_tokens` field assumes a fixed number of tokens per update.
+Install evaluation dependencies in the same environment and run the full suite with identical batch sizes for the three checkpoints. The loss wrapper calls the course evaluator on the first 262,144 targets and records the exact token counts for variable-length SFT batches. The original course command's `training_tokens` field assumes a fixed number of tokens per update. For SFT checkpoints the wrapper now writes `inherited_training_tokens` (49,999,872,000), `sft_input_positions`, `assistant_targets`, and `training_tokens` as their sum. The files in `runs/finale/` were written before this change: there, `training_tokens` of an SFT checkpoint holds only the SFT input positions.
 
 ```bash
 python -m pip install -r miniple-challenge/requirements-eval.txt

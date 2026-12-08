@@ -1,6 +1,6 @@
 # MiniPLE COBOL experiment proposal
 
-**Track E · Fundamentals of Data Science · Draft dated December 1, 2026**
+**Track E · Fundamentals of Data Science · Draft dated December 1, 2026 · Run ledger updated December 8, 2026**
 
 We test whether supervised fine-tuning of MiniPLE 50B increases the number of unseen GnuCOBOL subprograms the model completes correctly. The pilot on the RTX 3090 will establish memory use, runtime, and whether the proposed configuration is feasible.
 
@@ -62,6 +62,16 @@ For general capabilities, measure cross-entropy on the first 262,144 frozen vali
 
 **Revisions.** The pinned course source is `99aa2da1d91f8873be886a2662cdc4d8d21f2547`. Record trainer and scorer revisions and effective configuration for each run. [Track E](miniple-challenge/docs/TRACKS.md#e-instruction-tune-the-50b-base-model) · [Course protocol](miniple-challenge/docs/PROTOCOL.md) · [Proposal template](miniple-challenge/templates/PROPOSAL.md)
 
+## Changes to the plan
+
+Recorded after the runs, as the [course deliverables](miniple-challenge/docs/DELIVERABLES.md) ask.
+
+- **GPU.** Modal offers no RTX 3090, so every GPU run used a Modal A10G (24 GB, Ampere). Containers reported either `NVIDIA A10` or `NVIDIA A10G`. Timing is not a claim of this track, but throughput and cost figures are A10G figures.
+- **Budget.** The pilot measured about 7,000 input positions/s at 4.3 GB peak, so a full arm took about 5 minutes instead of the planned 0.5–1.0 h.
+- **Extra seeds.** The main arm was repeated with seeds 1338 and 1339 and evaluated on development. The ablation has one seed, and the final comparison uses seed 1337 only, so both are preliminary.
+- **Few-shot control.** A few-shot base baseline was added to the generator. It was tried only on 20 development prompts (0 passes for every variant), not on the full development split or the final test.
+- **Generator.** Early stopping was added before the extra evaluations. A bug in that change applied the few-shot stopping rule to zero-shot prompts. It affected two development runs and changed no completion. It was fixed before the final test.
+
 ## Run ledger
 
 The [run log](docs/RUN_LOG.md) has a timestamped entry for every run, with commands, outputs, costs, and notes.
@@ -75,11 +85,16 @@ Retention after SFT, measured 2026-12-08 (accuracies in percent):
 | `famiglie` | 3.2912 (26.9) | 38.73 | 65.51 | 56.61 | 31.57 |
 | `righe` | 3.1944 (24.4) | 39.09 | 67.14 | 57.45 | 29.69 |
 
-| Run | Condition | Seed | New input positions and assistant targets | GPU-hours | Status | Decision |
-|---|---|---:|---|---:|---|---|
-| Control | 50B checkpoint | 1337 | 0 and 0 | 1.02 (dev eval) | Zero-shot dev done 2026-12-07 | Dev Pass@1 0/260: zero-shot never produces the format. A few-shot baseline is still needed. Final test: 0/50. [Run log](docs/RUN_LOG.md) |
-| Pilot | Trainer check, 20 updates on Modal A10G | 1337 | 175,819 and 79,546 | 0.03 | Done 2026-12-07 | Peak 4.3 GB, about 6,900 positions/s, dev CE 1.905 to 0.488. [Run log](docs/RUN_LOG.md) |
-| Main | Family sampling, 192 updates on Modal A10G | 1337 | 1,648,930 and 730,125 | 0.08 | Trained 2026-12-07 | Selected `step-144.pt` (dev CE 0.2458, at 1,243,847 positions). Dev Pass@1 32/260 (12.3%), 26 of them in one family; 220/260 compile. Final test: 0/50, 32 compile. [Run log](docs/RUN_LOG.md) |
-| Ablation | Row sampling, 195 updates on Modal A10G | 1337 | 1,649,593 and 705,035 | 0.11 | Trained 2026-12-07 | Selected `step-98.pt` (dev CE 0.2720). Dev Pass@1 10/260, 151 compile. Final test: 0/50, 27 compile. [Run log](docs/RUN_LOG.md) |
-| Repeat | Family sampling | 1338 | 1,648,565 and 709,841 | 0.08 | Trained 2026-12-08 | Selected `step-148.pt` (dev CE 0.2506). Dev Pass@1 32/260, 213 compile. [Run log](docs/RUN_LOG.md) |
-| Repeat | Family sampling | 1339 | 1,649,646 and 723,017 | 0.10 | Trained 2026-12-08 | Selected `step-145.pt` (dev CE 0.2680). Dev Pass@1 28/260, 212 compile. [Run log](docs/RUN_LOG.md) |
+GPU-hours are A10G container wall time from the [run log](docs/RUN_LOG.md). Training covers the trainer function. Evaluation covers generation and the course benchmarks; CPU scoring is not included.
+
+| Run | Condition | Seed | New input positions and assistant targets | Training GPU-hours | Evaluation GPU-hours | Status | Decision |
+|---|---|---:|---|---:|---:|---|---|
+| Control | 50B checkpoint | 1337 | 0 and 0 | 0 | 1.29 (dev 1.02, final 0.20, benchmarks 0.07) | Done 2026-12-08 | Dev Pass@1 0/260: zero-shot never produces the format. Few-shot checked on 20 dev prompts only (0 passes). Final test: 0/50. [Run log](docs/RUN_LOG.md) |
+| Pilot | Trainer check, 20 updates on Modal A10G | 1337 | 175,819 and 79,546 | 0.03 | 0.09 (20 dev prompts) | Done 2026-12-07 | Peak 4.3 GB, about 6,900 positions/s, dev CE 1.905 to 0.488. [Run log](docs/RUN_LOG.md) |
+| Main | Family sampling, 192 updates on Modal A10G | 1337 | 1,648,930 and 730,125 | 0.08 | 1.26 (dev 1.14, final 0.05, benchmarks 0.07) | Done 2026-12-08 | Selected `step-144.pt` (dev CE 0.2458, at 1,243,847 positions). Dev Pass@1 32/260 (12.3%), 26 of them in one family; 220/260 compile. Final test: 0/50, 32 compile. [Run log](docs/RUN_LOG.md) |
+| Ablation | Row sampling, 195 updates on Modal A10G | 1337 | 1,649,593 and 705,035 | 0.11 | 0.94 (dev 0.80 incl. the superseded run, final 0.07, benchmarks 0.07) | Done 2026-12-08 | Selected `step-98.pt` (dev CE 0.2720). Dev Pass@1 10/260, 151 compile. Final test: 0/50, 27 compile. [Run log](docs/RUN_LOG.md) |
+| Repeat | Family sampling | 1338 | 1,648,565 and 709,841 | 0.08 | 0.25 (dev) | Done 2026-12-08 | Selected `step-148.pt` (dev CE 0.2506). Dev Pass@1 32/260, 213 compile. Not run on the final test. [Run log](docs/RUN_LOG.md) |
+| Repeat | Family sampling | 1339 | 1,649,646 and 723,017 | 0.10 | 0.26 (dev) | Done 2026-12-08 | Selected `step-145.pt` (dev CE 0.2680). Dev Pass@1 28/260, 212 compile. Not run on the final test. [Run log](docs/RUN_LOG.md) |
+| Generator checks | Early stopping and few-shot, 20 dev prompts each | – | 0 and 0 | 0 | not recorded (about $0.60) | Done 2026-12-07 | Early stopping gives the same completions as the old generator on 20 prompts. [Run log](docs/RUN_LOG.md) |
+
+Total estimated spend: about $7.25 (see the cost table in the run log).

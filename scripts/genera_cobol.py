@@ -21,8 +21,10 @@ END_PROGRAM = re.compile(r"^ *END PROGRAM [^\n]*\.[ \t]*$", re.MULTILINE)
 def few_shot_examples(count):
     """Return (skeleton, completion) pairs from the compile-verified anchors.
 
-    The anchors are hand-written tasks that appear in no training, development,
-    or final-test split. Each one is cut after its WORKING-STORAGE SECTION line,
+    The anchors are hand-written tasks whose program IDs appear in no training,
+    development, or final-test split. Close variants do exist (for example
+    SUM-RANGE-2 in development, COUNT-CHAR-X and IS-SORTED-ASC in training), so
+    few-shot development scores can be slightly optimistic. Each one is cut after its WORKING-STORAGE SECTION line,
     the same boundary the prompts and reference completions use.
     """
     if not count:
@@ -67,6 +69,9 @@ def stopper(chat, style):
 
     The chat template ends an answer at assistant_end. A plain-text answer ends
     after the first END PROGRAM line, because a pretrained model has no end token.
+    trim returns the completion, the stop reason, and the number of generated
+    tokens up to the stop (excluding assistant_end), which does not depend on
+    how often the cached decoder checks for the stop.
     """
     decode = lambda tokens: chat.tokenizer.decode(tokens, skip_special_tokens=False)
     if style == "plain":
@@ -75,15 +80,22 @@ def stopper(chat, style):
             text = decode(tokens)
             match = END_PROGRAM.search(text)
             if match is None:
-                return text, "limit"
-            return text[: match.end()] + "\n", "end_program"
+                return text, "limit", len(tokens)
+            # The shortest prefix whose decoded text already contains the line.
+            used = next(
+                k
+                for k in range(1, len(tokens) + 1)
+                if END_PROGRAM.search(decode(tokens[:k])) is not None
+            )
+            return text[: match.end()] + "\n", "end_program", used
 
         return (lambda tokens: END_PROGRAM.search(decode(tokens)) is not None), trim
 
     def trim(tokens):
         if chat.end not in tokens:
-            return decode(tokens), "limit"
-        return decode(tokens[: tokens.index(chat.end)]), "assistant_end"
+            return decode(tokens), "limit", len(tokens)
+        used = tokens.index(chat.end)
+        return decode(tokens[:used]), "assistant_end", used
 
     return (lambda tokens: chat.end in tokens), trim
 
@@ -144,10 +156,12 @@ def generate(
             if done(tokens):
                 break
             x = torch.cat((x, token), dim=1)
-    completion, stop = trim(tokens)
+    completion, stop, used = trim(tokens)
     return dict(
         completion=completion,
+        # Tokens decoded, including up to 31 past the stop on the cached path.
         tokens=len(tokens),
+        answer_tokens=used,
         stop=stop,
         generation_limit=n,
         prompt_tokens=len(prefix),
@@ -207,6 +221,12 @@ def main():
         checkpoint_sha256=sha(checkpoint),
         generator_sha256=sha(Path(__file__)),
         chat_sha256=sha(Path(__file__).with_name("miniple_sft.py")),
+        revision=subprocess.check_output(
+            ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True
+        ).strip(),
+        dirty=bool(
+            subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain"])
+        ),
         miniple_revision=subprocess.check_output(
             ["git", "-C", str(ROOT / "miniple-challenge"), "rev-parse", "HEAD"],
             text=True,

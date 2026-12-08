@@ -1,0 +1,12 @@
+model,task,metric,value_percent_or_ce,delta_vs_base_pp,combined_stderr_pp
+Base 50B,validation_ce,,2.799485,,
+Family sampling,validation_ce,,3.291168,,
+Row sampling,validation_ce,,3.194415,,
+Family sampling,hellaswag,acc_norm,38.73,-0.41,0.69
+Family sampling,piqa,acc,65.51,-2.5,1.55
+Family sampling,arc_easy,acc,56.61,-1.81,1.43
+Family sampling,arc_challenge,acc_norm,31.57,3.58,1.89
+Row sampling,hellaswag,acc_norm,39.09,-0.05,0.69
+Row sampling,piqa,acc,67.14,-0.87,1.54
+Row sampling,arc_easy,acc,57.45,-0.97,1.43
+Row sampling,arc_challenge,acc_norm,29.69,1.71,1.87

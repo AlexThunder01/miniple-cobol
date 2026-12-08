@@ -50,6 +50,7 @@ miniple-cobol/
 | `EXPERIMENT.md` | Step-by-step commands: CPU checks, RTX 3090 pilot, training both arms, final comparison, benchmark retention. |
 | `REPLICATE.md` | Step-by-step guide to repeat the experiment by hand on Modal. |
 | `RUN_LOG.md` | Timestamped log of every run: command, revision, outputs, results, cost. Add an entry for each run. |
+| `grafici/` | Report figures (PNG, SVG) and their data (CSV), written by `scripts/grafici.py`. |
 | `STRUCTURE.md` | This page. |
 
 ## `scripts/`: active pipeline
@@ -58,7 +59,7 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 
 | Script | Role | Used in |
 |---|---|---|
-| `modal_app.py` | Runs training, generation, and scoring on Modal (A10G as the 24 GB stand-in for the RTX 3090). | GPU runs |
+| `modal_app.py` | Runs training, generation, scoring, and the course benchmarks (`retention`) on Modal (A10G as the 24 GB stand-in for the RTX 3090). | GPU runs |
 | `miniple_sft.py` | Shared module: chat template, checkpoint loading and SHA check, data loading, masked loss. Imported by the others. | All |
 | `verifica_progetto.py` | Verifies a clone without GPU: submodule revision, frozen data checksums, course starter checks. `--checkpoint` also verifies the 50B weights. | Setup |
 | `train_sft.py` | Full-weight SFT from the 50B checkpoint. `--arm famiglie` (family sampling, main) or `--arm righe` (row sampling, ablation). `--pilot-steps N` for the pilot. Writes `config.json`, `metrics.jsonl`, `ordine.txt`, `result.json`, checkpoints. | Training |
@@ -66,12 +67,13 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 | `valuta_cobol.py` | Compiles and runs completions with GnuCOBOL in an isolated sandbox, and scores Pass@1 and the 4 instruction checks. | Evaluation |
 | `confronta_esiti.py` | Paired comparison base vs. SFT on the 50 final prompts: tasks gained and lost. | Evaluation |
 | `valuta_loss.py` | Runs the course validation loss with exact token counts, for the retention comparison. | Retention |
+| `grafici.py` | Draws the report figures (training and dev CE curves, dev and final-test results, retention) from `runs/`, with one CSV of plotted values per figure. Needs matplotlib. | Report |
 
 ## `tests/`
 
 | File | What it covers |
 |---|---|
-| `test_progetto.py` | CPU tests: masked loss and gradients vs. a padded reference, message boundaries, checkpoint reload after one update, scorer edge cases (wrong result, wrong signature, `GOBACK` inside a literal). Run with `python -m unittest discover -s tests -v`. |
+| `test_progetto.py` | CPU tests: masked loss and gradients vs. a padded reference, message boundaries, checkpoint reload after one update, the zero-shot stopping rule of the generator, the settings check of the paired comparison, scorer edge cases (wrong result, wrong signature, `GOBACK` inside a literal). Run with `python -m unittest discover -s tests -v`. |
 
 ## `dati/`: COBOL data
 

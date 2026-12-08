@@ -103,6 +103,7 @@ class Generatore(unittest.TestCase):
         self.assertEqual(output["stop"], "assistant_end")
         self.assertEqual(output["completion"], "")
         self.assertEqual(output["tokens"], 1)
+        self.assertEqual(output["answer_tokens"], 0)
 
 
 class Valutatore(unittest.TestCase):

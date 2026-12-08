@@ -1,0 +1,6 @@
+model,passed,passed_in_F-DEC-ADD-001,compiled,prompts_all_checks,checks_passed_of_1040,families_with_a_pass,mean_family_pass_rate
+Base 50B (zero-shot),0,0,0,0,0,0,0.0
+"Family, seed 1337",32,26,220,250,1020,7,0.0524
+"Family, seed 1338",32,26,213,241,1011,6,0.0524
+"Family, seed 1339",28,25,212,233,989,4,0.0377
+"Row, seed 1337",10,7,151,189,867,4,0.0311

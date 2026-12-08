@@ -19,8 +19,10 @@ For changes to the data, read the [provenance and audit](docs/DATA.md). Follow t
 
 - The trainer, generator, and scorer are in `scripts/`. CPU checks covered assistant-only loss, one update from the actual base checkpoint, and checkpoint reloading.
 - Training v2 is in `dati/preparazione/v2/train.jsonl`. Development v2.1 is in `dati/preparazione/sviluppo-v2.1/`, with 260 tasks and 920 functional cases verified against the reference solutions.
-- The frozen final test is in `dati/test-finale/v2/`, with 50 prompts and 529 hidden cases. The reference solutions have been evaluated. Check the proposal ledger and results shared by the team for the status of model evaluations.
-- The next planned run is the 20-update pilot. Verify RTX 3090 access, runtime, and peak memory before launching the full runs. Use measured values for model metrics, memory, and throughput.
+- The frozen final test is in `dati/test-finale/v2/`, with 50 prompts and 529 hidden cases. The reference solutions have been evaluated.
+- All planned runs are done (as of 2026-12-08), on Modal A10G as the 24 GB stand-in for the RTX 3090: pilot, the two SFT arms, two extra seeds of the main arm, development evaluations, the final test, and the course benchmarks. See the [run log](docs/RUN_LOG.md) and the [proposal ledger](PROPOSAL.md#run-ledger).
+- **The final test has been used once.** Do not change models, the generator, or the scorer to improve its numbers. Any new final-test run must be disclosed as added after the first one.
+- Still open: plots, the filled `result.json` template, checkpoint storage with SHA-256, the report, and the demo.
 
 ## Experiment constraints
 
