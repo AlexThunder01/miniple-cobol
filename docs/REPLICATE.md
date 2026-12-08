@@ -257,7 +257,7 @@ To get the family rate for another run, change the folder name in the one-line s
 
 ## 10. Final test (only once, at the end)
 
-> **Stop.** We have not run this yet. The 50 final tasks must stay unseen until the team has agreed on the checkpoints. Do not change anything about the models or the generator after looking at these results.
+> **We ran this once, on 2026-12-08.** Run it only to reproduce those numbers. Do not change anything about the models or the generator to improve them: the 50 tasks are no longer unseen.
 
 Run generation and then scoring for each of the three models. For the base model:
 
@@ -270,6 +270,8 @@ modal run scripts/modal_app.py::score --generations runs/finale/base.jsonl --out
 ```
 
 For the fine-tuned models, replace the checkpoint with `runs/famiglie` or `runs/righe`, and `base` in the file names with `famiglie` or `righe`. Use the same code revision for all three, or the comparison script will refuse them.
+
+If Modal answers `App create rate limit exceeded`, wait a minute and run that command again.
 
 Then download the folder and compare:
 
@@ -290,6 +292,14 @@ python scripts/confronta_esiti.py --dir runs/finale --sft righe
 ```
 
 The output gives the passes of each model, the difference in percentage points, and which tasks were gained (`guadagni`) and lost (`perdite`).
+
+Our results:
+
+| Model | Pass@1 | Compiled | Prompts with all 4 checks | Instruction checks |
+|---|---:|---:|---:|---:|
+| Base | 0 / 50 | 0 | 0 / 50 | 0 / 200 |
+| `famiglie` | 0 / 50 | 32 | 46 / 50 | 195 / 200 |
+| `righe` | 0 / 50 | 27 | 42 / 50 | 185 / 200 |
 
 ## 11. Course benchmarks (still to be set up)
 

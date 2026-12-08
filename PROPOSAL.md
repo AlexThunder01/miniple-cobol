@@ -68,9 +68,9 @@ The [run log](docs/RUN_LOG.md) has a timestamped entry for every run, with comma
 
 | Run | Condition | Seed | New input positions and assistant targets | GPU-hours | Status | Decision |
 |---|---|---:|---|---:|---|---|
-| Control | 50B checkpoint | 1337 | 0 and 0 | 1.02 (dev eval) | Zero-shot dev done 2026-12-07 | Dev Pass@1 0/260: zero-shot never produces the format. A few-shot baseline is still needed. [Run log](docs/RUN_LOG.md) |
+| Control | 50B checkpoint | 1337 | 0 and 0 | 1.02 (dev eval) | Zero-shot dev done 2026-12-07 | Dev Pass@1 0/260: zero-shot never produces the format. A few-shot baseline is still needed. Final test: 0/50. [Run log](docs/RUN_LOG.md) |
 | Pilot | Trainer check, 20 updates on Modal A10G | 1337 | 175,819 and 79,546 | 0.03 | Done 2026-12-07 | Peak 4.3 GB, about 6,900 positions/s, dev CE 1.905 to 0.488. [Run log](docs/RUN_LOG.md) |
-| Main | Family sampling, 192 updates on Modal A10G | 1337 | 1,648,930 and 730,125 | 0.08 | Trained 2026-12-07 | Selected `step-144.pt` (dev CE 0.2458, at 1,243,847 positions). Dev Pass@1 32/260 (12.3%), 26 of them in one family; 220/260 compile. [Run log](docs/RUN_LOG.md) |
-| Ablation | Row sampling, 195 updates on Modal A10G | 1337 | 1,649,593 and 705,035 | 0.11 | Trained 2026-12-07 | Selected `step-98.pt` (dev CE 0.2720). Dev Pass@1 10/260, 151 compile. [Run log](docs/RUN_LOG.md) |
+| Main | Family sampling, 192 updates on Modal A10G | 1337 | 1,648,930 and 730,125 | 0.08 | Trained 2026-12-07 | Selected `step-144.pt` (dev CE 0.2458, at 1,243,847 positions). Dev Pass@1 32/260 (12.3%), 26 of them in one family; 220/260 compile. Final test: 0/50, 32 compile. [Run log](docs/RUN_LOG.md) |
+| Ablation | Row sampling, 195 updates on Modal A10G | 1337 | 1,649,593 and 705,035 | 0.11 | Trained 2026-12-07 | Selected `step-98.pt` (dev CE 0.2720). Dev Pass@1 10/260, 151 compile. Final test: 0/50, 27 compile. [Run log](docs/RUN_LOG.md) |
 | Repeat | Family sampling | 1338 | 1,648,565 and 709,841 | 0.08 | Trained 2026-12-08 | Selected `step-148.pt` (dev CE 0.2506). Dev Pass@1 32/260, 213 compile. [Run log](docs/RUN_LOG.md) |
 | Repeat | Family sampling | 1339 | 1,649,646 and 723,017 | 0.10 | Trained 2026-12-08 | Selected `step-145.pt` (dev CE 0.2680). Dev Pass@1 28/260, 212 compile. [Run log](docs/RUN_LOG.md) |

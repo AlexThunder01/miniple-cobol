@@ -280,6 +280,30 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 - **Time and cost:** 907 s and 918 s of generation, about $0.70 together.
 - **Notes and decision:** The task-level result is stable across seeds. All three family-sampling seeds are well above the single row-sampling run on Pass@1 and compilation. The family-level rate (3.8% to 5.2%, against 3.1% for `righe`) shows a much smaller advantage in correctness, and the ablation has only one seed. The seed 1337 result was produced with the generator from before early stopping.
 
+### 2026-12-08 14:07 CET · `finale` (frozen final test, 50 tasks)
+
+- **Who:** Luca approved, and Claude ran the commands.
+- **Goal:** The planned paired comparison on unseen tasks: base model, family sampling (seed 1337), and row sampling (seed 1337). Run once, after checkpoint selection.
+- **Where:** Modal A10G for generation, Modal CPU for scoring.
+- **Revision:** `f13d106` (not yet pushed at the time). Generator SHA-256 `c656e129…` and scorer SHA-256 `cab5ef41…` for all three models. Frozen test checksums verified beforehand.
+- **Commands:** for each model, `modal run scripts/modal_app.py::generate --checkpoint <checkpoint> --out runs/finale/<name>.jsonl --split finale`, then `::score --generations runs/finale/<name>.jsonl --out runs/finale/<name>.json --split finale`, then `python scripts/confronta_esiti.py --dir runs/finale --sft famiglie` (and `righe`).
+- **Config:** greedy decoding, stop at `assistant_end`, 1,024-token limit, zero-shot. Checkpoints: base `957249a4…`, `famiglie` `step-144.pt` `9286cd77…`, `righe` `step-98.pt` `93727280…`.
+- **Incident:** the first `righe` launch failed before starting, with Modal's `App create rate limit exceeded`. It produced no output and was launched once more.
+- **Outputs:** volume `runs/finale/`. Generations SHA-256: base `1c743bfc…`, `famiglie` `6e841ce9…`, `righe` `30fb6558…`.
+- **Results:**
+
+  | Model | Pass@1 | Compiled | Prompts with all 4 checks | Instruction checks | Stopped with `assistant_end` | Hidden cases passed |
+  |---|---:|---:|---:|---:|---:|---:|
+  | Base 50B | **0 / 50** | 0 | 0 / 50 | 0 / 200 | 0 | 0 / 529 |
+  | `famiglie` | **0 / 50** | 32 | 46 / 50 | 195 / 200 | 49 | 70 / 529 |
+  | `righe` | **0 / 50** | 27 | 42 / 50 | 185 / 200 | 46 | 79 / 529 |
+
+  - Paired comparison, both arms against base: difference 0 percentage points, no tasks gained, no tasks lost.
+  - `famiglie`: 32 programs compile and fail at least one case, 18 do not compile. `righe`: 27 compile and fail, 22 do not compile, 1 cannot be inserted into the template.
+  - Hidden cases passed is a secondary count, not a planned metric. Cases run only for programs that compile, and a trivial program can match some of them, so it does not show partial correctness and does not rank the two arms.
+- **Time and cost:** 734 s, 188 s, and 264 s of generation, about $0.50 with CPU and memory.
+- **Notes and decision:** **The hypothesis that SFT improves Pass@1 is not supported on the final test.** SFT clearly changes instruction following and compilation (from 0 to most prompts), but no model solves any of the 50 unseen tasks. This fits the development results, where most passes came from one family of near-identical tasks. The final test has now been seen: do not change models or the generator to improve these numbers. The course retention benchmarks are still to be run.
+
 ## Cost so far
 
 | Date | Runs | Estimated cost |
@@ -290,4 +314,5 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 | 2026-12-07 | Generator checks (early stopping, few-shot, probe) and the `righe` ablation | about $0.80 |
 | 2026-12-08 | Two extra seeds, ablation dev evaluation and its rerun | about $1.40 |
 | 2026-12-08 | Dev evaluation of seeds 1338 and 1339 | about $0.70 |
-| **Total** | | **about $6.35 of the $30 credit** |
+| 2026-12-08 | Final test, three models | about $0.50 |
+| **Total** | | **about $6.85 of the $30 credit** |
