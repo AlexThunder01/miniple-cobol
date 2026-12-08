@@ -7,7 +7,7 @@ Branch from `main` and open a pull request for each change the team should revie
 | Data and tests | Done: training v2, development v2.1, and final test v2 are frozen and verified. Keep them unchanged. | `dati/verifica-v2` |
 | SFT trainer | Done: pilot, both arms, and seeds 1338 and 1339 are trained. Training and development CE plots are in `docs/grafici/`. | `sft/trainer` |
 | COBOL scorer | Development and final scores are archived. Rehearse the [scoring demo](docs/DEMO.md). | `eval/cobol` |
-| Benchmarks and integration | Retention results and filled metadata are committed. Transfer the two selected checkpoints and verify their SHA-256. | `eval/benchmark-corso` |
+| Benchmarks and integration | Retention results and filled metadata are committed. Both selected checkpoints were verified. The [checkpoint guide](docs/CHECKPOINTS.md) links to the shared folder. | `eval/benchmark-corso` |
 
 The trainer and generator use the same chat template. Run the CPU checks before using the GPU. Use development cases linked by `task_id` or fixtures such as NET-PAY for early checks. After checkpoint selection, send only the 50 frozen final prompts to the models. The scorer uses the hidden cases and references. [Experiment guide](docs/EXPERIMENT.md) · [Development cases](dati/preparazione/sviluppo-v2.1/casi.jsonl) · [Proposal and run ledger](PROPOSAL.md)
 

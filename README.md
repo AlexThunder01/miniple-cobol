@@ -55,7 +55,7 @@ After checkpoint selection, generate one answer per prompt with the same setting
 - Step-by-step guide to repeat the experiment by hand on Modal. [Replication guide](docs/REPLICATE.md)
 - Timestamped record of every GPU run and evaluation, with commands, results, and costs. Add an entry for each run. [Run log](docs/RUN_LOG.md)
 - Short oral demonstration with an exact archived prompt, completion, and scoring command. [Demo](docs/DEMO.md)
-- The two selected fine-tuned checkpoints: hashes, location, format, and how to load them. [Checkpoints](docs/CHECKPOINTS.md)
+- Download the two fine-tuned checkpoints and verify their hashes before inference. [Checkpoint folder on Google Drive](https://drive.google.com/drive/folders/17HJ5KFuS9pwh_9JUAwProc-BnqIJ7psN?usp=drive_link) · [Hashes and loading instructions](docs/CHECKPOINTS.md)
 - Full write-up of the project: question, data, method, results, interpretation, validity checks, limitations, and notes for the oral. [Report](docs/REPORT.md)
 - Track summaries, course dates, and resources. [Course notes](docs/COURSE.md)
 - Requirements for the proposal, report, artifacts, and demo. [Course deliverables](miniple-challenge/docs/DELIVERABLES.md)

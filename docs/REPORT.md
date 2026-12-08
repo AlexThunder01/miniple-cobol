@@ -236,7 +236,7 @@ Generation, not training, dominated cost: a full arm trains in about 5 minutes, 
 - Data: training v2, development v2.1 and final test v2 in `dati/`, all pinned by SHA-256 and checked by `scripts/verifica_progetto.py`.
 - Run log: `docs/RUN_LOG.md`, one entry per run with command, revision, outputs, results and cost; ledger in `PROPOSAL.md`.
 - Figures: `docs/grafici/` (PNG, SVG, CSV). Course result metadata: `docs/risultati/result-famiglie.json` and `result-righe.json`.
-- Checkpoints: `step-144.pt` (family, SHA-256 `9286cd77…a073`) and `step-98.pt` (row, `93727280…1033`), 586 MB each, on the original Modal volume and shared with all four team members. The [checkpoint guide](CHECKPOINTS.md) gives exact hashes and loading commands.
+- Checkpoints: `step-144.pt` (family, SHA-256 `9286cd77…a073`) and `step-98.pt` (row, `93727280…1033`), 586 MB each, on the original Modal volume and shared with all four team members. [Checkpoint folder on Google Drive](https://drive.google.com/drive/folders/17HJ5KFuS9pwh_9JUAwProc-BnqIJ7psN?usp=drive_link) · [Exact hashes and loading commands](CHECKPOINTS.md)
 - The committed [raw outputs](../runs/) include the training curves, generated responses, evaluation JSON, and retention measurements. The original final test and its diagnostic replay are documented in the [run log](RUN_LOG.md).
 
 ## For the oral

@@ -22,7 +22,7 @@ For changes to the data, read the [provenance and audit](docs/DATA.md). Follow t
 - The frozen final test is in `dati/test-finale/v2/`, with 50 prompts and 529 hidden cases. The reference solutions have been evaluated.
 - All planned runs are done (as of 2026-12-08), on the approved Modal A10G (24 GB): pilot, the two SFT arms, two extra seeds of the main arm, development evaluations, the final test, and the course benchmarks. See the [run log](docs/RUN_LOG.md) and the [proposal ledger](PROPOSAL.md#run-ledger).
 - **The final test has been used once.** Do not change models, the generator, or the scorer to improve its numbers. Any new final-test run must be disclosed as added after the first one.
-- The report, plots, filled result metadata, and primary raw results are committed. The [demo](docs/DEMO.md) replays an archived development response. Transfer the [two checkpoints](docs/CHECKPOINTS.md) to the course destination and rehearse the demo before the oral.
+- The report, plots, filled result metadata, and primary raw results are committed. The [demo](docs/DEMO.md) replays an archived development response. The [checkpoint guide](docs/CHECKPOINTS.md) includes the team’s Drive folder and verified hashes. Rehearse the demo before the oral.
 
 ## Experiment constraints
 
