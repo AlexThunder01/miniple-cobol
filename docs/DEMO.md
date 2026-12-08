@@ -46,6 +46,14 @@ The base response repeats fragments and cannot be assembled. The fine-tuned resp
 
 If demonstrating live generation, verify the [selected checkpoint hash](CHECKPOINTS.md) and run the [development inference command](CHECKPOINTS.md#loading-and-inference). GPU decoding can vary across environments. The score replay above uses the exact archived responses.
 
+## Dataset slide
+
+**Where the data came from.** We started with 4,804 synthetic GnuCOBOL exercises from the Qwen-COBOL project. Each pairs an English instruction and program skeleton with a reference completion. We screened for COBOLEval overlap, corrected faulty examples, and grouped related variants before splitting.
+
+**What the model saw.** Training used 1,567 exercises from 594 families across 52 domain labels. Strings and lists were the largest groups by exercise count. One pass contained about 825k input positions, of which 350k contributed to the training loss.
+
+**How we tested transfer.** We selected checkpoints on 260 development exercises from separate families. The final evaluation used 50 independently prepared prompts and 529 hidden input/output cases. A program had to pass every case for its exercise to count as correct. [Composition table and sources](REPORT.md#corpus-sources-and-composition)
+
 ## Verify both shared checkpoints on CPU
 
 With the two team files under `artifacts/checkpoints/`, run this short inference check from the repository root in the project Python environment. Each command loads one checkpoint and generates up to 16 tokens on the first development prompt, `ACRONYM`. On 8 December both models produced a completion beginning with the working-storage declaration `01 WS-I   PIC 9(4).`. The full-length recorded evaluation uses the decoding settings above.

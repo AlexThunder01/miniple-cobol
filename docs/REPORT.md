@@ -46,6 +46,25 @@ The tasks and solutions were written by Claude in COBOLEval format: a skeleton w
 
 Collapsing duplicates mattered: two domains (compound pipelines and records) held 80.1% of assistant targets in v1 and 24.2% in v2.
 
+### Corpus sources and composition
+
+The MiniPLE training and development examples come from one frozen export of the Qwen-COBOL project. All 4,804 original rows carry the source label `claude_authored_coboleval`. Claude authored the exercises and reference code, and the project builders generated related variants. COBOLEval supplied the task format and a benchmark for overlap screening. Each example is one English instruction with a fixed-format GnuCOBOL skeleton and one reference completion. This corpus covers short, self-contained subprograms. Production applications with copybooks, embedded SQL or CICS fall outside its scope. [Source snapshot and builders](../dati/qwen-cobol/README.md) · [Data audit](DATA.md)
+
+The original export covers 55 domain labels. Training retains 52 after splitting by family and collapsing equivalent examples. The five largest training domains by example count are shown below. The two percentage columns use different denominators because the reference completions vary in length. [All training and development domains (CSV)](risultati/domain-composition.csv)
+
+| Training domain | Examples | Share of examples | Share of assistant targets |
+| --- | ---: | ---: | ---: |
+| string | 219 | 14.0% | 20.8% |
+| list | 149 | 9.5% | 8.4% |
+| record | 115 | 7.3% | 9.3% |
+| decimal.conversion | 100 | 6.4% | 2.1% |
+| math | 96 | 6.1% | 5.7% |
+| Other 47 domains | 888 | 56.7% | 53.7% |
+
+A training example has a median of **501 input positions** and **183 supervised assistant targets**. Over one pass, the loss mask covers 350,416 of 824,876 target positions (42.5%). These counts use the frozen MiniPLE tokenizer and the one-position shift for next-token prediction. The longest training sequence occupies 1,294 tokens including its boundary tokens, within the 2,048-token context. Training-run exposure counts include repeated draws and are reported separately under Method.
+
+Development contains 260 exercises across 105 held-out families and 31 domain labels, with 138,944 input positions, 58,890 assistant targets and 920 executable cases. A domain such as string processing can occur in both splits. Related variants sharing a family stay together. The final set was authored separately and has its own descriptive labels, one per exercise. Its 529 cases test 50 generated programs.
+
 ### Final test
 
 - 50 tasks with 529 hidden cases (8 to 12 per task). 19 come from v1, and 31 new ones cover scheduling, capacity allocation, text analysis, FIFO processing, obstacle paths and simulation.
