@@ -2,11 +2,11 @@
 
 **Track E · Fundamentals of Data Science · Draft dated December 1, 2026 · Run ledger updated December 8, 2026**
 
-We test whether supervised fine-tuning of MiniPLE 50B increases the number of unseen GnuCOBOL subprograms the model completes correctly. The pilot on the RTX 3090 will establish memory use, runtime, and whether the proposed configuration is feasible.
+We test whether supervised fine-tuning of MiniPLE 50B increases the number of unseen GnuCOBOL subprograms the model completes correctly. The original plan called for a pilot on an RTX 3090. The completed runs used the approved Modal A10G. The run ledger below records the measurements.
 
 ## Team and hypothesis
 
-- **Authors.** Alessandro Catania. Add the other three team members before finalizing the proposal.
+- **Team.** The four registered members are listed in the Track E entry numbered 4 on 17 December. [Course presentation roster](https://docs.google.com/spreadsheets/d/1dOEmscPeH5CLTYdn_r71z-vE0Xj9QGYZ9vmF53f98KQ/edit?gid=134142656#gid=134142656)
 - **Research question.** How many unseen GnuCOBOL tasks does MiniPLE solve on its first attempt after SFT?
 - **Hypothesis.** SFT on verified instruction–completion pairs improves Pass@1 by helping the model follow the required COBOL format and produce executable solutions. Uniform family sampling may improve generalization beyond heavily represented families.
 - **Primary metric.** Pass@1 is the share of the 50 final tasks that compile and pass all their hidden cases on the first generation. A positive paired difference between the main SFT run and the control supports the primary hypothesis. Report counts, the difference in percentage points, and the tasks gained and lost. One task accounts for 2 percentage points.

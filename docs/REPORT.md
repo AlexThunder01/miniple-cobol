@@ -6,7 +6,7 @@
 
 Full-weight supervised fine-tuning (SFT) of the 146.5M-parameter MiniPLE 50B checkpoint taught the model the GnuCOBOL completion format, but it solved none of the 50 unseen final-test tasks. The hypothesis that SFT improves Pass@1 is therefore not supported.
 
-- **What we ran:** a base-model control, a main SFT arm with uniform family sampling, and an ablation with uniform row sampling. All used the same token budget (about 1.65M input positions, about 2 passes over the data). The main arm was repeated with three seeds.
+- **What we ran:** a base-model control, a main SFT arm with uniform family sampling, and an ablation with uniform row sampling. Each SFT arm used the same input-token cap (about 1.65M positions, roughly two passes by volume). The base control received zero SFT updates. The main arm was repeated with three seeds.
 - **Format learned:** on the final test, base 0/50 programs compile; SFT 32/50 (family) and 27/50 (row). Prompts meeting all 4 instruction checks go from 0/50 to 46/50 and 42/50.
 - **Correctness not learned:** final-test Pass@1 is 0/50 for all three models. Development Pass@1 is 32/260 for the main arm, but 26 of those 32 come from one family of near-identical tasks.
 - **Sampling ablation:** family sampling beats row sampling on development (Pass@1 32 vs 10; compiled 220 vs 151). The gap in real correctness is small once the dominant family is removed.
