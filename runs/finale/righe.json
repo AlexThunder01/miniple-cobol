@@ -1,0 +1,1859 @@
+{
+  "split": "finale",
+  "scorer_sha256": "cab5ef41fc2249af131bdb98b054cba75a9ad1005abcda89f57e5cdcd4b75e71",
+  "generations_sha256": "30fb6558590ade301df7af3171bd87936919d8ee4a5234f1c296f4f21f4b0b47",
+  "received": 50,
+  "compiler": "cobc (GnuCOBOL) 3.2.0",
+  "total": 50,
+  "passed": 0,
+  "compiled": 27,
+  "prompts_all_checks": 42,
+  "checks_passed": 185,
+  "checks_total": 200,
+  "exercises": [
+    {
+      "task_id": "FNL-ISBN13-CHECK",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-ISBN13-CHECK-01",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-ISBN13-CHECK-02",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-ISBN13-CHECK-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-ISBN13-CHECK-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-ISBN13-CHECK-05",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-ISBN13-CHECK-06",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-ISBN13-CHECK-07",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-ISBN13-CHECK-08",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-EVEN-ROUND",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-EVEN-ROUND-01",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-EVEN-ROUND-02",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-EVEN-ROUND-03",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-EVEN-ROUND-04",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-EVEN-ROUND-05",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-EVEN-ROUND-06",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-EVEN-ROUND-07",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-EVEN-ROUND-08",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-EVEN-ROUND-09",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-EVEN-ROUND-10",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-EVEN-ROUND-11",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-EVEN-ROUND-12",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-LIMITED-CHANGE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:44: error: 'L' is not defined\n   42 |            MOVE 0 TO WS-INVISION\n   43 |            MOVE 0 TO WS-INVISION\n   44 >            PERFORM VARYING WS-INVISION FROM 1 BY 1 UNTIL WS-INVISION > L-..\n   45 |                ADD 1 TO WS-INVISION\n   46 |            END-PERFORM\nsub.cob:86: error: PERFORM statement not terminated by END-PERFORM\n   84 |            END-PERFORM\n   85 |            MOVE 0 TO WS-INVISION\n   86 >            PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > L-ONES\n   87 "
+    },
+    {
+      "task_id": "FNL-BUSINESS-SPAN",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:36: error: 'L-TEMP' is not defined\n   34 |            MOVE 0 TO WS-SUM\n   35 |            PERFORM VARYING WS-TEMP FROM 1 BY 1 UNTIL WS-TEMP > L-START\n   36 >                COMPUTE WS-START = L-START - L-TEMP + 1\n   37 |                IF WS-START < L-BLACKOUT\n   38 |                    MOVE L-START TO RESULT\n"
+    },
+    {
+      "task_id": "FNL-INTERVAL-COVER",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-INTERVAL-COVER-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-INTERVAL-COVER-02",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-INTERVAL-COVER-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-INTERVAL-COVER-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-INTERVAL-COVER-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-INTERVAL-COVER-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-INTERVAL-COVER-07",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-INTERVAL-COVER-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-INTERVAL-COVER-09",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-INTERVAL-COVER-10",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-PROGRESSIVE-DELTA",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: 'WS-J' is ambiguous; needs qualification\n   33 |            MOVE L-PREV TO WS-PROD\n   34 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-EXTRA\n   35 >                COMPUTE WS-J = WS-I + 1\n   36 |                PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-EXTRA\n   37 |                    IF WS-J >= 0 AND WS-J <= 0\nsub.cob:12: note: 'WS-J' defined here\n   10 |        WORKING-STORAGE SECTION.\n   11 |        01 WS-I   PIC 9(3).\n   12 >        01 WS-J   PIC 9(3)."
+    },
+    {
+      "task_id": "FNL-CYCLE-SORT",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-CYCLE-SORT-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-CYCLE-SORT-02",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-CYCLE-SORT-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-CYCLE-SORT-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-CYCLE-SORT-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-CYCLE-SORT-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-CYCLE-SORT-07",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-CYCLE-SORT-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-CYCLE-SORT-09",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-SWING-RUN",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-SWING-RUN-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-SWING-RUN-02",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-SWING-RUN-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-SWING-RUN-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-SWING-RUN-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-SWING-RUN-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-SWING-RUN-07",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-SWING-RUN-08",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-RESERVE-MIN",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-RESERVE-MIN-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-RESERVE-MIN-02",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-RESERVE-MIN-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-RESERVE-MIN-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-RESERVE-MIN-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-RESERVE-MIN-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-RESERVE-MIN-07",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-RESERVE-MIN-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-RESERVE-MIN-09",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-HYSTERESIS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:43: error: 'WS-J' is ambiguous; needs qualification\n   41 |                IF WS-MOD = 0\n   42 |                    ADD 1 TO WS-LOW\n   43 >                    MOVE L-DATA(WS-MOD) TO RESULT(WS-J)\n   44 |                END-IF\n   45 |            END-PERFORM\nsub.cob:12: note: 'WS-J' defined here\n   10 |        WORKING-STORAGE SECTION.\n   11 |        01 WS-I         PIC 9(3).\n   12 >        01 WS-J         PIC 9(3).\n   13 |        01 WS-J   PIC 9(3).\n   14 |        01 WS-LOW PIC S9(6).\nsub.c"
+    },
+    {
+      "task_id": "FNL-RING-PEAKS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-RING-PEAKS-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-RING-PEAKS-02",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-RING-PEAKS-03",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-RING-PEAKS-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-RING-PEAKS-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-RING-PEAKS-06",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-RING-PEAKS-07",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-RING-PEAKS-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-RING-PEAKS-09",
+          "state": "pass"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-VERIFY-STACK",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-VERIFY-STACK-01",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-VERIFY-STACK-02",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-VERIFY-STACK-03",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-VERIFY-STACK-04",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-VERIFY-STACK-05",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-VERIFY-STACK-06",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-VERIFY-STACK-07",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-VERIFY-STACK-08",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-VERIFY-STACK-09",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-VERIFY-STACK-10",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-VERIFY-STACK-11",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-PIPE-ESC",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: 'RESULT' cannot be subscripted\n   33 |            MOVE 0 TO WS-LEN\n   34 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 24\n   35 >                MOVE 0 TO RESULT(WS-I)\n   36 |            END-PERFORM\n   37 |            MOVE 0 TO WS-OK\n"
+    },
+    {
+      "task_id": "FNL-PATH-DEPTH",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-PATH-DEPTH-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PATH-DEPTH-02",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PATH-DEPTH-03",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PATH-DEPTH-04",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PATH-DEPTH-05",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PATH-DEPTH-06",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PATH-DEPTH-07",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PATH-DEPTH-08",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PATH-DEPTH-09",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PATH-DEPTH-10",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PATH-DEPTH-11",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-FIRST-UNIQUE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:34: error: MOVE of figurative constant SPACE to numeric item used\n   32 | \n   33 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   34 >            MOVE SPACES TO RESULT\n   35 |            MOVE 1 TO WS-J\n   36 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 24\n"
+    },
+    {
+      "task_id": "FNL-PROPER-PERIOD",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: MOVE of figurative constant SPACE to numeric item used\n   33 | \n   34 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   35 >            MOVE SPACES TO RESULT\n   36 |            MOVE 0 TO WS-J\n   37 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\nsub.cob:40: error: syntax error, unexpected =, expecting TO\n   38 |                IF L-TEXT(WS-I:1) = SPACE\n   39 |                    MOVE L-TEXT(WS-I:1) TO WS-C\n   40 >                    MOVE L-COUNT = L-COUNT +"
+    },
+    {
+      "task_id": "FNL-GRID-ROBOT",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-GRID-ROBOT-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-GRID-ROBOT-02",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-GRID-ROBOT-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-GRID-ROBOT-04",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-GRID-ROBOT-05",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-GRID-ROBOT-06",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-GRID-ROBOT-07",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-GRID-ROBOT-08",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-GRID-ROBOT-09",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-GRID-ROBOT-10",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-MISSING-AP",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-MISSING-AP-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-MISSING-AP-02",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-MISSING-AP-03",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-MISSING-AP-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-MISSING-AP-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-MISSING-AP-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-MISSING-AP-07",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-MISSING-AP-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-MISSING-AP-09",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-MISSING-AP-10",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-LOCK-TRIES",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-LOCK-TRIES-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-LOCK-TRIES-02",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-LOCK-TRIES-03",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-LOCK-TRIES-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LOCK-TRIES-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LOCK-TRIES-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LOCK-TRIES-07",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-LOCK-TRIES-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LOCK-TRIES-09",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LOCK-TRIES-10",
+          "state": "pass"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-OVERNIGHT-XOR",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:39: error: 'L-I' is not defined\n   37 |            MOVE 0 TO WS-L\n   38 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-C\n   39 >                COMPUTE WS-MOD = L-B - L-I + 1\n   40 |                IF WS-MOD = 0\n   41 |                    ADD 1 TO WS-L\nsub.cob:48: error: syntax error, unexpected END-PERFORM\n   46 |                    ADD 1 TO WS-J\n   47 |                END-IF\n   48 >            END-PERFORM\n   49 |            GOBACK.\n   50 | \n"
+    },
+    {
+      "task_id": "FNL-SYNC-OFFSET",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:40: error: 'RESULT' cannot be subscripted\n   38 |                COMPUTE WS-BEGIN = L-PA * L-PB + WS-BEGIN * 1\n   39 |                IF WS-BEGIN < L-PA\n   40 >                    MOVE L-PA TO RESULT(WS-OUTIDX)\n   41 |                END-IF\n   42 |            END-PERFORM\n"
+    },
+    {
+      "task_id": "FNL-TIERED-PARCELS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-TIERED-PARCELS-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-TIERED-PARCELS-02",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-TIERED-PARCELS-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-TIERED-PARCELS-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-TIERED-PARCELS-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-TIERED-PARCELS-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-TIERED-PARCELS-07",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-TIERED-PARCELS-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-TIERED-PARCELS-09",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-TIERED-PARCELS-10",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-DUAL-PRINTERS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:37: error: 'L-I' is not defined\n   35 |            MOVE 0 TO WS-LO\n   36 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-A\n   37 >                COMPUTE WS-MOD = L-B - L-I + 1\n   38 |                IF WS-MOD = 0\n   39 |                    ADD 1 TO WS-LO\nsub.cob:40: error: 'RESULT' cannot be subscripted\n   38 |                IF WS-MOD = 0\n   39 |                    ADD 1 TO WS-LO\n   40 >                    MOVE L-A TO RESULT(WS-MOD)\n   41 |                END-IF\n   42 |   "
+    },
+    {
+      "task_id": "FNL-WINDOWED-COUPONS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-SUPPORT-SPANS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:45: error: PERFORM statement not terminated by END-PERFORM\n   43 |                        MOVE 0 TO RESULT\n   44 |                    END-IF\n   45 >                    PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > WS-C\n   46 |                    COMPUTE WS-C = WS-C / WS-J\n   47 |                    IF WS-C <= 0\nsub.cob:40: error: PERFORM statement not terminated by END-PERFORM\n   38 |                        MOVE 0 TO RESULT\n   39 |                    END-IF\n   40 >                    PER"
+    },
+    {
+      "task_id": "FNL-SECOND-CROSSING",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-SECOND-CROSSING-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-SECOND-CROSSING-02",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-SECOND-CROSSING-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-SECOND-CROSSING-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-SECOND-CROSSING-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-SECOND-CROSSING-06",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-SECOND-CROSSING-07",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-SECOND-CROSSING-08",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-SECOND-CROSSING-09",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-SECOND-CROSSING-10",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-SECOND-CROSSING-11",
+          "state": "pass"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-BALANCED-TRANSFER",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:43: error: 'RESULT' cannot be subscripted\n   41 |            MOVE 0 TO WS-SQRT\n   42 |            PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-COUNT\n   43 >                MOVE L-DATA(WS-J) TO RESULT(WS-SQRT)\n   44 |            END-PERFORM\n   45 |            MOVE 0 TO WS-SUM\n"
+    },
+    {
+      "task_id": "FNL-LEVEL-DEBOUNCE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:87: error: 'COMPU' is not defined\n   85 |            MOVE 0 TO WS-RESULT\n   86 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   87 >                COMPU\n   88 | <EOF>\nsub.cob:86: error: invalid expression: unfinished expression\n   84 |            END-PERFORM\n   85 |            MOVE 0 TO WS-RESULT\n   86 >            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   87 |                COMPU\n   88 | <EOF>\nsub.cob:88: error: syntax error, unexpected end of file\n"
+    },
+    {
+      "task_id": "FNL-PLATEAU-TURN",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-PLATEAU-TURN-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PLATEAU-TURN-02",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PLATEAU-TURN-03",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PLATEAU-TURN-04",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PLATEAU-TURN-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PLATEAU-TURN-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PLATEAU-TURN-07",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PLATEAU-TURN-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PLATEAU-TURN-09",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PLATEAU-TURN-10",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PLATEAU-TURN-11",
+          "state": "pass"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-MARKED-TOKENS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-MARKED-TOKENS-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-MARKED-TOKENS-02",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-MARKED-TOKENS-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-MARKED-TOKENS-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-MARKED-TOKENS-05",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-MARKED-TOKENS-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-MARKED-TOKENS-07",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-MARKED-TOKENS-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-MARKED-TOKENS-09",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-MARKED-TOKENS-10",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-MARKED-TOKENS-11",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-QUOTED-COMMAS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: MOVE of figurative constant SPACE to numeric item used\n   33 | \n   34 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   35 >            MOVE SPACES TO RESULT\n   36 |            MOVE 1 TO WS-J\n   37 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\nsub.cob:45: error: syntax error, unexpected END-PERFORM\n   43 |                    ADD 1 TO WS-J\n   44 |                END-PERFORM\n   45 >            END-PERFORM\n   46 |            GOBACK.\n   47 | \n"
+    },
+    {
+      "task_id": "FNL-PAIRED-KEYS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-PAIRED-KEYS-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PAIRED-KEYS-02",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PAIRED-KEYS-03",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PAIRED-KEYS-04",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PAIRED-KEYS-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PAIRED-KEYS-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PAIRED-KEYS-07",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PAIRED-KEYS-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PAIRED-KEYS-09",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PAIRED-KEYS-10",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PAIRED-KEYS-11",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-WILDCARD-OFFSET",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-WILDCARD-OFFSET-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-WILDCARD-OFFSET-02",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-WILDCARD-OFFSET-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-WILDCARD-OFFSET-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-WILDCARD-OFFSET-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-WILDCARD-OFFSET-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-WILDCARD-OFFSET-07",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-WILDCARD-OFFSET-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-WILDCARD-OFFSET-09",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-WILDCARD-OFFSET-10",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-WILDCARD-OFFSET-11",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-WILDCARD-OFFSET-12",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-LEDGER-CHUNKS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-LEDGER-CHUNKS-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-LEDGER-CHUNKS-02",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-LEDGER-CHUNKS-03",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-LEDGER-CHUNKS-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LEDGER-CHUNKS-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LEDGER-CHUNKS-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LEDGER-CHUNKS-07",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LEDGER-CHUNKS-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LEDGER-CHUNKS-09",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-LEDGER-CHUNKS-10",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LEDGER-CHUNKS-11",
+          "state": "pass"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-FRAME-LENGTH",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:41: error: 'RESULT' cannot be subscripted\n   39 |                IF WS-MOD = 0\n   40 |                    ADD 1 TO WS-LEN\n   41 >                    MOVE L-TARGET TO RESULT(WS-MOD)\n   42 |                END-IF\n   43 |            END-PERFORM\n"
+    },
+    {
+      "task_id": "FNL-BOUNDED-TAPE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-BOUNDED-TAPE-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-BOUNDED-TAPE-02",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-BOUNDED-TAPE-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-BOUNDED-TAPE-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-BOUNDED-TAPE-05",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-BOUNDED-TAPE-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-BOUNDED-TAPE-07",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-BOUNDED-TAPE-08",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-BOUNDED-TAPE-09",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-BOUNDED-TAPE-10",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-BOUNDED-TAPE-11",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-NESTING-AREA",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:40: error: 'RESULT' cannot be subscripted\n   38 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   39 |                ADD 1 TO WS-J\n   40 >                MOVE WS-SUM TO RESULT(WS-J)\n   41 |            END-PERFORM\n   42 |            GOBACK.\n"
+    },
+    {
+      "task_id": "FNL-DIFF-FRAGMENTS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:38: error: 'L-LEFT' cannot be subscripted\n   36 |                COMPUTE WS-CNT = WS-IDX * 2\n   37 |                PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > L-COUNT\n   38 >                    IF L-LEFT(WS-IDX) > WS-INVISION\n   39 |                        MOVE 0 TO RESULT\n   40 |                    END-IF\n"
+    },
+    {
+      "task_id": "FNL-PAIRED-SYMBOL-ID",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-PAIRED-SYMBOL-ID-01",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PAIRED-SYMBOL-ID-02",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PAIRED-SYMBOL-ID-03",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PAIRED-SYMBOL-ID-04",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PAIRED-SYMBOL-ID-05",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PAIRED-SYMBOL-ID-06",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PAIRED-SYMBOL-ID-07",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PAIRED-SYMBOL-ID-08",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PAIRED-SYMBOL-ID-09",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PAIRED-SYMBOL-ID-10",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-PAIRED-SYMBOL-ID-11",
+          "state": "pass"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-WEIGHTED-WINDOW",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:42: error: PERFORM statement not terminated by END-PERFORM\n   40 |                        MOVE 0 TO RESULT\n   41 |                    END-IF\n   42 >                    PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   43 |                    COMPUTE WS-WORD = WS-LEN - L-WIDTH\n   44 |                    COMPUTE WS-J = WS-I + 1\nsub.cob:38: error: PERFORM statement not terminated by END-PERFORM\n   36 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   37 |          "
+    },
+    {
+      "task_id": "FNL-FIRST-FIT-DOCKS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:37: error: 'L-C-CAPACITY' is not defined\n   35 |            MOVE 0 TO WS-LIMIT\n   36 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-CAPACITY\n   37 >                IF L-DATA(WS-I) > L-C-CAPACITY\n   38 |                    MOVE L-DATA(WS-I) TO WS-LIMIT\n   39 |                END-IF\nsub.cob:41: error: 'WS-J' is ambiguous; needs qualification\n   39 |                END-IF\n   40 |            END-PERFORM\n   41 >            MOVE 0 TO WS-J\n   42 |            MOVE 0 TO WS-LIMIT\n   "
+    },
+    {
+      "task_id": "FNL-AGE-BAND-PAIRS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:39: error: 'L-I' is not defined\n   37 |            MOVE 0 TO WS-LEN\n   38 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   39 >                COMPUTE WS-MID = L-COUNT - L-I + 1\n   40 |                IF WS-MID < L-HIGH\n   41 |                    MOVE L-MID TO RESULT(WS-MID)\nsub.cob:41: error: 'L-MID' is not defined\n   39 |                COMPUTE WS-MID = L-COUNT - L-I + 1\n   40 |                IF WS-MID < L-HIGH\n   41 >                    MOVE L-MID TO RESULT(WS-MI"
+    },
+    {
+      "task_id": "FNL-STOCK-FIFO",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-STOCK-FIFO-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-STOCK-FIFO-02",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-STOCK-FIFO-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-STOCK-FIFO-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-STOCK-FIFO-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-STOCK-FIFO-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-STOCK-FIFO-07",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-STOCK-FIFO-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-STOCK-FIFO-09",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-STOCK-FIFO-10",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-STOCK-FIFO-11",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-STOCK-FIFO-12",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-LOCKER-CYCLES",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-LOCKER-CYCLES-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-LOCKER-CYCLES-02",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LOCKER-CYCLES-03",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-LOCKER-CYCLES-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LOCKER-CYCLES-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LOCKER-CYCLES-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LOCKER-CYCLES-07",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LOCKER-CYCLES-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LOCKER-CYCLES-09",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-LOCKER-CYCLES-10",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-LOCKER-CYCLES-11",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-SIGNAL-SPREAD",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:43: error: 'WS-BUF-A' requires one subscript\n   41 |            MOVE L-COUNT TO WS-CNT-A\n   42 |            PERFORM VARYING WS-SI FROM 1 BY 1 UNTIL WS-SI > L-COUNT\n   43 >                COMPUTE WS-BUF-A = L-DATA(WS-SI:1) + L-DATA(WS-SI:1)\n   44 |                IF WS-BUF-A = 0\n   45 |                    MOVE 0 TO RESULT\nsub.cob:43: error: 'L-DATA' requires one subscript\nsub.cob:43: error: 'L-DATA' requires one subscript\nsub.cob:44: error: 'WS-BUF-A' requires one subscript\n   42 |       "
+    },
+    {
+      "task_id": "FNL-CHECKPOINT-STEPS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:39: error: 'L-DATA' requires one subscript\n   37 |                COMPUTE WS-P = WS-I + 1\n   38 |                PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-COUNT\n   39 >                    IF WS-P = L-DATA(WS-I:1) OR WS-P < L-COUNT\n   40 |                        MOVE 1 TO RESULT\n   41 |                    END-IF\n"
+    },
+    {
+      "task_id": "FNL-DEPOT-WEIGHT",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-DEPOT-WEIGHT-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-DEPOT-WEIGHT-02",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-DEPOT-WEIGHT-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-DEPOT-WEIGHT-04",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-DEPOT-WEIGHT-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-DEPOT-WEIGHT-06",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-DEPOT-WEIGHT-07",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-DEPOT-WEIGHT-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-DEPOT-WEIGHT-09",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-DEPOT-WEIGHT-10",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-DEPOT-WEIGHT-11",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-DEPOT-WEIGHT-12",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-QUEUE-DEADLINE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-QUEUE-DEADLINE-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-QUEUE-DEADLINE-02",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-QUEUE-DEADLINE-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-QUEUE-DEADLINE-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-QUEUE-DEADLINE-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-QUEUE-DEADLINE-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-QUEUE-DEADLINE-07",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-QUEUE-DEADLINE-08",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-QUEUE-DEADLINE-09",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-QUEUE-DEADLINE-10",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-QUEUE-DEADLINE-11",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-QUEUE-DEADLINE-12",
+          "state": "pass"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-PULSE-MAJORITY",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-PULSE-MAJORITY-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PULSE-MAJORITY-02",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PULSE-MAJORITY-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PULSE-MAJORITY-04",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PULSE-MAJORITY-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PULSE-MAJORITY-06",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PULSE-MAJORITY-07",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PULSE-MAJORITY-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PULSE-MAJORITY-09",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-PULSE-MAJORITY-10",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-PULSE-MAJORITY-11",
+          "state": "pass"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FNL-FRAME-BUDGET",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FNL-FRAME-BUDGET-01",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-FRAME-BUDGET-02",
+          "state": "pass"
+        },
+        {
+          "case_id": "FNL-FRAME-BUDGET-03",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-FRAME-BUDGET-04",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-FRAME-BUDGET-05",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-FRAME-BUDGET-06",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-FRAME-BUDGET-07",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-FRAME-BUDGET-08",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-FRAME-BUDGET-09",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-FRAME-BUDGET-10",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FNL-FRAME-BUDGET-11",
+          "state": "error"
+        },
+        {
+          "case_id": "FNL-FRAME-BUDGET-12",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    }
+  ]
+}

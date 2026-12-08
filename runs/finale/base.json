@@ -1,0 +1,715 @@
+{
+  "split": "finale",
+  "scorer_sha256": "cab5ef41fc2249af131bdb98b054cba75a9ad1005abcda89f57e5cdcd4b75e71",
+  "generations_sha256": "1c743bfc870d875a3ac1d0fe3292927fcb9a58d90d41ffc5e40aa60f0dac1379",
+  "received": 50,
+  "compiler": "cobc (GnuCOBOL) 3.2.0",
+  "total": 50,
+  "passed": 0,
+  "compiled": 0,
+  "prompts_all_checks": 0,
+  "checks_passed": 0,
+  "checks_total": 200,
+  "exercises": [
+    {
+      "task_id": "FNL-ISBN13-CHECK",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-EVEN-ROUND",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-LIMITED-CHANGE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-BUSINESS-SPAN",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-INTERVAL-COVER",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-PROGRESSIVE-DELTA",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-CYCLE-SORT",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-SWING-RUN",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-RESERVE-MIN",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-HYSTERESIS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-RING-PEAKS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-VERIFY-STACK",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-PIPE-ESC",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-PATH-DEPTH",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-FIRST-UNIQUE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-PROPER-PERIOD",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-GRID-ROBOT",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-MISSING-AP",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-LOCK-TRIES",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-OVERNIGHT-XOR",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-SYNC-OFFSET",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-TIERED-PARCELS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-DUAL-PRINTERS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-WINDOWED-COUPONS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-SUPPORT-SPANS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-SECOND-CROSSING",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-BALANCED-TRANSFER",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-LEVEL-DEBOUNCE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-PLATEAU-TURN",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-MARKED-TOKENS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-QUOTED-COMMAS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-PAIRED-KEYS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-WILDCARD-OFFSET",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-LEDGER-CHUNKS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-FRAME-LENGTH",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-BOUNDED-TAPE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-NESTING-AREA",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-DIFF-FRAGMENTS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-PAIRED-SYMBOL-ID",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-WEIGHTED-WINDOW",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-FIRST-FIT-DOCKS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-AGE-BAND-PAIRS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-STOCK-FIFO",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-LOCKER-CYCLES",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-SIGNAL-SPREAD",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-CHECKPOINT-STEPS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-DEPOT-WEIGHT",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-QUEUE-DEADLINE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-PULSE-MAJORITY",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FNL-FRAME-BUDGET",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    }
+  ]
+}

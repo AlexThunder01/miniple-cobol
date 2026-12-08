@@ -1,0 +1,5951 @@
+{
+  "split": "dev",
+  "scorer_sha256": "cab5ef41fc2249af131bdb98b054cba75a9ad1005abcda89f57e5cdcd4b75e71",
+  "generations_sha256": "b39598b4e6a6144be7f2010afa1aa527d3f04571ad03a2eabd9bd7b05cc7f986",
+  "received": 260,
+  "compiler": "cobc (GnuCOBOL) 3.2.0",
+  "total": 260,
+  "passed": 10,
+  "compiled": 151,
+  "prompts_all_checks": 189,
+  "checks_passed": 867,
+  "checks_total": 1040,
+  "exercises": [
+    {
+      "task_id": "ACRONYM",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:46: error: syntax error, unexpected END-PERFORM\n   44 |                    END-IF\n   45 |                END-PERFORM\n   46 >            END-PERFORM\n   47 |            MOVE 1 TO WS-C\n   48 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > WS-MOD\nsub.cob:58: error: syntax error, unexpected END-PERFORM\n   56 |                    END-IF\n   57 |                END-PERFORM\n   58 >            END-PERFORM\n   59 |            IF WS-MOD = 1\n   60 |                MOVE 1 TO WS-C\nsub.cob:105"
+    },
+    {
+      "task_id": "ANNUAL-SALARY",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "ANNUAL-SALARY-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "ANNUAL-SALARY-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "ANNULUS-AREA",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "ANNULUS-AREA-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "ANNULUS-AREA-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "APPEND",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:67: error: syntax error, unexpected END-IF\n   65 |                    MOVE 0 TO WS-START\n   66 |                    PERFORM UNTIL WS-START > WS-C\n   67 >                        END-IF\n   68 |                    IF WS-START > WS-C\n   69 |                            MOVE L-A TO WS-SLEN\nsub.cob:77: error: 'WS-C' is not a numeric or numeric-edited name\n   75 |            PERFORM UNTIL WS-START > WS-C\n   76 |                IF WS-START > WS-J\n   77 >                    COMPUTE WS-C = WS-J + 1"
+    },
+    {
+      "task_id": "ARRAY-CONTAINS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:47: error: 'RESULT' cannot be subscripted\n   45 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   46 |                IF WS-START >= WS-END\n   47 >                    MOVE L-VALUES(WS-START) TO RESULT(WS-J)\n   48 |                    ADD 1 TO WS-J\n   49 |                END-IF\n"
+    },
+    {
+      "task_id": "ARRAY-MIN",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:36: error: 'WS-J' is ambiguous; needs qualification\n   34 |                ADD 1 TO WS-SUM\n   35 |            END-PERFORM\n   36 >            MOVE 0 TO WS-J\n   37 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   38 |                ADD 1 TO WS-J\nsub.cob:12: note: 'WS-J' defined here\n   10 |        WORKING-STORAGE SECTION.\n   11 |        01 WS-I   PIC 9(4).\n   12 >        01 WS-J   PIC 9(4).\n   13 |        01 WS-J   PIC 9(4).\n   14 |        01 WS-SUM PIC S9(9).\nsub.cob"
+    },
+    {
+      "task_id": "ARRAY-PRODUCT",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "ARRAY-RANGE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "ARRAY-SUM",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:32: error: 'WS-SUM' is ambiguous; needs qualification\n   30 | \n   31 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   32 >            MOVE 0 TO WS-SUM\n   33 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   34 |                ADD 1 TO WS-SUM\nsub.cob:13: note: 'WS-SUM' defined here\n   11 |        01 WS-I   PIC 9(4).\n   12 |        01 WS-J   PIC 9(4).\n   13 >        01 WS-SUM PIC S9(18).\n   14 |        01 WS-SUM  PIC S9(18).\n   15 | \nsub.cob:14: note: 'WS-SUM' define"
+    },
+    {
+      "task_id": "ARRAY-SUM-FLOAT",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:84: error: syntax error, unexpected end of file\n   82 |            PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-COUNT\n   83 |                COMPUTE\n   84 > <EOF>\n"
+    },
+    {
+      "task_id": "AVERAGE-FOUR",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "AVERAGE-FOUR-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "AVERAGE-FOUR-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "AVERAGE-TWO",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": true,
+      "cases": [
+        {
+          "case_id": "AVERAGE-TWO-001",
+          "state": "pass"
+        },
+        {
+          "case_id": "AVERAGE-TWO-ind-01",
+          "state": "pass"
+        }
+      ],
+      "state": "pass"
+    },
+    {
+      "task_id": "BMI",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "BMI-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "BMI-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CLAMP",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:37: error: 'L-VALUE' cannot be subscripted\n   35 |            MOVE L-HI TO WS-BUF\n   36 |            PERFORM VARYING WS-TEMP FROM 1 BY 1 UNTIL WS-TEMP > L-LO\n   37 >                IF L-VALUE(WS-TEMP) > L-HI\n   38 |                    MOVE L-VALUE(WS-TEMP) TO WS-BUF(WS-OUT, 1)\n   39 |                END-IF\nsub.cob:38: error: 'L-VALUE' cannot be subscripted\n   36 |            PERFORM VARYING WS-TEMP FROM 1 BY 1 UNTIL WS-TEMP > L-LO\n   37 |                IF L-VALUE(WS-TEMP) > L-HI\n   38 >"
+    },
+    {
+      "task_id": "CMPF0RSUM528",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CMPF0RSUM528-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF0RSUM528-002",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF0RSUM528-003",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF0RSUM528-004",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF0RSUM528-005",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF0RSUM528-006",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF0RSUM528-007",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF0RSUM528-008",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF0RSUM528-009",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF0RSUM528-010",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF0RSUM528-011",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF0RSUM528-012",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CMPF10RSUM624",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CMPF10RSUM624-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF10RSUM624-002",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF10RSUM624-003",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF10RSUM624-004",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF10RSUM624-005",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF10RSUM624-006",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF10RSUM624-007",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF10RSUM624-008",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF10RSUM624-009",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF10RSUM624-010",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF10RSUM624-011",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF10RSUM624-012",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CMPF20RSUM672",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CMPF20RSUM672-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF20RSUM672-002",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF20RSUM672-003",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF20RSUM672-004",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF20RSUM672-005",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF20RSUM672-006",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF20RSUM672-007",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF20RSUM672-008",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF20RSUM672-009",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF20RSUM672-010",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF20RSUM672-011",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF20RSUM672-012",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CMPF5RSUM576",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CMPF5RSUM576-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF5RSUM576-002",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF5RSUM576-003",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF5RSUM576-004",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF5RSUM576-005",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF5RSUM576-006",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF5RSUM576-007",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF5RSUM576-008",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF5RSUM576-009",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF5RSUM576-010",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF5RSUM576-011",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPF5RSUM576-012",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CMPFEM3FOMAF0RSUM2012",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": true,
+      "cases": [
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-001",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-002",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-003",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-004",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-005",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-006",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-007",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-008",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-009",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-010",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-011",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-012",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-013",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-014",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-015",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-016",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-017",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-018",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-019",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-020",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-021",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-022",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-023",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-024",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-025",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-026",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-027",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-028",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-029",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-030",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-031",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-032",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-033",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-034",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-035",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-036",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-037",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-038",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-039",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-040",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-041",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFEM3FOMAF0RSUM2012-042",
+          "state": "pass"
+        }
+      ],
+      "state": "pass"
+    },
+    {
+      "task_id": "CMPFERSUM720",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CMPFERSUM720-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFERSUM720-002",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFERSUM720-003",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFERSUM720-004",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFERSUM720-005",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFERSUM720-006",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFERSUM720-007",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFERSUM720-008",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFERSUM720-009",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFERSUM720-010",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFERSUM720-011",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFERSUM720-012",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CMPFOM3RSUM861",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CMPFOM3RSUM861-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM3RSUM861-002",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM3RSUM861-003",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM3RSUM861-004",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM3RSUM861-005",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM3RSUM861-006",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM3RSUM861-007",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM3RSUM861-008",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM3RSUM861-009",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM3RSUM861-010",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM3RSUM861-011",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM3RSUM861-012",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM3RSUM861-013",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM3RSUM861-014",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM3RSUM861-015",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CMPFOM5FEM2RSUM1626",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-002",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-003",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-004",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-005",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-006",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-007",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-008",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-009",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-010",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-011",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-012",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-013",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-014",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-015",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-016",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-017",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-018",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-019",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-020",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-021",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-022",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-023",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-024",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-025",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-026",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-027",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-028",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-029",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-030",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-031",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-032",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-033",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-034",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-035",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-036",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-037",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-038",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-039",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFOM5FEM2RSUM1626-040",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CMPFORSUM768",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CMPFORSUM768-001",
+          "state": "pass"
+        },
+        {
+          "case_id": "CMPFORSUM768-002",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFORSUM768-003",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFORSUM768-004",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFORSUM768-005",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFORSUM768-006",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFORSUM768-007",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFORSUM768-008",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFORSUM768-009",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFORSUM768-010",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFORSUM768-011",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPFORSUM768-012",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CMPM5F0M2FERSUM1506",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-002",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-003",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-004",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-005",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-006",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-007",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-008",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-009",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-010",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-011",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-012",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-013",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-014",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-015",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-016",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-017",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-018",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-019",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-020",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-021",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-022",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-023",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-024",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-025",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-026",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-027",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-028",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-029",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-030",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-031",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-032",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-033",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-034",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-035",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-036",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-037",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-038",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-039",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM5F0M2FERSUM1506-040",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CMPM7FOM3RSUM1236",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CMPM7FOM3RSUM1236-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-002",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-003",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-004",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-005",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-006",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-007",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-008",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-009",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-010",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-011",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-012",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-013",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-014",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-015",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-016",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-017",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-018",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-019",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-020",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-021",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-022",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-023",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-024",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-025",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-026",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-027",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-028",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-029",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-030",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-031",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-032",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-033",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-034",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-035",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPM7FOM3RSUM1236-036",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CMPMAM2FERSUM1380",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CMPMAM2FERSUM1380-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-002",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-003",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-004",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-005",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-006",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-007",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-008",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-009",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-010",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-011",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-012",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-013",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-014",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-015",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-016",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-017",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-018",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-019",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-020",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-021",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-022",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-023",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-024",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-025",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-026",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-027",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-028",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-029",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-030",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-031",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-032",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-033",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-034",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-035",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMAM2FERSUM1380-036",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CMPMARCNT372",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CMPMARCNT372-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMARCNT372-002",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMARCNT372-003",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMARCNT372-004",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMARCNT372-005",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMARCNT372-006",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMARCNT372-007",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMARCNT372-008",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMARCNT372-009",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMARCNT372-010",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMARCNT372-011",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CMPMARCNT372-012",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CONE-VOLUME",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CONE-VOLUME-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "CONE-VOLUME-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CONTAINS-VALUE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:45: error: 'WS-MOD' cannot be subscripted\n   43 |            MOVE 0 TO RESULT\n   44 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   45 >                IF WS-MOD(WS-I) > L-TARGET\n   46 |                    MOVE L-MOD(WS-I) TO RESULT\n   47 |                    MOVE WS-RESULT TO RESULT\nsub.cob:46: error: 'L-MOD' is not defined\n   44 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   45 |                IF WS-MOD(WS-I) > L-TARGET\n   46 >             "
+    },
+    {
+      "task_id": "COUNT-EQUAL",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: 'WS-J' is ambiguous; needs qualification\n   33 |            MOVE 0 TO WS-LIMIT\n   34 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   35 >                IF L-VALUES(WS-I) > L-VALUES(WS-J)\n   36 |                    MOVE L-VALUES(WS-I) TO WS-LIMIT\n   37 |                END-IF\nsub.cob:12: note: 'WS-J' defined here\n   10 |        WORKING-STORAGE SECTION.\n   11 |        01 WS-I   PIC 9(4).\n   12 >        01 WS-J   PIC 9(4).\n   13 |        01 WS-J   PIC 9(4)."
+    },
+    {
+      "task_id": "COUNT-RANGE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:32: error: 'WS-RANGE' is not defined\n   30 | \n   31 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   32 >            MOVE 0 TO WS-RANGE\n   33 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-A\n   34 |                COMPUTE WS-L = L-B - L-I + 1\nsub.cob:34: error: 'L-I' is not defined\n   32 |            MOVE 0 TO WS-RANGE\n   33 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-A\n   34 >                COMPUTE WS-L = L-B - L-I + 1\n   35 |                IF WS-L < L"
+    },
+    {
+      "task_id": "COUNT-ZERO",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "COUNT-ZERO-001",
+          "state": "error"
+        },
+        {
+          "case_id": "COUNT-ZERO-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "COUNT-ZEROS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "CSV-LAST-2-0",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: 'RESULT' cannot be subscripted\n   33 |            MOVE 0 TO WS-SLEN\n   34 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 50\n   35 >                MOVE 0 TO RESULT(WS-I)\n   36 |            END-PERFORM\n   37 |            MOVE 0 TO WS-SLEN\nsub.cob:53: error: 'RESULT' cannot be subscripted\n   51 |                IF WS-C = 0\n   52 |                    IF WS-OK = 1\n   53 >                        MOVE 1 TO RESULT(WS-J)\n   54 |                    END-IF\n   55 |           "
+    },
+    {
+      "task_id": "CSV-LAST-3-0",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CSV-LAST-3-0-001",
+          "state": "error"
+        },
+        {
+          "case_id": "CSV-LAST-3-0-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "CSV-LAST-4-0",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "CSV-LAST-4-0-001",
+          "state": "error"
+        },
+        {
+          "case_id": "CSV-LAST-4-0-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DAY-OF-YEAR",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DAY-OF-YEAR-001",
+          "state": "error"
+        },
+        {
+          "case_id": "DAY-OF-YEAR-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-001",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-001-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-001-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-002",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-002-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-002-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-003",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-003-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-003-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-004",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-004-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-004-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-005",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-005-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-005-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-006",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": true,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-006-001",
+          "state": "pass"
+        },
+        {
+          "case_id": "DEC-ADD-006-ind-01",
+          "state": "pass"
+        }
+      ],
+      "state": "pass"
+    },
+    {
+      "task_id": "DEC-ADD-007",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-007-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-007-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-008",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": true,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-008-001",
+          "state": "pass"
+        },
+        {
+          "case_id": "DEC-ADD-008-ind-01",
+          "state": "pass"
+        }
+      ],
+      "state": "pass"
+    },
+    {
+      "task_id": "DEC-ADD-009",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": true,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-009-001",
+          "state": "pass"
+        },
+        {
+          "case_id": "DEC-ADD-009-ind-01",
+          "state": "pass"
+        }
+      ],
+      "state": "pass"
+    },
+    {
+      "task_id": "DEC-ADD-010",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-010-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-010-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-011",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-011-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-011-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-012",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": true,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-012-001",
+          "state": "pass"
+        },
+        {
+          "case_id": "DEC-ADD-012-ind-01",
+          "state": "pass"
+        }
+      ],
+      "state": "pass"
+    },
+    {
+      "task_id": "DEC-ADD-013",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-013-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-013-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-014",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-014-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-014-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-015",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-015-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-015-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-016",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": true,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-016-001",
+          "state": "pass"
+        },
+        {
+          "case_id": "DEC-ADD-016-ind-01",
+          "state": "pass"
+        }
+      ],
+      "state": "pass"
+    },
+    {
+      "task_id": "DEC-ADD-017",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": true,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-017-001",
+          "state": "pass"
+        },
+        {
+          "case_id": "DEC-ADD-017-ind-01",
+          "state": "pass"
+        }
+      ],
+      "state": "pass"
+    },
+    {
+      "task_id": "DEC-ADD-018",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-018-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-018-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-019",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-019-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-019-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-020",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-020-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-020-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-021",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": true,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-021-001",
+          "state": "pass"
+        },
+        {
+          "case_id": "DEC-ADD-021-ind-01",
+          "state": "pass"
+        }
+      ],
+      "state": "pass"
+    },
+    {
+      "task_id": "DEC-ADD-022",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-022-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-022-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-023",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-023-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-023-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-024",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-024-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-024-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-025",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-025-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-025-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-ADD-026",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-ADD-026-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-ADD-026-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-001",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-001-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-001-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-002",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-002-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-002-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-003",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-003-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-003-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-004",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-004-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-004-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-005",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-005-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-005-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-006",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-006-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-006-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-007",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-007-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-007-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-008",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-008-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-008-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-009",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-009-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-009-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-010",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-010-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-010-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-011",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-011-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-011-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-012",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-012-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-012-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-013",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-013-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-013-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-014",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-014-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-014-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-015",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-015-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-015-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-016",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-016-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-016-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-017",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-017-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-017-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-018",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-018-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-018-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-019",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-019-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-019-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-020",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-020-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-020-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-021",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-021-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-021-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-022",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-022-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-022-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-023",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-023-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-023-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-024",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-024-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-024-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-PCTOF-025",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-PCTOF-025-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-PCTOF-025-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-001",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-001-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-001-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-002",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-002-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-002-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-003",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-003-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-003-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-004",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-004-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-004-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-005",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-005-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-005-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-006",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-006-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-006-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-007",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-007-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-007-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-008",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-008-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-008-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-009",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-009-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-009-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-010",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-010-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-010-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-011",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-011-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-011-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-012",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-012-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-012-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-013",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-013-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-013-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-014",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-014-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-014-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-015",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-015-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-015-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-016",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-016-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-016-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-017",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-017-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-017-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-018",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-018-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-018-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-019",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-019-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-019-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-020",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-020-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-020-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-021",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-021-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-021-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-022",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-022-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-022-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-023",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-023-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-023-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-024",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-024-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-024-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DEC-WAVG-025",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "DEC-WAVG-025-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "DEC-WAVG-025-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "DOLLARS-TO-CENTS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": true,
+      "cases": [
+        {
+          "case_id": "DOLLARS-TO-CENTS-001",
+          "state": "pass"
+        },
+        {
+          "case_id": "DOLLARS-TO-CENTS-ind-01",
+          "state": "pass"
+        }
+      ],
+      "state": "pass"
+    },
+    {
+      "task_id": "FACTORIAL-1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:34: error: 'WS-SUM' is ambiguous; needs qualification\n   32 | \n   33 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   34 >            MOVE 0 TO WS-SUM\n   35 |            PERFORM VARYING WS-N FROM 1 BY 1 UNTIL WS-N > L-N\n   36 |                COMPUTE WS-SUM = WS-SQ - WS-N + 1\nsub.cob:15: note: 'WS-SUM' defined here\n   13 |        01 WS-SQ PIC S9(9).\n   14 |        01 WS-IDX PIC S9(9).\n   15 >        01 WS-SUM PIC S9(9).\n   16 |        01 WS-IDX PIC S9(9).\n   17 |        01 WS-SUM PIC S"
+    },
+    {
+      "task_id": "FILTER-NONZERO",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FILTER-NONZERO-001",
+          "state": "error"
+        },
+        {
+          "case_id": "FILTER-NONZERO-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "FIRST-DIGIT-VAL-1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "FIRST-VOWEL-POS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:33: error: MOVE of figurative constant SPACE to numeric item used\n   31 | \n   32 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   33 >            MOVE SPACES TO RESULT\n   34 |            MOVE 1 TO WS-CJ\n   35 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 50\n"
+    },
+    {
+      "task_id": "FT-TO-M",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT-TO-M-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "FT-TO-M-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "GCD-TWO",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "GCD-TWO-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "GCD-TWO-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "HA-BASE-GCD-1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "HA-BASE-GCD-1-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "HA-BASE-GCD-1-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "HA-BASE-LCM-1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "HA-BASE-LCM-1-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "HA-BASE-LCM-1-ind-01",
+          "state": "pass"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "HA-MERGE-MED-1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:40: error: 'RESULT' cannot be subscripted\n   38 |            PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-B-CNT\n   39 |                ADD L-A(WS-J) TO WS-J1\n   40 >                MOVE L-A(WS-J1) TO RESULT(WS-J1)\n   41 |            END-PERFORM\n   42 |            GOBACK.\n"
+    },
+    {
+      "task_id": "HA-SLIDE-01",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:36: error: 'RESULT' cannot be subscripted\n   34 |                COMPUTE WS-WPOS = WS-LIMIT - L-COUNT + 1\n   35 |                IF WS-WPOS < L-K\n   36 >                    MOVE 1 TO RESULT(WS-WPOS)\n   37 |                END-IF\n   38 |            END-PERFORM\n"
+    },
+    {
+      "task_id": "HA-SLIDE-03",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:37: error: 'RESULT' cannot be subscripted\n   35 |                COMPUTE WS-RANGE = L-COUNT - WS-I + 1\n   36 |                IF WS-RANGE < L-K\n   37 >                    MOVE 0 TO RESULT(WS-RANGE)\n   38 |                END-IF\n   39 |            END-PERFORM\n"
+    },
+    {
+      "task_id": "HA-SLIDE-MIN-1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "HA-SLIDE-MIN-1-001",
+          "state": "error"
+        },
+        {
+          "case_id": "HA-SLIDE-MIN-1-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "HA-SLIDE-VAR-1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "HA-SLIDE-VAR-1-001",
+          "state": "pass"
+        },
+        {
+          "case_id": "HA-SLIDE-VAR-1-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "HA-SLIDE-VAR-2",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:36: error: 'RESULT' cannot be subscripted\n   34 |                IF WS-WPOS <= 2\n   35 |                    ADD 1 TO WS-SUM\n   36 >                    MOVE L-VALUES(WS-WPOS) TO RESULT(WS-SUM)\n   37 |                END-IF\n   38 |            END-PERFORM\n"
+    },
+    {
+      "task_id": "HA-SLIDE-VAR-3",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "HA-SLIDE-VAR-3-001",
+          "state": "error"
+        },
+        {
+          "case_id": "HA-SLIDE-VAR-3-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "HA-SLIDE-VAR-4",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "HA-SLIDE-VAR-4-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "HA-SLIDE-VAR-4-ind-01",
+          "state": "pass"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "ID-CLAMP-ALT1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "ID-CLAMP-ALT1-001",
+          "state": "error"
+        },
+        {
+          "case_id": "ID-CLAMP-ALT1-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "ID-IDX-CH-ALT1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:39: error: 'WS-C' is ambiguous; needs qualification\n   37 |            MOVE 1 TO WS-CH\n   38 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 50\n   39 >                MOVE L-TEXT(WS-I:1) TO WS-C\n   40 |                IF WS-C = SPACE\n   41 |                    IF WS-C >= L-CH\nsub.cob:13: note: 'WS-C' defined here\n   11 |        01 WS-I   PIC 9(4).\n   12 |        01 WS-J   PIC 9(4).\n   13 >        01 WS-C   PIC X.\n   14 |        01 WS-CH PIC 9(4).\n   15 |        01 WS-C    PIC "
+    },
+    {
+      "task_id": "ID-KP-VOW-ALT1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "ID-RM-DUPL-ALT1",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:44: error: syntax error, unexpected END-PERFORM\n   42 |                    END-IF\n   43 |                END-PERFORM\n   44 >            END-PERFORM\n   45 |            GOBACK.\n   46 | \n"
+    },
+    {
+      "task_id": "ID-ROT-R-ALT1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:38: error: 'L-TEXT (WS-I:1)' is not numeric\n   36 |            MOVE 1 TO WS-J\n   37 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-K\n   38 >                COMPUTE WS-TLEN = L-TEXT(WS-I:1) + 1\n   39 |                IF WS-TLEN < L-K\n   40 |                    MOVE L-TEXT(WS-TLEN:1) TO RESULT(WS-J:1)\n"
+    },
+    {
+      "task_id": "ID-RTRIM-ALT1",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:14: error: syntax error, unexpected Identifier\n   12 |        01 WS-J   PIC 9(4).\n   13 |        01 WS-TRIMMED PIC 9(4).\n   14 >        01 WS-UNTIL WS-TRIMMED = 0 PIC 9(4).\n   15 |        01 WS-IN-WPOS PIC 9(4).\n   16 | \n"
+    },
+    {
+      "task_id": "ID-RUNNING-MIN-ALT1",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:86: error: syntax error, unexpected end of file, expecting UNTIL\n   84 |            MOVE 0 TO WS-RJ\n   85 |            PERFORM VARYING WS-I FROM 1 BY 1\n   86 > <EOF>\n"
+    },
+    {
+      "task_id": "ID-SUB-STR-ALT1",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: PERFORM statement not terminated by END-PERFORM\n   33 |            MOVE SPACES TO RESULT\n   34 |            MOVE 1 TO WS-OUTIDX\n   35 >            PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > L-START\n   36 |                MOVE L-TEXT(WS-IDX:1) TO WS-SLEN\n   37 |                IF WS-SLEN = SPACE\nsub.cob:41: error: syntax error, unexpected ELSE\n   39 |                END-IF\n   40 |                MOVE 1 TO WS-START\n   41 >            ELSE\n   42 |                MOVE 0 TO "
+    },
+    {
+      "task_id": "IDX-CH",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "INCH-TO-CM",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "INCH-TO-CM-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "INCH-TO-CM-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "INDEX-OF-CHAR",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "INDEX-OF-CHAR-001",
+          "state": "error"
+        },
+        {
+          "case_id": "INDEX-OF-CHAR-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "INT-LEAF",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:46: error: PERFORM statement not terminated by END-PERFORM\n   44 |                ELSE\n   45 |                    MOVE 0 TO WS-LEN\n   46 >                    PERFORM UNTIL WS-LEN = 0\n   47 |                        IF L-B = SPACE\n   48 |                            MOVE L-A TO WS-CH\nsub.cob:54: error: syntax error, unexpected END-PERFORM\n   52 |                    END-IF\n   53 |                END-PERFORM\n   54 >            END-PERFORM\n   55 |            MOVE 1 TO WS-J\n   56 |            P"
+    },
+    {
+      "task_id": "INT-TO-ROMAN",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:33: error: 'WS-IN' is ambiguous; needs qualification\n   31 | \n   32 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   33 >            MOVE 0 TO WS-IN\n   34 |            PERFORM VARYING WS-N FROM 1 BY 1 UNTIL WS-N > L-N\n   35 |                COMPUTE WS-IN = WS-N * 2 + WS-N\nsub.cob:13: note: 'WS-IN' defined here\n   11 |        01 WS-N PIC 9(4).\n   12 |        01 WS-IDX PIC 9(4).\n   13 >        01 WS-IN PIC 9(4).\n   14 |        01 WS-IN PIC 9(4).\n   15 |        01 WS-ORIG PIC 9(4).\nsub.co"
+    },
+    {
+      "task_id": "INVERT-CASE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:14: error: invalid PICTURE character '\"'\n   12 |        01 WS-J   PIC 9(4).\n   13 |        01 WS-C   PIC X.\n   14 >        01 WS-CASE  PIC \"a\" in WS-CASE(1)\n   15 |            01 WS-CASE  PIC \"a\" in WS-CASE(1)\n   16 |            01 WS-CASE  PIC \"a\" in WS-CASE(1)\nsub.cob:14: error: syntax error, unexpected IN\nsub.cob:15: error: invalid PICTURE character '\"'\n   13 |        01 WS-C   PIC X.\n   14 |        01 WS-CASE  PIC \"a\" in WS-CASE(1)\n   15 >            01 WS-CASE  PIC \"a\" in WS-CASE(1)"
+    },
+    {
+      "task_id": "IS-ALPHA",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:39: error: 'WS-CH' is not a numeric name\n   37 |            PERFORM UNTIL WS-CH > 50\n   38 |                IF L-TEXT(WS-CH:1) = SPACE\n   39 >                    SUBTRACT 1 FROM WS-CH\n   40 |                ELSE\n   41 |                    EXIT PERFORM\nsub.cob:53: error: 'WS-CH' is not a numeric name\n   51 |                IF WS-CH >= \"0\" AND WS-CH <= \"9\"\n   52 |                    MOVE L-TEXT(WS-I:1) TO RESULT(WS-J:1)\n   53 >                    ADD 1 TO WS-CH\n   54 |                END-I"
+    },
+    {
+      "task_id": "KG-TO-TONNES",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "KG-TO-TONNES-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "KG-TO-TONNES-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "KP-VOW",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "LAST-DIGIT",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:34: error: 'WS-P' is ambiguous; needs qualification\n   32 | \n   33 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   34 >            MOVE 0 TO WS-P\n   35 |            PERFORM VARYING WS-N FROM 1 BY 1 UNTIL WS-N > L-N\n   36 |                IF L-N < 0\nsub.cob:13: note: 'WS-P' defined here\n   11 |        01 WS-N PIC 9(9).\n   12 |        01 WS-Q PIC 9(9).\n   13 >        01 WS-P PIC 9(9).\n   14 |        01 WS-Q-P PIC 9(9).\n   15 |        01 WS-P PIC 9(9).\nsub.cob:15: note: 'WS-P' defined he"
+    },
+    {
+      "task_id": "LAST-DIGIT-VAL-1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "LB-TO-OZ",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "LB-TO-OZ-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "LB-TO-OZ-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "LCM-2",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "LCM-2-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "LCM-2-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "LCM-TWO",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: PERFORM statement not terminated by END-PERFORM\n   33 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-A\n   34 |                COMPUTE WS-SQRT = L-A * L-B\n   35 >                PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-B\n   36 |                    COMPUTE WS-L = WS-J - WS-SQRT\n   37 |                    COMPUTE WS-SQRT = WS-L - WS-J\nsub.cob:33: error: PERFORM statement not terminated by END-PERFORM\n   31 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   32"
+    },
+    {
+      "task_id": "LESS-OR-EQUAL-K",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "LESS-OR-EQUAL-K-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "LESS-OR-EQUAL-K-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "LOCATE-CHAR",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "LOCATE-CHAR-001",
+          "state": "error"
+        },
+        {
+          "case_id": "LOCATE-CHAR-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "LST-ANYGTK",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:36: error: 'WS-BEGIN' is ambiguous; needs qualification\n   34 |            MOVE 0 TO WS-RESULT\n   35 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   36 >                COMPUTE WS-BEGIN = L-VALUES(WS-I) * L-K + L-VALUES(WS-RESU..\n   37 |                IF WS-BEGIN < L-COUNT\n   38 |                    MOVE 0 TO RESULT(WS-RESULT)\nsub.cob:14: note: 'WS-BEGIN' defined here\n   12 |        01 WS-RJ PIC 9(4).\n   13 |        01 WS-RESULT PIC S9(9).\n   14 >        01 WS-BEGI"
+    },
+    {
+      "task_id": "LST-RANGE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "LST-RANGE-001",
+          "state": "error"
+        },
+        {
+          "case_id": "LST-RANGE-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "LST-WIND4-V1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:82: error: PERFORM statement not terminated by END-PERFORM\n   80 |            END-PERFORM\n   81 |            MOVE 0 TO WS-RJ\n   82 >            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   83 |                COMPUTE WS-RESULT = WS-RESULT * 2\n   84 | \n"
+    },
+    {
+      "task_id": "MAX-TWO",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:33: error: 'WS-IDX' is ambiguous; needs qualification\n   31 | \n   32 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   33 >            MOVE 0 TO WS-IDX\n   34 |            PERFORM VARYING WS-C FROM 1 BY 1 UNTIL WS-C > L-A\n   35 |                ADD 1 TO WS-IDX\nsub.cob:12: note: 'WS-IDX' defined here\n   10 |        WORKING-STORAGE SECTION.\n   11 |        01 WS-C PIC S9(9).\n   12 >        01 WS-IDX PIC S9(9).\n   13 |        01 WS-C   PIC S9(9).\n   14 |        01 WS-IDX   PIC S9(9).\nsub.cob"
+    },
+    {
+      "task_id": "MEDIAN-SIMPLE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "MIR-DIGIT-COUNT",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "MIR-DIGIT-COUNT-001",
+          "state": "error"
+        },
+        {
+          "case_id": "MIR-DIGIT-COUNT-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "MIR-EXACTLY-ONE-ZERO",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:36: error: 'RESULT' cannot be subscripted\n   34 |                IF L-VALUES(WS-I) >= L-VALUES(WS-J)\n   35 |                    ADD 1 TO WS-IDX\n   36 >                    MOVE L-VALUES(WS-I) TO RESULT(WS-IDX)\n   37 |                END-IF\n   38 |            END-PERFORM\n"
+    },
+    {
+      "task_id": "MIR-MAX-SUM-WINDOW",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "MIR-MOD-EACH",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: 'WS-SUM' is ambiguous; needs qualification\n   33 | \n   34 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   35 >            MOVE 0 TO WS-SUM\n   36 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   37 |                COMPUTE WS-SUM = WS-I + 1\nsub.cob:14: note: 'WS-SUM' defined here\n   12 |        01 WS-J   PIC 9(4).\n   13 |        01 WS-R   PIC 9(4).\n   14 >        01 WS-SUM PIC S9(9).\n   15 |        01 WS-SUM  PIC S9(9).\n   16 |        01 WS-SUM  PIC S9(9"
+    },
+    {
+      "task_id": "MIR-SUM-RANGE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:37: error: 'WS-RANGE' is not defined\n   35 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   36 |                ADD 1 TO WS-RANGE-START\n   37 >                COMPUTE WS-SUM-RANGE = L-VALUES(WS-I) + L-VALUES(WS-RANGE-..\n   38 |            END-PERFORM\n   39 |            GOBACK.\nsub.cob:38: error: syntax error, unexpected END-PERFORM\n   36 |                ADD 1 TO WS-RANGE-START\n   37 |                COMPUTE WS-SUM-RANGE = L-VALUES(WS-I) + L-VALUES(WS-RANGE-..\n   38 "
+    },
+    {
+      "task_id": "MOD-EXP-3",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:42: error: 'WS-MOD' is ambiguous; needs qualification\n   40 | \n   41 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   42 >            MOVE L-MOD TO WS-MOD\n   43 |            PERFORM VARYING WS-TEMP FROM 1 BY 1 UNTIL WS-TEMP > L-MOD\n   44 |                COMPUTE WS-IN = L-MOD * WS-TEMP + 1\nsub.cob:15: note: 'WS-MOD' defined here\n   13 |        01 WS-BASE PIC S9(9).\n   14 |        01 WS-IN PIC S9(9).\n   15 >        01 WS-MOD PIC S9(9).\n   16 |        01 WS-IN PIC S9(9).\n   17 |        0"
+    },
+    {
+      "task_id": "MTX-COLMAX",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "MTX-COLMAX-001",
+          "state": "error"
+        },
+        {
+          "case_id": "MTX-COLMAX-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "MTX-ROWMAX",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:34: error: 'WS-RJ' is ambiguous; needs qualification\n   32 | \n   33 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   34 >            MOVE 0 TO WS-RJ\n   35 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-C\n   36 |                COMPUTE WS-SUM = L-VALUES(WS-I) + L-VALUES(WS-RJ)\nsub.cob:12: note: 'WS-RJ' defined here\n   10 |        WORKING-STORAGE SECTION.\n   11 |        01 WS-I PIC 9(4).\n   12 >        01 WS-RJ PIC 9(4).\n   13 |        01 WS-RJ     PIC 9(4).\n   14 |        "
+    },
+    {
+      "task_id": "MTX-TRAN4X2",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:40: error: syntax error, unexpected END-PERFORM\n   38 |            END-PERFORM\n   39 |            MOVE 0 TO RESULT(WS-RESULT)\n   40 >            END-PERFORM\n   41 |            GOBACK.\n   42 | \n"
+    },
+    {
+      "task_id": "MTX-TRANS-2X3",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "MTX-TRANS-2X3-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "MTX-TRANS-2X3-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "MTX-TRANS-3X2",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:98: error: syntax error, unexpected end of file\n   96 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-C\n   97 | \n   98 > <EOF>\n"
+    },
+    {
+      "task_id": "NEXT-PRIME",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "NEXT-PRIME-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "NEXT-PRIME-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "NTH-EVEN",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "OFFSET-RANGE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "PARITY-BIT",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:33: error: 'L-VALUE' cannot be subscripted\n   31 |            MOVE 0 TO WS-LEN\n   32 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-VALUE\n   33 >                IF L-VALUE(WS-I) >= 1\n   34 |                    ADD 1 TO WS-LEN\n   35 |                    MOVE L-VALUE(WS-I) TO RESULT(WS-LEN)\nsub.cob:35: error: 'L-VALUE' cannot be subscripted\n   33 |                IF L-VALUE(WS-I) >= 1\n   34 |                    ADD 1 TO WS-LEN\n   35 >                    MOVE L-VALUE(WS-I) TO "
+    },
+    {
+      "task_id": "PLURALIZE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:37: error: 'WS-SLEN' is ambiguous; needs qualification\n   35 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   36 |            MOVE SPACES TO RESULT\n   37 >            MOVE 1 TO WS-SLEN\n   38 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-SUFFIX\n   39 |                IF L-TEXT(WS-I:1) NOT = SPACE\nsub.cob:13: note: 'WS-SLEN' defined here\n   11 |        01 WS-I   PIC 9(4).\n   12 |        01 WS-J   PIC 9(4).\n   13 >        01 WS-SLEN PIC 9(4).\n   14 |        01 WS-CH PIC X.\n"
+    },
+    {
+      "task_id": "POWER-INT",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:34: error: 'L-BASE' cannot be subscripted\n   32 |            MOVE 0 TO WS-IN-TEMP\n   33 |            PERFORM VARYING WS-TEMP FROM 1 BY 1 UNTIL WS-TEMP > L-BASE\n   34 >                IF L-BASE(WS-TEMP) >= L-EXP\n   35 |                    MOVE L-BASE(WS-TEMP) TO RESULT\n   36 |                END-IF\nsub.cob:35: error: 'L-BASE' cannot be subscripted\n   33 |            PERFORM VARYING WS-TEMP FROM 1 BY 1 UNTIL WS-TEMP > L-BASE\n   34 |                IF L-BASE(WS-TEMP) >= L-EXP\n   35 >       "
+    },
+    {
+      "task_id": "PRESENT-VALUE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "PRESENT-VALUE-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "PRESENT-VALUE-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "PRESSURE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "PRESSURE-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "PRESSURE-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "PRIME-FLAG",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:38: error: PERFORM statement not terminated by END-PERFORM\n   36 |                END-IF\n   37 |                MOVE 1 TO WS-SUM\n   38 >                PERFORM UNTIL WS-SUM > WS-N\n   39 |                    IF L-N < 1\n   40 |                        MOVE 1 TO WS-P\nsub.cob:33: error: PERFORM statement not terminated by END-PERFORM\n   31 |            MOVE 0 TO WS-SUM\n   32 |            MOVE 0 TO WS-P\n   33 >            PERFORM UNTIL WS-P > L-N\n   34 |                IF L-N < 1\n   35 |      "
+    },
+    {
+      "task_id": "PROFIT-MARGIN",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "PROFIT-MARGIN-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "PROFIT-MARGIN-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "QUARTER-OF-MONTH",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "RAD-TO-DEG",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "RAD-TO-DEG-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "RAD-TO-DEG-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "RANGE-SPAN",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "REC2-MERGE-000",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "REC2-MERGE-010",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "REC2-MERGE-020",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "REC2-MERGE-030",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "REC2-MERGE-040",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "REC2-MERGE-050",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "REC2-MERGE-060",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "REC2-MERGE-070",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "REC2-MERGE-080",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "REC2-MERGE-090",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "REC2-MERGE-100",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "REC2-MERGE-110",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "REM-VOWEL",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "REM-VOWEL-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "REM-VOWEL-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "REMOVE-SUFFIX-CH",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:40: error: 'WS-C' is ambiguous; needs qualification\n   38 |            MOVE 1 TO WS-CH\n   39 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 50\n   40 >                MOVE L-TEXT(WS-I:1) TO WS-C\n   41 |                IF WS-CH = SPACE\n   42 |                    EXIT PERFORM\nsub.cob:13: note: 'WS-C' defined here\n   11 |        01 WS-I   PIC 9(4).\n   12 |        01 WS-J   PIC 9(4).\n   13 >        01 WS-C   PIC X.\n   14 |        01 WS-CH PIC X.\n   15 |        01 WS-C    PIC 9(4)."
+    },
+    {
+      "task_id": "REVERSE-DIGITS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:40: error: 'RESULT' cannot be subscripted\n   38 |                COMPUTE WS-IDX = WS-N * 2\n   39 |            END-PERFORM\n   40 >            MOVE WS-IDX TO RESULT(WS-N)\n   41 |            GOBACK.\n   42 | \n"
+    },
+    {
+      "task_id": "RM-DUPL",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "ROT-R",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "ROT-R-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "ROT-R-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "RTRIM",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "RTRIM-001",
+          "state": "error"
+        },
+        {
+          "case_id": "RTRIM-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "RUNNING-MIN",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:86: error: syntax error, unexpected end of file\n   84 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   85 | \n   86 > <EOF>\n"
+    },
+    {
+      "task_id": "SECTOR-AREA",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "SECTOR-AREA-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "SECTOR-AREA-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "SIMPLE-TOTAL",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "SIMPLE-TOTAL-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "SIMPLE-TOTAL-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "SKIP-FIRST-N",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:86: error: 'L-C' is not defined\n   84 |            END-PERFORM\n   85 |            MOVE 0 TO WS-RJ\n   86 >            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-C\n   87 | <EOF>\nsub.cob:87: error: syntax error, unexpected end of file\n   85 |            MOVE 0 TO WS-RJ\n   86 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-C\n   87 > <EOF>\n"
+    },
+    {
+      "task_id": "SLICE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "SLICE-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "SLICE-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "SQUARE-PERIM",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "SQUARE-PERIM-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "SQUARE-PERIM-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "STAT-MED000",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:39: error: 'WS-J' is ambiguous; needs qualification\n   37 |                END-IF\n   38 |            END-PERFORM\n   39 >            MOVE 0 TO WS-J\n   40 |            MOVE 0 TO WS-MOD\n   41 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\nsub.cob:12: note: 'WS-J' defined here\n   10 |        WORKING-STORAGE SECTION.\n   11 |        01 WS-I   PIC 9(4).\n   12 >        01 WS-J   PIC 9(4).\n   13 |        01 WS-J   PIC 9(4).\n   14 |        01 WS-MED  PIC S9(18).\nsub.cob:13: not"
+    },
+    {
+      "task_id": "STAT-MED001",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:33: error: 'WS-SUM' is ambiguous; needs qualification\n   31 | \n   32 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   33 >            MOVE 0 TO WS-SUM\n   34 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   35 |                IF L-VALUES(WS-I) < WS-SUM\nsub.cob:14: note: 'WS-SUM' defined here\n   12 |        01 WS-J   PIC 9(4).\n   13 |        01 WS-R   PIC 9(4).\n   14 >        01 WS-SUM PIC S9(18).\n   15 |        01 WS-SUM  PIC S9(18).\n   16 | \nsub.cob:15: note: 'WS-"
+    },
+    {
+      "task_id": "STAT-MED005",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: 'W' is not defined\n   33 |            MOVE 0 TO WS-MOD\n   34 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   35 >                COMPUTE WS-MED = (WS-I + 1) * L-VALUES(WS-I) - L-VALUES(WS..\n   36 |                IF WS-MED = 0\n   37 |                    ADD 1 TO WS-MOD\nsub.cob:36: error: syntax error, unexpected IF\n   34 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   35 |                COMPUTE WS-MED = (WS-I + 1) * L-VALUES(WS-I) -"
+    },
+    {
+      "task_id": "STAT-MED009",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:33: error: 'WS-SUM' is ambiguous; needs qualification\n   31 | \n   32 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   33 >            MOVE 0 TO WS-SUM\n   34 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   35 |                COMPUTE WS-R = (WS-I - 1) * L-VALUES(WS-I) + WS-SUM\nsub.cob:14: note: 'WS-SUM' defined here\n   12 |        01 WS-J   PIC 9(4).\n   13 |        01 WS-R   PIC 9(4).\n   14 >        01 WS-SUM PIC S9(18).\n   15 |        01 WS-SUM  PIC S9(18).\n   16 "
+    },
+    {
+      "task_id": "STAT-MED013",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:33: error: 'WS-SUM' is ambiguous; needs qualification\n   31 | \n   32 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   33 >            MOVE 0 TO WS-SUM\n   34 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   35 |                COMPUTE WS-R = (WS-I - 1) * L-VALUES(WS-I) + WS-SUM\nsub.cob:14: note: 'WS-SUM' defined here\n   12 |        01 WS-J   PIC 9(4).\n   13 |        01 WS-R   PIC 9(4).\n   14 >        01 WS-SUM PIC S9(18).\n   15 |        01 WS-SUM  PIC S9(18).\n   16 "
+    },
+    {
+      "task_id": "STAT-MED014",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "STAT-MED014-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "STAT-MED014-002",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "STAT-MED014-003",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "STAT-MED014-004",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "STAT-MED014-005",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "STAT-MED014-006",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "STAT-MED014-007",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "STAT-MED020",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "STRAIGHT-LINE-DEP",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "STRAIGHT-LINE-DEP-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "STRAIGHT-LINE-DEP-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "SUB-STR",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "SUB-STR-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "SUB-STR-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "SUM-RANGE-2",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "THRESHOLD-BINARY",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: 'WS-RESUL' is not defined\n   33 |            MOVE 0 TO WS-RESULT\n   34 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   35 >                COMPUTE WS-BIT = L-K * L-VALUES(WS-I) - L-VALUES(WS-RESULT..\n   36 |            END-PERFORM\n   37 |            MOVE 0 TO WS-RESULT\nsub.cob:36: error: syntax error, unexpected END-PERFORM\n   34 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   35 |                COMPUTE WS-BIT = L-K * L-VALUES(WS-I)"
+    },
+    {
+      "task_id": "TOTAL-MINUTES",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: 'L-MIN' is not defined\n   33 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-MINS\n   34 |                COMPUTE WS-MIN = L-MINS - WS-I + 1\n   35 >                PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-MIN\n   36 |                    COMPUTE WS-LEN = WS-MIN - WS-J\n   37 |                    IF WS-LEN <= 1\nsub.cob:35: error: PERFORM statement not terminated by END-PERFORM\nsub.cob:33: error: PERFORM statement not terminated by END-PERFORM\n   31 |        PROC"
+    },
+    {
+      "task_id": "TRIM-LENGTH",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:31: error: MOVE of figurative constant SPACE to numeric item used\n   29 | \n   30 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   31 >            MOVE SPACES TO RESULT\n   32 |            MOVE 0 TO WS-POS\n   33 |            PERFORM UNTIL WS-POS > L-TEXT\n"
+    },
+    {
+      "task_id": "TWO-DISCOUNTS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "TWO-DISCOUNTS-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "TWO-DISCOUNTS-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "V-ACRONYM",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "V-APPEND",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "V-APPEND-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "V-APPEND-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "V-CLAMP",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:38: error: 'WS-SUM' is ambiguous; needs qualification\n   36 |            MOVE 0 TO WS-INV\n   37 |            PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > L-MIN\n   38 >                MOVE 0 TO WS-SUM\n   39 |                PERFORM VARYING WS-INV FROM 1 BY 1 UNTIL WS-INV > L-MAX\n   40 |                IF L-MIN = L-MAX - L-ARR(WS-IDX) AND\nsub.cob:15: note: 'WS-SUM' defined here\n   13 |        01 WS-POS PIC 9(4).\n   14 |        01 WS-INV PIC 9(4).\n   15 >        01 WS-SUM PIC S9(9).\n  "
+    },
+    {
+      "task_id": "V-FACTORIAL-1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:32: error: 'WS-SUM' is ambiguous; needs qualification\n   30 | \n   31 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   32 >            MOVE 0 TO WS-SUM\n   33 |            PERFORM VARYING WS-N FROM 1 BY 1 UNTIL WS-N > L-NUM\n   34 |                IF L-NUM < WS-SUM\nsub.cob:12: note: 'WS-SUM' defined here\n   10 |        WORKING-STORAGE SECTION.\n   11 |        01 WS-N PIC S9(9).\n   12 >        01 WS-SUM PIC S9(18).\n   13 |        01 WS-SQRT PIC S9(18).\n   14 |        01 WS-SUM PIC S9(18).\ns"
+    },
+    {
+      "task_id": "V-FILTER-NONZERO",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "V-FILTER-NONZERO-001",
+          "state": "error"
+        },
+        {
+          "case_id": "V-FILTER-NONZERO-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "V-FIRST-DIGIT-VAL-1",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:32: error: 'L-I' is not defined\n   30 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   31 |            MOVE 0 TO WS-POS\n   32 >            PERFORM VARYING WS-TRIMMED FROM 1 BY 1 UNTIL WS-TRIMMED > L-IN..\n   33 |                ADD 1 TO WS-POS\n   34 |            END-PERFORM\nsub.cob:87: error: 'WS-P' is not defined\n   85 |                ADD 1 TO WS-POS\n   86 |            END-PERFORM\n   87 >            MOVE 0 TO WS-P\n   88 | <EOF>\n"
+    },
+    {
+      "task_id": "V-IDX-CH",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:95: error: 'L' is not defined\n   93 |            MOVE 1 TO WS-POS\n   94 |            PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > L-CHAR\n   95 >                IF L\n   96 | <EOF>\nsub.cob:96: error: syntax error, unexpected end of file\n   94 |            PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > L-CHAR\n   95 |                IF L\n   96 > <EOF>\n"
+    },
+    {
+      "task_id": "V-INT-LEAF",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "V-INVERT-CASE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "V-INVERT-CASE-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "V-INVERT-CASE-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "V-IS-ALPHA",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "V-IS-ALPHA-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "V-IS-ALPHA-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "V-KP-VOW",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "V-LAST-DIGIT-VAL-1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "V-LCM-2",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "V-LESS-OR-EQUAL-K",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "V-LESS-OR-EQUAL-K-001",
+          "state": "error"
+        },
+        {
+          "case_id": "V-LESS-OR-EQUAL-K-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "V-MEDIAN-SIMPLE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "V-MEDIAN-SIMPLE-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "V-MEDIAN-SIMPLE-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "V-MIR-DIGIT-COUNT",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: 'L-TEXT' is not defined\n   33 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   34 |            MOVE 0 TO WS-IN-WPAD\n   35 >            PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > L-TEXT\n   36 |                IF L-INPUT(WS-IDX:1) >= \"0\" AND\n   37 |                    L-INPUT(WS-IDX:1) <= \"9\"\n"
+    },
+    {
+      "task_id": "V-MIR-EXACTLY-ONE-ZERO",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "V-MIR-MAX-SUM-WINDOW",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "V-MIR-MOD-EACH",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "V-MIR-SUM-RANGE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "V-MIR-SUM-RANGE-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "V-MIR-SUM-RANGE-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "V-MOD-EXP-3",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:42: error: 'WS-MOD' is ambiguous; needs qualification\n   40 | \n   41 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   42 >            MOVE L-MOD TO WS-MOD\n   43 |            PERFORM VARYING WS-TEMP FROM 1 BY 1 UNTIL WS-TEMP > L-MOD\n   44 |                COMPUTE WS-IN = L-MOD * WS-TEMP + 1\nsub.cob:15: note: 'WS-MOD' defined here\n   13 |        01 WS-BASE PIC S9(9).\n   14 |        01 WS-IN PIC S9(9).\n   15 >        01 WS-MOD PIC S9(9).\n   16 |        01 WS-IN PIC S9(9).\n   17 |        0"
+    },
+    {
+      "task_id": "V-PLURALIZE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:38: error: 'WS-CH' is ambiguous; needs qualification\n   36 |            MOVE 1 TO WS-IN-WORD\n   37 |            PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > L-SUFFIX\n   38 >                MOVE L-INPUT(WS-IDX:1) TO WS-CH\n   39 |                IF WS-CH < L-SUFFIX\n   40 |                    MOVE L-INPUT(WS-IDX:1) TO RESULT(WS-IN-WORD:1)\nsub.cob:13: note: 'WS-CH' defined here\n   11 |        01 WS-IDX   PIC 9(4).\n   12 |        01 WS-POS   PIC 9(4).\n   13 >        01 WS-CH   PIC X.\n   "
+    },
+    {
+      "task_id": "V-REM-VOWEL",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "V-REMOVE-SUFFIX-CH",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "V-RM-DUPL",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION"
+    },
+    {
+      "task_id": "V-ROT-R",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:36: error: 'WS-POS' is ambiguous; needs qualification\n   34 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   35 |            MOVE SPACES TO RESULT\n   36 >            MOVE 1 TO WS-POS\n   37 |            PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > L-LIMIT\n   38 |                COMPUTE WS-CH = L-INPUT(WS-IDX:1)\nsub.cob:12: note: 'WS-POS' defined here\n   10 |        WORKING-STORAGE SECTION.\n   11 |        01 WS-IDX   PIC 9(4).\n   12 >        01 WS-POS   PIC 9(4).\n   13 |        01 W"
+    },
+    {
+      "task_id": "V-RTRIM",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:40: error: 'WS' is not defined\n   38 |            END-PERFORM\n   39 |            MOVE 1 TO WS-POS\n   40 >            PERFORM VARYING WS-IN-WPOS FROM 1 BY 1 UNTIL WS-IN-WPOS > WS-B..\n   41 |                MOVE L-INPUT(WS-IN-WPOS:1) TO RESULT(WS-POS:1)\n   42 |                ADD 1 TO WS-POS\nsub.cob:40: error: invalid expression: unfinished expression\n"
+    },
+    {
+      "task_id": "V-RUNNING-MIN",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "V-RUNNING-MIN-001",
+          "state": "error"
+        },
+        {
+          "case_id": "V-RUNNING-MIN-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "V-SKIP-FIRST-N",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "V-SKIP-FIRST-N-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "V-SKIP-FIRST-N-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "V-SLICE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "V-SLICE-001",
+          "state": "error"
+        },
+        {
+          "case_id": "V-SLICE-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "V-SUB-STR",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "V-SUB-STR-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "V-SUB-STR-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "V-SUM-RANGE-2",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:41: error: 'WS-BEGIN' is ambiguous; needs qualification\n   39 |                ADD 1 TO WS-SI\n   40 |            END-PERFORM\n   41 >            MOVE 0 TO WS-BEGIN\n   42 |            PERFORM VARYING WS-SI FROM 1 BY 1 UNTIL WS-SI > L-SECOND\n   43 |                ADD 1 TO WS-BEGIN\nsub.cob:14: note: 'WS-BEGIN' defined here\n   12 |        01 WS-SJ      PIC S9(9).\n   13 |        01 WS-SK      PIC S9(9).\n   14 >        01 WS-BEGIN PIC S9(9).\n   15 |        01 WS-BEGIN PIC S9(9).\n   16 |       "
+    },
+    {
+      "task_id": "V-THRESHOLD-BINARY",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "V-THRESHOLD-BINARY-001",
+          "state": "mismatch"
+        },
+        {
+          "case_id": "V-THRESHOLD-BINARY-ind-01",
+          "state": "mismatch"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "VARIANCE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:90: error: syntax error, unexpected end of file\n   88 |            MOVE 0 TO WS-START\n   89 |            PERFORM VARYING WS-J FROM 1 BY\n   90 > <EOF>\n"
+    },
+    {
+      "task_id": "WORD-NO-VOW-0",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:51: error: 'WS-CK' cannot be subscripted\n   49 |            END-PERFORM\n   50 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-TEXT\n   51 >                IF WS-CK(WS-I) < WS-C\n   52 |                    MOVE 0 TO WS-CK(WS-I)\n   53 |                    MOVE WS-CK(WS-I) TO WS-CK\nsub.cob:52: error: 'WS-CK' cannot be subscripted\n   50 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-TEXT\n   51 |                IF WS-CK(WS-I) < WS-C\n   52 >                    MOVE 0 T"
+    },
+    {
+      "task_id": "WORD-NO-VOW-1",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "WORD-NO-VOW-1-001",
+          "state": "error"
+        },
+        {
+          "case_id": "WORD-NO-VOW-1-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    },
+    {
+      "task_id": "WORD-NO-VOW-2",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:42: error: syntax error, unexpected COMPUTE\n   40 |                MOVE 0 TO WS-CK\n   41 |                PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-TEXT(WS-I:..\n   42 >                    COMPUTE WS-VJ = WS-VI + WS-CK + WS-CKV\n   43 |                    IF WS-VI > WS-CK\n   44 |                        MOVE 0 TO WS-CK\n"
+    },
+    {
+      "task_id": "WORD-NO-VOW-3",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:42: error: syntax error, unexpected COMPUTE\n   40 |                MOVE 0 TO WS-CK\n   41 |                PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-TEXT(WS-I:..\n   42 >                    COMPUTE WS-VJ = WS-VI + WS-CK + WS-CKV\n   43 |                    IF WS-VJ >= \"0\" AND WS-CK >= \"9\"\n   44 |                        MOVE 1 TO WS-VK\nsub.cob:57: error: syntax error, unexpected END-IF\n   55 |                        MOVE WS-CKV TO WS-CK\n   56 |                    END-IF\n   57 >        "
+    },
+    {
+      "task_id": "WORD-NO-VOW-4",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "WORD-NO-VOW-4-001",
+          "state": "error"
+        },
+        {
+          "case_id": "WORD-NO-VOW-4-ind-01",
+          "state": "error"
+        }
+      ],
+      "state": "failed_cases"
+    }
+  ]
+}

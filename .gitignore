@@ -1,8 +1,6 @@
 /.venv/
 /.env
 /.env.*
-/runs/
-/artifacts/
 /MiniPLE_Challenge.pdf
 /Vast Quickstart.pdf
 /vast_quickstart_updated.pdf
