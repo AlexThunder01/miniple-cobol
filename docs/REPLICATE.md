@@ -25,7 +25,7 @@ You do **not** need to rebuild the data. Training, development, and test files a
 | Setup (steps 1 to 5) | 20 to 30 min | a few cents |
 | Pilot | 2 min | $0.03 |
 | Each full training run | 5 to 7 min | $0.15 |
-| Full dev evaluation, one model | about 1 h if answers never stop (base), less for a fine-tuned model | $0.50 to $1.50 |
+| Full dev evaluation, one model | 25 min for a fine-tuned model, about 1 h for the base (its answers never stop) | $0.50 to $1.50 |
 
 New Modal accounts came with free credit when this was written ($30 on ours). Check the current offer and prices on [modal.com/pricing](https://modal.com/pricing), and watch your real spend on the Modal dashboard.
 
@@ -92,7 +92,7 @@ This builds the container image (Python 3.12, PyTorch 2.8, FlashAttention, GnuCO
 modal run scripts/modal_app.py::check_env
 ```
 
-You should see `cobc (GnuCOBOL) 3.2.0`, the three lines from step 3, and `Ran 5 tests` followed by `OK`. The `git status` section should be empty. If it lists files, you have uncommitted changes, and your runs will be recorded as `dirty`.
+You should see `cobc (GnuCOBOL) 3.2.0`, the three lines from step 3, and `Ran 6 tests` followed by `OK`. The `git status` section should be empty. If it lists files, you have uncommitted changes, and your runs will be recorded as `dirty`.
 
 ## 5. Download the base model
 
@@ -187,9 +187,11 @@ The last printed line is the summary: `passed`, `compiled`, `prompts_all_checks`
 |---|---:|---:|---:|
 | Base, zero-shot | 0 / 260 | 0 | 0 |
 | `famiglie` | 32 / 260 | 220 | 250 |
-| `righe` | not measured yet | | |
+| `righe` | 10 / 260 | 151 | 189 |
 
-Small differences of a few tasks are possible, because greedy decoding on a GPU is not guaranteed to repeat exactly. Our `famiglie` numbers were produced before early stopping was added to the generator. With early stopping, the first 20 answers were identical.
+Small differences of a few tasks are possible, because greedy decoding on a GPU is not guaranteed to repeat exactly. Our `famiglie` and base numbers were produced before early stopping was added to the generator; `righe` was produced with it.
+
+Check the stop reasons in `dev.jsonl`: without `--few-shot`, every line must say `assistant_end` or `limit`. If you see `end_program`, your copy of the generator has a bug fixed on 2026-12-08; run `git pull`.
 
 **Pass rate per family.** 26 of our 32 passes come from one family of near-identical tasks, so also report the family-level numbers. Download the report, then run the one-line script:
 
@@ -229,7 +231,21 @@ modal run scripts/modal_app.py::pilot --steps 0 --name famiglie-s1338 --arm fami
 modal run scripts/modal_app.py::pilot --steps 0 --name famiglie-s1339 --arm famiglie --seed 1339
 ```
 
-We have not trained these yet. Evaluate them as in step 8.
+Our values:
+
+| Seed | Updates | Input positions | Best dev CE | Selected checkpoint |
+|---:|---:|---:|---:|---|
+| 1337 | 192 | 1,648,930 | 0.246 | `step-144.pt` |
+| 1338 | 195 | 1,648,565 | 0.251 | `step-148.pt` |
+| 1339 | 193 | 1,649,646 | 0.268 | `step-145.pt` |
+
+To get their Pass@1, evaluate them as in step 8, for example:
+
+```powershell
+modal run scripts/modal_app.py::dev_eval --checkpoint runs/famiglie-s1338 --name famiglie-s1338
+```
+
+We have not run these two evaluations yet.
 
 ## 10. Final test (only once, at the end)
 

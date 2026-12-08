@@ -6,6 +6,7 @@ import hashlib
 import json
 import unittest
 import sys
+from types import SimpleNamespace
 
 import torch
 import torch.nn.functional as F
@@ -24,6 +25,7 @@ from miniple_sft import (  # noqa: E402
     resolve_checkpoint,
 )
 from train_sft import train, validation  # noqa: E402
+from genera_cobol import generate  # noqa: E402
 from valuta_cobol import rubrica, score  # noqa: E402
 from confronta_esiti import successes  # noqa: E402
 
@@ -84,6 +86,23 @@ class Training(unittest.TestCase):
             )
             reloaded = load_model(resolve_checkpoint(out), "cpu")
             self.assertEqual(validation(reloaded, [b], "cpu"), best["dev_ce"])
+
+
+class Generatore(unittest.TestCase):
+    def test_stopping_rule_without_examples(self):
+        chat = Chat()
+        # A stub that always predicts assistant_end.
+        weight = torch.zeros(chat.tokenizer.get_vocab_size(), 1)
+        weight[chat.end] = 1
+        model = SimpleNamespace(
+            cfg=SimpleNamespace(max_seq_len=64),
+            _decoder=lambda x: torch.ones(1, x.shape[1], 1),
+            token_embedding=SimpleNamespace(weight=weight),
+        )
+        output = generate(model, chat, "Add.", "cpu", 8, style="plain")
+        self.assertEqual(output["stop"], "assistant_end")
+        self.assertEqual(output["completion"], "")
+        self.assertEqual(output["tokens"], 1)
 
 
 class Valutatore(unittest.TestCase):

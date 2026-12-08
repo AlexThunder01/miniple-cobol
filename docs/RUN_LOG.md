@@ -204,6 +204,59 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 - **Time and cost:** 389 s of container wall time, about $0.15.
 - **Notes and decision:** On dev CE, family sampling is ahead. Dev Pass@1 for this arm has not been measured yet.
 
+### 2026-12-08 12:52 CET · `famiglie-s1338` and `famiglie-s1339` (extra seeds, family sampling)
+
+- **Who:** Luca approved, and Claude ran the commands.
+- **Goal:** Repeat the main training with two other seeds to see how much the result depends on the seed.
+- **Where:** Modal A10G (the containers reported `NVIDIA A10` for seed 1338 and `NVIDIA A10G` for seed 1339).
+- **Revision:** `d218c14`, `dirty: false`.
+- **Commands:** `modal run scripts/modal_app.py::pilot --steps 0 --name famiglie-s1338 --arm famiglie --seed 1338`, and the same with `1339`.
+- **Config:** same as `famiglie` except the seed, which changes the sampled sequence.
+- **Outputs:** volume `runs/famiglie-s1338/` and `runs/famiglie-s1339/`.
+- **Results:**
+
+  | Seed | Updates | Input positions | Assistant targets | Dev CE at 25, 50, 75, 100% | Selected checkpoint |
+  |---:|---:|---:|---:|---|---|
+  | 1337 | 192 | 1,648,930 | 730,125 | 0.3481, 0.2808, **0.2458**, 0.2558 | `step-144.pt` `9286cd77…` |
+  | 1338 | 195 | 1,648,565 | 709,841 | 0.3149, 0.2709, **0.2506**, 0.2565 | `step-148.pt` `0b9307ef38219ac7f07eed56c9e3bb607d770964d8910bbc91cda82a8ed518ab` |
+  | 1339 | 193 | 1,649,646 | 723,017 | 0.3225, 0.2847, **0.2680**, 0.2704 | `step-145.pt` `abc722bfd026f5d1930f6858f1b1ab0d82563a237827f31b1f21e468ec2eefcf` |
+
+  - Selected dev CE over the three seeds: mean **0.255**, sample standard deviation 0.012, range 0.246 to 0.268.
+  - All three seeds select the 75% checkpoint. Peak allocated memory was 4.30 GB.
+- **Time and cost:** 303 s and 354 s of container wall time, about $0.30 together.
+- **Notes and decision:** The training curve is stable across seeds. Dev Pass@1 of the two new seeds has not been measured yet.
+
+### 2026-12-08 12:52 CET · `righe-dev` (ablation dev evaluation, **superseded: wrong stopping rule**)
+
+- **Who:** Luca approved, and Claude ran the command.
+- **Goal:** Dev Pass@1 of the row-sampling model (`step-98.pt`).
+- **Revision:** `d218c14`. Generator SHA-256 `46fa73bf…`.
+- **Command:** `modal run scripts/modal_app.py::dev_eval --checkpoint runs/righe --name righe`
+- **Problem:** a bug introduced by Claude in `f2fda5b`. `--few-shot-format` defaults to `plain`, and the generator applied the plain-text stopping rule (stop after `END PROGRAM`) even without few-shot examples, instead of stopping at `assistant_end`. The rows record `stop: end_program` while their settings say `assistant_end`. **Do not use this run.**
+- **Which earlier runs were affected:** only zero-shot runs made with the `f2fda5b` generator or its uncommitted version: this one and the 20-prompt check `famiglie-es2-dev20`. The full `famiglie-dev` and `base-dev` evaluations used the earlier generator and are valid.
+- **Time and cost:** 1,430 s of generation, about $0.55.
+
+### 2026-12-08 13:19 CET · `righe-fix-dev` (ablation dev evaluation, valid)
+
+- **Who:** Claude, rerunning the approved evaluation after fixing the bug.
+- **Goal:** Same as above, with the correct stopping rule.
+- **Revision:** `d218c14` plus the uncommitted fix in `genera_cobol.py` (generator SHA-256 `c656e1298eb1a2727b8f826a005c912ba141616ae80e01b0a093b93876811667`) and a new test for it in `tests/test_progetto.py`. All 6 CPU tests passed.
+- **Command:** `modal run scripts/modal_app.py::dev_eval --checkpoint runs/righe --name righe-fix`
+- **Config:** `step-98.pt` (`93727280…`), greedy decoding, 1,024-token limit, all 260 dev tasks.
+- **Outputs:** volume `runs/righe-fix-dev/`. Generations SHA-256 `b39598b4…`.
+- **Results:**
+
+  | Model | Pass@1 | Compiled | All 4 instruction checks | Stopped with `assistant_end` | Families with a pass | Mean family pass rate |
+  |---|---:|---:|---:|---:|---:|---:|
+  | `famiglie` (seed 1337) | **32 / 260** | 220 | 250 | 255 | 7 / 105 | 5.2% |
+  | `righe` (seed 1337) | **10 / 260** | 151 | 189 | 211 | 4 / 105 | 3.1% |
+
+  - `righe` outcomes: 10 pass, 141 fail at least one case, 69 compile errors, 40 answers that cannot be inserted into the template.
+  - `righe` passes 7 `DEC-ADD` tasks and 3 others (`AVERAGE-TWO`, `CMPFEM3FOMAF0RSUM2012`, `DOLLARS-TO-CENTS`). `famiglie` passes 26 `DEC-ADD` tasks and 6 others. Compared with `famiglie`, `righe` gains 3 tasks and loses 25.
+  - The scores are the same as in the superseded run.
+- **Time and cost:** 1,443 s of generation, about $0.55.
+- **Notes and decision:** Family sampling is clearly better on format and compilation (220 against 151 compiled). The Pass@1 gap is mostly the `DEC-ADD` family (19 of the 22-task difference), so do not present it as a broad gain in correctness. This is one seed per arm.
+
 ## Cost so far
 
 | Date | Runs | Estimated cost |
@@ -212,4 +265,5 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 | 2026-12-07 | Main SFT run `famiglie`, 20-prompt dev check, environment rechecks | about $0.30 |
 | 2026-12-07 | Full dev evaluation of `step-144.pt` and the base model | about $2.95 |
 | 2026-12-07 | Generator checks (early stopping, few-shot, probe) and the `righe` ablation | about $0.80 |
-| **Total** | | **about $4.25 of the $30 credit** |
+| 2026-12-08 | Two extra seeds, ablation dev evaluation and its rerun | about $1.40 |
+| **Total** | | **about $5.65 of the $30 credit** |

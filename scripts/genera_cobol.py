@@ -123,6 +123,9 @@ def cached_generate(generator, x, n, done, every=32):
 def generate(
     model, chat, prompt, device, limit, cached=None, examples=(), style="chat"
 ):
+    # The plain-text stopping rule belongs to few-shot prompts only. Without
+    # examples the prompt uses the chat template, so the answer ends there too.
+    style = style if examples else "chat"
     prefix = prompt_ids(chat, prompt, examples, style)
     n = min(limit, model.cfg.max_seq_len - len(prefix))
     if n < 1:
