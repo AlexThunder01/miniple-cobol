@@ -28,6 +28,8 @@ To inspect the results without a GPU, run the [archived development demo](docs/D
 
 ## Fine-tuning data
 
+Alessandro Catania’s earlier Qwen-COBOL project supplied a corpus of 4,804 synthetic exercises and the tools used to build and check them. For Track E, our team audited that corpus, built family-disjoint training and development sets, and prepared a separate final test. Both fine-tuning runs started from the course MiniPLE checkpoint. The reported results compare that base model with its two fine-tuned versions. [Project contributions and sources](docs/REPORT.md#project-contributions-and-sources)
+
 | Split | Examples | Families | Non-padding input positions | Assistant targets |
 |---|---:|---:|---:|---:|
 | [Training v2](dati/preparazione/v2/train.jsonl) | 1,567 | 594 | 824,876 | 350,416 |

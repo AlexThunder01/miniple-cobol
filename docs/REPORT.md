@@ -25,7 +25,13 @@ We asked whether SFT on verified instruction-completion pairs makes MiniPLE 50B 
 
 ## Model and data
 
-We fine-tuned the unchanged course model on a synthetic, audited COBOL corpus, and evaluated it on a separately built test that was frozen on 2026-12-01, a week before any training.
+### Project contributions and sources
+
+Alessandro Catania brought an existing resource from his earlier Qwen-COBOL fine-tuning project. It comprised 4,804 synthetic GnuCOBOL instruction–completion pairs, their generators, and tools for compiling, running and screening the examples. This gave the team a working corpus and experience with the dialect at the start of Track E. The repository preserves the source snapshot, including the generator revisions and caches used to reproduce it. [Original corpus and tools](../dati/qwen-cobol/README.md) · [Snapshot revision and checksum](DATA.md#provenance)
+
+For MiniPLE, we checked what those examples actually tested. For instance, one group of reference programs computed variance using an integer mean. On inputs 0, 1, 0, 1, 0, 1 they returned 50 for population variance times 100, although the expected answer is 25. We corrected the references, added independent test cases, and kept related exercise variants together when constructing the training and development splits. We also prepared a separate 50-task final test and froze it before training. [Data audit and corrections](DATA.md#pre-training-audit-of-v1) · [Final-test manifest](../dati/test-finale/v2/manifest-v2.json)
+
+The course supplied the pretrained MiniPLE weights, tokenizer, and four retention benchmarks. For Track E we implemented response-only supervised fine-tuning for MiniPLE, trained with two example-sampling strategies, and scored the generated programs against hidden cases. The control was the original MiniPLE checkpoint. Every COBOL score in the comparison comes from that checkpoint or one of its MiniPLE fine-tunes. [Training and evaluation record](RUN_LOG.md)
 
 ### Model
 

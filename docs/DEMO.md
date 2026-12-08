@@ -48,7 +48,7 @@ If demonstrating live generation, verify the [selected checkpoint hash](CHECKPOI
 
 ## Dataset slide
 
-**Where the data came from.** We started with 4,804 synthetic GnuCOBOL exercises from the Qwen-COBOL project. Each pairs an English instruction and program skeleton with a reference completion. We screened for COBOLEval overlap, corrected faulty examples, and grouped related variants before splitting.
+**Where the data came from.** Alessandro’s earlier Qwen-COBOL project gave us 4,804 synthetic exercises and tools for checking them. For MiniPLE we audited the references, grouped related variants before splitting, and built a separate final test. Both training runs started from the course MiniPLE weights. [Project contributions and sources](REPORT.md#project-contributions-and-sources)
 
 **What the model saw.** Training used 1,567 exercises from 594 families across 52 domain labels. Strings and lists were the largest groups by exercise count. One pass contained about 825k input positions, of which 350k contributed to the training loss.
 
