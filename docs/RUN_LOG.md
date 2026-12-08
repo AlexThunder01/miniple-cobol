@@ -377,3 +377,30 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 | 2026-12-08 | Course retention benchmarks | about $0.40 |
 | 2026-12-08 | Course CE curve (16 checkpoints) | about $0.08 |
 | **Total** | | **about $7.35 of the $30 credit** |
+
+## CPU replay of the archived final test
+
+Replayed the three committed JSONL files from the original final run on Linux with GnuCOBOL 3.2.0 and Bubblewrap. This was a post-publication scoring check on the same saved responses. It used no GPU and generated no new model output.
+
+```bash
+(
+  set -e
+  replay=$(mktemp -d)
+  # The paired comparison reads both the unchanged generations and replayed scores.
+  for arm in base famiglie righe; do
+    cp "runs/finale/$arm.jsonl" "$replay/"
+    python3 scripts/valuta_cobol.py --split finale \
+      --generazioni "$replay/$arm.jsonl" --out "$replay/$arm.json"
+  done
+  python3 scripts/confronta_esiti.py --dir "$replay" --sft famiglie
+  python3 scripts/confronta_esiti.py --dir "$replay" --sft righe
+)
+```
+
+| Model | Pass@1 | Compiled | Prompts with all checks | Instruction checks |
+| --- | ---: | ---: | ---: | ---: |
+| Base | 0/50 | 0/50 | 0/50 | 0/200 |
+| Family sampling | 0/50 | 32/50 | 46/50 | 195/200 |
+| Row sampling | 0/50 | 27/50 | 40/50 | 183/200 |
+
+The original scorer looked for syntax errors in the 500-character diagnostic used for display. With that scorer, the local row-sampling replay counted 186/200 versus 185/200 in the original Modal output. A leading local compiler warning pushed the syntax error for `FNL-LEVEL-DEBOUNCE` past the cutoff. The maintained scorer checks the bounded compiler diagnostic before imposing the display limit. The replay restores the original result for that exercise and detects syntax errors beyond the old cutoff in `FNL-SUPPORT-SPANS` and `FNL-WEIGHTED-WINDOW`. Only the suffix-format checks for these last two tasks differ from the original Modal scores. The original reports and figures retain the original Modal measurements.

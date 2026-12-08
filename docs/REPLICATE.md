@@ -2,7 +2,7 @@
 
 This guide takes you from an empty computer to the results in the [run log](RUN_LOG.md) by typing every command yourself. No AI tool is needed. Training and generation run on rented GPUs at [Modal](https://modal.com), so your own computer needs no GPU.
 
-Commands are written for **Windows PowerShell**. On Linux or macOS they are the same, except for the two `$env:` lines in step 2.
+Commands are written for **Windows PowerShell**. On Linux or macOS they are the same, except for the PowerShell environment assignments. Use `export NAME=value` on Linux or macOS. To reproduce the scoring without cloud access, start with the [CPU demo](DEMO.md) and saved files in `runs/`.
 
 ## What you are replicating
 
@@ -92,11 +92,17 @@ This builds the container image (Python 3.12, PyTorch 2.8, FlashAttention, GnuCO
 modal run scripts/modal_app.py::check_env
 ```
 
-You should see `cobc (GnuCOBOL) 3.2.0`, the three lines from step 3, and `Ran 6 tests` followed by `OK`. The `git status` section should be empty. If it lists files, you have uncommitted changes, and your runs will be recorded as `dirty`.
+You should see `cobc (GnuCOBOL) 3.2.0`, the three lines from step 3, and a passing test summary. The `git status` section should be empty. If it lists files, you have uncommitted changes, and your runs will be recorded as `dirty`.
 
 ## 5. Download the base model
 
-This downloads the 1.4 GB checkpoint into a Modal volume called `miniple-cobol`, where all results are also stored.
+Choose an unused Modal volume for the replication. The launcher creates it on first use and writes under its `runs/` directory. The original team volume is named `miniple-cobol`.
+
+```powershell
+$env:MINIPLE_MODAL_VOLUME = "miniple-cobol-replica"
+```
+
+On Linux or macOS, use `export MINIPLE_MODAL_VOLUME=miniple-cobol-replica`. Set the variable again when opening a new terminal.
 
 ```powershell
 modal run scripts/modal_app.py::fetch_weights
@@ -113,7 +119,7 @@ The last line must start with `957249a427b31e4237063cdc70d789551da6971c3da106a27
 List what is already on the volume with:
 
 ```powershell
-modal volume ls miniple-cobol runs
+modal volume ls $env:MINIPLE_MODAL_VOLUME runs
 ```
 
 ## 6. Run the pilot
@@ -156,7 +162,8 @@ New-Item -ItemType Directory -Force runs\famiglie
 ```
 
 ```powershell
-modal volume get miniple-cobol runs/famiglie/result.json runs/famiglie/result.json
+New-Item -ItemType Directory -Force replications/famiglie
+modal volume get $env:MINIPLE_MODAL_VOLUME runs/famiglie/result.json replications/famiglie/result.json
 ```
 
 ```powershell
@@ -200,11 +207,12 @@ New-Item -ItemType Directory -Force runs\famiglie-dev
 ```
 
 ```powershell
-modal volume get miniple-cobol runs/famiglie-dev/dev.json runs/famiglie-dev/dev.json
+New-Item -ItemType Directory -Force replications/famiglie-dev
+modal volume get $env:MINIPLE_MODAL_VOLUME runs/famiglie-dev/dev.json replications/famiglie-dev/dev.json
 ```
 
 ```powershell
-python -c "import json,collections as c;d={r['task_id']:r['family_id'] for r in map(json.loads,open('dati/preparazione/sviluppo-v2.1/dev.jsonl',encoding='utf-8'))};f=c.defaultdict(list);[f[d[x['task_id']]].append(x['passed']) for x in json.load(open('runs/famiglie-dev/dev.json',encoding='utf-8'))['exercises']];print(sum(any(v) for v in f.values()),'of',len(f),'families have a pass; mean family pass rate',round(sum(sum(v)/len(v) for v in f.values())/len(f),4))"
+python -c "import json,collections as c;d={r['task_id']:r['family_id'] for r in map(json.loads,open('dati/preparazione/sviluppo-v2.1/dev.jsonl',encoding='utf-8'))};f=c.defaultdict(list);[f[d[x['task_id']]].append(x['passed']) for x in json.load(open('replications/famiglie-dev/dev.json',encoding='utf-8'))['exercises']];print(sum(any(v) for v in f.values()),'of',len(f),'families have a pass; mean family pass rate',round(sum(sum(v)/len(v) for v in f.values())/len(f),4))"
 ```
 
 Ours: 7 of 105 families, mean 0.0524.
@@ -276,19 +284,19 @@ If Modal answers `App create rate limit exceeded`, wait a minute and run that co
 Then download the folder and compare:
 
 ```powershell
-New-Item -ItemType Directory -Force runs
+New-Item -ItemType Directory -Force replications
 ```
 
 ```powershell
-modal volume get miniple-cobol runs/finale runs/
+modal volume get $env:MINIPLE_MODAL_VOLUME runs/finale replications/finale
 ```
 
 ```powershell
-python scripts/confronta_esiti.py --dir runs/finale --sft famiglie
+python scripts/confronta_esiti.py --dir replications/finale --sft famiglie
 ```
 
 ```powershell
-python scripts/confronta_esiti.py --dir runs/finale --sft righe
+python scripts/confronta_esiti.py --dir replications/finale --sft righe
 ```
 
 The output gives the passes of each model, the difference in percentage points, and which tasks were gained (`guadagni`) and lost (`perdite`).
@@ -309,14 +317,14 @@ This measures whether fine-tuning hurts the model's general ability: validation 
 modal run scripts/modal_app.py::retention --names base,famiglie,righe
 ```
 
-Results are written to `runs/finale/` on the volume. If they already exist there, the command refuses to overwrite the loss files. Download and read them:
+Results are written to `runs/finale/` on the volume. The launcher refuses existing output paths. Create `replications/finale` on your computer before downloading the files.
 
 ```powershell
-modal volume get miniple-cobol runs/finale/famiglie-benchmark.json runs/finale/famiglie-benchmark.json
+modal volume get $env:MINIPLE_MODAL_VOLUME runs/finale/famiglie-benchmark.json replications/finale/famiglie-benchmark.json
 ```
 
 ```powershell
-modal volume get miniple-cobol runs/finale/famiglie-ce.json runs/finale/famiglie-ce.json
+modal volume get $env:MINIPLE_MODAL_VOLUME runs/finale/famiglie-ce.json replications/finale/famiglie-ce.json
 ```
 
 Report `acc_norm` for HellaSwag and ARC-Challenge, and `acc` for PIQA and ARC-Easy. Our values (accuracies in percent):

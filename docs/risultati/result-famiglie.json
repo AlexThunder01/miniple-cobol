@@ -38,7 +38,7 @@
     "optimizer_and_schedule": "AdamW lr 5e-5, weight decay 0.01 on all parameters, clip 1.0, 5% linear warmup, cosine to 5e-6",
     "precision": "bf16 autocast",
     "eval_grid_tokens": "Not the A-D grid: development CE at step 0 and at the first update reaching 25, 50, 75, 100% of 1,649,752 input positions",
-    "all_attempts_gpu_hours": "About 4.9 A10G container-hours for the whole project up to the final test and retention benchmarks (training 0.40 h, generation and benchmarks about 4.5 h), about $7.25 in total. Per-run figures in docs/RUN_LOG.md and the PROPOSAL.md ledger. This arm's training: 0.08 h."
+    "all_attempts_gpu_hours": "About 5 A10G GPU-hours for the whole project, including the CE curve, failed and superseded runs. Training used about 0.40 h. The estimated total cost was $7.35. Per-run figures in docs/RUN_LOG.md and the PROPOSAL.md ledger. This arm's training: 0.08 h."
   },
   "evaluation": {
     "final_ce": 3.2911678329110146,

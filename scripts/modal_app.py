@@ -1,11 +1,12 @@
 """Run the MiniPLE COBOL pipeline on Modal.
 
-Modal offers no RTX 3090, so training and generation use an A10G (24 GB, Ampere),
-the closest 24 GB equivalent. Scoring runs on CPU containers.
+Training and generation use the approved Modal A10G (24 GB, Ampere).
+Scoring runs on CPU containers.
 
 The repository is copied into the image as it is on disk, including `.git`, so
 the trainer and generator record the real revision. The 50B checkpoint and all
-run outputs live on the `miniple-cobol` volume:
+run outputs live on the `miniple-cobol` volume by default. Set
+`MINIPLE_MODAL_VOLUME` locally to use a fresh volume for a reproduction:
 
     /vol/weights/50b/final_l3_mix.pt   official checkpoint, verified by SHA-256
     /vol/runs/<name>/                   one folder per run (same layout as runs/)
@@ -18,9 +19,10 @@ Examples, from the repository root:
     modal run scripts/modal_app.py::dev_eval --checkpoint runs/pilot --name pilot --limit 20
     modal run scripts/modal_app.py::retention --names base,famiglie,righe
     modal run scripts/modal_app.py::ce_curve --names famiglie,righe
-    modal volume get miniple-cobol runs/pilot runs/
+    modal volume get miniple-cobol runs/pilot replications/pilot
 """
 
+import os
 from pathlib import Path
 import shlex
 import subprocess
@@ -38,10 +40,12 @@ FLASH = (
     "flash_attn-2.8.3.post1%2Bcu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl"
 )
 
-volume = modal.Volume.from_name("miniple-cobol", create_if_missing=True)
+VOLUME_NAME = os.environ.get("MINIPLE_MODAL_VOLUME", "miniple-cobol")
+volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
 
 base_image = (
     modal.Image.from_registry("python:3.12-slim-trixie")
+    .env({"MINIPLE_MODAL_VOLUME": VOLUME_NAME})
     .apt_install("git", "bubblewrap", "util-linux", "gnucobol")
     .pip_install("torch==2.8.0", index_url="https://download.pytorch.org/whl/cu128")
     .pip_install(
@@ -67,7 +71,12 @@ def with_repo(base):
     return base.add_local_dir(
         LOCAL,
         REPO,
-        ignore=["runs", ".venv", "artifacts", "**/__pycache__", "**/*.pt"],
+        ignore=[
+            ".venv", ".env", ".env.*", "artifacts", "replications",
+            "**/__pycache__", "**/*.pt", "**/*.ckpt", "**/*.safetensors",
+            "Piano operativo MiniPLE COBOL.docx", "MiniPLE_Challenge.pdf",
+            "Vast Quickstart.pdf", "vast_quickstart_updated.pdf",
+        ],
     )
 
 
@@ -94,29 +103,23 @@ def link_weights():
         Path(LINK).symlink_to(WEIGHTS)
 
 
-def run_dir(name):
-    # Runs are written on the volume and reached through the usual runs/ path.
-    target = Path(VOL) / "runs"
-    target.mkdir(parents=True, exist_ok=True)
-    runs = Path(REPO) / "runs"
-    if not runs.exists():
-        runs.symlink_to(target)
-        # .gitignore has /runs/, which matches a directory but not a symlink, so
-        # without this the trainer would record the run as dirty.
-        exclude = Path(REPO) / ".git/info/exclude"
-        exclude.parent.mkdir(parents=True, exist_ok=True)
-        with exclude.open("a") as file:
-            file.write("/runs\n")
-    return runs / name
+def volume_path(path):
+    """Resolve the launcher's legacy runs/ paths on the mounted volume."""
+    path = Path(path)
+    if path.is_relative_to(Path(REPO) / "runs"):
+        return Path(VOL) / path.relative_to(REPO)
+    if path.is_relative_to("runs"):
+        return Path(VOL) / path
+    return path
 
 
 @app.function(cpu=2, memory=4096, timeout=600)
 def check_env():
-    sh("python --version; cobc -V | head -n 2; bwrap --version; git rev-parse HEAD")
-    sh("git status --short | head -n 20")
+    sh("python --version && cobc -V && bwrap --version && git rev-parse HEAD")
+    sh("git status --short")
     sh("python scripts/verifica_progetto.py")
-    # The scorer tests compile and run COBOL inside the Bubblewrap sandbox.
-    sh("python -m unittest discover -s tests -v 2>&1 | tail -n 25")
+    # Keep unittest's exit code so a failed preflight fails the Modal invocation.
+    sh("python -m unittest discover -s tests -v")
 
 
 @app.function(volumes={VOL: volume}, cpu=2, memory=4096, timeout=1800)
@@ -138,10 +141,17 @@ def gpu_report(started, label):
 def train(arm: str = "famiglie", name: str = "pilot", steps: int = 0, seed: int = 1337):
     started = time.monotonic()
     link_weights()
-    out = run_dir(name)
+    out = volume_path(Path("runs") / name)
+    if out.exists():
+        raise FileExistsError(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
     sh("nvidia-smi --query-gpu=name,memory.total,memory.used,driver_version --format=csv")
-    sh(f"pip freeze > {out.parent}/{name}-ambiente.txt")
-    command = f"python scripts/train_sft.py --device cuda --arm {arm} --out runs/{shlex.quote(name)}"
+    environment = out.with_name(f"{out.name}-ambiente.txt")
+    sh(f"pip freeze > {shlex.quote(str(environment))}")
+    command = (
+        f"python scripts/train_sft.py --device cuda "
+        f"--arm {shlex.quote(arm)} --out {shlex.quote(str(out))}"
+    )
     if steps:
         command += f" --pilot-steps {steps}"
     if seed != 1337:
@@ -157,12 +167,15 @@ def train(arm: str = "famiglie", name: str = "pilot", steps: int = 0, seed: int 
 def generate(checkpoint: str, out: str, split: str = "dev", limit: int = 0, few_shot: int = 0, few_shot_format: str = "plain"):
     started = time.monotonic()
     link_weights()
-    run_dir("")
-    command = f"python scripts/genera_cobol.py --device cuda --checkpoint {shlex.quote(checkpoint)} --split {split} --out {shlex.quote(out)}"
+    command = shlex.join([
+        "python", "scripts/genera_cobol.py", "--device", "cuda",
+        "--checkpoint", str(volume_path(checkpoint)), "--split", split,
+        "--out", str(volume_path(out)),
+    ])
     if limit:
         command += f" --limit {limit}"
     if few_shot:
-        command += f" --few-shot {few_shot} --few-shot-format {few_shot_format}"
+        command += f" --few-shot {few_shot} --few-shot-format {shlex.quote(few_shot_format)}"
     try:
         sh(command)
     finally:
@@ -173,8 +186,10 @@ def generate(checkpoint: str, out: str, split: str = "dev", limit: int = 0, few_
 @app.function(volumes={VOL: volume}, cpu=8, memory=8192, timeout=4 * 3600)
 def score(generations: str, out: str, split: str = "dev"):
     volume.reload()
-    run_dir("")
-    sh(f"python scripts/valuta_cobol.py --split {split} --generazioni {shlex.quote(generations)} --out {shlex.quote(out)}")
+    sh(shlex.join([
+        "python", "scripts/valuta_cobol.py", "--split", split,
+        "--generazioni", str(volume_path(generations)), "--out", str(volume_path(out)),
+    ]))
     volume.commit()
 
 
@@ -185,20 +200,26 @@ def benchmarks(name: str, limit: int = 0):
 
     started = time.monotonic()
     link_weights()
-    run_dir("")
     if name == "base":
         checkpoint = LINK
     else:
-        best = json.loads((Path(REPO) / "runs" / name / "result.json").read_text())["best"]
-        checkpoint = f"{REPO}/runs/{name}/{best['checkpoint']}"
+        run = volume_path(Path("runs") / name)
+        best = json.loads((run / "result.json").read_text())["best"]
+        checkpoint = run / best["checkpoint"]
     # A limited run is a smoke test, kept apart from reported scores.
-    folder = "runs/smoke" if limit else "runs/finale"
+    folder = volume_path("runs/smoke" if limit else "runs/finale")
+    loss = folder / f"{name}-ce.json"
+    benchmark = folder / f"{name}-benchmark.json"
+    for output in (loss, benchmark):
+        if output.exists():
+            raise FileExistsError(output)
+    checkpoint_arg = shlex.quote(str(checkpoint))
     try:
-        sh(f"sha256sum {checkpoint}")
-        sh(f"python scripts/valuta_loss.py --device cuda --checkpoint {checkpoint} --out {folder}/{name}-ce.json")
+        sh(f"sha256sum {checkpoint_arg}")
+        sh(f"python scripts/valuta_loss.py --device cuda --checkpoint {checkpoint_arg} --out {shlex.quote(str(loss))}")
         command = (
-            f"python miniple-challenge/scripts/evaluate.py --checkpoint {checkpoint} "
-            f"--data-dir miniple-challenge/baselines/validation --batch-size 8 --out {folder}/{name}-benchmark.json"
+            f"python miniple-challenge/scripts/evaluate.py --checkpoint {checkpoint_arg} "
+            f"--data-dir miniple-challenge/baselines/validation --batch-size 8 --out {shlex.quote(str(benchmark))}"
         )
         if limit:
             command += f" --limit {limit}"
@@ -216,10 +237,10 @@ def course_ce(name: str):
 
     started = time.monotonic()
     link_weights()
-    run_dir("")
-    folder = Path(REPO) / "runs" / "ce-curve"
+    folder = volume_path("runs/ce-curve")
     folder.mkdir(parents=True, exist_ok=True)
-    with (Path(REPO) / "runs" / name / "metrics.jsonl").open() as file:
+    run = volume_path(Path("runs") / name)
+    with (run / "metrics.jsonl").open() as file:
         names = [row["checkpoint"] for row in map(json.loads, file) if "checkpoint" in row]
     try:
         for checkpoint in names:
@@ -228,8 +249,8 @@ def course_ce(name: str):
                 print(f"Keeping {out.name}", flush=True)
                 continue
             sh(
-                f"python scripts/valuta_loss.py --device cuda --checkpoint runs/{name}/{checkpoint} "
-                f"--out runs/ce-curve/{out.name}"
+                f"python scripts/valuta_loss.py --device cuda --checkpoint {shlex.quote(str(run / checkpoint))} "
+                f"--out {shlex.quote(str(out))}"
             )
     finally:
         volume.commit()

@@ -25,7 +25,7 @@ miniple-cobol/
 ├── verifiche-preliminari/   Early audits plus a helper module the data scripts import
 ├── riferimenti/coboleval/   Vendored COBOLEval benchmark (for decontamination)
 ├── miniple-challenge/       Git submodule: the course starter code (pinned, do not edit)
-└── runs/                    Not in git. Created at run time for logs and checkpoints
+└── runs/                    Archived run outputs and metrics
 ```
 
 ## Top-level files
@@ -38,7 +38,7 @@ miniple-cobol/
 | `PROPOSAL.md` | Experiment proposal: hypothesis, control vs. SFT vs. ablation, budget, stopping rule, run ledger. | Active |
 | `OPERATING_PLAN.docx` | Earlier operating plan and historical checks. `docs/EXPERIMENT.md` supersedes its commands. | Historical |
 | `.gitmodules` | Declares the `miniple-challenge` submodule (`spindro/miniple-challenge`). | Active |
-| `.gitignore` | Ignores `.venv/`, `runs/`, `artifacts/`, checkpoints (`*.pt`, `*.ckpt`, `*.safetensors`), caches, and some course PDFs. | Active |
+| `.gitignore` | Ignores `.venv/`, `replications/`, `artifacts/`, checkpoints (`*.pt`, `*.ckpt`, `*.safetensors`), caches, and some course PDFs. | Active |
 | `.gitattributes` | LF line endings for text, `.docx` as binary. | Active |
 
 ## `docs/`: team documentation
@@ -147,9 +147,9 @@ The official course repository (`spindro/miniple-challenge`), pinned at `99aa2da
 
 **Do not edit or reorganize it.** Team code stays outside. Share any starter changes as patches.
 
-## `runs/` (created at run time)
+## `runs/` and `replications/`
 
-Not in git. Each training or evaluation run gets its own subfolder, for example `runs/pilot/`, `runs/famiglie/`, `runs/righe/`, `runs/finale/`. Checkpoints are large and should be stored where the team agrees, with URL and SHA-256 recorded in the `PROPOSAL.md` ledger.
+The committed `runs/` folders contain the evidence from the original experiment. New local training, scoring, and downloads use `replications/`. The Modal volume still uses its own `runs/` path. Store the checkpoint files separately and record their URL and SHA-256 in [CHECKPOINTS.md](CHECKPOINTS.md).
 
 ## Where to look for…
 
