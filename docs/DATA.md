@@ -226,19 +226,24 @@ for SFT. The development and final test exports remain frozen.
 
 From the repository root with an authenticated Modal CLI, run the following
 commands. The last command starts a paid A10G run from the official base
-checkpoint with a fresh optimizer and the original token budget. Use a unique
-run name if the output already exists on the volume.
+checkpoint with a fresh optimizer. Use a unique run name if the output
+already exists on the volume.
 
 ```bash
 git submodule update --init --recursive
 (cd dati/preparazione/v3.1.1 && sha256sum -c SHA256SUMS)
 modal run scripts/modal_app.py::fetch_weights
-modal run scripts/modal_app.py::pilot --steps 0 --dataset v3.1.1 --arm famiglie --seed 1337 --name famiglie-v311
+modal run scripts/modal_app.py::pilot --steps 0 --one-pass --dataset v3.1.1 --arm famiglie --seed 1337 --name famiglie-v311-one-pass
 ```
 
-With this launcher, zero pilot steps requests the full training budget.
-The default dataset is still V2. Local runs can pass
-`--train-dir dati/preparazione/v3.1.1` to `scripts/train_sft.py`.
-Record the revision, command, seed, checksums, token counts, GPU time and
-outcome in the [run log](RUN_LOG.md). Any subsequent final-test results
-must disclose the previous use of that test.
+With `--one-pass`, the scheduler shuffles the families each round and draws
+one unused example per family that still has rows. All 3,000 task IDs appear
+exactly once in `ordine.txt`. A full pass processes 1,970,603 input
+positions and 864,139 assistant targets in 188 optimizer steps. Compared
+with the V2 run, the dataset, sampling procedure and token budget differ.
+`--steps 0` without `--one-pass` requests the original fixed budget.
+
+For a local run, pass `--one-pass --train-dir dati/preparazione/v3.1.1`
+to `scripts/train_sft.py`. Record the revision, command, seed, checksums,
+token counts, GPU time and outcome in the [run log](RUN_LOG.md). Any
+subsequent final-test results must disclose the previous use of that test.

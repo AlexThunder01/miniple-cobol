@@ -49,6 +49,31 @@ def plan(rows, arm, seed, budget):
     return result
 
 
+def plan_one_pass(rows, arm, seed):
+    """Shuffle the rows and, for family sampling, take one per family each round."""
+    if not rows or len({row.task for row in rows}) != len(rows):
+        raise ValueError("One-pass training requires nonempty data with unique task IDs")
+    rng = random.Random(seed)
+    if arm == "righe":
+        result = list(rows)
+        rng.shuffle(result)
+        return result
+
+    families = defaultdict(list)
+    for row in rows:
+        families[row.family].append(row)
+    groups = list(families.values())
+    for group in groups:
+        rng.shuffle(group)
+
+    result = []
+    while groups:
+        rng.shuffle(groups)
+        result.extend(group.pop() for group in groups)
+        groups = [group for group in groups if group]
+    return result
+
+
 def lr_at(step, steps):
     warmup = max(1, math.ceil(steps * 0.05))
     if step <= warmup:
@@ -162,7 +187,11 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--train-dir", type=Path, default=DATA, help="Versioned training export")
     parser.add_argument("--device", choices=["cuda", "cpu"], required=True)
-    parser.add_argument("--pilot-steps", type=int)
+    length = parser.add_mutually_exclusive_group()
+    length.add_argument("--pilot-steps", type=int)
+    length.add_argument(
+        "--one-pass", action="store_true", help="Train once on every row in the export"
+    )
     parser.add_argument(
         "--seed",
         type=int,
@@ -180,17 +209,23 @@ def main():
     torch.manual_seed(seed)
     chat = Chat()
     rows, dev = examples(chat, "train", train_dir=args.train_dir), examples(chat, "dev")
-    plans = {arm: plan(rows, arm, seed, BUDGET) for arm in ("famiglie", "righe")}
-    counts = [sum(row.inputs for row in seq) for seq in plans.values()]
-    if max(counts) - min(counts) > min(counts) * 0.001:
-        parser.error("Input budget differs by more than 0.1% between arms")
-    sequence = plans[args.arm]
+    if args.one_pass:
+        sequence = plan_one_pass(rows, args.arm, seed)
+        budget = sum(row.inputs for row in sequence)
+    else:
+        budget = BUDGET
+        plans = {arm: plan(rows, arm, seed, budget) for arm in ("famiglie", "righe")}
+        counts = [sum(row.inputs for row in seq) for seq in plans.values()]
+        if max(counts) - min(counts) > min(counts) * 0.001:
+            parser.error("Input budget differs by more than 0.1% between arms")
+        sequence = plans[args.arm]
     if args.pilot_steps:
         sequence = sequence[: args.pilot_steps * ACCUM]
     args.out.mkdir(parents=True, exist_ok=False)
     meta = dict(
         arm=args.arm,
         seed=seed,
+        one_pass=args.one_pass,
         pilot_steps=args.pilot_steps,
         device=args.device,
         torch=str(torch.__version__),
@@ -207,7 +242,7 @@ def main():
             "train.jsonl": sha(args.train_dir / "train.jsonl"),
             "dev.jsonl": sha(DEV / "dev.jsonl"),
         },
-        budget=BUDGET,
+        budget=budget,
         inputs=sum(row.inputs for row in sequence),
         targets=sum(row.targets for row in sequence),
         examples=len(sequence),

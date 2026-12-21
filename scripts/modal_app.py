@@ -144,9 +144,12 @@ def train(
     steps: int = 0,
     seed: int = 1337,
     dataset: str = "v2",
+    one_pass: bool = False,
 ):
     if dataset not in {"v2", "v3", "v3.1", "v3.1.1"}:
         raise ValueError(f"Unknown training export: {dataset}")
+    if one_pass and steps != 0:
+        raise ValueError("--one-pass requires --steps 0")
     started = time.monotonic()
     link_weights()
     out = volume_path(Path("runs") / name)
@@ -162,7 +165,9 @@ def train(
     )
     if dataset != "v2":
         command += f" --train-dir dati/preparazione/{dataset}"
-    if steps:
+    if one_pass:
+        command += " --one-pass"
+    elif steps:
         command += f" --pilot-steps {steps}"
     if seed != 1337:
         command += f" --seed {seed}"
@@ -279,9 +284,19 @@ def retention(names: str = "base,famiglie,righe", limit: int = 0):
 
 
 @app.local_entrypoint()
-def pilot(steps: int = 20, name: str = "pilot", arm: str = "famiglie", seed: int = 1337, dataset: str = "v2"):
-    # steps=0 runs the full budget.
-    train.remote(arm=arm, name=name, steps=steps, seed=seed, dataset=dataset)
+def pilot(
+    steps: int = 20,
+    name: str = "pilot",
+    arm: str = "famiglie",
+    seed: int = 1337,
+    dataset: str = "v2",
+    one_pass: bool = False,
+):
+    if one_pass and steps != 0:
+        raise ValueError("--one-pass requires --steps 0")
+    train.remote(
+        arm=arm, name=name, steps=steps, seed=seed, dataset=dataset, one_pass=one_pass
+    )
 
 
 @app.local_entrypoint()
