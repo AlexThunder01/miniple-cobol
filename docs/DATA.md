@@ -154,3 +154,91 @@ LC_ALL=C python3 verifiche-preliminari/verifica_preliminare.py dati/qwen-cobol/o
 python verifiche-preliminari/verifica_accumulo.py miniple-challenge
 (cd miniple-challenge && python3 scripts/verify_artifacts.py --checkpoints 50b)
 ```
+
+## V3 training expansion
+
+V3 is a separate export at `dati/preparazione/v3/`. It expands the range of
+operations available for training. A deterministic catalog in
+`dati/preparazione/specifiche_v3.py` combines seven kinds of exercises,
+including conditional arithmetic, transformations of fixed-width text,
+matching across two tables, and window and stateful sequence calculations.
+Related exercises use the same family ID.
+
+The exporter starts from training V2. In its 16 largest families it retains
+one representative for each matching pair of linkage declarations and
+normalized completion. It also retains a corrected general binary search in
+place of two references that could repeat the same iteration after a match.
+The export ledger records each decision by task ID.
+
+For the new and corrected references, Python computes expected outputs and the
+repository scorer compiles each program in fixed format with GnuCOBOL runtime
+checks. Each input runs in a separate sandboxed process. The exporter excludes
+repeated bodies, candidates that its fixtures cannot distinguish, constant
+fixture outputs, and candidates meeting its similarity thresholds against
+development V2.1 or final test V2. Similarity screening is based on normalized
+text and COBOL token groups. `casi.jsonl` contains training fixtures and
+`registro.jsonl` identifies candidates and outcomes. `riepilogo.json` records
+the actual counts, compiler version, tokenizer hash and source hashes.
+
+With Python 3.12, `tokenizers`, GnuCOBOL 3.2, Bubblewrap and util-linux, use an
+unused directory to rebuild the export.
+
+```bash
+python dati/preparazione/genera_v3.py --out replications/v3 --workers 4
+(cd dati/preparazione/v3 && sha256sum -c SHA256SUMS)
+cmp dati/preparazione/v3/train.jsonl replications/v3/train.jsonl
+```
+
+### Expanded V3.1 export
+
+V3.1 keeps the retained rows and cases from V3 and adds keyed records, interval
+sets, calendar rules, invoices and tariffs, buffers, subsequences, text runs,
+inventory transfers and grid regions. The additional catalog is in
+`dati/preparazione/specifiche_v3_estese.py`. The export limit is 3,000 rows.
+When there are more candidates, the exporter takes one row per family per round
+to give each family representation before taking additional variants.
+
+To reproduce the expanded export, use the checked first-lot V3 export and the
+same GnuCOBOL version. A reused reference must match both the complete JSONL
+row and its independent cases. New cases run as fresh processes with individual
+timeouts inside an isolated sandbox for each reference.
+
+```bash
+python dati/preparazione/genera_v3.py --out replications/v3.1 --expanded \
+  --reuse-verified dati/preparazione/v3 --target-rows 3000 --batch-runtime --workers 4
+(cd dati/preparazione/v3.1 && sha256sum -c SHA256SUMS)
+cmp dati/preparazione/v3.1/train.jsonl replications/v3.1/train.jsonl
+```
+
+All exports share the original JSONL schema and MiniPLE tokenizer. To select the
+expanded export, pass `--train-dir dati/preparazione/v3.1` to
+`scripts/train_sft.py` or `--dataset v3.1` to `scripts/modal_app.py::train`.
+Both entry points default to V2. The run configuration records the hash of the
+selected training file.
+
+### Training with V3.1.1
+
+Use the [corrected export](../dati/preparazione/v3.1.1/) for the new run.
+It fixes eight numeric overflows in V3.1 and adds 42 targeted cases.
+The [audit](../replications/audit-v31/README.md) includes the reproduction
+steps and separate stress checks. The trainer reads only the training pairs
+for SFT. The development and final test exports remain frozen.
+
+From the repository root with an authenticated Modal CLI, run the following
+commands. The last command starts a paid A10G run from the official base
+checkpoint with a fresh optimizer and the original token budget. Use a unique
+run name if the output already exists on the volume.
+
+```bash
+git submodule update --init --recursive
+(cd dati/preparazione/v3.1.1 && sha256sum -c SHA256SUMS)
+modal run scripts/modal_app.py::fetch_weights
+modal run scripts/modal_app.py::pilot --steps 0 --dataset v3.1.1 --arm famiglie --seed 1337 --name famiglie-v311
+```
+
+With this launcher, zero pilot steps requests the full training budget.
+The default dataset is still V2. Local runs can pass
+`--train-dir dati/preparazione/v3.1.1` to `scripts/train_sft.py`.
+Record the revision, command, seed, checksums, token counts, GPU time and
+outcome in the [run log](RUN_LOG.md). Any subsequent final-test results
+must disclose the previous use of that test.

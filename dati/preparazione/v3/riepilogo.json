@@ -1,0 +1,42 @@
+{
+  "train_rows": 1731,
+  "families": 750,
+  "retained_v2": 1157,
+  "new_rows": 574,
+  "new_families": 156,
+  "new_rows_by_domain": {
+    "conditional arithmetic": 80,
+    "paired readings": 130,
+    "text processing": 60,
+    "cross table matching": 116,
+    "stateful event processing": 41,
+    "window aggregation": 127,
+    "stateful table transforms": 20
+  },
+  "new_families_by_domain": {
+    "cross table matching": 30,
+    "paired readings": 35,
+    "text processing": 24,
+    "stateful event processing": 7,
+    "window aggregation": 35,
+    "conditional arithmetic": 20,
+    "stateful table transforms": 5
+  },
+  "excluded_candidates": {
+    "indistinguishable on independent cases": 28
+  },
+  "checked_references": 575,
+  "passed_cases": 8913,
+  "input_tokens": 1039471,
+  "assistant_targets": 458949,
+  "max_sequence_tokens": 1294,
+  "compiler": "cobc (GnuCOBOL) 3.2.0",
+  "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+  "inputs_sha256": {
+    "dati/preparazione/v2/train.jsonl": "e92adedf83e7d92bb63f82fd6579873b8578a01a05e5c18fee1d294464db70a7",
+    "dati/preparazione/sviluppo-v2.1/dev.jsonl": "97a2800c2e4ea5ac1fa83b76393bc6a440e918dc8803f3b880c6f6a099451fcf",
+    "dati/test-finale/v2/riferimenti.jsonl": "4267b16d71ea2fd426f484aef9b0b48af6652ef6cb5d4ef526494a2940a9ca18",
+    "dati/preparazione/specifiche_v3.py": "ca58865d40f7b48c2270bbed656a6218895e69cc5b37ebd732c49aa60fe172b2",
+    "dati/preparazione/genera_v3.py": "8e9b091d63ddb80eb301cedbca969ca6792ee9188615f3aac2145e8db9be1352"
+  }
+}

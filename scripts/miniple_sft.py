@@ -73,9 +73,9 @@ class Example:
         return self.inputs - self.start
 
 
-def examples(chat, split):
+def examples(chat, split, *, train_dir=DATA):
     result = []
-    directory = {"train": DATA, "dev": DEV}[split]
+    directory = {"train": train_dir, "dev": DEV}[split]
     for row in read_rows(directory / f"{split}.jsonl"):
         user, assistant = row["messages"]
         if (user["role"], assistant["role"]) != ("user", "assistant"):
