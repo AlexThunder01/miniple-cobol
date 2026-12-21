@@ -138,7 +138,15 @@ def gpu_report(started, label):
 
 
 @app.function(gpu="A10G", volumes={VOL: volume}, cpu=4, memory=16384, timeout=6 * 3600)
-def train(arm: str = "famiglie", name: str = "pilot", steps: int = 0, seed: int = 1337):
+def train(
+    arm: str = "famiglie",
+    name: str = "pilot",
+    steps: int = 0,
+    seed: int = 1337,
+    dataset: str = "v2",
+):
+    if dataset not in {"v2", "v3", "v3.1", "v3.1.1"}:
+        raise ValueError(f"Unknown training export: {dataset}")
     started = time.monotonic()
     link_weights()
     out = volume_path(Path("runs") / name)
@@ -152,6 +160,8 @@ def train(arm: str = "famiglie", name: str = "pilot", steps: int = 0, seed: int 
         f"python scripts/train_sft.py --device cuda "
         f"--arm {shlex.quote(arm)} --out {shlex.quote(str(out))}"
     )
+    if dataset != "v2":
+        command += f" --train-dir dati/preparazione/{dataset}"
     if steps:
         command += f" --pilot-steps {steps}"
     if seed != 1337:
@@ -269,9 +279,9 @@ def retention(names: str = "base,famiglie,righe", limit: int = 0):
 
 
 @app.local_entrypoint()
-def pilot(steps: int = 20, name: str = "pilot", arm: str = "famiglie", seed: int = 1337):
+def pilot(steps: int = 20, name: str = "pilot", arm: str = "famiglie", seed: int = 1337, dataset: str = "v2"):
     # steps=0 runs the full budget.
-    train.remote(arm=arm, name=name, steps=steps, seed=seed)
+    train.remote(arm=arm, name=name, steps=steps, seed=seed, dataset=dataset)
 
 
 @app.local_entrypoint()

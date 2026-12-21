@@ -1,4 +1,4 @@
-"""Fine-tune all MiniPLE weights on the assistant targets in COBOL v2."""
+"""Fine-tune all MiniPLE weights on the assistant targets in a COBOL training export."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -160,6 +160,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--arm", choices=["famiglie", "righe"], required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--train-dir", type=Path, default=DATA, help="Versioned training export")
     parser.add_argument("--device", choices=["cuda", "cpu"], required=True)
     parser.add_argument("--pilot-steps", type=int)
     parser.add_argument(
@@ -171,14 +172,14 @@ def main():
     args = parser.parse_args()
     if args.pilot_steps is not None and args.pilot_steps < 1:
         parser.error("--pilot-steps must be positive")
-    verify_files(DATA, checksums(DATA / "SHA256SUMS"))
+    verify_files(args.train_dir, checksums(args.train_dir / "SHA256SUMS"))
     verify_files(DEV, checksums(DEV / "SHA256SUMS"))
     if sha(BASE) != BASE_SHA:
         parser.error("Unexpected 50B checkpoint checksum")
     seed = args.seed
     torch.manual_seed(seed)
     chat = Chat()
-    rows, dev = examples(chat, "train"), examples(chat, "dev")
+    rows, dev = examples(chat, "train", train_dir=args.train_dir), examples(chat, "dev")
     plans = {arm: plan(rows, arm, seed, BUDGET) for arm in ("famiglie", "righe")}
     counts = [sum(row.inputs for row in seq) for seq in plans.values()]
     if max(counts) - min(counts) > min(counts) * 0.001:
@@ -203,7 +204,7 @@ def main():
         dirty=bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT)),
         base_sha256=BASE_SHA,
         data={
-            "train.jsonl": sha(DATA / "train.jsonl"),
+            "train.jsonl": sha(args.train_dir / "train.jsonl"),
             "dev.jsonl": sha(DEV / "dev.jsonl"),
         },
         budget=BUDGET,
