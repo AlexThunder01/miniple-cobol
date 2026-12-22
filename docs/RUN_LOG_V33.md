@@ -10,7 +10,7 @@ The V2 experiment and the preparation up to the review of the new test are in th
 |---|---|
 | Freeze final test V3 and the scoring rules | Done 2026-12-22 |
 | Add development cases and freeze development v2.2 | Done 2026-12-22 |
-| Train V3.3 with seeds 1337, 1338 and 1339 | Not started |
+| Train V3.3 with seeds 1337, 1338 and 1339 | Done 2026-12-22 |
 | Score the three models on development | Not started |
 | Measure general ability for seed 1337 | Not started |
 | Run four models once on final test V3 | Not started |
@@ -110,8 +110,41 @@ Copy this template and fill in every field with measured values.
 - **Time and cost:** up to seven minutes for the slowest model, included in the total below.
 - **Notes and decision:** the new cases caught three wrong answers that v2.1 accepted. In `CONE-VOLUME` the V2 model ignored the height, and both old cases had a height of 3, where the mistake does not show. The other two are `ARRAY-CONTAINS` and `CONTAINS-VALUE` with seed 1338. Report V3.3 on v2.2, and also on v2.1 to compare it with the published V2 numbers.
 
+### 2026-12-22 23:08 CET · Training V3.3, seeds 1337, 1338 and 1339
+
+- **Who:** Claude, approved by Luca.
+- **Goal:** Train the three V3.3 models.
+- **Where:** Modal, three A10G GPUs at the same time, one per seed.
+- **Revision:** `e01c093` on branch `eval/v33-metrics`, with no uncommitted changes.
+- **Command:** once per seed. `--detach` keeps the run alive if the computer disconnects.
+
+  ```bash
+  modal run --detach scripts/modal_app.py::pilot --steps 0 --one-pass --dataset v3.3 --arm famiglie --seed 1337 --name famiglie-v33-s1337
+  ```
+
+- **Config:** 219 updates, 2,444,186 input positions and 1,143,416 assistant targets per seed. Each run read all 3,500 examples exactly once, in a different order.
+- **Outputs:** [`runs/v33/`](../runs/v33), one folder per seed. The checkpoints are on the Modal volume under `runs/famiglie-v33-s<seed>/`.
+- **Results:** development loss at the start and at the four checkpoints. The lowest value is in bold, and that checkpoint is selected.
+
+  | Seed | Start | 25% | 50% | 75% | 100% |
+  |---|---:|---:|---:|---:|---:|
+  | 1337 | 1.9051 | 0.3555 | 0.3193 | **0.3116** | 0.3173 |
+  | 1338 | 1.9051 | 0.3705 | 0.3269 | 0.3302 | **0.3214** |
+  | 1339 | 1.9051 | 0.3777 | 0.3273 | **0.3218** | 0.3311 |
+
+  | Seed | Selected checkpoint | SHA-256 |
+  |---|---|---|
+  | 1337 | `step-168.pt` | `d70bfce3a7368438141f1b39e6f7c11a7f2a1d6faf1f1f83b1fa22f4fd942447` |
+  | 1338 | `step-219.pt` | `a39a8b82521b799d9c6d8db2ad6f344e13a4ab0f82f9e9e0cdace8541aacb4d9` |
+  | 1339 | `step-168.pt` | `463b2647f72c541a6a4a36d4bbc6e708eb704a5ca39414790f556048a88b207a` |
+
+- **Time and cost:** 324, 328 and 322 seconds. About $0.10 each, estimated from the GPU time.
+- **Notes and decision:** the runs finished without errors. The development loss is **higher than for V2 family sampling**, which reached 0.2458, 0.2506 and 0.2680 with the same seeds. The loss measures how closely a model follows the wording of our solutions, not whether its programs work, so development Pass@1 comes next. The settings and the selection rule stay as planned.
+- **About `"dirty": true` in `config.json`:** the launcher does not upload `replications/`, so Git reports five old audit files there as deleted. Training does not use them.
+
 ## Cost of the V3.3 experiment
 
 | Date | Runs | Cost |
 |---|---|---:|
 | 2026-12-22 | All CPU checks of the day, including those in the V2 log | about $0.90: $0.65 until 23:00 in the Modal billing report, the rest estimated |
+| 2026-12-22 | Training, three seeds | about $0.30, estimated from the GPU time |

@@ -1,6 +1,6 @@
 # V3.3 experiment: what we are doing and why
 
-This report describes the V3.3 experiment in detail. **Training has not started yet**, so the result tables are empty. We fill them in as the runs finish. The finished V2 experiment has its own [report](REPORT.md).
+This report describes the V3.3 experiment in detail. **The three models are trained, and scoring comes next.** We fill in the result tables as the runs finish. The finished V2 experiment has its own [report](REPORT.md).
 
 [Run log](RUN_LOG_V33.md) · [Replication guide](REPLICATE_V33.md) · [Final test](FINAL_TEST_V3.md)
 
@@ -91,11 +91,15 @@ Training on COBOL can make the model worse at other things. We measure the cours
 
 ### Training
 
-| Seed | Selected checkpoint | Lowest development loss | GPU time |
-|---|---|---:|---:|
-| 1337 | not run yet | | |
-| 1338 | not run yet | | |
-| 1339 | not run yet | | |
+| Seed | Selected checkpoint | Lowest development loss | V2 family, same seed | GPU time |
+|---|---|---:|---:|---:|
+| 1337 | `step-168.pt` | 0.3116 | 0.2458 | 324 s |
+| 1338 | `step-219.pt` | 0.3214 | 0.2506 | 328 s |
+| 1339 | `step-168.pt` | 0.3218 | 0.2680 | 322 s |
+
+The three runs behave alike. The loss falls from 1.9051 to about 0.32 by the middle of training and then changes little.
+
+**V3.3 has a higher development loss than V2 with every seed.** Its answers are therefore less close to the wording of our solutions. This does not say whether the programs work, which only the test cases can show. We do not know the reason for the difference yet.
 
 ### Development v2.2
 

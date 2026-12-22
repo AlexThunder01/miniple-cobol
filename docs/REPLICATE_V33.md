@@ -9,12 +9,12 @@ Results go in the [V3.3 run log](RUN_LOG_V33.md) and the [report](REPORT_V33.md)
 | Step | What it gives | Time | Cost, estimated |
 |---|---|---|---:|
 | 1. Prepare | A verified copy of the project | 20 min the first time | a few cents |
-| 2. Train three models | One model per seed | about 10 min each | $0.60 in total |
+| 2. Train three models | One model per seed | about 6 min each | $0.30 in total, measured |
 | 3. Score on development | Pass@1 and the other metrics | about 15 min each | $1.65 in total |
 | 4. Measure general ability | Course loss and four benchmarks | 5 min | $0.15 |
 | 5. Final test, once | The main result | about 30 min | $1.10 |
 
-The estimates come from the V2 runs. Replace them with measured values after each step.
+Training uses the values of our own runs. The other estimates come from V2, and we replace them after each step.
 
 ## 1. Prepare
 
@@ -54,7 +54,7 @@ On Windows without Bash, the command can fail after these lines, when it checks 
 modal run scripts/modal_app.py::check_env
 ```
 
-It ends with `OK`. If the output of `git status` lists files, commit them before a run that counts.
+It ends with `OK`. In its output, `git status` lists five deleted files under `replications/audit-v31/`, because the launcher does not upload that folder. If it lists other files, commit them before a run that counts.
 
 ## 2. Train three models
 
