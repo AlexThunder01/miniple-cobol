@@ -4,7 +4,7 @@ This Fundamentals of Data Science project tests whether supervised fine-tuning o
 
 ## Project status
 
-**The next training run** uses one epoch on V3.2.1, with 3,500 exercises across 1,247 families. [Launch V3.2.1 on Modal](docs/DATA.md#launch-the-next-run)
+**The next training run** uses one epoch on V3.3, with 3,500 exercises across 1,274 families. [Launch V3.3 on Modal](docs/DATA.md#launch-the-next-run)
 
 **Published V2 results.** The original experiment used training V2 and development V2.1 on the approved Modal A10G (24 GB). CPU checks covered an update of the official base checkpoint and verified the development and final-test reference solutions. On the final test, the base model and both fine-tuned models passed 0 of 50 tasks. Fine-tuned programs compiled for 32 tasks with family sampling and 27 with row sampling. On the course benchmarks, fine-tuning raises validation cross-entropy from 2.80 to 3.29 (family) and 3.19 (row) and changes the four accuracies only a little. [Report](docs/REPORT.md) · [Run log](docs/RUN_LOG.md) · [Raw evidence](runs/) · [Experiment guide](docs/EXPERIMENT.md) · [Team workflow](CONTRIBUTING.md)
 
@@ -34,11 +34,11 @@ Alessandro Catania’s earlier Qwen-COBOL project supplied a corpus of 4,804 syn
 
 | Split | Examples | Families | Non-padding input positions | Assistant targets |
 |---|---:|---:|---:|---:|
-| [Training V3.2.1 (next run)](dati/preparazione/v3.2.1/) | 3,500 | 1,247 | 2,442,583 | 1,142,159 |
+| [Training V3.3 (next run)](dati/preparazione/v3.3/) | 3,500 | 1,274 | 2,444,186 | 1,143,416 |
 | [Training V2 (published runs)](dati/preparazione/v2/train.jsonl) | 1,567 | 594 | 824,876 | 350,416 |
 | [Development v2.1](dati/preparazione/sviluppo-v2.1/dev.jsonl) | 260 | 105 | 138,944 | 58,890 |
 
-Each example pairs an instruction with a COBOL completion. V3.2.1 expands algorithmic coverage and includes regression fixes for 11 inherited exercises. [Data audit](docs/DATA.md#training-with-v321)
+Each example pairs an instruction with a COBOL completion. V3.3 consolidates repeated exercises, fixes min-max normalization and adds 72 text tasks and 36 median tasks. [Text results audit](docs/TEXT_AUDIT.md) · [Data audit](docs/DATA.md#training-with-v33)
 
 Choose the checkpoint using assistant-token loss on development. The scorer also has **920 functional cases across the 260 development tasks**, at least two per task. Version 2.1 adds an independent input to all 227 tasks that previously had a single case and corrects the reference for maximum sliding-window average. [Development cases](dati/preparazione/sviluppo-v2.1/casi.jsonl) · [Verification and limitations](docs/DATA.md#active-development-split-v21)
 

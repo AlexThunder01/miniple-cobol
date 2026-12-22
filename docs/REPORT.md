@@ -2,7 +2,7 @@
 
 8 December 2026 · MiniPLE COBOL team
 
-This report covers the completed V2 experiment. The V3.2.1 follow-up uses an expanded training export and a one-epoch schedule. [Training guide](DATA.md#training-with-v321) · [Related work](RELATED_WORK.md)
+This report covers the completed V2 experiment. The V3.3 follow-up uses an expanded training export and a one-epoch schedule. [Training guide](DATA.md#training-with-v33) · [Related work](RELATED_WORK.md)
 
 ## Summary
 

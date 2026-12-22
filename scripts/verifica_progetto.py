@@ -3,9 +3,10 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import sys
+from collections import Counter
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = ROOT / "miniple-challenge"
@@ -35,6 +36,32 @@ def git_revision(directory, ref):
     return subprocess.check_output(
         ["git", "-C", str(directory), "rev-parse", "--verify", ref], text=True
     ).strip()
+
+
+def verify_training_v33():
+    folder = DATA.parent / "v3.3"
+    verify_files(folder, checksums(folder / "SHA256SUMS"))
+    manifest = json.loads((folder / "riepilogo.json").read_text())
+    verify_files(ROOT, manifest["inputs_sha256"])
+    with (folder / "train.jsonl").open(encoding="utf-8") as file:
+        rows = [json.loads(line) for line in file]
+    tasks = {row["task_id"] for row in rows}
+    families = {row["family_id"] for row in rows}
+    domains = {(row["family_id"], row["domain"]) for row in rows}
+    if len(tasks) != len(rows) or len(rows) != manifest["train_rows"]:
+        raise ValueError("Missing or repeated V3.3 training IDs")
+    if len(domains) != len(families) or len(families) != manifest["families"]:
+        raise ValueError("Inconsistent V3.3 family assignments")
+    for field in ("domain", "logic_category"):
+        if Counter(row[field] for row in rows) != manifest[f"rows_by_{field}"]:
+            raise ValueError(f"Incorrect V3.3 counts for {field}")
+    for field in ("input_tokens", "assistant_targets"):
+        if sum(row[field] for row in rows) != manifest[field]:
+            raise ValueError(f"Incorrect V3.3 total for {field}")
+    print(
+        f"Verified training V3.3 with {len(rows)} tasks in {len(families)} families",
+        flush=True,
+    )
 
 
 def verify_dev_cases():
@@ -85,6 +112,7 @@ def main():
         print(f"Verified MiniPLE at commit {revision}", flush=True)
 
         verify_files(DATA, checksums(DATA / "SHA256SUMS"))
+        verify_training_v33()
         verify_files(TEST, checksums(TEST / "SHA256SUMS"))
         manifest = json.loads((TEST / "manifest-v2.json").read_text(encoding="utf-8"))
         verify_files(ROOT, manifest["inputs_sha256"])

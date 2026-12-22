@@ -20,6 +20,6 @@ These references support three parts of the Track E project. They cover training
 
 ## Interpreting the next run
 
-V3.2.1 contains 3,500 training exercises across 1,247 families. Its quotas reflect the project’s coverage priorities. A comparison with the published V2 run measures the combined effect of the revised corpus, sampling schedule, and token budget. Final V2 has already been used, so further results on that split belong in a follow-up analysis.
+V3.3 contains 3,500 training exercises across 1,274 families. Its quotas reflect the project’s coverage priorities. A comparison with the published V2 run measures the combined effect of the revised corpus, sampling schedule, and token budget. Final V2 has already been used, so further results on that split belong in a follow-up analysis.
 
 To measure retention outside COBOL, the course protocol compares the base and fine-tuned checkpoints on course validation loss and the four original benchmarks, HellaSwag, PIQA, ARC-Easy, and ARC-Challenge. Report these scores alongside COBOL Pass@1. [Retention protocol and V2 results](REPORT.md#results-retention) · [Track E brief](../miniple-challenge/docs/TRACKS.md#e-instruction-tune-the-50b-base-model)

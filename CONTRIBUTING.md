@@ -4,8 +4,8 @@ Branch from `main` and open a pull request for each change the team should revie
 
 | Workstream | Next task | Suggested branch |
 |---|---|---|
-| Data and tests | Verify the frozen V3.2.1 training export. Development V2.1 and Final V2 remain the documented evaluation splits. [Data guide](docs/DATA.md) | `dati/verifica-v321` |
-| SFT trainer | Run the V3.2.1 follow-up when approved and record the results. V2 curves are in `docs/grafici/`. [Launch guide](docs/DATA.md#launch-the-next-run) | `sft/trainer` |
+| Data and tests | Verify the frozen V3.3 training export. Development V2.1 and Final V2 remain the documented evaluation splits. [Data guide](docs/DATA.md) | `dati/verifica-v33` |
+| SFT trainer | Run the V3.3 follow-up when approved and record the results. V2 curves are in `docs/grafici/`. [Launch guide](docs/DATA.md#launch-the-next-run) | `sft/trainer` |
 | COBOL scorer | Development and final scores are archived. Rehearse the [scoring demo](docs/DEMO.md). | `eval/cobol` |
 | Benchmarks and integration | Retention results and filled metadata are committed. Both selected checkpoints were verified. The [checkpoint guide](docs/CHECKPOINTS.md) links to the shared folder. | `eval/benchmark-corso` |
 
