@@ -363,6 +363,36 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 - **Time and cost:** container wall time 61 s (`famiglie`), 62 s (`righe`), 62 s (`famiglie-s1339`), 64 s (`famiglie-s1338`); about $0.08 in total.
 - **Notes and decision:** At equal input positions the four runs are close (spread about 0.02 at 0.41M and about 0.05 at 0.83M and 1.25M), and `righe` is not consistently below `famiglie` (3.19 against 3.21 at 0.83M, 3.34 against 3.29 at 1.25M). So the retention gap between the selected `famiglie` (3.29) and `righe` (3.19) checkpoints comes mostly from how long each was trained, not from the sampling method. One `modal volume get` of a checkpoint came back corrupted during this session; verify SHA-256 after every transfer (see [checkpoints](CHECKPOINTS.md)).
 
+### 2026-12-22 20:56 CET · Stepwise metrics on the saved V2 answers
+
+- **Who:** Claude, asked by Luca.
+- **Goal:** Check the updated scorer before the metrics are frozen for V3.3. It reports six steps, a logic score and grouped views, and saves program outputs.
+- **Where:** Modal CPU containers (2 cores, 2 GB), GnuCOBOL 3.2.0. No GPU and no new model output.
+- **Revision:** branch `eval/v33-metrics`, commit `dc7eeee`, based on `main` at `40fb4f4`. Scorer SHA-256 `7eddefbf…fe6f`, labels SHA-256 `fdccad7c…7022`.
+- **Command:** `modal run scripts/modal_app.py::check_env`, then `modal run scripts/modal_app.py::rescore --names finale/base,finale/famiglie,finale/righe,base-dev/dev,famiglie-dev/dev,righe-dev/dev,famiglie-s1338-dev/dev,famiglie-s1339-dev/dev --out replications/rescore-v2`.
+- **Config:** the committed answers in `runs/`, development v2.1 (920 cases) and Final V2 (529 cases). Final V2 had already been used, so its rows are an exploratory second scoring of the same answers.
+- **Outputs:** `replications/rescore-v2/` on Luca's PC (ignored by git). The command above recreates it.
+- **Results** (tasks reaching each step):
+
+  | Answers | Format | Compiles | Runs | Reacts to input | Shows logic | Pass@1 | Mean logic score |
+  |---|---:|---:|---:|---:|---:|---:|---:|
+  | Final V2, base | 0/50 | 0 | 0 | 0 | 0 | 0 | 0 |
+  | Final V2, `famiglie` | 46/50 | 32 | 23 | 12 | 0 | 0 | 0 |
+  | Final V2, `righe` | 40/50 | 27 | 18 | 7 | 0 | 0 | 0 |
+  | Dev, base | 0/260 | 0 | 0 | 0 | 0 | 0 | 0 |
+  | Dev, `famiglie` (1337) | 244/260 | 220 | 192 | 155 | 32 | 32 | 0.123 |
+  | Dev, `famiglie-s1338` | 235/260 | 213 | 186 | 148 | 31 | 32 | 0.119 |
+  | Dev, `famiglie-s1339` | 233/260 | 212 | 197 | 143 | 28 | 28 | 0.108 |
+  | Dev, `righe` (1337) | 183/260 | 151 | 131 | 111 | 9 | 10 | 0.035 |
+
+  - Compilation and Pass@1 match the published scores on every task. Case outcomes match except on `LAST-DIGIT-VAL-1` (`famiglie-s1339`), an endless loop recorded once as a timeout and now as an error. Both count as not running.
+  - Format is lower than published for five files: `righe` on Final V2 (2 tasks), and on development `famiglie` (6), `righe` (9), `famiglie-s1338` (7) and `famiglie-s1339` (1). The published scores used the older scorer, which missed syntax errors past the 500-character cutoff. See the [CPU replay](#cpu-replay-of-the-archived-final-test).
+  - Averaged by family, development Pass@1 is 5.2% for `famiglie`, against 12.3% by task. One family, `F-DEC-ADD-001`, gives 26 of its 32 passes.
+  - By type of logic, 29 of the 32 passes of `famiglie` are straight-line tasks and 3 are single loops. It passes none of the 51 conditional tasks, although all of them run and react to the input.
+  - A trivial program solves 17 development tasks completely. On Final V2 it passes more than 40% of the cases in 24 of 50 tasks.
+- **Time and cost:** 619 s of container time for the scoring, plus two image builds. Estimated at under $0.10.
+- **Notes and decision:** The first `check_env` failed because a fresh image installed tokenizers 1.0.0, which has no `token_to_id`. The launcher now pins 0.23.3, the version of the published runs, and all 18 tests pass. The first `rescore` stopped on an output path shared by reused containers, fixed in `dc7eeee`. Next: write and freeze the new final test.
+
 ## Cost so far
 
 | Date | Runs | Estimated cost |
@@ -376,7 +406,8 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 | 2026-12-08 | Final test, three models | about $0.50 |
 | 2026-12-08 | Course retention benchmarks | about $0.40 |
 | 2026-12-08 | Course CE curve (16 checkpoints) | about $0.08 |
-| **Total** | | **about $7.35 of the $30 credit** |
+| 2026-12-22 | Scorer check on the saved V2 answers (CPU) | under $0.10 |
+| **Total** | | **about $7.40 of the $30 credit** |
 
 ## CPU replay of the archived final test
 
