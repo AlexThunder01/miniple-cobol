@@ -10,9 +10,9 @@ Results go in the [V3.3 run log](RUN_LOG_V33.md) and the [report](REPORT_V33.md)
 |---|---|---|---:|
 | 1. Prepare | A verified copy of the project | 20 min the first time | a few cents |
 | 2. Train three models | One model per seed | about 10 min each | $0.60 in total |
-| 3. Score on development | Pass@1 and the other metrics | about 15 min each | $0.75 in total |
-| 4. Measure general ability | Course loss and four benchmarks | 5 min | $0.10 |
-| 5. Final test, once | The main result | about 30 min | $0.70 |
+| 3. Score on development | Pass@1 and the other metrics | about 15 min each | $1.65 in total |
+| 4. Measure general ability | Course loss and four benchmarks | 5 min | $0.15 |
+| 5. Final test, once | The main result | about 30 min | $1.10 |
 
 The estimates come from the V2 runs. Replace them with measured values after each step.
 
