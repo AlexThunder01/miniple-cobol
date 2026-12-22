@@ -26,6 +26,7 @@ Examples, from the repository root:
 import os
 import shlex
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -213,13 +214,16 @@ def score(generations: str, out: str, split: str = "dev"):
 @app.function(cpu=2, memory=2048, timeout=3600)
 def score_saved(generations: str, split: str):
     # Reads the committed answers from the image, so it needs no volume or GPU.
+    # Modal can reuse a container, so each job writes to its own folder.
     started = time.monotonic()
-    sh(shlex.join([
-        "python", "scripts/valuta_cobol.py", "--split", split,
-        "--generazioni", generations, "--out", "/tmp/score.json",
-    ]))
-    print(f"[{generations}] container wall time {time.monotonic() - started:.0f} s", flush=True)
-    return Path("/tmp/score.json").read_text()
+    with tempfile.TemporaryDirectory() as folder:
+        out = Path(folder) / "score.json"
+        sh(shlex.join([
+            "python", "scripts/valuta_cobol.py", "--split", split,
+            "--generazioni", generations, "--out", str(out),
+        ]))
+        print(f"[{generations}] container wall time {time.monotonic() - started:.0f} s", flush=True)
+        return out.read_text()
 
 
 @app.function(image=eval_image, gpu="A10G", volumes={VOL: volume}, cpu=4, memory=16384, timeout=4 * 3600)
