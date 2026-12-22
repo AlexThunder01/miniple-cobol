@@ -4,7 +4,7 @@ This Fundamentals of Data Science project tests whether supervised fine-tuning o
 
 ## Project status
 
-**The next training run** uses one epoch on V3.3, with 3,500 exercises across 1,274 families. [Launch V3.3 on Modal](docs/DATA.md#launch-the-next-run)
+**The next training run** uses one epoch on V3.3, with 3,500 exercises across 1,274 families. A new final test of 100 tasks and the scoring rules were frozen on 2026-12-22, before training. [V3.3 report](docs/REPORT_V33.md) · [Run log](docs/RUN_LOG_V33.md) · [Commands to run it by hand](docs/REPLICATE_V33.md) · [Final test V3](docs/FINAL_TEST_V3.md)
 
 **Published V2 results.** The original experiment used training V2 and development V2.1 on the approved Modal A10G (24 GB). CPU checks covered an update of the official base checkpoint and verified the development and final-test reference solutions. On the final test, the base model and both fine-tuned models passed 0 of 50 tasks. Fine-tuned programs compiled for 32 tasks with family sampling and 27 with row sampling. On the course benchmarks, fine-tuning raises validation cross-entropy from 2.80 to 3.29 (family) and 3.19 (row) and changes the four accuracies only a little. [Report](docs/REPORT.md) · [Run log](docs/RUN_LOG.md) · [Raw evidence](runs/) · [Experiment guide](docs/EXPERIMENT.md) · [Team workflow](CONTRIBUTING.md)
 

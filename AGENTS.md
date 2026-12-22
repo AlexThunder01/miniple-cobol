@@ -18,11 +18,12 @@ For changes to the data, read the [provenance and audit](docs/DATA.md). Follow t
 ## Handoff state
 
 - The trainer, generator, and scorer are in `scripts/`. CPU checks covered assistant-only loss, one update from the actual base checkpoint, and checkpoint reloading.
-- The next run uses one pass over training V3.3. The published runs used training V2. [Launch guide](docs/DATA.md#launch-the-next-run)
-- Development v2.1 is in `dati/preparazione/sviluppo-v2.1/`, with 260 tasks and 920 functional cases verified against the reference solutions.
-- The frozen final test is in `dati/test-finale/v2/`, with 50 prompts and 529 hidden cases. The reference solutions have been evaluated.
+- The next run uses one pass over training V3.3. The published runs used training V2. Follow the [V3.3 replication guide](docs/REPLICATE_V33.md) and log every run in the [V3.3 run log](docs/RUN_LOG_V33.md). The [V3.3 report](docs/REPORT_V33.md) explains the experiment.
+- Development v2.1 is in `dati/preparazione/sviluppo-v2.1/`, with 260 tasks and 920 functional cases verified against the reference solutions. Development v2.2 in `dati/preparazione/sviluppo-v2.2/` adds 1,963 cases for the same tasks.
+- Final test V3 is frozen in `dati/test-finale/v3/`, with 100 prompts and 1,200 hidden cases. Its manifest also pins the generator, the scorer and the comparison script. **No model has run on it.** Run the four planned models once, after development scoring. [Guide](docs/FINAL_TEST_V3.md)
+- The old final test is in `dati/test-finale/v2/`, with 50 prompts and 529 hidden cases. The reference solutions have been evaluated.
 - The V2 pilot, SFT arms, extra seeds, and evaluations completed on the approved Modal A10G (24 GB) by 2026-12-08. See the [run log](docs/RUN_LOG.md) and the [proposal ledger](PROPOSAL.md#run-ledger).
-- **The final test has been used once.** Do not change models, the generator, or the scorer to improve its numbers. Any new final-test run must be disclosed as added after the first one.
+- **Final test V2 has been used once.** Do not change models, the generator, or the scorer to improve its numbers. Any new final-test run must be disclosed as added after the first one.
 - The report, plots, filled result metadata, and primary raw results are committed. The [demo](docs/DEMO.md) replays an archived development response. The [checkpoint guide](docs/CHECKPOINTS.md) includes the team’s Drive folder and verified hashes. Rehearse the demo before the oral.
 
 ## Experiment constraints
@@ -32,4 +33,4 @@ For changes to the data, read the [provenance and audit](docs/DATA.md). Follow t
 - Use development for diagnosis and checkpoint selection. Run the final test after selection. Supply prompts to the generator and reserve hidden cases and reference solutions for scoring.
 - Preserve frozen exports and checksums. If the experiment needs a data revision, create a new export and record the reason and checks.
 - Keep team code outside the `miniple-challenge/` submodule. Follow the [course agent instructions](miniple-challenge/AGENTS.md) when working in the starter. Share changes to the starter as patches in the team repository.
-- Record the command, revision, seed, hashes, token counts, GPU time, and result for each run in a timestamped entry of the [run log](docs/RUN_LOG.md). The published logs are in `runs/`. Write new local outputs under `replications/` and share results and checkpoint references in the team's agreed location.
+- Record the command, revision, seed, hashes, token counts, GPU time, and result for each run in a timestamped entry of the [V3.3 run log](docs/RUN_LOG_V33.md). The published logs are in `runs/`. Write new local outputs under `replications/` and share results and checkpoint references in the team's agreed location.

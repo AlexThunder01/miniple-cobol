@@ -118,6 +118,8 @@ Each case record keeps up to 2,000 characters of program output, or the error me
 modal run scripts/modal_app.py::rescore --names finale/famiglie,famiglie-dev/dev --out replications/rescore
 ```
 
+`--split dev-v2.2` scores development answers on the larger set of cases. `--split finale-v3` is for the [new final test](FINAL_TEST_V3.md), with its own labels.
+
 These metrics were chosen after the V2 results were known. Applied to the V2 answers, they are exploratory.
 
 ### Compare two models

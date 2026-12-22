@@ -338,6 +338,8 @@ GnuCOBOL 3.2 passed all 2,719 cases on the 108 new and 20 consolidated reference
 
 #### Launch the next run
 
+The team's V3.3 runs follow the [V3.3 replication guide](REPLICATE_V33.md), which trains three seeds and uses development v2.2 and final test V3. The commands below show a single run.
+
 Start from an up-to-date checkout of `main`. From the repository root, initialize the course submodule and verify the project, including V3.3 checksums, family labels and token totals.
 
 ```bash

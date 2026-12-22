@@ -1,0 +1,117 @@
+# V3.3 run log
+
+This is the record of everything done for the V3.3 experiment, in order: what ran, why, what it cost and what it showed. Add an entry **each time** something runs, including failed runs. New entries go at the bottom, and times are in CET.
+
+The V2 experiment and the preparation up to the review of the new test are in the [V2 run log](RUN_LOG.md). See also the [replication guide](REPLICATE_V33.md) and the [report](REPORT_V33.md).
+
+## Where we are
+
+| Step | Status |
+|---|---|
+| Freeze final test V3 and the scoring rules | Done 2026-12-22 |
+| Add development cases and freeze development v2.2 | Done 2026-12-22 |
+| Train V3.3 with seeds 1337, 1338 and 1339 | Not started |
+| Score the three models on development | Not started |
+| Measure general ability for seed 1337 | Not started |
+| Run four models once on final test V3 | Not started |
+
+## How to add an entry
+
+Copy this template and fill in every field with measured values.
+
+```markdown
+### YYYY-MM-DD HH:MM CET · <run name>
+
+- **Who:** <person, and whether an agent ran it>
+- **Goal:** <what the run checks or produces>
+- **Where:** <GPU or CPU, platform>
+- **Revision:** <git commit>, and whether there were uncommitted changes
+- **Command:** <exact commands>
+- **Config:** <seed, updates, input positions, assistant targets>
+- **Outputs:** <paths, checkpoint name and SHA-256>
+- **Results:** <measured values>
+- **Time and cost:** <container time, cost>
+- **Notes and decision:** <what we learned, what comes next>
+```
+
+## Entries
+
+### 2026-12-22 22:44 CET · Freeze of final test V3
+
+- **Who:** Claude. Luca read some of the tasks and approved the freeze.
+- **Goal:** Fix the 100 tasks, their hidden cases and the scoring rules before V3.3 training. No model was run.
+- **Where:** Modal CPU containers (90 with 1 core and 2 GB each), GnuCOBOL 3.2.0. No GPU.
+- **Revision:** branch `eval/v33-metrics`, working tree on top of `0158c42`, committed after the checks.
+- **Commands:**
+
+  ```bash
+  modal run scripts/modal_app.py::check_final_test --out replications/test-v3/evidence-freeze.json
+  python dati/test-finale/verifica_v3.py --evidence replications/test-v3/evidence-freeze.json --out-dir dati/test-finale/v3
+  modal run scripts/modal_app.py::check_env
+  ```
+
+- **What changed in the code:** the generator and the scorer accept `--split finale-v3`, and the scorer also accepts `--split dev-v2.2`. Score reports now record the SHA-256 of the case file, and the comparison of two models requires it to match. The way answers are generated and scored did not change.
+- **Outputs:** [`dati/test-finale/v3/`](../dati/test-finale/v3), with checksums for the test, its sources and the four scripts that hold the rules. Prompts, cases and solutions are identical to the reviewed draft.
+- **Results:** all 100 solutions pass 1,200 hidden cases and 6,000 extra cases. The project verification and all tests pass. To try the whole scoring path, we scored the reference solutions as if they were answers: 100 of 100 pass, and the comparison of two reports works. These are not model answers.
+- **Time and cost:** about two minutes, included in the total below.
+- **Notes and decision:** the test and the rules can no longer change. [What is frozen](FINAL_TEST_V3.md#what-is-frozen)
+
+### 2026-12-22 22:52 CET · Development v2.2
+
+- **Who:** Claude, asked by Luca.
+- **Goal:** Give every development task enough cases, so that a wrong program rarely passes by luck.
+- **Where:** Modal CPU containers (90 with 1 core and 2 GB each), GnuCOBOL 3.2.0. No GPU.
+- **Revision:** branch `eval/v33-metrics`, working tree on top of `0158c42`, committed after the checks.
+- **Commands:**
+
+  ```bash
+  modal run scripts/modal_app.py::check_dev_cases --out replications/dev-v2.2/evidence-2.json
+  python dati/preparazione/amplia_sviluppo.py --evidence replications/dev-v2.2/evidence-2.json --out-dir dati/preparazione/sviluppo-v2.2
+  ```
+
+- **What changed:** the 260 tasks and their prompts are the same. We added 1,963 cases to the 920 of v2.1, so there are 2,883 and every task has at least 10. A Python function calculates each new result. For the tasks that received cases, the same function also reproduces every v2.1 result.
+- **Results:**
+
+  | Measure | v2.1 | v2.2 |
+  |---|---:|---:|
+  | Cases | 920 | 2,883 |
+  | Fewest cases in a task | 2 | 10 |
+  | Tasks that a program without logic solves | 17 | 5 |
+  | Cases that such a program passes, average per task | 51% | 19% |
+  | Wrong versions rejected, out of 3,273 | 2,467 | 2,688 |
+
+  All 260 reference solutions pass every case. The wrong versions are copies of the solutions with one small mistake. The other 585 give the same results on every case. Most of them do not change what the program does, and some differ only on inputs that the task does not describe, such as strings of different lengths in `INT-LEAF`.
+- **First attempt:** `evidence-1.json` was a complete run on an earlier set of new cases. Reading the wrong versions it did not reject led to better inputs, such as an even number in `PRIME-FLAG`. An earlier launch stopped with an error in the checking script, caused by empty lines in some solutions.
+- **Time and cost:** about one minute per run, included in the total below.
+- **Notes and decision:** five tasks stay solvable without logic because of what they ask. For example, `RTRIM` removes trailing spaces from a field that always ends with spaces. The adjusted pass rate leaves them out. [List and reasons](../dati/preparazione/sviluppo-v2.2/riepilogo.json)
+
+### 2026-12-22 22:53 CET · V2 answers scored on development v2.2
+
+- **Who:** Claude, asked by Luca.
+- **Goal:** Measure the V2 models on the new cases, to compare V3.3 with them later. No new answers were generated.
+- **Where:** Modal CPU containers, GnuCOBOL 3.2.0. No GPU.
+- **Command:**
+
+  ```bash
+  modal run scripts/modal_app.py::rescore --names base-dev/dev,famiglie-dev/dev,famiglie-s1338-dev/dev,famiglie-s1339-dev/dev,righe-fix-dev/dev --split dev-v2.2 --out replications/rescore-v2/dev-v2.2
+  ```
+
+- **Outputs:** [`runs/v33/dev-v2.2-modelli-v2/`](../runs/v33/dev-v2.2-modelli-v2).
+- **Results:**
+
+  | V2 model | Pass@1 on v2.1 | Pass@1 on v2.2 | Beats trivial | Adjusted pass rate | Mean family pass rate |
+  |---|---:|---:|---:|---:|---:|
+  | Base | 0/260 | 0/260 | 0 | 0.0% | 0.0% |
+  | Family sampling, seed 1337 | 32/260 | 31/260 | 35 | 12.4% | 4.3% |
+  | Family sampling, seed 1338 | 32/260 | 30/260 | 33 | 11.7% | 4.3% |
+  | Family sampling, seed 1339 | 28/260 | 28/260 | 31 | 11.2% | 3.8% |
+  | Row sampling | 10/260 | 10/260 | 9 | 3.5% | 3.1% |
+
+- **Time and cost:** up to seven minutes for the slowest model, included in the total below.
+- **Notes and decision:** the new cases caught three wrong answers that v2.1 accepted. In `CONE-VOLUME` the V2 model ignored the height, and both old cases had a height of 3, where the mistake does not show. The other two are `ARRAY-CONTAINS` and `CONTAINS-VALUE` with seed 1338. Report V3.3 on v2.2, and also on v2.1 to compare it with the published V2 numbers.
+
+## Cost of the V3.3 experiment
+
+| Date | Runs | Cost |
+|---|---|---:|
+| 2026-12-22 | All CPU checks of the day, including those in the V2 log | about $0.70, from the Modal billing report |
