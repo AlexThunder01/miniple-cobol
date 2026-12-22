@@ -114,4 +114,4 @@ Copy this template and fill in every field with measured values.
 
 | Date | Runs | Cost |
 |---|---|---:|
-| 2026-12-22 | All CPU checks of the day, including those in the V2 log | about $0.70, from the Modal billing report |
+| 2026-12-22 | All CPU checks of the day, including those in the V2 log | about $0.90: $0.65 until 23:00 in the Modal billing report, the rest estimated |
