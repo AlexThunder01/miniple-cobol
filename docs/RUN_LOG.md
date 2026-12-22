@@ -405,6 +405,35 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 - **Time and cost:** about one minute per run. Estimated at under $0.50 for all four runs.
 - **Notes and decision:** The first run stopped because a container cannot start several sandboxes at once, so each container now runs one at a time. The second run showed 22 wrong versions that only the extra cases rejected, and a few more that no case rejected. New hidden cases now catch them. `SPIRAL-SUM` was too close to a training task and was replaced by `BOUNCE-SUM`. The checks also exposed a small scorer error, now fixed: a fixed blank text answer was not counted as a trivial program. Next: the team reviews the draft.
 
+### 2026-12-22 21:58 CET · Baseline-adjusted pass rate on the saved V2 answers
+
+- **Who:** Claude, asked by Luca after Alex's review of the evaluation plan.
+- **Goal:** Check the scorer after its rules changed, before the metrics are frozen. No model was run.
+- **Where:** Modal CPU containers, GnuCOBOL 3.2.0. No GPU.
+- **Revision:** branch `eval/v33-metrics`, commit `536e6bf`. Scorer SHA-256 `8d91c5d4…4975`.
+- **Commands:** `modal run scripts/modal_app.py::check_env`, `modal run scripts/modal_app.py::check_final_test --out replications/test-v3/evidence-adjusted.json`, and `modal run scripts/modal_app.py::rescore --names finale/base,finale/famiglie,finale/righe,base-dev/dev,famiglie-dev/dev,righe-fix-dev/dev,righe-dev/dev,famiglie-s1338-dev/dev,famiglie-s1339-dev/dev --out replications/rescore-v2-adjusted`.
+- **What changed:** "shows logic" is now "beats the trivial baseline", and "logic score" is now "baseline-adjusted pass rate". Tasks that a trivial program solves completely have no adjusted rate and leave its mean, instead of counting as 0. "Reacts to input" compares valid outputs under the scoring rules, so a malformed number no longer counts as a different output.
+- **Outputs:** `replications/rescore-v2-adjusted/` on Luca's PC (ignored by git).
+- **Results:**
+
+  | Answers | Reacts to input | Beats the trivial baseline | Pass@1 | Mean adjusted rate | Tasks left out of the mean |
+  |---|---:|---:|---:|---:|---:|
+  | Final V2, base | 0/50 | 0 | 0 | 0 | 0 |
+  | Final V2, `famiglie` | 10/50 | 0 | 0 | 0 | 0 |
+  | Final V2, `righe` | 4/50 | 0 | 0 | 0 | 0 |
+  | Dev, base | 0/260 | 0 | 0 | 0 | 17 |
+  | Dev, `famiglie` (1337) | 155/260 | 32 | 32 | 0.132 | 17 |
+  | Dev, `famiglie-s1338` | 148/260 | 31 | 32 | 0.128 | 17 |
+  | Dev, `famiglie-s1339` | 143/260 | 28 | 28 | 0.115 | 17 |
+  | Dev, `righe-fix` (1337) | 111/260 | 9 | 10 | 0.037 | 17 |
+
+  - Format, compilation, running and Pass@1 are the same as in the previous entry. "Reacts to input" drops by 2 for `famiglie` and 3 for `righe` on Final V2, because those programs printed malformed numbers.
+  - `righe-dev` gives the same results as `righe-fix-dev`.
+  - As a trial of `confronta_modelli.py`, V2 `famiglie` against `righe-fix` on development gives 25 wins, 3 losses and 232 ties: +8.5 points, 95% interval 4.4 to 12.4. Many of these tasks share a family, so the interval is too narrow. This is exploratory.
+  - The draft of final test V3 passes all its checks again, and exporting it again gives identical files.
+- **Time and cost:** 723 s of container time for the scoring and about a minute for the test checks. Estimated at under $0.25.
+- **Notes and decision:** all 29 tests pass. Next: the team reviews the draft of final test V3.
+
 ## Cost so far
 
 | Date | Runs | Estimated cost |
@@ -419,7 +448,9 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 | 2026-12-08 | Course retention benchmarks | about $0.40 |
 | 2026-12-08 | Course CE curve (16 checkpoints) | about $0.08 |
 | 2026-12-22 | Scorer check on the saved V2 answers (CPU) | under $0.10 |
-| **Total** | | **about $7.40 of the $30 credit** |
+| 2026-12-22 | Checks on the draft of final test V3 (CPU, four runs) | under $0.50 |
+| 2026-12-22 | Checks after the scoring change (CPU) | under $0.25 |
+| **Total** | | **about $8.15 of the $30 credit** |
 
 ## CPU replay of the archived final test
 
