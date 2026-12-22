@@ -1,0 +1,37 @@
+{
+  "parent": "v3.2",
+  "train_rows": 3500,
+  "families": 1247,
+  "new_rows": 0,
+  "new_families": 0,
+  "corrected": [
+    "ABS-DIFF-2",
+    "HA-TWOPT-01",
+    "HA-TWOPT-02",
+    "HA-TWOPT-03",
+    "HA-TWOPT-04",
+    "HA-TWOPT-RAIN-1",
+    "HA-TWOPT-REV-1",
+    "HA-TWOPT-VAR-30",
+    "HA-TWOPT-VAR-45",
+    "HA-TWOPT-VAR-70",
+    "HA-TWOPT-VAR-90"
+  ],
+  "new_cases": 176,
+  "prior_mismatches_on_new_cases": 26,
+  "reused_references": 2344,
+  "checked_references": 2355,
+  "passed_cases": 44204,
+  "compiler": "cobc (GnuCOBOL) 3.2.0",
+  "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+  "input_tokens": 2442583,
+  "assistant_targets": 1142159,
+  "inputs_sha256": {
+    "dati/preparazione/v3.2/SHA256SUMS": "1c14ebb7d8c8e1dd5421192c722220b1b86af4c140b4edcbbaefc775027c702f",
+    "dati/preparazione/casi-overflow-v321.jsonl": "2b825ac5cad3745e051652fa066dfde0c3f82d29be0f5dd97dcd2f1fd2cd9a55",
+    "dati/preparazione/genera_v321.py": "38c4c2f77c9efeb92d072a5b4e7e3677d2af986b7d0c071e3c86e96b81428883",
+    "dati/preparazione/genera_v3.py": "c686147926c7bfbdea51f1db92e934eddba06ed1baf54072e25bd59093eaf11e",
+    "dati/preparazione/sviluppo-v2.1/SHA256SUMS": "50776c9932f42540c574ab475f5ba1223faa01fa170bf9a66b89c77f35a57c98",
+    "dati/test-finale/v2/SHA256SUMS": "db2b71a9dc36f44d04c9eba43b5996f2003995150603e7aff0524ce3c04aa522"
+  }
+}

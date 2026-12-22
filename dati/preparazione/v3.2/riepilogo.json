@@ -1,0 +1,43 @@
+{
+  "train_rows": 3500,
+  "families": 1247,
+  "parent": "v3.1.1",
+  "new_rows": 500,
+  "new_families": 125,
+  "new_rows_by_domain": {
+    "stateful parsing": 84,
+    "bounded event simulation": 80,
+    "fixed-point calculations": 80,
+    "search and ordering": 72,
+    "allocation and optimization": 64,
+    "stacks and queues": 60,
+    "grid traversal and propagation": 44,
+    "circular intervals": 16
+  },
+  "new_assistant_targets_by_domain": {
+    "stateful parsing": 43364,
+    "bounded event simulation": 30500,
+    "fixed-point calculations": 22240,
+    "search and ordering": 39638,
+    "allocation and optimization": 50648,
+    "stacks and queues": 48468,
+    "grid traversal and propagation": 33094,
+    "circular intervals": 10068
+  },
+  "new_cases": 10976,
+  "passed_cases": 44028,
+  "checked_references": 2344,
+  "compiler": "cobc (GnuCOBOL) 3.2.0",
+  "input_tokens": 2442583,
+  "assistant_targets": 1142159,
+  "max_new_assistant_targets": 992,
+  "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+  "inputs_sha256": {
+    "dati/preparazione/v3.1.1/SHA256SUMS": "566eae7cd1cc7f57df34e313843aa2267dc4328ec99cf90a5e3faaa57ed24477",
+    "dati/preparazione/sviluppo-v2.1/SHA256SUMS": "50776c9932f42540c574ab475f5ba1223faa01fa170bf9a66b89c77f35a57c98",
+    "dati/test-finale/v2/SHA256SUMS": "db2b71a9dc36f44d04c9eba43b5996f2003995150603e7aff0524ce3c04aa522",
+    "dati/preparazione/genera_v3.py": "c686147926c7bfbdea51f1db92e934eddba06ed1baf54072e25bd59093eaf11e",
+    "dati/preparazione/genera_v32.py": "28f6ad9ee7a38b05f9f53fdce0648a2cfd223f1127c80812b0d0f9ce46fec4f3",
+    "dati/preparazione/specifiche_v32.py": "32e36f91fbb383cf05d1a61791f335d08bcf937eca9cca9f77e1b89d2e63fd3d"
+  }
+}

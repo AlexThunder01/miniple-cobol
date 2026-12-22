@@ -218,7 +218,7 @@ selected training file.
 
 ### Training with V3.1.1
 
-Use the [corrected export](../dati/preparazione/v3.1.1/) for the new run.
+The [V3.1.1 export](../dati/preparazione/v3.1.1/) is retained for reproduction. For the next run, use [V3.2.1](#training-with-v321).
 It fixes eight numeric overflows in V3.1 and adds 42 targeted cases.
 The [audit](../replications/audit-v31/README.md) includes the reproduction
 steps and separate stress checks. The trainer reads only the training pairs
@@ -247,3 +247,56 @@ For a local run, pass `--one-pass --train-dir dati/preparazione/v3.1.1`
 to `scripts/train_sft.py`. Record the revision, command, seed, checksums,
 token counts, GPU time and outcome in the [run log](RUN_LOG.md). Any
 subsequent final-test results must disclose the previous use of that test.
+
+### Training with V3.2
+
+[V3.2](../dati/preparazione/v3.2/) extends V3.1.1 by 500 training rows in 125 families. The original 3,000 rows are copied byte for byte. Each new family has four variants, and each pair of variants has at least one shared test input with different expected results. The allocations below follow the curriculum gaps identified in the data review.
+
+| New area | Rows | Families |
+| --- | ---: | ---: |
+| Parsing with state | 84 | 21 |
+| Event simulation and stopping rules | 80 | 20 |
+| Fixed-point calculations | 80 | 20 |
+| Search, sorting, and two pointers | 72 | 18 |
+| Dynamic programming and greedy allocation | 64 | 16 |
+| Stacks and queues | 60 | 15 |
+| Grid paths and propagation | 44 | 11 |
+| Circular intervals | 16 | 4 |
+
+The generator checks new prompts and code against the frozen evaluation splits, verifies the length limits, and compiles and tests each new reference with independent Python fixtures. The local validation
+ran GnuCOBOL 3.2 directly with per-case timeouts after Bubblewrap's namespace
+quota was exhausted. See the [catalog](../dati/preparazione/specifiche_v32.py), [generation script](../dati/preparazione/genera_v32.py), and [summary with token totals](../dati/preparazione/v3.2/riepilogo.json). The difficulty percentages in the original proposal were planning estimates. The export validates behavioral diversity within each family and does not assign empirical difficulty ratings.
+
+Run the following command on a host with GnuCOBOL and the project's sandbox tools to reproduce the export in a new directory.
+
+```bash
+python dati/preparazione/genera_v32.py --out replications/v3.2 --workers 4
+(cd dati/preparazione/v3.2 && sha256sum -c SHA256SUMS)
+cmp dati/preparazione/v3.2/train.jsonl replications/v3.2/train.jsonl
+```
+
+### Training with V3.2.1
+
+Use [V3.2.1](../dati/preparazione/v3.2.1/) for the next run. It widens COBOL numeric fields in 11 inherited exercises. Four of those also need wider result fields in their prompt. The other 3,489 rows, family assignments, training order for a given seed and token counts are unchanged. V3.2 and both evaluation splits remain frozen.
+
+The [regression cases](../dati/preparazione/casi-overflow-v321.jsonl) cover absolute differences, sums of pairs, container areas and trapped water. The original programs failed 26 of 176 cases. The revised programs passed all 176. This brings the [exported checks](../dati/preparazione/v3.2.1/riepilogo.json) to 44,204 cases for 2,355 programs, including 44,028 cases reused from V3.2. The remaining 1,145 inherited rows have no fixtures in this export. The local replay used GnuCOBOL 3.2 with runtime checks and process limits because the Bubblewrap namespace quota was still exhausted.
+
+To reproduce the corrections on a host with GnuCOBOL 3.2 and Bubblewrap, run the [generator](../dati/preparazione/genera_v321.py) from the repository root.
+
+```bash
+python dati/preparazione/genera_v321.py --out replications/v3.2.1
+(cd dati/preparazione/v3.2.1 && sha256sum -c SHA256SUMS)
+cmp dati/preparazione/v3.2.1/SHA256SUMS replications/v3.2.1/SHA256SUMS
+```
+
+For local training, pass `--one-pass --train-dir dati/preparazione/v3.2.1` to `scripts/train_sft.py`. With a prepared Modal volume containing the official base weights, the following command starts a paid A10G run over all 3,500 examples.
+
+```bash
+modal run scripts/modal_app.py::pilot --steps 0 --one-pass --dataset v3.2.1 --arm famiglie --seed 1337 --name famiglie-v321-one-pass
+```
+
+The full pass plans 2,442,583 input positions and 1,142,159 assistant targets.
+The 500 new rows account for 14.3% of all rows and approximately 24.3% of
+assistant targets. They raise the number of fixed-point outputs from 14 to 94.
+
+V3.2 priorities were informed by the team's previous analysis of Final V2. Any further evaluation on that split must be reported as a follow-up on an examined benchmark.

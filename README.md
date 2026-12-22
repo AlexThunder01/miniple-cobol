@@ -4,7 +4,7 @@ This Fundamentals of Data Science project tests whether supervised fine-tuning o
 
 ## Project status
 
-**New training export** · [Launch V3.1.1 on Modal](docs/DATA.md#training-with-v311) with 3,000 rows across 1,122 families. The published results below cover V2.
+**New training export** · [Launch V3.2.1 on Modal](docs/DATA.md#training-with-v321) with 3,500 rows across 1,247 families. The published results below cover V2.
 
 The training data (v2), development data (v2.1), trainer, greedy generator, and COBOL scorer are ready. CPU checks covered an update of the actual base checkpoint and verified the reference solutions on all cases. Training, development evaluation, and the final test were run on the approved Modal A10G (24 GB). On the final test, base and both fine-tuned models pass 0 of 50 tasks; fine-tuned programs compile for 32 (family sampling) and 27 (row sampling). On the course benchmarks, fine-tuning raises validation cross-entropy from 2.80 to 3.29 (family) and 3.19 (row) and changes the four accuracies only a little. [Report](docs/REPORT.md) · [Run log](docs/RUN_LOG.md) · [Raw evidence](runs/) · [Experiment guide](docs/EXPERIMENT.md) · [Team workflow](CONTRIBUTING.md)
 

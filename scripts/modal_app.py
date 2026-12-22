@@ -146,7 +146,7 @@ def train(
     dataset: str = "v2",
     one_pass: bool = False,
 ):
-    if dataset not in {"v2", "v3", "v3.1", "v3.1.1"}:
+    if dataset not in {"v2", "v3", "v3.1", "v3.1.1", "v3.2", "v3.2.1"}:
         raise ValueError(f"Unknown training export: {dataset}")
     if one_pass and steps != 0:
         raise ValueError("--one-pass requires --steps 0")
