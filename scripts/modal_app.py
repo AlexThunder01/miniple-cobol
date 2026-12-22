@@ -20,7 +20,9 @@ Examples, from the repository root:
     modal run scripts/modal_app.py::retention --names base,famiglie,righe
     modal run scripts/modal_app.py::ce_curve --names famiglie,righe
     modal run scripts/modal_app.py::rescore --names finale/famiglie,famiglie-dev/dev --out replications/rescore
+    modal run scripts/modal_app.py::rescore --names famiglie-dev/dev --split dev-v2.2 --out replications/rescore-v2.2
     modal run scripts/modal_app.py::check_final_test --out replications/test-v3/evidence.json
+    modal run scripts/modal_app.py::check_dev_cases --out replications/dev-v2.2/evidence.json
     modal volume get miniple-cobol runs/pilot replications/pilot
 """
 
@@ -303,21 +305,54 @@ def retention(names: str = "base,famiglie,righe", limit: int = 0):
 
 
 @app.local_entrypoint()
-def rescore(names: str, out: str):
+def rescore(names: str, out: str, split: str = ""):
     # names: committed answers under runs/, such as finale/base,famiglie-dev/dev.
+    # split: needed only for a split other than dev and finale, such as dev-v2.2.
     names = names.split(",")
     paths = [Path(out) / f"{name}.json" for name in names]
     for path in paths:
         if path.exists():
             raise FileExistsError(path)
     jobs = [
-        (f"runs/{name}.jsonl", "finale" if name.startswith("finale/") else "dev")
+        (f"runs/{name}.jsonl", split or ("finale" if name.startswith("finale/") else "dev"))
         for name in names
     ]
     for path, report in zip(paths, score_saved.starmap(jobs)):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(report, encoding="utf-8", newline="\n")
         print(path)
+
+
+@app.function(cpu=1, memory=2048, timeout=1200, retries=1)
+def check_dev_part(shard: int, shards: int):
+    import json
+    import sys
+
+    sys.path.insert(0, f"{REPO}/dati/preparazione")
+    import amplia_sviluppo
+
+    started = time.monotonic()
+    report = amplia_sviluppo.run_part(shard, shards)
+    print(f"[part {shard}] {time.monotonic() - started:.0f} s", flush=True)
+    return json.dumps(report)
+
+
+@app.local_entrypoint()
+def check_dev_cases(out: str, shards: int = 90):
+    import json
+
+    path = Path(out)
+    if path.exists():
+        raise FileExistsError(path)
+    jobs = [(shard, shards) for shard in range(shards)]
+    evidence, *parts = map(json.loads, check_dev_part.starmap(jobs))
+    for part in parts:
+        if part["cases_sha256"] != evidence["cases_sha256"]:
+            raise ValueError("The parts checked different cases")
+        evidence["outcomes"] += part["outcomes"]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(evidence), encoding="utf-8", newline="\n")
+    print(path)
 
 
 @app.function(cpu=1, memory=2048, timeout=1200, retries=1)
@@ -375,4 +410,8 @@ def dev_eval(checkpoint: str, name: str, limit: int = 0, few_shot: int = 0, few_
         checkpoint = LINK
     folder = f"runs/{name}-dev{limit or ''}"
     generate.remote(checkpoint=checkpoint, out=f"{folder}/dev.jsonl", split="dev", limit=limit, few_shot=few_shot, few_shot_format=few_shot_format)
-    score.remote(generations=f"{folder}/dev.jsonl", out=f"{folder}/dev.json", split="dev")
+    # The same answers are scored on the v2.1 cases and on the larger v2.2 set.
+    list(score.starmap(
+        (f"{folder}/dev.jsonl", f"{folder}/{out}", split)
+        for out, split in (("dev.json", "dev"), ("dev-v22.json", "dev-v2.2"))
+    ))

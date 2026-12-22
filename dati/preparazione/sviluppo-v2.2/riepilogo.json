@@ -1,0 +1,46 @@
+{
+  "version": "v2.2",
+  "tasks": 260,
+  "cases": 2883,
+  "cases_v2_1": 920,
+  "min_cases": 10,
+  "tasks_by_number_of_cases": {
+    "10": 235,
+    "12": 7,
+    "15": 1,
+    "20": 12,
+    "36": 2,
+    "40": 2,
+    "42": 1
+  },
+  "tasks_solved_by_a_trivial_program_v2_1": 17,
+  "tasks_solved_by_a_trivial_program": 5,
+  "reasons": {
+    "CMPFEM3FOMAF0RSUM2012": "the pipeline keeps no element, so the sum is always 0",
+    "CMPMARCNT372": "the number of elements is the COUNT input",
+    "ID-RTRIM-ALT1": "a text field already ends with spaces",
+    "RTRIM": "a text field already ends with spaces",
+    "V-RTRIM": "a text field already ends with spaces"
+  },
+  "trivial_program_passes_over_half": [
+    "CMPFEM3FOMAF0RSUM2012",
+    "CMPMARCNT372",
+    "ID-RTRIM-ALT1",
+    "RTRIM",
+    "V-RTRIM"
+  ],
+  "mean_trivial_share_v2_1": 0.5079624542124542,
+  "mean_trivial_share": 0.18873931623931625,
+  "reference_solutions_passed": 260,
+  "wrong_versions": 3273,
+  "wrong_versions_rejected_v2_1": 2467,
+  "wrong_versions_rejected": 2688,
+  "wrong_versions_not_compiled": 0,
+  "wrong_versions_with_the_same_results": 585,
+  "inputs_sha256": {
+    "dati/preparazione/sviluppo-v2.1/dev.jsonl": "97a2800c2e4ea5ac1fa83b76393bc6a440e918dc8803f3b880c6f6a099451fcf",
+    "dati/preparazione/sviluppo-v2.1/casi.jsonl": "c08b9c0a7135696cd94ceb7a840e6bf2a9fa2016fc1ef602e6ae03ab1cb8fd29",
+    "dati/preparazione/oracoli_v22.py": "897f0d80221479ac7be4b26159d322ff1dab1ee042f7b255bd4fa7d453cff99e",
+    "dati/preparazione/amplia_sviluppo.py": "e2d0fd9aa3fd3fb32ce39b4e4e2c9df83317f931cb4438fd9b5dcbcfc4af3af1"
+  }
+}

@@ -12,7 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = ROOT / "miniple-challenge"
 DATA = ROOT / "dati/preparazione/v2"
 DEV = DATA.parent / "sviluppo-v2.1"
+# More cases for the tasks in DEV. The prompts are the ones in DEV.
+DEV_CASES = DATA.parent / "sviluppo-v2.2"
 TEST = ROOT / "dati/test-finale/v2"
+TEST_V3 = ROOT / "dati/test-finale/v3"
 
 
 def verify_files(root, files):
@@ -92,6 +95,41 @@ def verify_dev_cases():
     )
 
 
+def verify_more_dev_cases():
+    """Check that v2.2 keeps the v2.1 cases of each task and adds new ones."""
+    verify_files(DEV_CASES, checksums(DEV_CASES / "SHA256SUMS"))
+    manifest = json.loads((DEV_CASES / "riepilogo.json").read_text(encoding="utf-8"))
+    verify_files(ROOT, manifest["inputs_sha256"])
+    with (DEV / "casi.jsonl").open(encoding="utf-8") as file:
+        old = [json.loads(line) for line in file]
+    with (DEV_CASES / "casi.jsonl").open(encoding="utf-8") as file:
+        new = [json.loads(line) for line in file]
+    for before, after in zip(old, new, strict=True):
+        known = len(before["cases"])
+        if {**after, "cases": after["cases"][:known]} != before:
+            raise ValueError(f"Changed v2.1 case in {before['task_id']}")
+        ids = [case["case_id"] for case in after["cases"]]
+        if len(set(ids)) != len(ids) or len(ids) < manifest["min_cases"]:
+            raise ValueError(f"Missing or repeated case in {before['task_id']}")
+    total = sum(len(row["cases"]) for row in new)
+    if total != manifest["cases"]:
+        raise ValueError("Incorrect number of development v2.2 cases")
+    print(f"Matched {total} development v2.2 cases across {len(new)} tasks", flush=True)
+
+
+def verify_final_v3():
+    """Check the frozen test, its sources, and the scripts that hold its rules."""
+    verify_files(TEST_V3, checksums(TEST_V3 / "SHA256SUMS"))
+    manifest = json.loads((TEST_V3 / "manifest-v3.json").read_text(encoding="utf-8"))
+    verify_files(ROOT, manifest["inputs_sha256"])
+    verify_files(ROOT, manifest["rules_sha256"])
+    print(
+        f"Verified final test V3 with {manifest['exercises']} tasks, "
+        f"{manifest['hidden_cases']} hidden cases, and its scoring rules",
+        flush=True,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -117,7 +155,9 @@ def main():
         manifest = json.loads((TEST / "manifest-v2.json").read_text(encoding="utf-8"))
         verify_files(ROOT, manifest["inputs_sha256"])
         print("Verified training, development, and final test checksums", flush=True)
+        verify_final_v3()
         verify_dev_cases()
+        verify_more_dev_cases()
 
         subprocess.run(
             [sys.executable, "scripts/check_starter.py"], cwd=UPSTREAM, check=True

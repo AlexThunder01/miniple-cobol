@@ -1,0 +1,100 @@
+{"split": "finale-v3", "task_id": "FT3-BREAK-MINUTES", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-PARKING-BLOCKS", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-SNAKE-SEAT", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-COMFORT-GAP", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-CUBES-IN-BOX", "level": "easy", "logic_category": "straight-line", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-SPLIT-BILL", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-LIFT-SECONDS", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-LIBRARY-FINE", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-CLOCK-HANDS", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-PRICE-NINE", "level": "easy", "logic_category": "straight-line", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-QUADRANT-CODE", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-PAGE-FILL", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-DIAL-TURN", "level": "easy", "logic_category": "straight-line", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-COUPON-CHOICE", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-KEEL-MARGIN", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-PLATE-SWAP", "level": "easy", "logic_category": "straight-line", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-SHORT-REFERENCE", "level": "easy", "logic_category": "straight-line", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-EXAM-RESULT", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-TRIP-FUEL", "level": "easy", "logic_category": "straight-line", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-CURRENCY-DESK", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-NOTE-BREAKDOWN", "level": "easy", "logic_category": "straight-line", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-TURN-TO-BEARING", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-SALES-BONUS", "level": "easy", "logic_category": "conditional", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-TANK-AFTER", "level": "easy", "logic_category": "straight-line", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-CLOCK-LABEL", "level": "easy", "logic_category": "time text", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-TWELVE-HOUR", "level": "easy", "logic_category": "time text", "logic_group": "new", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-WHOLE-FROM-PARTS", "level": "easy", "logic_category": "fractions", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-CODE-CHECK-DIGIT", "level": "easy", "logic_category": "check digits", "logic_group": "new", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-PACKED-STOCK", "level": "easy", "logic_category": "packed codes", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-ANGLE-PACK", "level": "easy", "logic_category": "packed codes", "logic_group": "new", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-RECORD-JUMPS", "level": "medium", "logic_category": "single loop", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-ZIGZAG-TOTAL", "level": "medium", "logic_category": "single loop", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-FALLING-STRETCH", "level": "medium", "logic_category": "single loop", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-DIGIT-ROUNDS", "level": "medium", "logic_category": "nested loops", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-SMOOTHED-LEVEL", "level": "medium", "logic_category": "single loop", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-NEAREST-SLOT", "level": "medium", "logic_category": "single loop", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-DIGIT-COMPLEMENT", "level": "medium", "logic_category": "single loop", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-MIRROR-MATCHES", "level": "medium", "logic_category": "single loop", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-SPACED-PAIR", "level": "medium", "logic_category": "nested loops", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-CLEAR-VIEW", "level": "medium", "logic_category": "nested loops", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-LETTER-VARIETY", "level": "medium", "logic_category": "nested loops", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-ABOVE-AVERAGE", "level": "medium", "logic_category": "multiple loops", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-BALANCE-POINT", "level": "medium", "logic_category": "multiple loops", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-LATE-PEAKS", "level": "medium", "logic_category": "window aggregation", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-PACKING-RATE", "level": "medium", "logic_category": "binary search", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-CANOE-PAIRS", "level": "medium", "logic_category": "two pointers", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-EXTREME-GAP", "level": "medium", "logic_category": "sorting and selection", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-BOUNCE-SUM", "level": "medium", "logic_category": "grid traversal", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-TURNSTILE-LOG", "level": "medium", "logic_category": "state machine", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-CARET-CAPS", "level": "medium", "logic_category": "state machine", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-SNACK-MACHINE", "level": "medium", "logic_category": "state machine", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-PAIR-COLLAPSE", "level": "medium", "logic_category": "stack or queue", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-ROVER-FACING", "level": "medium", "logic_category": "simulation", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-FUEL-ROUTE", "level": "medium", "logic_category": "simulation", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-PEAK-CELLS", "level": "medium", "logic_category": "grid traversal", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-TALK-PICKER", "level": "medium", "logic_category": "greedy allocation", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-TOLL-STAIRS", "level": "medium", "logic_category": "dynamic programming", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-KEYED-SHIFT", "level": "medium", "logic_category": "single loop", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-TRAIL-LENGTH", "level": "medium", "logic_category": "pointer chasing", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-VOTE-MARGIN", "level": "medium", "logic_category": "tallying", "logic_group": "new", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-UNPACK-RUNS", "level": "medium", "logic_category": "decoding", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-MONEY-TEXT", "level": "medium", "logic_category": "number parsing", "logic_group": "new", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-THOUSANDS-TEXT", "level": "medium", "logic_category": "number formatting", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-WEIGHTED-CHECK", "level": "medium", "logic_category": "check digits", "logic_group": "new", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-FRACTION-SUM", "level": "medium", "logic_category": "fractions", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-BANK-CODE", "level": "medium", "logic_category": "check digits", "logic_group": "new", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-LAST-CHAIR", "level": "medium", "logic_category": "elimination circle", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-RALLY-GAMES", "level": "medium", "logic_category": "game scoring", "logic_group": "new", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-CLOCK-GAP", "level": "medium", "logic_category": "time text", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-COLUMN-LETTERS", "level": "medium", "logic_category": "positional codes", "logic_group": "new", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-EVEN-SPLIT", "level": "hard", "logic_category": "dynamic programming", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-WORD-EDITS", "level": "hard", "logic_category": "dynamic programming", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-DAY-READINGS", "level": "hard", "logic_category": "dynamic programming", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-REST-DAY-TRADES", "level": "hard", "logic_category": "dynamic programming", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-LARGEST-PATCH", "level": "hard", "logic_category": "grid traversal", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-MAGNITUDE-ORDER", "level": "hard", "logic_category": "sorting and selection", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-RATE-LIMITER", "level": "hard", "logic_category": "stack or queue", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-SHORTEST-JOB", "level": "hard", "logic_category": "greedy allocation", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-TIME-SLICES", "level": "hard", "logic_category": "stack or queue", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-WARMER-WAIT", "level": "hard", "logic_category": "stack or queue", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-WIDEST-BANNER", "level": "hard", "logic_category": "nested loops", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-SHORT-LINES", "level": "hard", "logic_category": "greedy allocation", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-BIGGEST-LABEL", "level": "hard", "logic_category": "sorting and selection", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-TEAM-BLOCKS", "level": "hard", "logic_category": "binary search", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-LINE-WRAP", "level": "hard", "logic_category": "greedy allocation", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-VARIETY-WINDOW", "level": "hard", "logic_category": "window aggregation", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-SHARED-CHUNK", "level": "hard", "logic_category": "dynamic programming", "logic_group": "trained", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-TRIPLE-TARGET", "level": "hard", "logic_category": "two pointers", "logic_group": "trained", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-POSTFIX-VALUE", "level": "hard", "logic_category": "expression evaluation", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-INFIX-VALUE", "level": "hard", "logic_category": "expression evaluation", "logic_group": "new", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-FRIEND-GROUPS", "level": "hard", "logic_category": "connected groups", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-CHEAPEST-ROUTE", "level": "hard", "logic_category": "shortest path", "logic_group": "new", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-PROJECT-END", "level": "hard", "logic_category": "dependency ordering", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-RECENT-PAGES", "level": "hard", "logic_category": "caching", "logic_group": "new", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-TENPIN-TOTAL", "level": "hard", "logic_category": "game scoring", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-LONG-ADD", "level": "hard", "logic_category": "long arithmetic", "logic_group": "new", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-PEG-FEEDBACK", "level": "hard", "logic_category": "code breaking", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-NEXT-ORDER", "level": "hard", "logic_category": "permutations", "logic_group": "new", "worked_example": false}
+{"split": "finale-v3", "task_id": "FT3-LIFE-GRID", "level": "hard", "logic_category": "cellular automata", "logic_group": "new", "worked_example": true}
+{"split": "finale-v3", "task_id": "FT3-XOR-ROW", "level": "hard", "logic_category": "cellular automata", "logic_group": "new", "worked_example": false}

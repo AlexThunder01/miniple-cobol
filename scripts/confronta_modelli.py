@@ -12,7 +12,7 @@ import json
 from math import comb, sqrt
 from pathlib import Path
 
-from valuta_cobol import LABELS, grouped_by_label, mean, rows
+from valuta_cobol import SPLITS, grouped_by_label, mean, split_labels
 
 Z95 = 1.959964
 
@@ -67,7 +67,7 @@ def paired(pairs):
 
 
 def compare(new, old, labels):
-    for field in ("split", "scorer_sha256", "labels_sha256", "compiler"):
+    for field in ("split", "scorer_sha256", "labels_sha256", "cases_sha256", "compiler"):
         if new[field] != old[field]:
             raise ValueError(f"The reports differ in {field}")
     for report in (new, old):
@@ -115,16 +115,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--new", type=Path, required=True)
     parser.add_argument("--old", type=Path, required=True)
-    parser.add_argument("--etichette", type=Path, default=LABELS)
+    parser.add_argument("--etichette", type=Path, help="Default: the split's labels")
     args = parser.parse_args()
     new, old = (
         json.loads(path.read_text(encoding="utf-8")) for path in (args.new, args.old)
     )
-    if new["labels_sha256"] != hashlib.sha256(args.etichette.read_bytes()).hexdigest():
+    path = args.etichette or SPLITS[new["split"]][2]
+    if new["labels_sha256"] != hashlib.sha256(path.read_bytes()).hexdigest():
         parser.error("The label file is not the one used for scoring")
-    labels = {
-        r["task_id"]: r for r in rows(args.etichette) if r["split"] == new["split"]
-    }
+    labels = split_labels(new["split"], path)
     print(json.dumps(compare(new, old, labels), indent=2))
 
 

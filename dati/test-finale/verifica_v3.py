@@ -1,14 +1,15 @@
-"""Check the draft of final test V3 and export it for review.
+"""Check final test V3 and write the frozen export with its checksums.
 
 The checks need GnuCOBOL and bubblewrap, so they run on Modal:
 
     modal run scripts/modal_app.py::check_final_test --out replications/test-v3/evidence.json
-    python dati/test-finale/verifica_v3.py --evidence replications/test-v3/evidence.json --out-dir dati/test-finale/v3-bozza
+    python dati/test-finale/verifica_v3.py --evidence replications/test-v3/evidence.json --out-dir dati/test-finale/v3
 
 For each task the first command compiles the solution, runs the hidden cases and
 60 extra random cases, and tries many versions of the solution with one small
 mistake. It also compares the task with all known data. The second command
-writes the export only if every rule holds.
+writes the export only if every rule holds. Its manifest pins the tasks, the
+sources, and the scripts that generate and score the answers.
 """
 
 import argparse
@@ -37,6 +38,23 @@ from valuta_cobol import (  # noqa: E402
     sandbox,
 )
 
+FROZEN_ON = "2026-12-22"
+# The export depends on these files.
+BUILDERS = (
+    "dati/test-finale/base_v3.py",
+    "dati/test-finale/casi_revisione_v3.jsonl",
+    "dati/test-finale/esercizi_v3_facili.py",
+    "dati/test-finale/esercizi_v3_medi.py",
+    "dati/test-finale/esercizi_v3_difficili.py",
+    "dati/test-finale/verifica_v3.py",
+)
+# The scoring rules: how answers are generated, scored, and compared.
+RULES = (
+    "scripts/genera_cobol.py",
+    "scripts/miniple_sft.py",
+    "scripts/valuta_cobol.py",
+    "scripts/confronta_modelli.py",
+)
 LEVELS = {"easy": 30, "medium": 40, "hard": 30}
 SOURCES = {
     "corpus": PROJECT / "dati/qwen-cobol/out/sft_coboleval.jsonl",
@@ -329,6 +347,10 @@ def compare_all():
     }
 
 
+def file_sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def write_jsonl(path, rows):
     with path.open("w", encoding="utf-8", newline="\n") as file:
         for row in rows:
@@ -362,7 +384,7 @@ def problems(tasks, evidence):
 
 def review_page(tasks, runs, nearest, level):
     out = [
-        f"# Final test V3 draft: {level} tasks",
+        f"# Final test V3: {level} tasks",
         "",
         "For each task, check that the description is clear, that the expected results "
         "follow from it, and that it does not repeat a task you know.",
@@ -419,14 +441,16 @@ def main():
         ("riferimenti.jsonl", solution),
         ("etichette.jsonl", labels),
     ):
-        write_jsonl(args.out_dir / name, [{k: t[k] for k in fields} for t in tasks])
+        split = {"split": "finale-v3"} if name == "etichette.jsonl" else {}
+        write_jsonl(
+            args.out_dir / name, [split | {k: t[k] for k in fields} for t in tasks]
+        )
     runs = list(by_task(evidence.pop("outcomes")).values())
     totals = defaultdict(int)
     for r in runs:
         for state, number in r["wrong_versions"].items():
             totals[state] += number
     report = {
-        "status": "draft, not frozen",
         "tasks": len(tasks),
         "levels": Counter(t["level"] for t in tasks),
         "groups": Counter(t["logic_group"] for t in tasks),
@@ -446,6 +470,24 @@ def main():
         (args.out_dir / f"revisione-{level}.md").write_text(
             page, encoding="utf-8", newline="\n"
         )
+    outputs = {path.name: file_sha256(path) for path in sorted(args.out_dir.iterdir())}
+    known = [path.relative_to(PROJECT).as_posix() for path in SOURCES.values()]
+    manifest = {
+        "version": "v3",
+        "frozen_on": FROZEN_ON,
+        "exercises": len(tasks),
+        "hidden_cases": report["hidden_cases"],
+        "levels": report["levels"],
+        "groups": report["groups"],
+        "inputs_sha256": {n: file_sha256(PROJECT / n) for n in (*BUILDERS, *known)},
+        "rules_sha256": {n: file_sha256(PROJECT / n) for n in RULES},
+        "outputs_sha256": outputs,
+    }
+    path = args.out_dir / "manifest-v3.json"
+    path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
+    outputs[path.name] = file_sha256(path)
+    lines = "".join(f"{digest}  {name}\n" for name, digest in sorted(outputs.items()))
+    (args.out_dir / "SHA256SUMS").write_text(lines, encoding="utf-8", newline="\n")
     print(f"{len(tasks)} tasks and {report['hidden_cases']} hidden cases exported")
 
 

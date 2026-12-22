@@ -1,0 +1,45 @@
+{
+  "version": "v3",
+  "frozen_on": "2026-12-22",
+  "exercises": 100,
+  "hidden_cases": 1200,
+  "levels": {
+    "easy": 30,
+    "medium": 40,
+    "hard": 30
+  },
+  "groups": {
+    "trained": 70,
+    "new": 30
+  },
+  "inputs_sha256": {
+    "dati/test-finale/base_v3.py": "22d4af29d15e6ac12d5798fdd8ef2b527b5e7f6d1a667c0f4a9824205f3716e3",
+    "dati/test-finale/casi_revisione_v3.jsonl": "144d813d46dadc0546cd608eadb71dc03d9772a56a63b97d756ac1c1172bb1c3",
+    "dati/test-finale/esercizi_v3_facili.py": "e02ca8c1f5ed7f0be5ab30f87acd24b6b515c5d25771413fed837dc41a706518",
+    "dati/test-finale/esercizi_v3_medi.py": "47bd51e73ec89b30f72ae7e79d2d994b4c372683229dbcd9564dc3fee851efad",
+    "dati/test-finale/esercizi_v3_difficili.py": "e0da8d467bdd9215c825e1f3db2c6752aafc267fbf4e7d397fada68a4545b1e7",
+    "dati/test-finale/verifica_v3.py": "567afa70c521e5567868c66fc16647be64821989fe9df55f1857ad5680626771",
+    "dati/qwen-cobol/out/sft_coboleval.jsonl": "3b493c51cade24b8e9940d1bd5b939ef237be0f13156a051b38e313f0007d634",
+    "dati/preparazione/v2/train.jsonl": "e92adedf83e7d92bb63f82fd6579873b8578a01a05e5c18fee1d294464db70a7",
+    "dati/preparazione/v3.3/train.jsonl": "b0d763b7cf505b4f78d53473ace1ef5630c0f4efc3fd465604d95086cb3d5f0f",
+    "dati/preparazione/sviluppo-v2.1/dev.jsonl": "97a2800c2e4ea5ac1fa83b76393bc6a440e918dc8803f3b880c6f6a099451fcf",
+    "dati/test-finale/v2/riferimenti.jsonl": "4267b16d71ea2fd426f484aef9b0b48af6652ef6cb5d4ef526494a2940a9ca18"
+  },
+  "rules_sha256": {
+    "scripts/genera_cobol.py": "1e95129c2b6686d7c64507dcdc06dd5ecb9e06e840dde48f4e894456ab1eaf4b",
+    "scripts/miniple_sft.py": "d6852353022c4afc632bb235717660f6ec0230bcc1f41611a4b2a1e8d6354367",
+    "scripts/valuta_cobol.py": "a5a89de16f3e58718360cbb41bbc7eb516e33c92767d7ebe64e331ed9733bb77",
+    "scripts/confronta_modelli.py": "caac5dc4df9b3b9b4a7e1d8ec752e93ed57b602477f6414e95eeb30071027d54"
+  },
+  "outputs_sha256": {
+    "casi-nascosti.jsonl": "a2d12dd8972bc11904deddbebdb8ed9754fb8a16df2e9ca16e896cf32377248e",
+    "etichette.jsonl": "728a2416e98c9e800700ba3841ffbca2a5a925879de018839bc50101c9367060",
+    "prompt.jsonl": "4fdde36001ee85f6e20fe951c2dd0a4ebe7e1692873a5416d48205801cc8ba1b",
+    "revisione-easy.md": "8d79c63bd25b2b8d0ee3ccd8b4b02c13785b112bc4cdc08e15a25d4d0ea75765",
+    "revisione-hard.md": "5fea6d97680908609b018e6d02788928caa9784c87ed4e9a915b039dece3a291",
+    "revisione-medium.md": "2531ef8fe99d24f229153575a8dba2c8d6024605adf4cb6802e9ffd1bf1b30f6",
+    "riferimenti.jsonl": "f8cc12f1b7cda319e65e638acb6c6380691ee94684c35d30c2b0fb912ed9ff15",
+    "verifica.json": "c62f442f68336bd849ecea3364c0f212e1aecc7e354a801dd836dd99dea98f59",
+    "vicini.json": "44420a34f3d08cac5031b26a3cd844eeb0e66d95140212dc106cc779e475203f"
+  }
+}

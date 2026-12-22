@@ -1,4 +1,4 @@
-# Final test V3 draft: easy tasks
+# Final test V3: easy tasks
 
 For each task, check that the description is clear, that the expected results follow from it, and that it does not repeat a task you know.
 

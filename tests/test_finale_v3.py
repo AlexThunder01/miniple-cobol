@@ -1,4 +1,4 @@
-"""Checks for the draft of final test V3. They need neither a compiler nor PyTorch."""
+"""Checks for final test V3. They need neither a compiler nor PyTorch."""
 
 from itertools import combinations
 from pathlib import Path
@@ -10,7 +10,7 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "dati/test-finale")]
 import verifica_v3  # noqa: E402
 from valuta_cobol import interface, rows, trivial_passes  # noqa: E402
 
-DRAFT = ROOT / "dati/test-finale/v3-bozza"
+FROZEN = ROOT / "dati/test-finale/v3"
 
 
 def last_record(data, n, gap):
@@ -66,9 +66,11 @@ class FinalTestV3(unittest.TestCase):
         self.assertEqual((groups.count("trained"), groups.count("new")), (70, 30))
         self.assertEqual(sum(t["worked_example"] for t in self.tasks), 50)
 
-    def test_draft_matches_the_sources(self):
+    def test_frozen_export_matches_the_sources(self):
         for name in ("prompt.jsonl", "riferimenti.jsonl", "casi-nascosti.jsonl", "etichette.jsonl"):
-            for task, row in zip(self.tasks, rows(DRAFT / name), strict=True):
+            for task, row in zip(self.tasks, rows(FROZEN / name), strict=True):
+                split = row.pop("split", None)
+                self.assertEqual(split, "finale-v3" if name == "etichette.jsonl" else None)
                 self.assertEqual({k: task[k] for k in row}, row, name)
 
     def test_public_prompts_hold_no_hidden_case(self):

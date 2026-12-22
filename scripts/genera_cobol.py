@@ -10,7 +10,7 @@ from pathlib import Path
 import torch
 
 from miniple_sft import Chat, DEV, load_model, read_rows, resolve_checkpoint, sha
-from verifica_progetto import ROOT
+from verifica_progetto import ROOT, TEST, TEST_V3
 
 ANCHORS = ROOT / "dati/qwen-cobol/coboleval_format.py"
 FENCE = "```cobol\n"
@@ -171,7 +171,7 @@ def generate(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
-    parser.add_argument("--split", choices=["dev", "finale"], required=True)
+    parser.add_argument("--split", choices=["dev", "finale", "finale-v3"], required=True)
     parser.add_argument("--device", choices=["cpu", "cuda"], required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--limit", type=int, help="Use the first N development prompts")
@@ -191,7 +191,7 @@ def main():
     args = parser.parse_args()
     if not 0 <= args.few_shot <= 4:
         parser.error("--few-shot must be between 0 and 4")
-    if args.split == "finale" and (
+    if args.split != "dev" and (
         args.limit is not None or args.max_new_tokens != 1024
     ):
         parser.error(
@@ -199,11 +199,11 @@ def main():
         )
     if min(args.max_new_tokens, args.limit if args.limit is not None else 1) < 1:
         parser.error("Limits must be positive")
-    prompts = (
-        DEV / "dev.jsonl"
-        if args.split == "dev"
-        else ROOT / "dati/test-finale/v2/prompt.jsonl"
-    )
+    prompts = {
+        "dev": DEV / "dev.jsonl",
+        "finale": TEST / "prompt.jsonl",
+        "finale-v3": TEST_V3 / "prompt.jsonl",
+    }[args.split]
     rows = read_rows(prompts)[: args.limit]
     checkpoint = resolve_checkpoint(args.checkpoint)
     model = load_model(checkpoint, args.device).eval()
@@ -250,9 +250,9 @@ def main():
     with args.out.open("x", encoding="utf-8") as file:
         for row in rows:
             text = (
-                row["prompt"]
-                if args.split == "finale"
-                else row["messages"][0]["content"]
+                row["messages"][0]["content"]
+                if args.split == "dev"
+                else row["prompt"]
             )
             output = generate(
                 model,

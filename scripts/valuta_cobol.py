@@ -16,7 +16,7 @@ import re
 import subprocess
 import tempfile
 
-from verifica_progetto import DEV, ROOT
+from verifica_progetto import DEV, DEV_CASES, ROOT, TEST, TEST_V3
 
 CHECKS = ("suffix_only", "procedure_signature", "return_instruction", "end_program_id")
 STEPS = ("format", "compiles", "runs", "reacts_to_input", "beats_trivial", "passed")
@@ -44,6 +44,18 @@ GENERATION_FIELDS = (
     "few_shot_format",
 )
 LABELS = ROOT / "dati/preparazione/etichette-valutazione.jsonl"
+# Prompts, cases, label file, and the split name that the labels use.
+SPLITS = {
+    "dev": (DEV / "dev.jsonl", DEV / "casi.jsonl", LABELS, "dev"),
+    "dev-v2.2": (DEV / "dev.jsonl", DEV_CASES / "casi.jsonl", LABELS, "dev"),
+    "finale": (TEST / "prompt.jsonl", TEST / "casi-nascosti.jsonl", LABELS, "finale"),
+    "finale-v3": (
+        TEST_V3 / "prompt.jsonl",
+        TEST_V3 / "casi-nascosti.jsonl",
+        TEST_V3 / "etichette.jsonl",
+        "finale-v3",
+    ),
+}
 SAVED_OUTPUT = 2000
 # Largest accepted error for floating-point results.
 TOLERANCE = Decimal("0.001")
@@ -464,26 +476,26 @@ def rows(path):
         return [json.loads(line) for line in file]
 
 
+def split_labels(split, path):
+    return {r["task_id"]: r for r in rows(path) if r["split"] == SPLITS[split][3]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--split", required=True, choices=["dev", "finale"])
+    parser.add_argument("--split", required=True, choices=SPLITS)
     parser.add_argument("--generazioni", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--etichette", type=Path, default=LABELS)
+    parser.add_argument("--etichette", type=Path, help="Default: the split's labels")
     args = parser.parse_args()
     if args.out.exists():
         parser.error("The output file already exists")
-    if args.split == "dev":
-        data = DEV
-        prompts = [
-            (r["task_id"], r["messages"][0]["content"])
-            for r in rows(data / "dev.jsonl")
-        ]
-        fixtures = rows(data / "casi.jsonl")
-    else:
-        data = ROOT / "dati/test-finale/v2"
-        prompts = [(r["task_id"], r["prompt"]) for r in rows(data / "prompt.jsonl")]
-        fixtures = rows(data / "casi-nascosti.jsonl")
+    prompt_file, case_file, label_file, _ = SPLITS[args.split]
+    label_file = args.etichette or label_file
+    prompts = [
+        (r["task_id"], r["prompt"] if "prompt" in r else r["messages"][0]["content"])
+        for r in rows(prompt_file)
+    ]
+    fixtures = rows(case_file)
     outputs = rows(args.generazioni)
     answers = {r["task_id"]: r["completion"] for r in outputs}
     ids = {task for task, _ in prompts}
@@ -504,8 +516,7 @@ def main():
         if task != fixture["task_id"]:
             raise ValueError("Case order does not match prompt order")
         results.append(score(task, prompt, fixture["cases"], answers.get(task)))
-    labels = {r["task_id"]: r for r in rows(args.etichette) if r["split"] == args.split}
-    grouped = views(results, labels)
+    grouped = views(results, split_labels(args.split, label_file))
     overall = summary(results)
     families = grouped.get("family_id")
     if families:
@@ -518,7 +529,8 @@ def main():
     report = dict(
         split=args.split,
         scorer_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        labels_sha256=hashlib.sha256(args.etichette.read_bytes()).hexdigest(),
+        labels_sha256=hashlib.sha256(label_file.read_bytes()).hexdigest(),
+        cases_sha256=hashlib.sha256(case_file.read_bytes()).hexdigest(),
         generations_sha256=hashlib.sha256(args.generazioni.read_bytes()).hexdigest(),
         generation=settings,
         received=len(answers),

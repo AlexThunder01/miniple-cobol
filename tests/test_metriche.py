@@ -156,6 +156,7 @@ class PairedComparison(unittest.TestCase):
             split="finale",
             scorer_sha256="s",
             labels_sha256="l",
+            cases_sha256="d",
             compiler="c",
             generation=[{**settings, "checkpoint_sha256": checkpoint, **changes}],
             exercises=exercises,
