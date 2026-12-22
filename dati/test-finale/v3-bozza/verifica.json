@@ -1,0 +1,2052 @@
+{
+  "status": "draft, not frozen",
+  "tasks": 100,
+  "levels": {
+    "easy": 30,
+    "medium": 40,
+    "hard": 30
+  },
+  "groups": {
+    "trained": 70,
+    "new": 30
+  },
+  "worked_examples": 50,
+  "hidden_cases": 1200,
+  "extra_cases_checked": 6000,
+  "most_cases_passed_by_a_trivial_program": 4,
+  "wrong_versions": {
+    "found": 1897,
+    "same results": 147,
+    "does not compile": 26
+  },
+  "tasks_sha256": "915403e87f9720b2eb78f4e10c5bb3aca36d3c95c5d9d597bb1d7b351dd75f76",
+  "tokens": {
+    "FT3-BREAK-MINUTES": [
+      366,
+      132
+    ],
+    "FT3-PARKING-BLOCKS": [
+      314,
+      136
+    ],
+    "FT3-SNAKE-SEAT": [
+      343,
+      213
+    ],
+    "FT3-COMFORT-GAP": [
+      338,
+      168
+    ],
+    "FT3-CUBES-IN-BOX": [
+      364,
+      164
+    ],
+    "FT3-SPLIT-BILL": [
+      340,
+      118
+    ],
+    "FT3-LIFT-SECONDS": [
+      387,
+      128
+    ],
+    "FT3-LIBRARY-FINE": [
+      348,
+      151
+    ],
+    "FT3-CLOCK-HANDS": [
+      345,
+      166
+    ],
+    "FT3-PRICE-NINE": [
+      289,
+      94
+    ],
+    "FT3-QUADRANT-CODE": [
+      333,
+      188
+    ],
+    "FT3-PAGE-FILL": [
+      327,
+      198
+    ],
+    "FT3-DIAL-TURN": [
+      369,
+      70
+    ],
+    "FT3-COUPON-CHOICE": [
+      343,
+      226
+    ],
+    "FT3-KEEL-MARGIN": [
+      416,
+      186
+    ],
+    "FT3-PLATE-SWAP": [
+      290,
+      145
+    ],
+    "FT3-SHORT-REFERENCE": [
+      321,
+      123
+    ],
+    "FT3-EXAM-RESULT": [
+      360,
+      188
+    ],
+    "FT3-TRIP-FUEL": [
+      375,
+      70
+    ],
+    "FT3-CURRENCY-DESK": [
+      329,
+      143
+    ],
+    "FT3-NOTE-BREAKDOWN": [
+      358,
+      150
+    ],
+    "FT3-TURN-TO-BEARING": [
+      342,
+      107
+    ],
+    "FT3-SALES-BONUS": [
+      375,
+      176
+    ],
+    "FT3-TANK-AFTER": [
+      374,
+      99
+    ],
+    "FT3-CLOCK-LABEL": [
+      349,
+      179
+    ],
+    "FT3-TWELVE-HOUR": [
+      339,
+      270
+    ],
+    "FT3-WHOLE-FROM-PARTS": [
+      353,
+      73
+    ],
+    "FT3-CODE-CHECK-DIGIT": [
+      322,
+      261
+    ],
+    "FT3-PACKED-STOCK": [
+      338,
+      224
+    ],
+    "FT3-ANGLE-PACK": [
+      331,
+      164
+    ],
+    "FT3-RECORD-JUMPS": [
+      397,
+      178
+    ],
+    "FT3-ZIGZAG-TOTAL": [
+      327,
+      201
+    ],
+    "FT3-FALLING-STRETCH": [
+      394,
+      302
+    ],
+    "FT3-DIGIT-ROUNDS": [
+      310,
+      254
+    ],
+    "FT3-SMOOTHED-LEVEL": [
+      394,
+      213
+    ],
+    "FT3-NEAREST-SLOT": [
+      354,
+      222
+    ],
+    "FT3-DIGIT-COMPLEMENT": [
+      340,
+      202
+    ],
+    "FT3-MIRROR-MATCHES": [
+      344,
+      210
+    ],
+    "FT3-SPACED-PAIR": [
+      394,
+      260
+    ],
+    "FT3-CLEAR-VIEW": [
+      337,
+      278
+    ],
+    "FT3-LETTER-VARIETY": [
+      350,
+      287
+    ],
+    "FT3-ABOVE-AVERAGE": [
+      324,
+      219
+    ],
+    "FT3-BALANCE-POINT": [
+      392,
+      302
+    ],
+    "FT3-LATE-PEAKS": [
+      348,
+      275
+    ],
+    "FT3-PACKING-RATE": [
+      409,
+      372
+    ],
+    "FT3-CANOE-PAIRS": [
+      355,
+      211
+    ],
+    "FT3-EXTREME-GAP": [
+      409,
+      450
+    ],
+    "FT3-MAGNITUDE-ORDER": [
+      341,
+      465
+    ],
+    "FT3-TURNSTILE-LOG": [
+      423,
+      269
+    ],
+    "FT3-CARET-CAPS": [
+      329,
+      318
+    ],
+    "FT3-SNACK-MACHINE": [
+      421,
+      199
+    ],
+    "FT3-PAIR-COLLAPSE": [
+      330,
+      293
+    ],
+    "FT3-RATE-LIMITER": [
+      432,
+      306
+    ],
+    "FT3-FUEL-ROUTE": [
+      412,
+      229
+    ],
+    "FT3-PEAK-CELLS": [
+      378,
+      477
+    ],
+    "FT3-TALK-PICKER": [
+      402,
+      191
+    ],
+    "FT3-TOLL-STAIRS": [
+      414,
+      211
+    ],
+    "FT3-KEYED-SHIFT": [
+      352,
+      366
+    ],
+    "FT3-TRAIL-LENGTH": [
+      431,
+      319
+    ],
+    "FT3-VOTE-MARGIN": [
+      355,
+      413
+    ],
+    "FT3-UNPACK-RUNS": [
+      369,
+      281
+    ],
+    "FT3-MONEY-TEXT": [
+      323,
+      282
+    ],
+    "FT3-THOUSANDS-TEXT": [
+      325,
+      93
+    ],
+    "FT3-WEIGHTED-CHECK": [
+      358,
+      282
+    ],
+    "FT3-FRACTION-SUM": [
+      393,
+      262
+    ],
+    "FT3-XOR-ROW": [
+      394,
+      418
+    ],
+    "FT3-LAST-CHAIR": [
+      363,
+      182
+    ],
+    "FT3-RALLY-GAMES": [
+      393,
+      317
+    ],
+    "FT3-CLOCK-GAP": [
+      349,
+      247
+    ],
+    "FT3-COLUMN-LETTERS": [
+      328,
+      280
+    ],
+    "FT3-EVEN-SPLIT": [
+      369,
+      525
+    ],
+    "FT3-WORD-EDITS": [
+      332,
+      539
+    ],
+    "FT3-DAY-READINGS": [
+      366,
+      348
+    ],
+    "FT3-REST-DAY-TRADES": [
+      391,
+      375
+    ],
+    "FT3-LARGEST-PATCH": [
+      419,
+      674
+    ],
+    "FT3-BOUNCE-SUM": [
+      438,
+      354
+    ],
+    "FT3-ROVER-FACING": [
+      449,
+      443
+    ],
+    "FT3-SHORTEST-JOB": [
+      438,
+      640
+    ],
+    "FT3-TIME-SLICES": [
+      475,
+      421
+    ],
+    "FT3-WARMER-WAIT": [
+      369,
+      353
+    ],
+    "FT3-WIDEST-BANNER": [
+      401,
+      308
+    ],
+    "FT3-SHORT-LINES": [
+      386,
+      464
+    ],
+    "FT3-BIGGEST-LABEL": [
+      374,
+      763
+    ],
+    "FT3-TEAM-BLOCKS": [
+      365,
+      495
+    ],
+    "FT3-LINE-WRAP": [
+      414,
+      416
+    ],
+    "FT3-VARIETY-WINDOW": [
+      342,
+      426
+    ],
+    "FT3-SHARED-CHUNK": [
+      367,
+      478
+    ],
+    "FT3-TRIPLE-TARGET": [
+      357,
+      278
+    ],
+    "FT3-POSTFIX-VALUE": [
+      392,
+      423
+    ],
+    "FT3-INFIX-VALUE": [
+      331,
+      342
+    ],
+    "FT3-FRIEND-GROUPS": [
+      464,
+      549
+    ],
+    "FT3-CHEAPEST-ROUTE": [
+      450,
+      467
+    ],
+    "FT3-PROJECT-END": [
+      495,
+      493
+    ],
+    "FT3-RECENT-PAGES": [
+      393,
+      499
+    ],
+    "FT3-TENPIN-TOTAL": [
+      457,
+      298
+    ],
+    "FT3-LONG-ADD": [
+      317,
+      467
+    ],
+    "FT3-PEG-FEEDBACK": [
+      378,
+      369
+    ],
+    "FT3-NEXT-ORDER": [
+      356,
+      536
+    ],
+    "FT3-LIFE-GRID": [
+      488,
+      741
+    ],
+    "FT3-BANK-CODE": [
+      356,
+      322
+    ]
+  },
+  "signals": [
+    [
+      "FT3-CODE-CHECK-DIGIT",
+      "COBOLEval",
+      "HumanEval/97",
+      "entry_point"
+    ],
+    [
+      "FT3-FALLING-STRETCH",
+      "COBOLEval",
+      "HumanEval/12",
+      "entry_point"
+    ],
+    [
+      "FT3-MIRROR-MATCHES",
+      "COBOLEval",
+      "HumanEval/152",
+      "entry_point"
+    ],
+    [
+      "FT3-WEIGHTED-CHECK",
+      "COBOLEval",
+      "HumanEval/97",
+      "entry_point"
+    ],
+    [
+      "FT3-SHARED-CHUNK",
+      "COBOLEval",
+      "HumanEval/12",
+      "entry_point"
+    ],
+    [
+      "FT3-INFIX-VALUE",
+      "COBOLEval",
+      "HumanEval/97",
+      "entry_point"
+    ],
+    [
+      "FT3-RECENT-PAGES",
+      "COBOLEval",
+      "HumanEval/12",
+      "entry_point"
+    ],
+    [
+      "FT3-NEXT-ORDER",
+      "COBOLEval",
+      "HumanEval/152",
+      "entry_point"
+    ]
+  ],
+  "thresholds": {
+    "code_5grams": 0.88,
+    "description_3grams": 0.8
+  },
+  "compared_examples": {
+    "corpus": 4804,
+    "training v2": 1567,
+    "training v3.3": 3500,
+    "development v2.1": 260,
+    "final test v2": 50,
+    "this test": 100
+  },
+  "compared_sha256": {
+    "corpus": "3b493c51cade24b8e9940d1bd5b939ef237be0f13156a051b38e313f0007d634",
+    "training v2": "e92adedf83e7d92bb63f82fd6579873b8578a01a05e5c18fee1d294464db70a7",
+    "training v3.3": "b0d763b7cf505b4f78d53473ace1ef5630c0f4efc3fd465604d95086cb3d5f0f",
+    "development v2.1": "97a2800c2e4ea5ac1fa83b76393bc6a440e918dc8803f3b880c6f6a099451fcf",
+    "final test v2": "4267b16d71ea2fd426f484aef9b0b48af6652ef6cb5d4ef526494a2940a9ca18"
+  },
+  "runs": [
+    {
+      "wrong_versions": {
+        "found": 11
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-ABOVE-AVERAGE",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 9
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-ANGLE-PACK",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 15
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-BALANCE-POINT",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 28
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-BANK-CODE",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 44,
+        "same results": 2
+      },
+      "missed": [],
+      "same_results": [
+        "line 18, >= to >: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I >= L-COUNT",
+        "line 36, > to >=: IF WS-Y > WS-X"
+      ],
+      "task_id": "FT3-BIGGEST-LABEL",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 35
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-BOUNCE-SUM",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 10
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-BREAK-MINUTES",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 13,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 9, < to <=: IF WS-I < WS-J"
+      ],
+      "task_id": "FT3-CANOE-PAIRS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 21,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 16, 1 to 2: TO RESULT(WS-OUT-POS:1)"
+      ],
+      "task_id": "FT3-CARET-CAPS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "same results": 7,
+        "found": 20
+      },
+      "missed": [],
+      "same_results": [
+        "line 10, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 10, > to >=: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 14, 1 to 2: PERFORM VARYING WS-R FROM 1 BY 1 UNTIL WS-R > 11",
+        "line 14, 1 to 2: PERFORM VARYING WS-R FROM 1 BY 1 UNTIL WS-R > 11",
+        "line 14, > to >=: PERFORM VARYING WS-R FROM 1 BY 1 UNTIL WS-R > 11",
+        "line 14, 11 to 12: PERFORM VARYING WS-R FROM 1 BY 1 UNTIL WS-R > 11",
+        "line 20, < to <=: IF WS-NEW-COST < WS-D(WS-B)"
+      ],
+      "task_id": "FT3-CHEAPEST-ROUTE",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 17
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-CLEAR-VIEW",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 20,
+        "same results": 2,
+        "does not compile": 4
+      },
+      "missed": [],
+      "same_results": [
+        "line 7, 2 to 3: MOVE L-FROM(1:2) TO WS-H",
+        "line 10, 2 to 3: MOVE L-UNTIL(1:2) TO WS-H"
+      ],
+      "task_id": "FT3-CLOCK-GAP",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 11,
+        "same results": 2
+      },
+      "missed": [],
+      "same_results": [
+        "line 7, > to >=: IF WS-GAP > 360",
+        "line 7, 360 to 361: IF WS-GAP > 360"
+      ],
+      "task_id": "FT3-CLOCK-HANDS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "same results": 2,
+        "found": 9,
+        "does not compile": 2
+      },
+      "missed": [],
+      "same_results": [
+        "line 9, 1 to 2: MOVE \":\" TO RESULT(3:1)",
+        "line 8, 2 to 3: MOVE WS-H TO RESULT(1:2)"
+      ],
+      "task_id": "FT3-CLOCK-LABEL",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 27,
+        "does not compile": 2
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-CODE-CHECK-DIGIT",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 15,
+        "same results": 2,
+        "does not compile": 2
+      },
+      "missed": [],
+      "same_results": [
+        "line 14, 1 to 2: MOVE WS-ABC(WS-R + 1:1) TO RESULT(1:1)",
+        "line 15, 2 to 3: MOVE WS-NAME(1:2) TO RESULT(2:2)"
+      ],
+      "task_id": "FT3-COLUMN-LETTERS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "same results": 2,
+        "found": 9
+      },
+      "missed": [],
+      "same_results": [
+        "line 3, < to <=: WHEN L-TEMP < L-TARGET - L-BAND",
+        "line 5, > to >=: WHEN L-TEMP > L-TARGET + L-BAND"
+      ],
+      "task_id": "FT3-COMFORT-GAP",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 11,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 8, < to <=: IF WS-FIRST-WAY < WS-SECOND-WAY"
+      ],
+      "task_id": "FT3-COUPON-CHOICE",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 3
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-CUBES-IN-BOX",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 7,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 6, < to <=: IF WS-CASH < 0"
+      ],
+      "task_id": "FT3-CURRENCY-DESK",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 26
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-DAY-READINGS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 2
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-DIAL-TURN",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 17
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-DIGIT-COMPLEMENT",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 15
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-DIGIT-ROUNDS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "same results": 8,
+        "found": 30
+      },
+      "missed": [],
+      "same_results": [
+        "line 10, 1 to 2: PERFORM VARYING WS-S FROM 1 BY 1 UNTIL WS-S > 1189",
+        "line 10, 1 to 2: PERFORM VARYING WS-S FROM 1 BY 1 UNTIL WS-S > 1189",
+        "line 10, > to >=: PERFORM VARYING WS-S FROM 1 BY 1 UNTIL WS-S > 1189",
+        "line 17, + to -: COMPUTE WS-S = WS-TOTAL + 1",
+        "line 17, 1 to 2: COMPUTE WS-S = WS-TOTAL + 1",
+        "line 27, 1 to 2: PERFORM VARYING WS-S FROM 1 BY 1 UNTIL WS-S > WS-TOTAL",
+        "line 27, > to >=: PERFORM VARYING WS-S FROM 1 BY 1 UNTIL WS-S > WS-TOTAL",
+        "line 31, < to <=: IF WS-GAP < RESULT"
+      ],
+      "task_id": "FT3-EVEN-SPLIT",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 16
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-EXAM-RESULT",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 25,
+        "same results": 2
+      },
+      "missed": [],
+      "same_results": [
+        "line 12, >= to >: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I >= L-COUNT",
+        "line 15, < to <=: IF WS-T(WS-J) < WS-T(WS-I)"
+      ],
+      "task_id": "FT3-EXTREME-GAP",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 18,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 15, 1 to 2: COMPUTE WS-LEN = WS-I - WS-START-NOW + 1"
+      ],
+      "task_id": "FT3-FALLING-STRETCH",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 16,
+        "does not compile": 3
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-FRACTION-SUM",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 29,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 32, > to >=: IF WS-N(WS-A) > WS-BIG"
+      ],
+      "task_id": "FT3-FRIEND-GROUPS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 12
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-FUEL-ROUTE",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "same results": 4,
+        "found": 20
+      },
+      "missed": [],
+      "same_results": [
+        "line 12, 1 to 2: MOVE L-TEXT(WS-I + 1:1) TO WS-D",
+        "line 8, 1 to 2: MOVE L-TEXT(1:1) TO WS-D",
+        "line 10, > to >=: PERFORM VARYING WS-I FROM 2 BY 2 UNTIL WS-I > L-COUNT",
+        "line 11, 1 to 2: MOVE L-TEXT(WS-I:1) TO WS-OP"
+      ],
+      "task_id": "FT3-INFIX-VALUE",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 10
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-KEEL-MARGIN",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 29
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-KEYED-SHIFT",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 37,
+        "same results": 11
+      },
+      "missed": [],
+      "same_results": [
+        "line 40, > to >=: IF WS-SCORE > RESULT",
+        "line 16, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 16, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 16, > to >=: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 16, 12 to 13: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 17, > to >=: PERFORM VARYING WS-P FROM 1 BY 1 UNTIL WS-P > 12",
+        "line 17, 12 to 13: PERFORM VARYING WS-P FROM 1 BY 1 UNTIL WS-P > 12",
+        "line 18, 4 to 5: PERFORM VARYING WS-K FROM 1 BY 3 UNTIL WS-K > 4",
+        "line 21, 13 to 14: MOVE 13 TO WS-Q",
+        "line 25, < to <=: IF WS-G(WS-P) < WS-G(WS-Q)",
+        "line 35, 0 to 1: MOVE 0 TO RESULT"
+      ],
+      "task_id": "FT3-LARGEST-PATCH",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 8
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-LAST-CHAIR",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 14
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-LATE-PEAKS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 16
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-LETTER-VARIETY",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 12
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-LIBRARY-FINE",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 85,
+        "same results": 3
+      },
+      "missed": [],
+      "same_results": [
+        "line 16, 1 to 2: PERFORM VARYING WS-Q FROM 1 BY 1 UNTIL WS-Q > 30",
+        "line 16, 1 to 2: PERFORM VARYING WS-Q FROM 1 BY 1 UNTIL WS-Q > 30",
+        "line 16, > to >=: PERFORM VARYING WS-Q FROM 1 BY 1 UNTIL WS-Q > 30"
+      ],
+      "task_id": "FT3-LIFE-GRID",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 11
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-LIFT-SECONDS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 33,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 9, 41 to 42: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 41"
+      ],
+      "task_id": "FT3-LINE-WRAP",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 33
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-LONG-ADD",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 21,
+        "does not compile": 1,
+        "same results": 5
+      },
+      "missed": [],
+      "same_results": [
+        "line 21, < to <=: OR (WS-B = WS-A AND RESULT(WS-J) < RESULT(WS-I))",
+        "line 9, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 9, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 9, > to >=: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 15, >= to >: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I >= L-COUNT"
+      ],
+      "task_id": "FT3-MAGNITUDE-ORDER",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 14
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-MIRROR-MATCHES",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 25
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-MONEY-TEXT",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 11
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-NEAREST-SLOT",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 33,
+        "same results": 3
+      },
+      "missed": [],
+      "same_results": [
+        "line 7, > to >=: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 14, >= to >: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I >= L-COUNT",
+        "line 30, >= to >: PERFORM UNTIL WS-I >= WS-J"
+      ],
+      "task_id": "FT3-NEXT-ORDER",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 6,
+        "does not compile": 1
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-NOTE-BREAKDOWN",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 14,
+        "does not compile": 2
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-PACKED-STOCK",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 22,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 10, 99 to 100: MOVE 99 TO WS-HIGH"
+      ],
+      "task_id": "FT3-PACKING-RATE",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 9,
+        "same results": 2
+      },
+      "missed": [],
+      "same_results": [
+        "line 6, <= to <: WHEN WS-LEFT-OVER <= 0",
+        "line 8, > to >=: WHEN WS-LEFT-OVER > L-SIZE"
+      ],
+      "task_id": "FT3-PAGE-FILL",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 18,
+        "same results": 6
+      },
+      "missed": [],
+      "same_results": [
+        "line 10, 1 to 2: MOVE L-TEXT(WS-I:1) TO RESULT(1:1)",
+        "line 10, 1 to 2: MOVE L-TEXT(WS-I:1) TO RESULT(1:1)",
+        "line 12, 1 to 2: IF RESULT(WS-TOP:1) = L-TEXT(WS-I:1)",
+        "line 13, 1 to 2: MOVE SPACE TO RESULT(WS-TOP:1)",
+        "line 17, 1 to 2: MOVE L-TEXT(WS-I:1) TO RESULT(WS-TOP:1)",
+        "line 17, 1 to 2: MOVE L-TEXT(WS-I:1) TO RESULT(WS-TOP:1)"
+      ],
+      "task_id": "FT3-PAIR-COLLAPSE",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 8,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 5, > to >=: IF L-MINUTES > 15"
+      ],
+      "task_id": "FT3-PARKING-BLOCKS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 44
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-PEAK-CELLS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 31
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-PEG-FEEDBACK",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "does not compile": 4,
+        "found": 12,
+        "same results": 7
+      },
+      "missed": [],
+      "same_results": [
+        "line 2, 4 to 5: MOVE L-PLATE(5:4) TO RESULT(1:4)",
+        "line 3, 1 to 2: MOVE \"-\" TO RESULT(5:1)",
+        "line 4, 1 to 2: MOVE L-PLATE(3:1) TO RESULT(6:1)",
+        "line 4, 1 to 2: MOVE L-PLATE(3:1) TO RESULT(6:1)",
+        "line 5, 1 to 2: MOVE L-PLATE(2:1) TO RESULT(7:1)",
+        "line 5, 1 to 2: MOVE L-PLATE(2:1) TO RESULT(7:1)",
+        "line 6, 1 to 2: MOVE L-PLATE(1:1) TO RESULT(8:1)"
+      ],
+      "task_id": "FT3-PLATE-SWAP",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 25,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 11, 1 to 2: MOVE L-TEXT(WS-I:1) TO WS-C"
+      ],
+      "task_id": "FT3-POSTFIX-VALUE",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 6
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-PRICE-NINE",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 23,
+        "same results": 6
+      },
+      "missed": [],
+      "same_results": [
+        "line 27, 0 to 1: MOVE 0 TO RESULT",
+        "line 29, > to >=: IF WS-F(WS-I) > RESULT",
+        "line 10, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 10, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 10, > to >=: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 11, 0 to 1: MOVE 0 TO WS-F(WS-I)"
+      ],
+      "task_id": "FT3-PROJECT-END",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 19,
+        "same results": 7
+      },
+      "missed": [],
+      "same_results": [
+        "line 5, > to >=: WHEN L-X > 0 AND L-Y > 0",
+        "line 5, > to >=: WHEN L-X > 0 AND L-Y > 0",
+        "line 7, < to <=: WHEN L-X < 0 AND L-Y > 0",
+        "line 7, 0 to 1: WHEN L-X < 0 AND L-Y > 0",
+        "line 7, > to >=: WHEN L-X < 0 AND L-Y > 0",
+        "line 9, < to <=: WHEN L-X < 0",
+        "line 9, 0 to 1: WHEN L-X < 0"
+      ],
+      "task_id": "FT3-QUADRANT-CODE",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 33
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-RALLY-GAMES",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 17
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-RATE-LIMITER",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 24,
+        "same results": 4
+      },
+      "missed": [],
+      "same_results": [
+        "line 12, 1 to 2: PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > 6",
+        "line 12, 1 to 2: PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > 6",
+        "line 12, > to >=: PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > 6",
+        "line 24, < to <=: IF WS-U(WS-J) < WS-U(WS-OLD)"
+      ],
+      "task_id": "FT3-RECENT-PAGES",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 12
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-RECORD-JUMPS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 19,
+        "same results": 4
+      },
+      "missed": [],
+      "same_results": [
+        "line 9, 1 to 2: MOVE 0 TO WS-B(1)",
+        "line 12, >= to >: PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J >= WS-I",
+        "line 15, 0 to 1: IF WS-K > 0",
+        "line 18, > to >=: IF WS-GAIN > WS-B(WS-I)"
+      ],
+      "task_id": "FT3-REST-DAY-TRADES",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 52,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 14, + to -: COMPUTE WS-DIR = FUNCTION MOD(WS-DIR + 2, 4) + 1"
+      ],
+      "task_id": "FT3-ROVER-FACING",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 15
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-SALES-BONUS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 36,
+        "same results": 3
+      },
+      "missed": [],
+      "same_results": [
+        "line 11, 1 to 2: PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > 13",
+        "line 11, 1 to 2: PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > 13",
+        "line 11, > to >=: PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > 13"
+      ],
+      "task_id": "FT3-SHARED-CHUNK",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "same results": 4,
+        "found": 25
+      },
+      "missed": [],
+      "same_results": [
+        "line 10, 1 to 2: PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > 5",
+        "line 10, 1 to 2: PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > 5",
+        "line 10, > to >=: PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > 5",
+        "line 16, < to <=: IF WS-T(WS-J) < WS-T(WS-B)"
+      ],
+      "task_id": "FT3-SHORT-LINES",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 8,
+        "same results": 4,
+        "does not compile": 4
+      },
+      "missed": [],
+      "same_results": [
+        "line 2, 1 to 2: MOVE \"#\" TO RESULT(1:1)",
+        "line 3, 4 to 5: MOVE L-ACCOUNT(7:4) TO RESULT(2:4)",
+        "line 4, 1 to 2: MOVE \"/\" TO RESULT(6:1)",
+        "line 5, 2 to 3: MOVE L-ACCOUNT(1:2) TO RESULT(7:2)"
+      ],
+      "task_id": "FT3-SHORT-REFERENCE",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 32,
+        "same results": 7,
+        "does not compile": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 11, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 11, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 11, > to >=: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 17, < to <=: IF WS-DONE(WS-J) = 0 AND L-ARRIVALS(WS-J) < WS-NXT",
+        "line 21, > to >=: IF WS-NXT > WS-CLOCK",
+        "line 31, < to <=: IF L-LENGTHS(WS-J) < L-LENGTHS(WS-B)",
+        "line 37, 1 to 2: MOVE 1 TO WS-DONE(WS-B)"
+      ],
+      "task_id": "FT3-SHORTEST-JOB",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 14
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-SMOOTHED-LEVEL",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 10
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-SNACK-MACHINE",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 11
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-SNAKE-SEAT",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 12,
+        "same results": 2
+      },
+      "missed": [],
+      "same_results": [
+        "line 7, > to >=: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT",
+        "line 12, < to <=: IF RESULT = -1 OR WS-DIFF < RESULT"
+      ],
+      "task_id": "FT3-SPACED-PAIR",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 3
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-SPLIT-BILL",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 8,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 6, removed: MOVE -999999 TO WS-FREE-AT"
+      ],
+      "task_id": "FT3-TALK-PICKER",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 6
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-TANK-AFTER",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "same results": 2,
+        "found": 27
+      },
+      "missed": [],
+      "same_results": [
+        "line 12, > to >=: IF L-DATA(WS-I) > WS-LOW",
+        "line 9, 0 to 1: MOVE 0 TO WS-LOW WS-HIGH"
+      ],
+      "task_id": "FT3-TEAM-BLOCKS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 28
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-TENPIN-TOTAL",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 2
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-THOUSANDS-TEXT",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 19,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 13, > to >=: IF WS-LEFT-NOW(WS-I) > L-SLICE"
+      ],
+      "task_id": "FT3-TIME-SLICES",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 10
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-TOLL-STAIRS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "same results": 3,
+        "found": 15
+      },
+      "missed": [],
+      "same_results": [
+        "line 7, 1 to 2: PERFORM VARYING WS-AT FROM 1 BY 1 UNTIL WS-AT > 12",
+        "line 7, 1 to 2: PERFORM VARYING WS-AT FROM 1 BY 1 UNTIL WS-AT > 12",
+        "line 7, > to >=: PERFORM VARYING WS-AT FROM 1 BY 1 UNTIL WS-AT > 12"
+      ],
+      "task_id": "FT3-TRAIL-LENGTH",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 4
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-TRIP-FUEL",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 19,
+        "same results": 2
+      },
+      "missed": [],
+      "same_results": [
+        "line 7, + to -: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I + 2 > L-COUNT",
+        "line 10, >= to >: PERFORM UNTIL WS-J >= WS-K"
+      ],
+      "task_id": "FT3-TRIPLE-TARGET",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 7
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-TURN-TO-BEARING",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 19
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-TURNSTILE-LOG",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 12
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-TWELVE-HOUR",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 19,
+        "same results": 2
+      },
+      "missed": [],
+      "same_results": [
+        "line 15, 1 to 2: MOVE L-TEXT(WS-P + 1:1) TO RESULT(WS-OUT-POS:1)",
+        "line 12, 1 to 2: MOVE L-TEXT(WS-P:1) TO WS-D"
+      ],
+      "task_id": "FT3-UNPACK-RUNS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 23,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 23, < to <=: IF RESULT = 0 OR WS-LEN < RESULT"
+      ],
+      "task_id": "FT3-VARIETY-WINDOW",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "same results": 5,
+        "found": 25
+      },
+      "missed": [],
+      "same_results": [
+        "line 8, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5",
+        "line 8, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5",
+        "line 8, > to >=: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5",
+        "line 18, > to >=: IF WS-V(WS-I) > WS-W",
+        "line 22, > to >=: IF WS-V(WS-I) > WS-S"
+      ],
+      "task_id": "FT3-VOTE-MARGIN",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "same results": 3,
+        "found": 17
+      },
+      "missed": [],
+      "same_results": [
+        "line 8, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 8, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
+        "line 8, > to >=: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12"
+      ],
+      "task_id": "FT3-WARMER-WAIT",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 23
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-WEIGHTED-CHECK",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 5
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-WHOLE-FROM-PARTS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 15,
+        "same results": 3
+      },
+      "missed": [],
+      "same_results": [
+        "line 15, > to >=: IF WS-J > WS-I AND WS-AREA > RESULT",
+        "line 8, > to >=: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT",
+        "line 11, < to <=: IF L-DATA(WS-J) < WS-LOW"
+      ],
+      "task_id": "FT3-WIDEST-BANNER",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 39,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 16, 0 to 1: PERFORM VARYING WS-J FROM 0 BY 1 UNTIL WS-J > WS-M"
+      ],
+      "task_id": "FT3-WORD-EDITS",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 28,
+        "same results": 1
+      },
+      "missed": [],
+      "same_results": [
+        "line 14, 1 to 2: MOVE 0 TO WS-OLD(1) WS-OLD(L-COUNT + 2)"
+      ],
+      "task_id": "FT3-XOR-ROW",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    },
+    {
+      "wrong_versions": {
+        "found": 14
+      },
+      "missed": [],
+      "same_results": [],
+      "task_id": "FT3-ZIGZAG-TOTAL",
+      "compiled": true,
+      "message": "",
+      "format": true,
+      "cases_run": 72,
+      "cases_failed": []
+    }
+  ]
+}

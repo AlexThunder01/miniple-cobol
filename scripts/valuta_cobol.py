@@ -250,7 +250,8 @@ def displayed(value, decl, count):
     if count:
         return "\n".join(str(v) for v in (value + [0] * count)[:count])
     size = re.search(r"PIC X\((\d+)\)", decl)
-    return str(value)[: int(size[1])] if size else str(value)
+    # A blank text field still displays one line of spaces.
+    return str(value)[: int(size[1])] or " " if size else str(value)
 
 
 def trivial_passes(decl, count, fixtures):

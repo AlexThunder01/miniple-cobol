@@ -1,0 +1,2002 @@
+{
+  "FT3-BREAK-MINUTES": [
+    [
+      0.38,
+      "this test",
+      "FT3-CLOCK-LABEL",
+      "A clock shows MINUTES minutes after midnight (0..1439). Move it by SHIFT minutes, which can be negative, wrapping at midnight. Return the new time as HH:MM on a 24-hour clock with two digits in both parts."
+    ],
+    [
+      0.352,
+      "corpus",
+      "TOTAL-MINUTES",
+      "Return the total minutes from hours and minutes."
+    ],
+    [
+      0.263,
+      "corpus",
+      "MIN-TO-SEC",
+      "Convert minutes to seconds."
+    ]
+  ],
+  "FT3-PARKING-BLOCKS": [
+    [
+      0.426,
+      "corpus",
+      "TOTAL-MINUTES",
+      "Return the total minutes from hours and minutes."
+    ],
+    [
+      0.325,
+      "corpus",
+      "MIN-TO-SEC",
+      "Convert minutes to seconds."
+    ],
+    [
+      0.321,
+      "corpus",
+      "HOURS-TO-MIN",
+      "Convert hours to minutes."
+    ]
+  ],
+  "FT3-SNAKE-SEAT": [
+    [
+      0.165,
+      "this test",
+      "FT3-BOUNCE-SUM",
+      "CELLS holds a grid with 3 rows and 4 columns, row by row. A ball starts on the top left cell and moves diagonally, one row down and one column to the right at each step. When the next step would leave the grid at the top or bottom, the ball first reverses its row direction. When it would leave at the left or right, it first reverses its column direction. Both can happen at once. Return the sum of the values of the first COUNT cells the ball stands on, including the start. Count a cell again each time the ball comes back to it. COUNT is in 0..40."
+    ],
+    [
+      0.163,
+      "this test",
+      "FT3-PEAK-CELLS",
+      "CELLS holds a grid with 3 rows and 4 columns, row by row. A cell is a peak if it is strictly greater than every cell that shares a side with it. Return the sum of the values of all peaks, or zero if there are none."
+    ],
+    [
+      0.155,
+      "corpus",
+      "MTX-COLSUM",
+      "Sum each column."
+    ]
+  ],
+  "FT3-COMFORT-GAP": [
+    [
+      0.242,
+      "training v2",
+      "DEC-CHANGE-012",
+      "Change: 99.99 - 75.0."
+    ],
+    [
+      0.242,
+      "training v2",
+      "DEC-CHANGE-016",
+      "Change: 90.0 - 60.0."
+    ],
+    [
+      0.242,
+      "training v2",
+      "DEC-CHANGE-007",
+      "Change: 80.0 - 45.5."
+    ]
+  ],
+  "FT3-CUBES-IN-BOX": [
+    [
+      0.208,
+      "corpus",
+      "CUBE",
+      "Return the cube of an integer."
+    ],
+    [
+      0.207,
+      "corpus",
+      "COUNT-POSITIVE",
+      "Return how many of the first count values are strictly positive."
+    ],
+    [
+      0.2,
+      "corpus",
+      "COUNT-ZEROS",
+      "Return how many of the first count values are zero."
+    ]
+  ],
+  "FT3-SPLIT-BILL": [
+    [
+      0.303,
+      "this test",
+      "FT3-FRIEND-GROUPS",
+      "There are PEOPLE people (1..12), numbered from 1. For each I in 1..COUNT, persons FIRSTS(I) and SECONDS(I) are friends. COUNT is in 0..12. Two people belong to the same group if a chain of friendships connects them, and a person without friends is a group of one. Return 100 times the number of groups plus the size of the largest group."
+    ],
+    [
+      0.18,
+      "this test",
+      "FT3-CANOE-PAIRS",
+      "The first COUNT entries (0..12) are the weights of people, in nondecreasing order. Each canoe carries one or two people with a total weight of at most LIMIT. Nobody weighs more than LIMIT. Return the smallest number of canoes that carries everyone."
+    ],
+    [
+      0.142,
+      "corpus",
+      "ALTERNATING-SUM",
+      "Return v1 - v2 + v3 - v4 ... over the first count values."
+    ]
+  ],
+  "FT3-LIFT-SECONDS": [
+    [
+      0.182,
+      "corpus",
+      "HMS-TO-SEC",
+      "Convert hours, minutes, seconds to total seconds."
+    ],
+    [
+      0.174,
+      "corpus",
+      "FLOOR-SQRT-1",
+      "Return the floor of sqrt(n)."
+    ],
+    [
+      0.168,
+      "corpus",
+      "MIN-TO-SEC",
+      "Convert minutes to seconds."
+    ]
+  ],
+  "FT3-LIBRARY-FINE": [
+    [
+      0.194,
+      "corpus",
+      "DAYS-TO-HOURS",
+      "Convert days to hours."
+    ],
+    [
+      0.189,
+      "corpus",
+      "DAYS-IN-MONTH",
+      "Return the number of days in a given month of a given year."
+    ],
+    [
+      0.178,
+      "corpus",
+      "WEEKS-TO-DAYS",
+      "Convert weeks to days."
+    ]
+  ],
+  "FT3-CLOCK-HANDS": [
+    [
+      0.336,
+      "this test",
+      "FT3-TWELVE-HOUR",
+      "Convert a time given as HOUR (0..23) and MINUTE (0..59) to a 12-hour clock. Return the hour without a leading zero, a colon, two digits for the minutes, one space and AM or PM. Midnight is 12:00 AM and noon is 12:00 PM."
+    ],
+    [
+      0.229,
+      "this test",
+      "FT3-CLOCK-LABEL",
+      "A clock shows MINUTES minutes after midnight (0..1439). Move it by SHIFT minutes, which can be negative, wrapping at midnight. Return the new time as HH:MM on a 24-hour clock with two digits in both parts."
+    ],
+    [
+      0.212,
+      "this test",
+      "FT3-ANGLE-PACK",
+      "SECONDS is an angle in seconds of arc, in 0..999999. Split it into degrees, minutes and seconds, with 60 minutes in a degree and 60 seconds in a minute. Return one number whose last two digits are the seconds, the two digits before them the minutes, and the leading digits the degrees."
+    ]
+  ],
+  "FT3-PRICE-NINE": [
+    [
+      0.342,
+      "corpus",
+      "MIN-DIGIT-1",
+      "Return the smallest digit in n."
+    ],
+    [
+      0.283,
+      "corpus",
+      "MIN-DIGIT",
+      "Return the smallest decimal digit of n."
+    ],
+    [
+      0.272,
+      "corpus",
+      "UNIT-PRICE",
+      "Return the price of a single unit from a total and a quantity."
+    ]
+  ],
+  "FT3-QUADRANT-CODE": [
+    [
+      0.171,
+      "corpus",
+      "DISTANCE-3D",
+      "Return the distance of a 3D point from the origin."
+    ],
+    [
+      0.126,
+      "corpus",
+      "NEEDS-REORDER",
+      "Return 1 if on-hand stock is below the reorder point, else 0."
+    ],
+    [
+      0.107,
+      "this test",
+      "FT3-TURN-TO-BEARING",
+      "A boat has heading HEADING and must turn to bearing TARGET. Both are whole degrees in 0..359. Return the smallest turn in degrees. A clockwise turn, toward higher bearings, is positive and a counterclockwise turn is negative. Return 180 for a half turn."
+    ]
+  ],
+  "FT3-PAGE-FILL": [
+    [
+      0.35,
+      "this test",
+      "FT3-RECENT-PAGES",
+      "A memory with SLOTS places (1..6) starts empty. Read the first COUNT page numbers (0..12) in order. If a page is in the memory, it is a hit. Otherwise it is a miss and the page is stored. If the memory is full, the new page replaces the page whose latest use, as a hit or a miss, is longest ago. Return the number of misses."
+    ],
+    [
+      0.302,
+      "final test v2",
+      "FNL-DUAL-PRINTERS",
+      "Two printers start at time zero. The first finishes a page every A minutes and the second every B minutes. Both intervals are positive. Return the first integer minute at which their total finished pages reach GOAL. A goal of zero is reached at time zero."
+    ],
+    [
+      0.145,
+      "training v2",
+      "DEC-QTY-013",
+      "Total: 9 × 11.11."
+    ]
+  ],
+  "FT3-DIAL-TURN": [
+    [
+      0.182,
+      "this test",
+      "FT3-TURN-TO-BEARING",
+      "A boat has heading HEADING and must turn to bearing TARGET. Both are whole degrees in 0..359. Return the smallest turn in degrees. A clockwise turn, toward higher bearings, is positive and a counterclockwise turn is negative. Return 180 for a half turn."
+    ],
+    [
+      0.145,
+      "corpus",
+      "CTR-VOWEL",
+      "Insert '*' around each vowel."
+    ],
+    [
+      0.129,
+      "corpus",
+      "SUM-EVEN-UPTO",
+      "Return the sum of the even numbers from 1 to n."
+    ]
+  ],
+  "FT3-COUPON-CHOICE": [
+    [
+      0.279,
+      "corpus",
+      "MATRIX-IS-DIAGONAL",
+      "Return 1 if all off-diagonal cells of an n x n matrix are zero."
+    ],
+    [
+      0.236,
+      "training v2",
+      "DEC-PCT-001",
+      "Apply percentage discount to price."
+    ],
+    [
+      0.222,
+      "final test v2",
+      "FNL-HYSTERESIS",
+      "An alarm starts off. A reading at or above L-HIGH turns it on, and a reading at or below L-LOW turns it off. Intermediate readings preserve the state. Count off-to-on transitions among the first L-COUNT readings (0 to 12). L-LOW is strictly lower than L-HIGH."
+    ]
+  ],
+  "FT3-KEEL-MARGIN": [
+    [
+      0.17,
+      "corpus",
+      "PROFIT-MARGIN",
+      "Return the profit margin as a percentage of revenue."
+    ],
+    [
+      0.159,
+      "corpus",
+      "ARRAY-SUM-FLOAT",
+      "Return the sum of the first count real values."
+    ],
+    [
+      0.152,
+      "corpus",
+      "ARRAY-MAX-FLOAT",
+      "Return the largest of the first count real values."
+    ]
+  ],
+  "FT3-PLATE-SWAP": [
+    [
+      0.289,
+      "corpus",
+      "MAX-THREE",
+      "Return the largest of three integers."
+    ],
+    [
+      0.265,
+      "final test v2",
+      "FNL-PAIRED-SYMBOL-ID",
+      "Return 1 if TEXT has the structure AADD-AA. Each A is an uppercase ASCII letter and each D a decimal digit. After the hyphen, the two letters must repeat the starting pair in reverse order. Only the seven supplied characters are examined."
+    ],
+    [
+      0.236,
+      "corpus",
+      "DIGIT-SUM-1",
+      "Return the sum of digits of n."
+    ]
+  ],
+  "FT3-SHORT-REFERENCE": [
+    [
+      0.266,
+      "corpus",
+      "CHAR-ORD",
+      "Return the ASCII code of a character."
+    ],
+    [
+      0.245,
+      "corpus",
+      "CHAR-FROM-CODE",
+      "Return the character with the given ASCII code."
+    ],
+    [
+      0.192,
+      "corpus",
+      "FIRST-N-CHARS",
+      "Return the first n characters of text."
+    ]
+  ],
+  "FT3-EXAM-RESULT": [
+    [
+      0.157,
+      "corpus",
+      "PASS-FAIL",
+      "Return 1 if the score is a pass (>= 60), else 0."
+    ],
+    [
+      0.131,
+      "this test",
+      "FT3-SMOOTHED-LEVEL",
+      "A sensor gives the first COUNT readings (0..12), all zero or more. The level starts at the first reading. For every later reading, the new level is three times the old level plus the reading, divided by 4 and rounded down. Return the final level, or zero without readings."
+    ],
+    [
+      0.113,
+      "training v3.3",
+      "V32-0142",
+      "Start at level zero. Read N events (0..12), each an integer from 0 to 99. TARGET and LIMIT are in 1..99, with LIMIT at least 2. If the event is at least LIMIT, add the event plus 2. Otherwise subtract the event and floor at zero. Stop immediately after the first event leaving the level at least TARGET, or after N events. Return the number of executed events."
+    ]
+  ],
+  "FT3-TRIP-FUEL": [
+    [
+      0.264,
+      "corpus",
+      "FUEL-EFFICIENCY",
+      "Return distance travelled per unit of fuel."
+    ],
+    [
+      0.226,
+      "corpus",
+      "MS-TO-KMH",
+      "Convert metres per second to kilometres per hour."
+    ],
+    [
+      0.226,
+      "corpus",
+      "KMH-TO-MS",
+      "Convert kilometres per hour to metres per second."
+    ]
+  ],
+  "FT3-CURRENCY-DESK": [
+    [
+      0.315,
+      "training v3.3",
+      "V32-0199",
+      "BASE and SECOND are amounts from 0.00 through 9999.99. COUNT is 0 through 99. RATE is basis points from 0 through 10000, with 10000 meaning 100 percent. To compute the charge, multiply BASE by COUNT and then by RATE. Round to the nearest cent, with half cents rounded upward. Return the rounded charge."
+    ],
+    [
+      0.311,
+      "training v3.3",
+      "V32-0167",
+      "BASE and SECOND are amounts from 0.00 through 9999.99. COUNT is 0 through 99. RATE is basis points from 0 through 10000, with 10000 meaning 100 percent. To compute the charge, multiply the base amount by RATE. Round to the nearest cent, with half cents rounded upward. Return the rounded charge."
+    ],
+    [
+      0.309,
+      "training v3.3",
+      "V32-0200",
+      "BASE and SECOND are amounts from 0.00 through 9999.99. COUNT is 0 through 99. RATE is basis points from 0 through 10000, with 10000 meaning 100 percent. To compute the charge, multiply BASE by COUNT and then by RATE. Round to the nearest cent, with ties going to the even cent. Return the rounded charge."
+    ]
+  ],
+  "FT3-NOTE-BREAKDOWN": [
+    [
+      0.304,
+      "corpus",
+      "COUNT-ZEROS",
+      "Return how many of the first count values are zero."
+    ],
+    [
+      0.283,
+      "corpus",
+      "COUNT-EQUAL",
+      "Return how many of the first count values equal the first value."
+    ],
+    [
+      0.281,
+      "corpus",
+      "COUNT-EVEN",
+      "Return how many of the first count values are even."
+    ]
+  ],
+  "FT3-TURN-TO-BEARING": [
+    [
+      0.195,
+      "corpus",
+      "RAD-TO-DEG",
+      "Convert radians to degrees."
+    ],
+    [
+      0.195,
+      "corpus",
+      "DEG-TO-RAD",
+      "Convert degrees to radians."
+    ],
+    [
+      0.182,
+      "this test",
+      "FT3-DIAL-TURN",
+      "A dial has SIZE positions numbered from 0 through SIZE minus 1. It points at position AT. Turn it by CLICKS positions. Positive clicks go to higher numbers and negative clicks to lower ones, and the dial wraps around in both directions. Return its new position."
+    ]
+  ],
+  "FT3-SALES-BONUS": [
+    [
+      0.249,
+      "final test v2",
+      "FNL-DUAL-PRINTERS",
+      "Two printers start at time zero. The first finishes a page every A minutes and the second every B minutes. Both intervals are positive. Return the first integer minute at which their total finished pages reach GOAL. A goal of zero is reached at time zero."
+    ],
+    [
+      0.216,
+      "this test",
+      "FT3-CHEAPEST-ROUTE",
+      "Towns are numbered 1..12. For each I in 1..COUNT, a one-way road leads from town STARTS(I) to town ENDS(I) and costs TOLLS(I), which is positive. COUNT is in 0..12. Travel from town 1 to town GOAL along these roads. Return the lowest total cost, or -1 if GOAL cannot be reached. The cost is zero if GOAL is 1."
+    ],
+    [
+      0.212,
+      "corpus",
+      "DOUBLE-NUM",
+      "Return n doubled."
+    ]
+  ],
+  "FT3-TANK-AFTER": [
+    [
+      0.329,
+      "this test",
+      "FT3-FUEL-ROUTE",
+      "A truck starts with START litres in a tank of CAP litres. The first COUNT entries (0..12) are the litres needed for each leg. The truck stops for good before the first leg that needs more fuel than it has. After each finished leg it adds FILL litres, but the tank never holds more than CAP. Return 1000 times the number of finished legs plus the litres left at the end."
+    ],
+    [
+      0.233,
+      "corpus",
+      "ML-TO-L",
+      "Convert millilitres to litres."
+    ],
+    [
+      0.233,
+      "corpus",
+      "L-TO-ML",
+      "Convert litres to millilitres."
+    ]
+  ],
+  "FT3-CLOCK-LABEL": [
+    [
+      0.497,
+      "this test",
+      "FT3-TWELVE-HOUR",
+      "Convert a time given as HOUR (0..23) and MINUTE (0..59) to a 12-hour clock. Return the hour without a leading zero, a colon, two digits for the minutes, one space and AM or PM. Midnight is 12:00 AM and noon is 12:00 PM."
+    ],
+    [
+      0.425,
+      "this test",
+      "FT3-CLOCK-GAP",
+      "FROM and UNTIL are times on a 24-hour clock, written as HH:MM. Return how many minutes pass from FROM until the clock next shows UNTIL. The gap can cross midnight. If both times are equal, a full day passes."
+    ],
+    [
+      0.38,
+      "this test",
+      "FT3-BREAK-MINUTES",
+      "A shift runs from START to FINISH, given in minutes after midnight (0..1439), with FINISH at least START. Return the paid minutes. A shift longer than 360 minutes loses 30 unpaid minutes. A shift longer than 540 minutes loses 45 minutes instead."
+    ]
+  ],
+  "FT3-TWELVE-HOUR": [
+    [
+      0.497,
+      "this test",
+      "FT3-CLOCK-LABEL",
+      "A clock shows MINUTES minutes after midnight (0..1439). Move it by SHIFT minutes, which can be negative, wrapping at midnight. Return the new time as HH:MM on a 24-hour clock with two digits in both parts."
+    ],
+    [
+      0.336,
+      "this test",
+      "FT3-CLOCK-HANDS",
+      "An analogue clock shows HOUR (0..23) and MINUTE (0..59). The hour hand moves continuously between the hours. Return twice the smaller angle between the two hands, in degrees, so the answer is always a whole number."
+    ],
+    [
+      0.309,
+      "this test",
+      "FT3-CLOCK-GAP",
+      "FROM and UNTIL are times on a 24-hour clock, written as HH:MM. Return how many minutes pass from FROM until the clock next shows UNTIL. The gap can cross midnight. If both times are equal, a full day passes."
+    ]
+  ],
+  "FT3-WHOLE-FROM-PARTS": [
+    [
+      0.359,
+      "this test",
+      "FT3-FRACTION-SUM",
+      "Add the fractions A/B and C/D. The numerators can be negative and the denominators are positive. Return the sum in lowest terms, with the numerator in RESULT(1) and a positive denominator in RESULT(2). A sum of zero is 0/1."
+    ],
+    [
+      0.338,
+      "corpus",
+      "COUNT-POSITIVE",
+      "Return how many of the first count values are strictly positive."
+    ],
+    [
+      0.327,
+      "corpus",
+      "COUNT-ZEROS",
+      "Return how many of the first count values are zero."
+    ]
+  ],
+  "FT3-CODE-CHECK-DIGIT": [
+    [
+      0.653,
+      "this test",
+      "FT3-WEIGHTED-CHECK",
+      "The first COUNT characters of TEXT (1..12) are digits. Starting from the last of these digits and moving left, multiply the digits by 2, 3, 4, 5, 6 and 7, then start again from 2. Add the products. Return the smallest number, zero or more, that must be added to reach a multiple of 11."
+    ],
+    [
+      0.343,
+      "corpus",
+      "DIGIT-COUNT-1",
+      "Return the number of digits in n."
+    ],
+    [
+      0.338,
+      "corpus",
+      "DIGIT-SUM-1",
+      "Return the sum of digits of n."
+    ]
+  ],
+  "FT3-PACKED-STOCK": [
+    [
+      0.282,
+      "corpus",
+      "MAX-DIGIT-1",
+      "Return the largest digit in n."
+    ],
+    [
+      0.275,
+      "corpus",
+      "MIN-DIGIT-1",
+      "Return the smallest digit in n."
+    ],
+    [
+      0.233,
+      "corpus",
+      "LAST-DIGIT",
+      "Return the last decimal digit of n."
+    ]
+  ],
+  "FT3-ANGLE-PACK": [
+    [
+      0.56,
+      "corpus",
+      "MIN-TO-SEC",
+      "Convert minutes to seconds."
+    ],
+    [
+      0.509,
+      "corpus",
+      "HMS-TO-SEC",
+      "Convert hours, minutes, seconds to total seconds."
+    ],
+    [
+      0.306,
+      "corpus",
+      "SECONDS-TO-DAYS",
+      "Convert a whole number of seconds to days (integer)."
+    ]
+  ],
+  "FT3-RECORD-JUMPS": [
+    [
+      0.291,
+      "corpus",
+      "COUNT-POSITIVE",
+      "Return how many of the first count values are strictly positive."
+    ],
+    [
+      0.286,
+      "corpus",
+      "COUNT-ZEROS",
+      "Return how many of the first count values are zero."
+    ],
+    [
+      0.277,
+      "corpus",
+      "COUNT-EXCEEDING",
+      "Return how many of the first count values are strictly above 10."
+    ]
+  ],
+  "FT3-ZIGZAG-TOTAL": [
+    [
+      0.461,
+      "corpus",
+      "LST-ALTSUM",
+      "Alternating sum."
+    ],
+    [
+      0.33,
+      "development v2.1",
+      "DEC-ADD-003",
+      "Add 99.99 + 0.01."
+    ],
+    [
+      0.33,
+      "development v2.1",
+      "DEC-ADD-015",
+      "Add 88.88 + 11.12."
+    ]
+  ],
+  "FT3-FALLING-STRETCH": [
+    [
+      0.214,
+      "corpus",
+      "SUM-EVENS",
+      "Return the sum of the even values among the first count values."
+    ],
+    [
+      0.206,
+      "corpus",
+      "MAX-ABS",
+      "Return the largest absolute value among the first count entries."
+    ],
+    [
+      0.206,
+      "corpus",
+      "SUM-EVEN",
+      "Return the sum of the even values among the first count entries."
+    ]
+  ],
+  "FT3-DIGIT-ROUNDS": [
+    [
+      0.443,
+      "corpus",
+      "FIRST-DIGIT",
+      "Return the leading decimal digit of n."
+    ],
+    [
+      0.387,
+      "this test",
+      "FT3-LONG-ADD",
+      "FIRST and SECOND each hold a whole number of 1 to 24 digits, written from the first position without leading zeros and followed by spaces. Return the exact sum as text, starting at the first position and without leading zeros."
+    ],
+    [
+      0.346,
+      "corpus",
+      "LAST-DIGIT",
+      "Return the last decimal digit of n."
+    ]
+  ],
+  "FT3-SMOOTHED-LEVEL": [
+    [
+      0.309,
+      "corpus",
+      "PERCENT-CHANGE",
+      "Return the percentage change from old to new value."
+    ],
+    [
+      0.284,
+      "corpus",
+      "RECIPROCAL",
+      "Return 1 divided by n."
+    ],
+    [
+      0.225,
+      "training v3.3",
+      "V32-0097",
+      "Start at level zero. Read N events (0..12), each an integer from 0 to 99. TARGET and LIMIT are in 1..99, with LIMIT at least 2. Add the event to the level and subtract 2 units, flooring at zero. Stop immediately after the first event leaving the level strictly above TARGET, or after N events. Return the final level, including the last executed event."
+    ]
+  ],
+  "FT3-NEAREST-SLOT": [
+    [
+      0.339,
+      "corpus",
+      "SUM-EVEN",
+      "Return the sum of the even values among the first count entries."
+    ],
+    [
+      0.333,
+      "corpus",
+      "ARRAY-CONTAINS",
+      "Return 1 if target is among the first count values, else 0."
+    ],
+    [
+      0.331,
+      "corpus",
+      "SUM-ODD-VALUES",
+      "Return the sum of the odd values among the first count entries."
+    ]
+  ],
+  "FT3-DIGIT-COMPLEMENT": [
+    [
+      0.423,
+      "corpus",
+      "COUNT-DIGITS-STR",
+      "Count the decimal-digit characters in text."
+    ],
+    [
+      0.37,
+      "corpus",
+      "LAST-DIGIT",
+      "Return the last decimal digit of n."
+    ],
+    [
+      0.368,
+      "corpus",
+      "MAX-DIGIT",
+      "Return the largest decimal digit of n."
+    ]
+  ],
+  "FT3-MIRROR-MATCHES": [
+    [
+      0.326,
+      "final test v2",
+      "FNL-DIFF-FRAGMENTS",
+      "Compare the first COUNT characters of LEFT and RIGHT, position by position. Count runs of consecutive mismatches. Equal characters end a run. Spaces are ordinary characters. COUNT is 0..24."
+    ],
+    [
+      0.305,
+      "corpus",
+      "COUNT-EQUAL",
+      "Return how many of the first count values equal the first value."
+    ],
+    [
+      0.298,
+      "corpus",
+      "COUNT-ZERO",
+      "Return how many of the first count values equal zero."
+    ]
+  ],
+  "FT3-SPACED-PAIR": [
+    [
+      0.265,
+      "corpus",
+      "SUM-POSITIVES",
+      "Return the sum of the strictly positive values among the first count values."
+    ],
+    [
+      0.237,
+      "corpus",
+      "SUM-EVENS",
+      "Return the sum of the even values among the first count values."
+    ],
+    [
+      0.236,
+      "corpus",
+      "MAX-ABS",
+      "Return the largest absolute value among the first count entries."
+    ]
+  ],
+  "FT3-CLEAR-VIEW": [
+    [
+      0.22,
+      "final test v2",
+      "FNL-SUPPORT-SPANS",
+      "Among the first COUNT heights, count pairs of positions i<j whose heights are equal and strictly positive. Every position strictly between them must have a smaller height. Adjacent positions of equal positive height qualify. COUNT is 0..12."
+    ],
+    [
+      0.105,
+      "corpus",
+      "ARRAY-LAST",
+      "Return the last of the count values."
+    ],
+    [
+      0.092,
+      "corpus",
+      "ARRAY-SUM",
+      "Return the sum of the first count values."
+    ]
+  ],
+  "FT3-LETTER-VARIETY": [
+    [
+      0.448,
+      "corpus",
+      "COUNT-CHAR-X",
+      "Count occurrences of the letter x (lowercase) in text."
+    ],
+    [
+      0.447,
+      "corpus",
+      "IS-UPPERCASE-CHAR",
+      "Return 1 if the character is an uppercase letter, else 0."
+    ],
+    [
+      0.41,
+      "corpus",
+      "IS-LETTER-CHAR",
+      "Return 1 if the character is a letter, else 0."
+    ]
+  ],
+  "FT3-ABOVE-AVERAGE": [
+    [
+      0.479,
+      "training v2",
+      "DEC-AVG-018",
+      "Average of 99.99 and 100.01."
+    ],
+    [
+      0.479,
+      "training v2",
+      "DEC-AVG-007",
+      "Average of 88.88 and 11.12."
+    ],
+    [
+      0.479,
+      "training v2",
+      "DEC-AVG-008",
+      "Average of 77.77 and 22.23."
+    ]
+  ],
+  "FT3-BALANCE-POINT": [
+    [
+      0.352,
+      "corpus",
+      "SUM-EVENS",
+      "Return the sum of the even values among the first count values."
+    ],
+    [
+      0.333,
+      "corpus",
+      "SUM-POSITIVES",
+      "Return the sum of the strictly positive values among the first count values."
+    ],
+    [
+      0.327,
+      "corpus",
+      "SUM-EVEN",
+      "Return the sum of the even values among the first count entries."
+    ]
+  ],
+  "FT3-LATE-PEAKS": [
+    [
+      0.508,
+      "training v3.3",
+      "V3-0556",
+      "Use the first SIZE samples (0..12, values in -50..50). SPAN is in 1..12. Use trailing windows of length SPAN. Return zero if no full window fits. For each full window compute the absolute value of the sum of window values. It qualifies when that measurement is at or above LIMIT. Return the sum of the 1-based end positions of qualifying windows."
+    ],
+    [
+      0.508,
+      "training v3.3",
+      "V3-0555",
+      "Use the first SIZE samples (0..12, values in -50..50). SPAN is in 1..12. Use trailing windows of length SPAN. Return zero if no full window fits. For each full window compute the absolute value of the sum of window values. It qualifies when that measurement is above LIMIT. Return the sum of the 1-based end positions of qualifying windows."
+    ],
+    [
+      0.508,
+      "training v3.3",
+      "V3-0558",
+      "Use the first SIZE samples (0..12, values in -50..50). SPAN is in 1..12. Use trailing windows of length SPAN. Return zero if no full window fits. For each full window compute the absolute value of the sum of window values. It qualifies when that measurement is at or below LIMIT. Return the sum of the 1-based end positions of qualifying windows."
+    ]
+  ],
+  "FT3-PACKING-RATE": [
+    [
+      0.235,
+      "corpus",
+      "HOURS-TO-MIN",
+      "Convert hours to minutes."
+    ],
+    [
+      0.233,
+      "corpus",
+      "DAYS-TO-HOURS",
+      "Convert days to hours."
+    ],
+    [
+      0.199,
+      "this test",
+      "FT3-CLOCK-HANDS",
+      "An analogue clock shows HOUR (0..23) and MINUTE (0..59). The hour hand moves continuously between the hours. Return twice the smaller angle between the two hands, in degrees, so the answer is always a whole number."
+    ]
+  ],
+  "FT3-CANOE-PAIRS": [
+    [
+      0.192,
+      "this test",
+      "FT3-FRIEND-GROUPS",
+      "There are PEOPLE people (1..12), numbered from 1. For each I in 1..COUNT, persons FIRSTS(I) and SECONDS(I) are friends. COUNT is in 0..12. Two people belong to the same group if a chain of friendships connects them, and a person without friends is a group of one. Return 100 times the number of groups plus the size of the largest group."
+    ],
+    [
+      0.18,
+      "this test",
+      "FT3-SPLIT-BILL",
+      "PEOPLE friends share a bill of TOTAL cents as evenly as possible. The cents left over after an equal split are paid one each by the first friends in order. Return the cents paid by friend number WHO, where WHO is in 1..PEOPLE."
+    ],
+    [
+      0.154,
+      "training v3.3",
+      "STAT-WMEAN003",
+      "Use the first L-COUNT entries (0..10). Return 100 times the weighted mean of L-VALUES with weights L-WEIGHTS, truncated toward zero. Return zero for total weight zero."
+    ]
+  ],
+  "FT3-EXTREME-GAP": [
+    [
+      0.381,
+      "corpus",
+      "REC-TOPK-L-037",
+      "Find top 3 keys by value (top) Input: 7 records"
+    ],
+    [
+      0.381,
+      "corpus",
+      "REC-TOPK-L-035",
+      "Find top 3 keys by value (top) Input: 5 records"
+    ],
+    [
+      0.381,
+      "corpus",
+      "REC-TOPK-L-040",
+      "Find top 3 keys by value (top) Input: 10 records"
+    ]
+  ],
+  "FT3-MAGNITUDE-ORDER": [
+    [
+      0.396,
+      "corpus",
+      "ABS-SUM",
+      "Return the sum of absolute values of the first count entries."
+    ],
+    [
+      0.394,
+      "this test",
+      "FT3-NEXT-ORDER",
+      "List all different orders of the first COUNT values (1..8) from smallest to largest. Compare two orders by the first position where they differ. Return the order that comes directly after the given one. After the last order comes the first. Values can repeat. Leave the unused entries of RESULT at zero."
+    ],
+    [
+      0.383,
+      "corpus",
+      "SUM-ABS",
+      "Return the sum of absolute values of the first count values."
+    ]
+  ],
+  "FT3-TURNSTILE-LOG": [
+    [
+      0.121,
+      "this test",
+      "FT3-FRIEND-GROUPS",
+      "There are PEOPLE people (1..12), numbered from 1. For each I in 1..COUNT, persons FIRSTS(I) and SECONDS(I) are friends. COUNT is in 0..12. Two people belong to the same group if a chain of friendships connects them, and a person without friends is a group of one. Return 100 times the number of groups plus the size of the largest group."
+    ],
+    [
+      0.117,
+      "this test",
+      "FT3-SPLIT-BILL",
+      "PEOPLE friends share a bill of TOTAL cents as evenly as possible. The cents left over after an equal split are paid one each by the first friends in order. Return the cents paid by friend number WHO, where WHO is in 1..PEOPLE."
+    ],
+    [
+      0.116,
+      "corpus",
+      "PASS-FAIL",
+      "Return 1 if the score is a pass (>= 60), else 0."
+    ]
+  ],
+  "FT3-CARET-CAPS": [
+    [
+      0.195,
+      "training v3.3",
+      "V3-0227",
+      "Read exactly the first COUNT characters of TEXT, where COUNT is 0..24. A character matches if it belongs to uppercase vowels A, E, I, O and U. Spaces inside COUNT are data. Copy only matching characters in input order. Append . if at least one character was copied. Pad the rest of RESULT with spaces."
+    ],
+    [
+      0.195,
+      "training v3.3",
+      "V3-0225",
+      "Read exactly the first COUNT characters of TEXT, where COUNT is 0..24. A character matches if it belongs to uppercase vowels A, E, I, O and U. Spaces inside COUNT are data. Copy only matching characters in input order. Append * if at least one character was copied. Pad the rest of RESULT with spaces."
+    ],
+    [
+      0.194,
+      "training v3.3",
+      "V3-0228",
+      "Read exactly the first COUNT characters of TEXT, where COUNT is 0..24. A character matches if it belongs to uppercase vowels A, E, I, O and U. Spaces inside COUNT are data. Copy only nonmatching characters in input order. Append . if at least one character was copied. Pad the rest of RESULT with spaces."
+    ]
+  ],
+  "FT3-SNACK-MACHINE": [
+    [
+      0.281,
+      "corpus",
+      "DISCOUNT-AMOUNT",
+      "Return the money saved by a percentage discount on a price."
+    ],
+    [
+      0.263,
+      "training v2",
+      "DEC-CHANGE-012",
+      "Change: 99.99 - 75.0."
+    ],
+    [
+      0.263,
+      "training v2",
+      "DEC-CHANGE-016",
+      "Change: 90.0 - 60.0."
+    ]
+  ],
+  "FT3-PAIR-COLLAPSE": [
+    [
+      0.332,
+      "corpus",
+      "COUNT-LOWER",
+      "Count the lowercase letters in text."
+    ],
+    [
+      0.247,
+      "corpus",
+      "COUNT-CHAR-X",
+      "Count occurrences of the letter x (lowercase) in text."
+    ],
+    [
+      0.246,
+      "this test",
+      "FT3-LETTER-VARIETY",
+      "Return how many different letters occur in the first COUNT characters of TEXT (0..24). Uppercase and lowercase forms of a letter are the same letter. Ignore every character that is not a letter from A to Z."
+    ]
+  ],
+  "FT3-RATE-LIMITER": [
+    [
+      0.24,
+      "final test v2",
+      "FNL-QUEUE-DEADLINE",
+      "One server starts idle at time zero. Read the first COUNT requests in the given order, with nondecreasing nonnegative arrivals. Service takes DUR units for every accepted request. At arrival, reject a request if its earliest possible service start is more than WAIT units later. Rejecting a request occupies no time. Return the number rejected. DUR is positive and COUNT is 0..12."
+    ],
+    [
+      0.204,
+      "training v3.3",
+      "V3-1658",
+      "Four bins start with START units each (0 <= START <= CAP). Apply the first SIZE requests (0..12) from the parallel FROM, TO and UNITS tables. Bin IDs are 1..4 and quantities are in 0..99. Each move goes from TO to FROM. A self-move transfers zero. For each request, transfer the largest feasible even amount, or zero when fewer than two can be moved. Count requests that transfer a positive amount strictly smaller than requested."
+    ],
+    [
+      0.204,
+      "training v3.3",
+      "V3-1657",
+      "Four bins start with START units each (0 <= START <= CAP). Apply the first SIZE requests (0..12) from the parallel FROM, TO and UNITS tables. Bin IDs are 1..4 and quantities are in 0..99. Each move goes from FROM to TO. A self-move transfers zero. For each request, transfer the largest feasible even amount, or zero when fewer than two can be moved. Count requests that transfer a positive amount strictly smaller than requested."
+    ]
+  ],
+  "FT3-FUEL-ROUTE": [
+    [
+      0.329,
+      "this test",
+      "FT3-TANK-AFTER",
+      "A tank holds at most CAP litres and starts with LEVEL. Every minute INFLOW litres enter and OUTFLOW litres leave at constant rates. The tank can overflow or run dry, and after that it stays full or empty. Return its level after MINUTES minutes."
+    ],
+    [
+      0.236,
+      "corpus",
+      "ML-TO-L",
+      "Convert millilitres to litres."
+    ],
+    [
+      0.236,
+      "corpus",
+      "L-TO-ML",
+      "Convert litres to millilitres."
+    ]
+  ],
+  "FT3-PEAK-CELLS": [
+    [
+      0.395,
+      "this test",
+      "FT3-LARGEST-PATCH",
+      "CELLS holds a grid with 3 rows and 4 columns, row by row. Its values are in 1..9. A patch is a group of cells with the same value in which every cell can be reached from every other one by steps between cells that share a side. Find the patch with the most cells and, on a tie, the one with the larger value. Return 100 times its number of cells plus its value."
+    ],
+    [
+      0.326,
+      "this test",
+      "FT3-LIFE-GRID",
+      "CELLS holds a grid with 3 rows and 4 columns of zeros and ones, row by row. The neighbours of a cell are the up to eight cells that touch it by a side or a corner. In each round all cells change at the same time. A cell becomes 1 if exactly three neighbours were 1, or if it was 1 and exactly two neighbours were 1. Otherwise it becomes 0. Return the grid after ROUNDS rounds (0..9)."
+    ],
+    [
+      0.251,
+      "this test",
+      "FT3-BOUNCE-SUM",
+      "CELLS holds a grid with 3 rows and 4 columns, row by row. A ball starts on the top left cell and moves diagonally, one row down and one column to the right at each step. When the next step would leave the grid at the top or bottom, the ball first reverses its row direction. When it would leave at the left or right, it first reverses its column direction. Both can happen at once. Return the sum of the values of the first COUNT cells the ball stands on, including the start. Count a cell again each time the ball comes back to it. COUNT is in 0..40."
+    ]
+  ],
+  "FT3-TALK-PICKER": [
+    [
+      0.147,
+      "this test",
+      "FT3-SHORTEST-JOB",
+      "Job I arrives at time ARRIVALS(I) and needs LENGTHS(I) minutes, for the first COUNT jobs (0..12). Jobs can be listed in any order of arrival. One machine starts at time zero and finishes each job it starts. When it is free, it takes the job with the smallest length among those that have arrived, and the one with the lower position on a tie. If none is waiting, it idles until the next arrival. Return the sum over all jobs of the start time minus the arrival time."
+    ],
+    [
+      0.122,
+      "training v3.3",
+      "V3-0808",
+      "Read the first SIZE half-open intervals (0 to 12) given in STARTS and ENDS. The query is the half-open interval [LEFT, RIGHT). Every endpoint pair is ordered and equal endpoints are permitted. A record's value is the absolute distance from its start to the start of the query. Qualify records whose value is at or above EDGE. Return the sum of their original one-based positions."
+    ],
+    [
+      0.122,
+      "training v3.3",
+      "V3-0807",
+      "Read the first SIZE half-open intervals (0 to 12) given in STARTS and ENDS. The query is the half-open interval [LEFT, RIGHT). Every endpoint pair is ordered and equal endpoints are permitted. A record's value is the absolute distance from its start to the start of the query. Qualify records whose value is above EDGE. Return the sum of their original one-based positions."
+    ]
+  ],
+  "FT3-TOLL-STAIRS": [
+    [
+      0.32,
+      "final test v2",
+      "FNL-CHECKPOINT-STEPS",
+      "Start at position zero and finish at position COUNT (0..12). Each forward step has length one or three. You may jump over blocked positions, but may only land on entries with value zero. The first COUNT values are the blocked flags for positions 1 through COUNT. Count distinct step sequences reaching COUNT. There is one empty sequence when COUNT is zero."
+    ],
+    [
+      0.196,
+      "training v3.3",
+      "V32-0467",
+      "In a 3 by 4 row-major grid, cell 1 is active at time zero regardless of its value. At each step spread to side neighbors with value strictly below LIMIT. Activation is permanent. Stop after STEPS (0..20). Return activation time of cell 12, or -1 if unreached."
+    ],
+    [
+      0.194,
+      "training v3.3",
+      "V32-0468",
+      "In a 3 by 4 row-major grid, cell 1 is active at time zero regardless of its value. At each step spread to side neighbors with value strictly below LIMIT. Activation is permanent. Stop after STEPS (0..20). Return the number of active cells."
+    ]
+  ],
+  "FT3-KEYED-SHIFT": [
+    [
+      0.306,
+      "corpus",
+      "MAX-DIGIT-1",
+      "Return the largest digit in n."
+    ],
+    [
+      0.298,
+      "corpus",
+      "MIN-DIGIT-1",
+      "Return the smallest digit in n."
+    ],
+    [
+      0.295,
+      "corpus",
+      "IS-UPPERCASE-CHAR",
+      "Return 1 if the character is an uppercase letter, else 0."
+    ]
+  ],
+  "FT3-TRAIL-LENGTH": [
+    [
+      0.226,
+      "training v3.3",
+      "V32-0483",
+      "Start at cell 1 of a 3 by 4 row-major grid. Values are integers in -9999..9999. At each move, consider side neighbors with value at most LIMIT. Exclude visited cells. Choose the largest value, breaking ties by lowest cell index. Stop after STEPS (0..20) or when no move exists. Return the number of moves executed."
+    ],
+    [
+      0.226,
+      "training v3.3",
+      "V32-0472",
+      "Start at cell 1 of a 3 by 4 row-major grid. Values are integers in -9999..9999. At each move, consider side neighbors with value at most LIMIT. Exclude visited cells. Choose the smallest value, breaking ties by lowest cell index. Stop after STEPS (0..20) or when no move exists. Return the number of moves executed."
+    ],
+    [
+      0.203,
+      "training v3.3",
+      "V32-0482",
+      "Start at cell 1 of a 3 by 4 row-major grid. Values are integers in -9999..9999. At each move, consider side neighbors with value at most LIMIT. Exclude visited cells. Choose the largest value, breaking ties by lowest cell index. Stop after STEPS (0..20) or when no move exists. Return the one-based final cell index."
+    ]
+  ],
+  "FT3-VOTE-MARGIN": [
+    [
+      0.167,
+      "corpus",
+      "SUM-EVEN",
+      "Return the sum of the even values among the first count entries."
+    ],
+    [
+      0.163,
+      "corpus",
+      "SUM-ODD-VALUES",
+      "Return the sum of the odd values among the first count entries."
+    ],
+    [
+      0.163,
+      "corpus",
+      "MAX-ABS",
+      "Return the largest absolute value among the first count entries."
+    ]
+  ],
+  "FT3-UNPACK-RUNS": [
+    [
+      0.308,
+      "this test",
+      "FT3-LETTER-VARIETY",
+      "Return how many different letters occur in the first COUNT characters of TEXT (0..24). Uppercase and lowercase forms of a letter are the same letter. Ignore every character that is not a letter from A to Z."
+    ],
+    [
+      0.265,
+      "corpus",
+      "COUNT-ABOVE",
+      "Return how many of the first count values exceed the threshold."
+    ],
+    [
+      0.256,
+      "corpus",
+      "IS-LETTER-CHAR",
+      "Return 1 if the character is a letter, else 0."
+    ]
+  ],
+  "FT3-MONEY-TEXT": [
+    [
+      0.251,
+      "corpus",
+      "DIGIT-SUM-1",
+      "Return the sum of digits of n."
+    ],
+    [
+      0.239,
+      "corpus",
+      "DIGIT-COUNT-1",
+      "Return the number of digits in n."
+    ],
+    [
+      0.202,
+      "corpus",
+      "SUM-EVEN-DIGITS-1",
+      "Return the sum of even digits in n."
+    ]
+  ],
+  "FT3-THOUSANDS-TEXT": [
+    [
+      0.334,
+      "this test",
+      "FT3-LONG-ADD",
+      "FIRST and SECOND each hold a whole number of 1 to 24 digits, written from the first position without leading zeros and followed by spaces. Return the exact sum as text, starting at the first position and without leading zeros."
+    ],
+    [
+      0.331,
+      "corpus",
+      "LTRIM",
+      "Remove leading spaces."
+    ],
+    [
+      0.323,
+      "this test",
+      "FT3-BIGGEST-LABEL",
+      "Write the first COUNT numbers (1..8), each in 1..999, directly after each other without leading zeros or separators. Choose their order so that the resulting number is as large as possible. Return its digits as text. For example, 3 and 30 give 330."
+    ]
+  ],
+  "FT3-WEIGHTED-CHECK": [
+    [
+      0.653,
+      "this test",
+      "FT3-CODE-CHECK-DIGIT",
+      "NUMBER has four digits, including leading zeros. Multiply the digits from left to right by 3, 7, 1 and 3 and add the products. Return the digit in 0..9 that must be added to that sum to reach a multiple of 10."
+    ],
+    [
+      0.367,
+      "corpus",
+      "DIGIT-COUNT-1",
+      "Return the number of digits in n."
+    ],
+    [
+      0.333,
+      "corpus",
+      "DIGIT-SUM-1",
+      "Return the sum of digits of n."
+    ]
+  ],
+  "FT3-FRACTION-SUM": [
+    [
+      0.359,
+      "this test",
+      "FT3-WHOLE-FROM-PARTS",
+      "Add the fractions A/B and C/D, whose denominators are positive. Return how many whole units the exact sum contains, ignoring the part of a unit that is left."
+    ],
+    [
+      0.143,
+      "training v3.3",
+      "V3-0403",
+      "Process the first SIZE events in order (0..12), starting with START in 0..10. Event amounts range from -9 to 9 and LIMIT is in 2..12. Add each event amount to the current balance, then replace negative balances by zero. Return the lowest balance including START."
+    ],
+    [
+      0.14,
+      "training v2",
+      "STAT-HIST002",
+      "Count the first L-COUNT values in four histogram bins. The bins are values below 10, 10 through 19, 20 through 29, and 30 or more. Negative values go in the first bin. Put the counts in RESULT(1) through RESULT(4)."
+    ]
+  ],
+  "FT3-XOR-ROW": [
+    [
+      0.689,
+      "this test",
+      "FT3-LIFE-GRID",
+      "CELLS holds a grid with 3 rows and 4 columns of zeros and ones, row by row. The neighbours of a cell are the up to eight cells that touch it by a side or a corner. In each round all cells change at the same time. A cell becomes 1 if exactly three neighbours were 1, or if it was 1 and exactly two neighbours were 1. Otherwise it becomes 0. Return the grid after ROUNDS rounds (0..9)."
+    ],
+    [
+      0.29,
+      "final test v2",
+      "FNL-RING-PEAKS",
+      "Count the indices whose value is strictly greater than both immediate neighbours in a circle. The first and last of the first L-COUNT values are neighbours. Return zero when L-COUNT is less than 3. Equal neighbours prevent a strict peak."
+    ],
+    [
+      0.272,
+      "this test",
+      "FT3-DIGIT-ROUNDS",
+      "Start with NUMBER, written without leading zeros. In each round, replace the number with the product of its decimal digits. Stop when it has a single digit. Return the number of rounds. A number that starts with one digit needs zero rounds."
+    ]
+  ],
+  "FT3-LAST-CHAIR": [
+    [
+      0.148,
+      "corpus",
+      "CIRCLE-AREA",
+      "Return the area of a circle."
+    ],
+    [
+      0.135,
+      "corpus",
+      "CTR-VOWEL",
+      "Insert '*' around each vowel."
+    ],
+    [
+      0.133,
+      "this test",
+      "FT3-SNAKE-SEAT",
+      "Seats are numbered from 1 with WIDTH seats in each row. Odd rows are numbered from left to right and even rows from right to left. Return the column of seat SEAT, counted from 1 at the left."
+    ]
+  ],
+  "FT3-RALLY-GAMES": [
+    [
+      0.141,
+      "training v3.3",
+      "V3-0019",
+      "The measurement is A times B plus C. It qualifies when it is below EDGE. Return 1 if it qualifies and 0 otherwise. A, B and C are signed integers in -50..50 and EDGE is in -3000..3000."
+    ],
+    [
+      0.141,
+      "training v3.3",
+      "V3-0020",
+      "The measurement is A times B plus C. It qualifies when it is at or below EDGE. Return 1 if it qualifies and 0 otherwise. A, B and C are signed integers in -50..50 and EDGE is in -3000..3000."
+    ],
+    [
+      0.14,
+      "training v3.3",
+      "V3-0027",
+      "The measurement is A times B plus C. It qualifies when it is below EDGE. Return the edge if it qualifies and 0 otherwise. A, B and C are signed integers in -50..50 and EDGE is in -3000..3000."
+    ]
+  ],
+  "FT3-CLOCK-GAP": [
+    [
+      0.425,
+      "this test",
+      "FT3-CLOCK-LABEL",
+      "A clock shows MINUTES minutes after midnight (0..1439). Move it by SHIFT minutes, which can be negative, wrapping at midnight. Return the new time as HH:MM on a 24-hour clock with two digits in both parts."
+    ],
+    [
+      0.309,
+      "this test",
+      "FT3-TWELVE-HOUR",
+      "Convert a time given as HOUR (0..23) and MINUTE (0..59) to a 12-hour clock. Return the hour without a leading zero, a colon, two digits for the minutes, one space and AM or PM. Midnight is 12:00 AM and noon is 12:00 PM."
+    ],
+    [
+      0.269,
+      "corpus",
+      "REPEAT-TO-LEN",
+      "Repeat string until it reaches width."
+    ]
+  ],
+  "FT3-COLUMN-LETTERS": [
+    [
+      0.202,
+      "corpus",
+      "RLE",
+      "Run-length encode: 'aaa' -> 'a3'."
+    ],
+    [
+      0.197,
+      "this test",
+      "FT3-PLATE-SWAP",
+      "A licence plate has three letters, a hyphen and four digits, such as ABC-1234. Return the four digits, then a hyphen, then the three letters in reverse order."
+    ],
+    [
+      0.184,
+      "corpus",
+      "MAX-THREE",
+      "Return the largest of three integers."
+    ]
+  ],
+  "FT3-EVEN-SPLIT": [
+    [
+      0.196,
+      "training v3.3",
+      "STAT-WMEAN003",
+      "Use the first L-COUNT entries (0..10). Return 100 times the weighted mean of L-VALUES with weights L-WEIGHTS, truncated toward zero. Return zero for total weight zero."
+    ],
+    [
+      0.192,
+      "corpus",
+      "ABS-DIFF",
+      "Return the absolute difference of two integers."
+    ],
+    [
+      0.175,
+      "final test v2",
+      "FNL-PAIRED-KEYS",
+      "In the first COUNT characters, pair an 'A' only with a later 'B'. Each position may be used once; all other characters are ignored. Return the largest possible number of pairs. COUNT is 0..24."
+    ]
+  ],
+  "FT3-WORD-EDITS": [
+    [
+      0.377,
+      "corpus",
+      "ACRONYM",
+      "Extract first letter of each word."
+    ],
+    [
+      0.299,
+      "corpus",
+      "WORD-CAP-4",
+      "Capitalize first letter of each word (var=4)."
+    ],
+    [
+      0.299,
+      "corpus",
+      "WORD-CAP-3",
+      "Capitalize first letter of each word (var=3)."
+    ]
+  ],
+  "FT3-DAY-READINGS": [
+    [
+      0.356,
+      "this test",
+      "FT3-LONG-ADD",
+      "FIRST and SECOND each hold a whole number of 1 to 24 digits, written from the first position without leading zeros and followed by spaces. Return the exact sum as text, starting at the first position and without leading zeros."
+    ],
+    [
+      0.353,
+      "corpus",
+      "COUNT-DIGITS-STR-1",
+      "Count how many characters are digits."
+    ],
+    [
+      0.305,
+      "corpus",
+      "DAYS-IN-MONTH",
+      "Return the number of days in a given month of a given year."
+    ]
+  ],
+  "FT3-REST-DAY-TRADES": [
+    [
+      0.325,
+      "training v2",
+      "HA-PROFIT-01",
+      "DP-like: max profit from single buy-sell transaction."
+    ],
+    [
+      0.221,
+      "this test",
+      "FT3-WARMER-WAIT",
+      "The first COUNT entries (0..12) are the temperatures of consecutive days. For each day, find the next later day that is strictly warmer. Store in RESULT at the position of the day by how many degrees that later day is warmer. Store zero if no later day is warmer. Leave the unused entries of RESULT at zero."
+    ],
+    [
+      0.204,
+      "corpus",
+      "PROFIT",
+      "Return profit = revenue - cost."
+    ]
+  ],
+  "FT3-LARGEST-PATCH": [
+    [
+      0.395,
+      "this test",
+      "FT3-PEAK-CELLS",
+      "CELLS holds a grid with 3 rows and 4 columns, row by row. A cell is a peak if it is strictly greater than every cell that shares a side with it. Return the sum of the values of all peaks, or zero if there are none."
+    ],
+    [
+      0.31,
+      "training v3.3",
+      "V3-2054",
+      "The first HEIGHT times WIDTH cells form a row-major rectangular grid. Dimensions are positive with product at most 12. Qualify cells in cells with even row-plus-column parity whose value is at or above EDGE. The qualifying value is the cell's signed value. Return the number of qualifying values."
+    ],
+    [
+      0.31,
+      "training v3.3",
+      "V3-2053",
+      "The first HEIGHT times WIDTH cells form a row-major rectangular grid. Dimensions are positive with product at most 12. Qualify cells in cells with even row-plus-column parity whose value is above EDGE. The qualifying value is the cell's signed value. Return the number of qualifying values."
+    ]
+  ],
+  "FT3-BOUNCE-SUM": [
+    [
+      0.292,
+      "training v3.3",
+      "V32-0474",
+      "CELLS is a 3 by 4 grid in row order. Start at the top left. Cells exceeding LIMIT are blocked. Allowed moves are right, down, down-right, two cells right. A move tests its landing cell only. Count paths from the start, including the empty path at the start if open. STEPS is unused. Return the count at bottom right."
+    ],
+    [
+      0.29,
+      "training v3.3",
+      "V32-0452",
+      "CELLS is a 3 by 4 grid in row order. Start at the top left. Cells exceeding LIMIT are blocked. Allowed moves are right, down, down-right. A move tests its landing cell only. Count paths from the start, including the empty path at the start if open. STEPS is unused. Return the count at bottom right."
+    ],
+    [
+      0.288,
+      "training v3.3",
+      "V32-0463",
+      "CELLS is a 3 by 4 grid in row order. Start at the top left. Cells exceeding LIMIT are blocked. Allowed moves are right, down, two cells right. A move tests its landing cell only. Count paths from the start, including the empty path at the start if open. STEPS is unused. Return the count at bottom right."
+    ]
+  ],
+  "FT3-ROVER-FACING": [
+    [
+      0.198,
+      "corpus",
+      "SQUARE",
+      "Return the square of an integer."
+    ],
+    [
+      0.192,
+      "corpus",
+      "QUARTER-OF-MONTH",
+      "Return the calendar quarter (1-4) that contains the given month."
+    ],
+    [
+      0.173,
+      "corpus",
+      "SQUARE-DIAGONAL",
+      "Return the diagonal of a square."
+    ]
+  ],
+  "FT3-SHORTEST-JOB": [
+    [
+      0.418,
+      "this test",
+      "FT3-TIME-SLICES",
+      "The first COUNT entries (1..12) are the seconds of work that jobs 1, 2 and so on need. All jobs wait in a queue in this order at time zero. The computer takes the job at the front and works on it for SLICE seconds, or less if the job finishes earlier. An unfinished job then goes to the back of the queue. Return the time at which job WHO finishes. All inputs are positive and WHO is in 1..COUNT."
+    ],
+    [
+      0.19,
+      "final test v2",
+      "FNL-QUEUE-DEADLINE",
+      "One server starts idle at time zero. Read the first COUNT requests in the given order, with nondecreasing nonnegative arrivals. Service takes DUR units for every accepted request. At arrival, reject a request if its earliest possible service start is more than WAIT units later. Rejecting a request occupies no time. Return the number rejected. DUR is positive and COUNT is 0..12."
+    ],
+    [
+      0.186,
+      "this test",
+      "FT3-PROJECT-END",
+      "A project has COUNT tasks (1..12), numbered from 1. Task I takes DAYS(I) days. It can start only when tasks NEEDS-A(I) and NEEDS-B(I) are both finished, and a zero there means no such task. A needed task can have a higher number, but tasks never wait for each other in a circle. Any number of tasks can run at the same time. Return the smallest number of days that finishes the project."
+    ]
+  ],
+  "FT3-TIME-SLICES": [
+    [
+      0.418,
+      "this test",
+      "FT3-SHORTEST-JOB",
+      "Job I arrives at time ARRIVALS(I) and needs LENGTHS(I) minutes, for the first COUNT jobs (0..12). Jobs can be listed in any order of arrival. One machine starts at time zero and finishes each job it starts. When it is free, it takes the job with the smallest length among those that have arrived, and the one with the lower position on a tie. If none is waiting, it idles until the next arrival. Return the sum over all jobs of the start time minus the arrival time."
+    ],
+    [
+      0.181,
+      "corpus",
+      "POWER-PHYS",
+      "Return power = work / time."
+    ],
+    [
+      0.175,
+      "corpus",
+      "HMS-TO-SEC",
+      "Convert hours, minutes, seconds to total seconds."
+    ]
+  ],
+  "FT3-WARMER-WAIT": [
+    [
+      0.247,
+      "training v3.3",
+      "REC2-DEDUP-016",
+      "Read the first L-COUNT records (0..20). Store distinct keys in L-OUT-KEYS in first appearance order. Return the maximum value for each key in that order. Zero-fill remaining RESULT entries."
+    ],
+    [
+      0.224,
+      "corpus",
+      "COUNT-EXCEEDING",
+      "Return how many of the first count values are strictly above 10."
+    ],
+    [
+      0.221,
+      "this test",
+      "FT3-REST-DAY-TRADES",
+      "The first COUNT entries (1..12) are the prices of one item on consecutive days. You can own at most one item. You buy it on one day and sell it on a later day. After a sale on day D, the next purchase is allowed on day D + REST + 1 at the earliest. Return the largest total profit, or zero if no trade makes a profit. REST is zero or more."
+    ]
+  ],
+  "FT3-WIDEST-BANNER": [
+    [
+      0.125,
+      "final test v2",
+      "FNL-SUPPORT-SPANS",
+      "Among the first COUNT heights, count pairs of positions i<j whose heights are equal and strictly positive. Every position strictly between them must have a smaller height. Adjacent positions of equal positive height qualify. COUNT is 0..12."
+    ],
+    [
+      0.118,
+      "training v3.3",
+      "V3-1358",
+      "Select a subsequence of the first SIZE values, keeping the original order but allowing skips. SIZE is 0..12, GAP is 0..99 and all values and weights are in -99..99. For consecutive selected entries, each next value must be strictly more than GAP higher. The score is the number of selected entries. For each position return the highest score of a nonempty subsequence ending there. Pad the table with zero."
+    ],
+    [
+      0.115,
+      "corpus",
+      "SQUARE-AREA",
+      "Return the area of a square."
+    ]
+  ],
+  "FT3-SHORT-LINES": [
+    [
+      0.243,
+      "corpus",
+      "TOTAL-MINUTES",
+      "Return the total minutes from hours and minutes."
+    ],
+    [
+      0.18,
+      "training v2",
+      "DEC-QTY-013",
+      "Total: 9 × 11.11."
+    ],
+    [
+      0.18,
+      "training v2",
+      "DEC-QTY-004",
+      "Total: 8 × 12.5."
+    ]
+  ],
+  "FT3-BIGGEST-LABEL": [
+    [
+      0.323,
+      "this test",
+      "FT3-THOUSANDS-TEXT",
+      "Write the whole number VALUE with a comma between groups of three digits, counted from the right. Put a minus sign directly before a negative number and write no other signs, leading zeros or leading spaces."
+    ],
+    [
+      0.312,
+      "this test",
+      "FT3-LONG-ADD",
+      "FIRST and SECOND each hold a whole number of 1 to 24 digits, written from the first position without leading zeros and followed by spaces. Return the exact sum as text, starting at the first position and without leading zeros."
+    ],
+    [
+      0.269,
+      "this test",
+      "FT3-DAY-READINGS",
+      "The first COUNT characters of TEXT (1..12) are digits. They are a list of days of the month written without separators. Every day is a number from 1 through 31 without a leading zero. Return in how many ways the digits can be split into such days. Return zero if it is impossible."
+    ]
+  ],
+  "FT3-TEAM-BLOCKS": [
+    [
+      0.354,
+      "final test v2",
+      "FNL-LEDGER-CHUNKS",
+      "Read COUNT blocks of four characters, where COUNT is 0..6. Every block contains '+' or '-' followed by three digits. Return the signed sum of the block amounts. Ignore characters after the specified blocks and return zero if there are none."
+    ],
+    [
+      0.242,
+      "corpus",
+      "WORK",
+      "Return work = force * distance."
+    ],
+    [
+      0.235,
+      "corpus",
+      "POWER-PHYS",
+      "Return power = work / time."
+    ]
+  ],
+  "FT3-LINE-WRAP": [
+    [
+      0.331,
+      "corpus",
+      "COUNT-WORDS",
+      "Count words separated by spaces."
+    ],
+    [
+      0.328,
+      "corpus",
+      "V-WORD-COUNT",
+      "Count space-separated words."
+    ],
+    [
+      0.319,
+      "training v2",
+      "HA-WBREK-01",
+      "String: count valid space-separated words (words > 1 char)."
+    ]
+  ],
+  "FT3-VARIETY-WINDOW": [
+    [
+      0.281,
+      "corpus",
+      "SUM-POSITIVES",
+      "Return the sum of the strictly positive values among the first count values."
+    ],
+    [
+      0.252,
+      "corpus",
+      "SUM-EVENS",
+      "Return the sum of the even values among the first count values."
+    ],
+    [
+      0.23,
+      "corpus",
+      "SUM-EVEN",
+      "Return the sum of the even values among the first count entries."
+    ]
+  ],
+  "FT3-SHARED-CHUNK": [
+    [
+      0.273,
+      "corpus",
+      "COUNT-WORDS",
+      "Count words separated by spaces."
+    ],
+    [
+      0.273,
+      "this test",
+      "FT3-LINE-WRAP",
+      "TEXT holds one or more words of letters. Single spaces separate the words, the first word starts in the first position, and spaces fill the rest. Print the words in order on lines of at most WIDTH characters. Put a word on the current line if it fits after one separating space, and start a new line otherwise. No word is longer than WIDTH. Return 100 times the number of lines plus the length of the last line."
+    ],
+    [
+      0.27,
+      "this test",
+      "FT3-WORD-EDITS",
+      "FIRST and SECOND each hold one word of 1 to 8 letters, followed by spaces. Turn the first word into the second one. Inserting a letter costs 2, deleting a letter costs 2, and replacing a letter with another one costs 3. Return the lowest total cost."
+    ]
+  ],
+  "FT3-TRIPLE-TARGET": [
+    [
+      0.359,
+      "corpus",
+      "COUNT-EQUAL-TO",
+      "Return how many of the first count values equal target."
+    ],
+    [
+      0.338,
+      "corpus",
+      "COUNT-EXCEEDING",
+      "Return how many of the first count values are strictly above 10."
+    ],
+    [
+      0.332,
+      "corpus",
+      "COUNT-ZERO",
+      "Return how many of the first count values equal zero."
+    ]
+  ],
+  "FT3-POSTFIX-VALUE": [
+    [
+      0.329,
+      "this test",
+      "FT3-INFIX-VALUE",
+      "The first COUNT characters of TEXT (1..17) are single digits with one of the operators +, - and * between each pair of neighbouring digits. Return the value of this expression. Multiply before you add or subtract, and otherwise work from left to right."
+    ],
+    [
+      0.207,
+      "this test",
+      "FT3-DIGIT-COMPLEMENT",
+      "Copy TEXT to RESULT, but replace every decimal digit with the digit that must be added to it to make 9. For example, 2 becomes 7. All other characters stay the same."
+    ],
+    [
+      0.191,
+      "corpus",
+      "COUNT-DIGITS-STR",
+      "Count the decimal-digit characters in text."
+    ]
+  ],
+  "FT3-INFIX-VALUE": [
+    [
+      0.329,
+      "this test",
+      "FT3-POSTFIX-VALUE",
+      "The first COUNT characters of TEXT (1..23) are a valid expression in which every operator follows its two operands. Each operand is a single digit or the value of an earlier part, and the operators are +, - and *. For example, 72-3* means (7 - 2) * 3. Return the value of the expression. All values fit in RESULT."
+    ],
+    [
+      0.288,
+      "corpus",
+      "DIGIT-SUM-1",
+      "Return the sum of digits of n."
+    ],
+    [
+      0.274,
+      "corpus",
+      "DIGIT-COUNT-1",
+      "Return the number of digits in n."
+    ]
+  ],
+  "FT3-FRIEND-GROUPS": [
+    [
+      0.303,
+      "this test",
+      "FT3-SPLIT-BILL",
+      "PEOPLE friends share a bill of TOTAL cents as evenly as possible. The cents left over after an equal split are paid one each by the first friends in order. Return the cents paid by friend number WHO, where WHO is in 1..PEOPLE."
+    ],
+    [
+      0.198,
+      "this test",
+      "FT3-EXTREME-GAP",
+      "From the first COUNT values (1..12), add the TOP largest entries and subtract the TOP smallest entries. Equal values count as separate entries, and an entry can belong to both groups. TOP is in 1..COUNT. Return the result."
+    ],
+    [
+      0.192,
+      "this test",
+      "FT3-CANOE-PAIRS",
+      "The first COUNT entries (0..12) are the weights of people, in nondecreasing order. Each canoe carries one or two people with a total weight of at most LIMIT. Nobody weighs more than LIMIT. Return the smallest number of canoes that carries everyone."
+    ]
+  ],
+  "FT3-CHEAPEST-ROUTE": [
+    [
+      0.248,
+      "final test v2",
+      "FNL-DUAL-PRINTERS",
+      "Two printers start at time zero. The first finishes a page every A minutes and the second every B minutes. Both intervals are positive. Return the first integer minute at which their total finished pages reach GOAL. A goal of zero is reached at time zero."
+    ],
+    [
+      0.216,
+      "this test",
+      "FT3-SALES-BONUS",
+      "A seller sold SOLD items against a goal of GOAL. Below the goal the bonus is zero. At the goal it is 100, plus 10 for every 5 full items above the goal. If STREAK is at least 3, the bonus is doubled. Return the bonus."
+    ],
+    [
+      0.17,
+      "this test",
+      "FT3-WORD-EDITS",
+      "FIRST and SECOND each hold one word of 1 to 8 letters, followed by spaces. Turn the first word into the second one. Inserting a letter costs 2, deleting a letter costs 2, and replacing a letter with another one costs 3. Return the lowest total cost."
+    ]
+  ],
+  "FT3-PROJECT-END": [
+    [
+      0.19,
+      "corpus",
+      "DAYS-IN-MONTH",
+      "Return the number of days in a given month of a given year."
+    ],
+    [
+      0.186,
+      "this test",
+      "FT3-SHORTEST-JOB",
+      "Job I arrives at time ARRIVALS(I) and needs LENGTHS(I) minutes, for the first COUNT jobs (0..12). Jobs can be listed in any order of arrival. One machine starts at time zero and finishes each job it starts. When it is free, it takes the job with the smallest length among those that have arrived, and the one with the lower position on a tie. If none is waiting, it idles until the next arrival. Return the sum over all jobs of the start time minus the arrival time."
+    ],
+    [
+      0.179,
+      "this test",
+      "FT3-DAY-READINGS",
+      "The first COUNT characters of TEXT (1..12) are digits. They are a list of days of the month written without separators. Every day is a number from 1 through 31 without a leading zero. Return in how many ways the digits can be split into such days. Return zero if it is impossible."
+    ]
+  ],
+  "FT3-RECENT-PAGES": [
+    [
+      0.35,
+      "this test",
+      "FT3-PAGE-FILL",
+      "TOTAL records are printed on pages of SIZE records each. Return the number of records on page PAGE, counted from 1. Return zero if there is no such page. SIZE and PAGE are positive."
+    ],
+    [
+      0.125,
+      "final test v2",
+      "FNL-DUAL-PRINTERS",
+      "Two printers start at time zero. The first finishes a page every A minutes and the second every B minutes. Both intervals are positive. Return the first integer minute at which their total finished pages reach GOAL. A goal of zero is reached at time zero."
+    ],
+    [
+      0.101,
+      "corpus",
+      "SUM-EVEN-UPTO",
+      "Return the sum of the even numbers from 1 to n."
+    ]
+  ],
+  "FT3-TENPIN-TOTAL": [
+    [
+      0.22,
+      "final test v2",
+      "FNL-FRAME-LENGTH",
+      "Scan the first COUNT characters. 'S' starts a frame or restarts an open frame. 'E' closes an open frame. Between S and E each 'D' adds one to the payload length. Count closed frames with exactly TARGET payload characters. Ignore E and D outside a frame and ignore an unfinished frame. Input uses S, E and D."
+    ],
+    [
+      0.152,
+      "final test v2",
+      "FNL-FRAME-BUDGET",
+      "Construct consecutive square frames of side lengths 1 through k. A frame of side length s consumes exactly 8*s units of stock plus OVERHEAD units. Return the greatest k whose cumulative cost fits within STOCK. Return zero if the first frame cannot be built. STOCK and OVERHEAD are in 0..999999."
+    ],
+    [
+      0.115,
+      "this test",
+      "FT3-RALLY-GAMES",
+      "The first COUNT characters of TEXT (0..24) are A or B and name the winner of each point. A player wins a game with at least 5 points and a lead of at least 2 points, and then both scores return to zero. Return 1000 times the games won by A, plus 100 times the games won by B, plus 10 times A's points in the unfinished game, plus B's points in it. Both scores in the unfinished game are below 10."
+    ]
+  ],
+  "FT3-LONG-ADD": [
+    [
+      0.389,
+      "corpus",
+      "LTRIM",
+      "Remove leading spaces."
+    ],
+    [
+      0.387,
+      "this test",
+      "FT3-DIGIT-ROUNDS",
+      "Start with NUMBER, written without leading zeros. In each round, replace the number with the product of its decimal digits. Stop when it has a single digit. Return the number of rounds. A number that starts with one digit needs zero rounds."
+    ],
+    [
+      0.374,
+      "corpus",
+      "TRIM-ALL",
+      "Remove leading and trailing spaces."
+    ]
+  ],
+  "FT3-PEG-FEEDBACK": [
+    [
+      0.238,
+      "this test",
+      "FT3-PAIR-COLLAPSE",
+      "Take the first COUNT characters of TEXT (1..24), all lowercase letters. While two neighbouring characters are equal, remove both of them, which can bring other equal characters together. Return the letters that remain, in order. At least one letter always remains."
+    ],
+    [
+      0.222,
+      "training v3.3",
+      "V33-0005",
+      "Ignore trailing spaces of L-TEXT. Match uppercase letters. Copy only matches in input order. Pad RESULT on the right with spaces. For input fields ('Ab3# yB9'), return 'AB'."
+    ],
+    [
+      0.218,
+      "training v3.3",
+      "V33-0009",
+      "Ignore trailing spaces of L-TEXT. Match lowercase letters. Copy only matches in input order. Pad RESULT on the right with spaces. For input fields ('Ab3# yB9'), return 'by'."
+    ]
+  ],
+  "FT3-NEXT-ORDER": [
+    [
+      0.394,
+      "this test",
+      "FT3-MAGNITUDE-ORDER",
+      "Sort the first COUNT values (0..12) by absolute value, smallest first. If two values have the same absolute value, the negative one comes first. Return the sorted values and leave the unused entries of RESULT at zero."
+    ],
+    [
+      0.203,
+      "corpus",
+      "ARRAY-MIN",
+      "Return the smallest of the first count values."
+    ],
+    [
+      0.198,
+      "corpus",
+      "ARRAY-MAX",
+      "Return the largest of the first count values."
+    ]
+  ],
+  "FT3-LIFE-GRID": [
+    [
+      0.689,
+      "this test",
+      "FT3-XOR-ROW",
+      "The first COUNT cells (1..12) are 0 or 1. In each round all cells change at the same time. A cell becomes 1 if exactly one of its left and right neighbours was 1, and 0 otherwise. Neighbours outside the row count as 0. Return the row after ROUNDS rounds (0..20) and leave the unused entries of RESULT at zero."
+    ],
+    [
+      0.326,
+      "this test",
+      "FT3-PEAK-CELLS",
+      "CELLS holds a grid with 3 rows and 4 columns, row by row. A cell is a peak if it is strictly greater than every cell that shares a side with it. Return the sum of the values of all peaks, or zero if there are none."
+    ],
+    [
+      0.289,
+      "this test",
+      "FT3-LARGEST-PATCH",
+      "CELLS holds a grid with 3 rows and 4 columns, row by row. Its values are in 1..9. A patch is a group of cells with the same value in which every cell can be reached from every other one by steps between cells that share a side. Find the patch with the most cells and, on a tie, the one with the larger value. Return 100 times its number of cells plus its value."
+    ]
+  ],
+  "FT3-BANK-CODE": [
+    [
+      0.306,
+      "corpus",
+      "DIGIT-COUNT-1",
+      "Return the number of digits in n."
+    ],
+    [
+      0.277,
+      "corpus",
+      "DIGIT-SUM-1",
+      "Return the sum of digits of n."
+    ],
+    [
+      0.246,
+      "corpus",
+      "COUNT-UPPERCASE",
+      "Count the uppercase letters in text."
+    ]
+  ]
+}

@@ -20,6 +20,7 @@ Examples, from the repository root:
     modal run scripts/modal_app.py::retention --names base,famiglie,righe
     modal run scripts/modal_app.py::ce_curve --names famiglie,righe
     modal run scripts/modal_app.py::rescore --names finale/famiglie,famiglie-dev/dev --out replications/rescore
+    modal run scripts/modal_app.py::check_final_test --out replications/test-v3/evidence.json
     modal volume get miniple-cobol runs/pilot replications/pilot
 """
 
@@ -317,6 +318,38 @@ def rescore(names: str, out: str):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(report, encoding="utf-8", newline="\n")
         print(path)
+
+
+@app.function(cpu=1, memory=2048, timeout=1200, retries=1)
+def check_final_part(shard: int, shards: int):
+    # Shard -1 compares the tasks with all known data. The others run COBOL.
+    import json
+    import sys
+
+    sys.path.insert(0, f"{REPO}/dati/test-finale")
+    import verifica_v3
+
+    started = time.monotonic()
+    report = verifica_v3.compare_all() if shard < 0 else verifica_v3.run_part(shard, shards)
+    print(f"[part {shard}] {time.monotonic() - started:.0f} s", flush=True)
+    return json.dumps(report)
+
+
+@app.local_entrypoint()
+def check_final_test(out: str, shards: int = 90):
+    import json
+
+    path = Path(out)
+    if path.exists():
+        raise FileExistsError(path)
+    jobs = [(shard, shards) for shard in range(-1, shards)]
+    evidence, *parts = map(json.loads, check_final_part.starmap(jobs))
+    if any(part["tasks_sha256"] != evidence["tasks_sha256"] for part in parts):
+        raise ValueError("The parts checked different tasks")
+    evidence["outcomes"] = [row for part in parts for row in part["outcomes"]]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(evidence, ensure_ascii=False), encoding="utf-8", newline="\n")
+    print(path)
 
 
 @app.local_entrypoint()

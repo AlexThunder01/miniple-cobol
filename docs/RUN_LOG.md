@@ -393,6 +393,18 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 - **Time and cost:** 619 s of container time for the scoring, plus two image builds. Estimated at under $0.10.
 - **Notes and decision:** The first `check_env` failed because a fresh image installed tokenizers 1.0.0, which has no `token_to_id`. The launcher now pins 0.23.3, the version of the published runs, and all 18 tests pass. The first `rescore` stopped on an output path shared by reused containers, fixed in `dc7eeee`. Next: write and freeze the new final test.
 
+### 2026-12-22 21:32 CET · Checks on the draft of final test V3
+
+- **Who:** Claude, asked by Luca to write the new final test.
+- **Goal:** Check the 100 draft tasks before the team reviews them. No model was run.
+- **Where:** Modal CPU containers (90 with 1 core and 2 GB each), GnuCOBOL 3.2.0. No GPU.
+- **Revision:** branch `eval/v33-metrics`, working tree on top of `8edefa8`, committed right after the run.
+- **Command:** `modal run scripts/modal_app.py::check_final_test --out replications/test-v3/evidence.json`
+- **Outputs:** `dati/test-finale/v3-bozza/`. The raw evidence is in `replications/test-v3/` on Luca's PC (ignored by git).
+- **Results:** all 100 solutions compile and pass 1,200 hidden cases and 6,000 extra cases. Of 2,070 wrong versions, the hidden cases reject 1,897, 26 do not compile and 147 give the same results. No task passes the similarity limits. [Details](FINAL_TEST_V3.md)
+- **Time and cost:** about one minute per run. Estimated at under $0.50 for all four runs.
+- **Notes and decision:** The first run stopped because a container cannot start several sandboxes at once, so each container now runs one at a time. The second run showed 22 wrong versions that only the extra cases rejected, and a few more that no case rejected. New hidden cases now catch them. `SPIRAL-SUM` was too close to a training task and was replaced by `BOUNCE-SUM`. The checks also exposed a small scorer error, now fixed: a fixed blank text answer was not counted as a trivial program. Next: the team reviews the draft.
+
 ## Cost so far
 
 | Date | Runs | Estimated cost |

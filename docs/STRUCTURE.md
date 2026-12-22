@@ -135,6 +135,9 @@ Claude-authored GnuCOBOL subprogram tasks in COBOLEval format, copied from the o
 | `v1/` | First 19-task version. Input to `prepara_v2.py`. | Historical |
 | `esercizi.py` | Task specs and Python oracles. | Regeneration only |
 | `valida_ed_esporta.py`, `estensione_v2.py`, `esporta_v2.py`, `revisione_v2.json` | Build, verify, and freeze v1 and v2. | Regeneration only |
+| `v3-bozza/` | Draft of the new final test: 100 tasks, 1,200 hidden cases, and pages for the review. [Guide](FINAL_TEST_V3.md) | Draft, not frozen |
+| `base_v3.py`, `esercizi_v3_facili.py`, `esercizi_v3_medi.py`, `esercizi_v3_difficili.py` | Task builder, and the V3 tasks with their solutions and Python functions. | Active |
+| `verifica_v3.py` | Checks the V3 tasks and exports the draft. | Active |
 
 ## `verifiche-preliminari/`: early audits and a helper module
 
@@ -170,6 +173,7 @@ The committed `runs/` folders contain the evidence from the original experiment.
 | See the dataset for the next run | [Training V3.3](../dati/preparazione/v3.3/) |
 | See dev data and cases | `dati/preparazione/sviluppo-v2.1/` |
 | See final-test prompts | `dati/test-finale/v2/prompt.jsonl` |
+| Review the new final test | [Final test V3 draft](FINAL_TEST_V3.md) |
 | Understand why the data looks like it does | `docs/DATA.md` |
 | Check deadlines and track rules | `docs/COURSE.md`, `miniple-challenge/docs/TRACKS.md` |
 | Know what to submit | `miniple-challenge/docs/DELIVERABLES.md`, `miniple-challenge/templates/REPORT.md` |
