@@ -51,7 +51,8 @@ base_image = (
     .pip_install("torch==2.8.0", index_url="https://download.pytorch.org/whl/cu128")
     .pip_install(
         "numpy>=1.26",
-        "tokenizers>=0.20",
+        # Version of the published runs. Release 1.0.0 dropped token_to_id.
+        "tokenizers==0.23.3",
         "datasets==5.0.1",
         "tqdm>=4.66",
         "huggingface_hub>=0.24",

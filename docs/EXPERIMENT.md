@@ -91,6 +91,31 @@ python scripts/confronta_esiti.py --dir replications/finale --sft righe
 
 Report Pass@1 as `passed / total`, prompt-level adherence as `prompts_all_checks / total`, and instruction-level adherence as `checks_passed / checks_total`. Read the tasks gained and lost in the paired comparison. Each task report records compilation status and case outcomes. The completion-only check uses fixed-format columns, structure, and syntax diagnostics. The scorer checks the raw signature, `GOBACK`, and the closing statement while ignoring comments and literals. Keep representative failures and discuss ambiguous cases in the report. [Scoring rubric](DATA.md#scoring-rubric)
 
+### Read the stepwise metrics
+
+Pass@1 stays the main metric. The scorer also reports where each answer stops, under `metrics` for the split and `steps` for each task.
+
+| Step | A task counts when |
+|---|---|
+| `format` | The answer passes all four instruction checks |
+| `compiles` | The assembled program compiles |
+| `runs` | Every case finishes without a crash or timeout |
+| `reacts_to_input` | The program gives at least two different outputs across the cases |
+| `shows_logic` | It passes more cases than the best trivial program |
+| `passed` | It passes every case (Pass@1) |
+
+A trivial program returns one fixed answer or copies one whole input to `RESULT`. The scorer picks whichever passes the most cases of the task. The logic score is `max(0, (passed - trivial) / (all - trivial))`, and 0 when the program does not compile. On a task that a trivial program solves completely, the logic score is 0 for every model. `trivial_solves_all` counts these tasks.
+
+Steps are counted independently, so an answer can compile and still fail the format checks. `views` groups the same numbers by family, type of logic and, when the label file has them, level and logic group. `family_pass_rate` and `family_logic_score` average the family results, so large families do not dominate. The labels come from [etichette-valutazione.jsonl](../dati/preparazione/etichette-valutazione.jsonl) and are used only after scoring.
+
+Each case record keeps up to 2,000 characters of program output, or the error message of a failed run. To score committed answers again without a GPU, pass their paths under `runs/`.
+
+```bash
+modal run scripts/modal_app.py::rescore --names finale/famiglie,famiglie-dev/dev --out replications/rescore
+```
+
+These metrics were chosen after the V2 results were known. Applied to the V2 answers, they are exploratory.
+
 ## 5. Measure general capability retention
 
 Install evaluation dependencies in the same environment and run the full suite with identical batch sizes for the three checkpoints. The loss wrapper calls the course evaluator on the first 262,144 targets and records the exact token counts for variable-length SFT batches. The original course command's `training_tokens` field assumes a fixed number of tokens per update. For SFT checkpoints the wrapper now writes `inherited_training_tokens` (49,999,872,000), `sft_input_positions`, `assistant_targets`, and `training_tokens` as their sum. The archived files in `runs/finale/` were written before this change: there, `training_tokens` of an SFT checkpoint holds only the SFT input positions.

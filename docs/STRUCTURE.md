@@ -67,7 +67,7 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 | `verifica_progetto.py` | Verifies a clone without GPU: submodule revision, frozen data checksums, course starter checks. `--checkpoint` also verifies the 50B weights. | Setup |
 | `train_sft.py` | Full-weight SFT from the 50B checkpoint. `--arm famiglie` (family sampling, main) or `--arm righe` (row sampling, ablation). `--pilot-steps N` for the pilot. Writes `config.json`, `metrics.jsonl`, `ordine.txt`, `result.json`, checkpoints. | Training |
 | `genera_cobol.py` | Greedy generation of one completion per prompt for `--split dev` or `--split finale`. | Evaluation |
-| `valuta_cobol.py` | Compiles and runs completions with GnuCOBOL in an isolated sandbox, and scores Pass@1 and the 4 instruction checks. | Evaluation |
+| `valuta_cobol.py` | Compiles and runs completions with GnuCOBOL in an isolated sandbox, and scores Pass@1, the 4 instruction checks and the [stepwise metrics](EXPERIMENT.md#read-the-stepwise-metrics). Saves program outputs. | Evaluation |
 | `confronta_esiti.py` | Paired comparison base vs. SFT on the 50 final prompts: tasks gained and lost. | Evaluation |
 | `valuta_loss.py` | Runs the course validation loss with exact token counts, for the retention comparison. | Retention |
 | `grafici.py` | Draws the report figures (training and dev CE curves, dev and final-test results, retention) from `runs/`, with one CSV of plotted values per figure. Needs matplotlib. | Report |
@@ -77,6 +77,7 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 | File | What it covers |
 |---|---|
 | `test_progetto.py` | CPU tests: masked loss and gradients vs. a padded reference, message boundaries, checkpoint reload after one update, the zero-shot stopping rule of the generator, the settings check of the paired comparison, scorer edge cases (wrong result, wrong signature, `GOBACK` inside a literal). Run with `python -m unittest discover -s tests -v`. |
+| `test_metriche.py` | Stepwise metrics: trivial programs, logic score, grouped views, and the V2 counts reproduced from the published scores. Needs neither GnuCOBOL nor PyTorch. |
 
 ## `dati/`: COBOL data
 
@@ -112,6 +113,8 @@ Claude-authored GnuCOBOL subprogram tasks in COBOLEval format, copied from the o
 | **`sviluppo-v2.1/dev.jsonl`** | **Development set used for checkpoint selection**: 260 examples, 105 families. | **Active, frozen** |
 | **`sviluppo-v2.1/casi.jsonl`** | **920 functional cases for the 260 dev tasks**, read by `valuta_cobol.py --split dev`. | **Active, frozen** |
 | `sviluppo-v2.1/riepilogo.json`, `SHA256SUMS` | Summary and checksums. | Active, frozen |
+| `etichette-valutazione.jsonl` | Type of logic for the 260 dev and 50 final tasks, plus dev family IDs. Groups the scores. | Active |
+| `etichetta_valutazione.py` | Writes the labels with the V3.3 training rules. | Regeneration only |
 | `oracoli-sviluppo.jsonl` | Independent expected results used to add the second case per dev task in v2.1. | Active (input to v2.1) |
 | `split-provvisorio/` | v1 split (4,100 train / 704 dev) and its manifest. Input to `prepara_v2.py` and the v1 audit. | Historical |
 | `casi-sviluppo-v2.jsonl`, `SHA256SUMS-sviluppo` | First dev fixture export (v2). Input to `aggiorna_sviluppo.py`. | Historical |
