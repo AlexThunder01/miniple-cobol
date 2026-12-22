@@ -134,7 +134,7 @@ class Valutatore(unittest.TestCase):
     def test_saved_outputs_of_the_reference(self):
         outcome = score(self.task, self.prompt, self.cases, self.answer)
         self.assertTrue(all(outcome["steps"].values()))
-        self.assertEqual(outcome["logic_score"], 1)
+        self.assertEqual(outcome["adjusted_pass_rate"], 1)
         for case, record in zip(self.cases, outcome["cases"], strict=True):
             self.assertEqual(record["output"].strip(), case["expected"])
 

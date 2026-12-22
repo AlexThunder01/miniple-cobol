@@ -68,6 +68,7 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 | `train_sft.py` | Full-weight SFT from the 50B checkpoint. `--arm famiglie` (family sampling, main) or `--arm righe` (row sampling, ablation). `--pilot-steps N` for the pilot. Writes `config.json`, `metrics.jsonl`, `ordine.txt`, `result.json`, checkpoints. | Training |
 | `genera_cobol.py` | Greedy generation of one completion per prompt for `--split dev` or `--split finale`. | Evaluation |
 | `valuta_cobol.py` | Compiles and runs completions with GnuCOBOL in an isolated sandbox, and scores Pass@1, the 4 instruction checks and the [stepwise metrics](EXPERIMENT.md#read-the-stepwise-metrics). Saves program outputs. | Evaluation |
+| `confronta_modelli.py` | Paired comparison of two score reports, such as V3.3 vs. V2 family: wins, losses, ties, 95% interval and exact p-value. | Evaluation |
 | `confronta_esiti.py` | Paired comparison base vs. SFT on the 50 final prompts: tasks gained and lost. | Evaluation |
 | `valuta_loss.py` | Runs the course validation loss with exact token counts, for the retention comparison. | Retention |
 | `grafici.py` | Draws the report figures (training and dev CE curves, dev and final-test results, retention) from `runs/`, with one CSV of plotted values per figure. Needs matplotlib. | Report |
@@ -77,7 +78,7 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 | File | What it covers |
 |---|---|
 | `test_progetto.py` | CPU tests: masked loss and gradients vs. a padded reference, message boundaries, checkpoint reload after one update, the zero-shot stopping rule of the generator, the settings check of the paired comparison, scorer edge cases (wrong result, wrong signature, `GOBACK` inside a literal). Run with `python -m unittest discover -s tests -v`. |
-| `test_metriche.py` | Stepwise metrics: trivial programs, logic score, grouped views, and the V2 counts reproduced from the published scores. Needs neither GnuCOBOL nor PyTorch. |
+| `test_metriche.py` | Stepwise metrics: trivial programs, baseline-adjusted pass rate, grouped views, paired comparison, and the V2 counts reproduced from the published scores. Needs neither GnuCOBOL nor PyTorch. |
 
 ## `dati/`: COBOL data
 

@@ -19,11 +19,34 @@ import tempfile
 from verifica_progetto import DEV, ROOT
 
 CHECKS = ("suffix_only", "procedure_signature", "return_instruction", "end_program_id")
-STEPS = ("format", "compiles", "runs", "reacts_to_input", "shows_logic", "passed")
+STEPS = ("format", "compiles", "runs", "reacts_to_input", "beats_trivial", "passed")
 # Fields of the label file that group the results.
-VIEWS = ("logic_category", "level", "logic_group", "family_id")
+VIEWS = {
+    "logic_category": ("logic_category",),
+    "level": ("level",),
+    "logic_group": ("logic_group",),
+    "level_and_logic_group": ("level", "logic_group"),
+    "family_id": ("family_id",),
+}
+# Settings recorded with each answer. Compared models must share them.
+GENERATION_FIELDS = (
+    "prompts_sha256",
+    "device",
+    "torch",
+    "max_new_tokens",
+    "decoding",
+    "dtype",
+    "generator_sha256",
+    "chat_sha256",
+    "miniple_revision",
+    "stopping",
+    "few_shot",
+    "few_shot_format",
+)
 LABELS = ROOT / "dati/preparazione/etichette-valutazione.jsonl"
 SAVED_OUTPUT = 2000
+# Largest accepted error for floating-point results.
+TOLERANCE = Decimal("0.001")
 # Remove escaped COBOL literals and inline comments before matching statements.
 LEX = re.compile(r"""(?:"(?:[^"]|"")*"|'(?:[^']|'')*')|(\*>.*)""")
 
@@ -218,19 +241,41 @@ def caller(task, layout, cases, count):
     return "\n".join(lines) + "\n"
 
 
-def matches(output, expected, decl, count):
+def normalized(output, decl, count):
+    """Return the output in the form the scorer compares, or None if invalid."""
     lines = output.splitlines()
     try:
         if count:
-            return [int(v) for v in lines] == expected + [0] * (count - len(expected))
+            values = tuple(int(v) for v in lines)
+            return values if len(values) == count else None
         if len(lines) != 1:
-            return False
+            return None
         if "PIC X" in decl:
-            return lines[0].rstrip(" ") == str(expected).rstrip(" ")
-        delta = abs(Decimal(lines[0].strip()) - Decimal(str(expected)))
-        return delta < Decimal("0.001") if "COMP-2" in decl else delta == 0
+            return lines[0].rstrip(" ")
+        value = Decimal(lines[0].strip())
+        return value if value.is_finite() else None
     except (InvalidOperation, ValueError):
+        return None
+
+
+def matches(output, expected, decl, count):
+    value = normalized(output, decl, count)
+    if value is None:
         return False
+    if count:
+        return list(value) == expected + [0] * (count - len(expected))
+    if "PIC X" in decl:
+        return value == str(expected).rstrip(" ")
+    delta = abs(value - Decimal(str(expected)))
+    return delta < TOLERANCE if "COMP-2" in decl else delta == 0
+
+
+def varies(outputs, decl, count):
+    """Tell whether at least two valid outputs differ under the scoring rules."""
+    values = {normalized(output, decl, count) for output in outputs} - {None}
+    if "COMP-2" in decl and values:
+        return max(values) - min(values) >= TOLERANCE
+    return len(values) > 1
 
 
 def interface(prompt):
@@ -276,11 +321,16 @@ def trivial_passes(decl, count, fixtures):
     )
 
 
-def measure(result, trivial, total):
-    """Derive the steps and the logic score from the outcome of one task."""
+def measure(result, trivial, total, decl, count):
+    """Derive the steps and the adjusted pass rate from the outcome of one task.
+
+    The baseline-adjusted pass rate is the share of the gap between the best
+    trivial program and a perfect solution that the answer closes. It is None,
+    for every model, when a trivial program already passes all cases.
+    """
     states = [case["state"] for case in result["cases"]]
     # Compare complete outputs. A case that crashed or timed out has none.
-    outputs = {case["output"] for case in result["cases"] if "output" in case}
+    outputs = [case["output"] for case in result["cases"] if "output" in case]
     passed = states.count("pass")
     return dict(
         steps=dict(
@@ -290,7 +340,7 @@ def measure(result, trivial, total):
                     all(result["checks"].values()),
                     result["compiled"],
                     result["compiled"] and set(states) <= {"pass", "mismatch"},
-                    len(outputs) > 1,
+                    varies(outputs, decl, count),
                     passed > trivial,
                     result["passed"],
                 ),
@@ -299,38 +349,58 @@ def measure(result, trivial, total):
         cases_passed=passed,
         cases_total=total,
         trivial_passed=trivial,
-        # A task that a trivial program solves completely cannot show logic.
-        logic_score=max(0, passed - trivial) / (total - trivial)
+        adjusted_pass_rate=max(0, passed - trivial) / (total - trivial)
         if total > trivial
-        else 0.0,
+        else None,
     )
 
 
+def mean(values):
+    return sum(values) / len(values) if values else None
+
+
 def summary(results):
+    adjusted = [
+        r["adjusted_pass_rate"]
+        for r in results
+        if r["adjusted_pass_rate"] is not None
+    ]
     return dict(
         total=len(results),
         steps={step: sum(r["steps"][step] for r in results) for step in STEPS},
         pass_rate=sum(r["passed"] for r in results) / len(results),
-        logic_score=sum(r["logic_score"] for r in results) / len(results),
+        adjusted_pass_rate=mean(adjusted),
+        adjusted_tasks=len(adjusted),
+        adjusted_excluded=len(results) - len(adjusted),
     )
 
 
-def views(results, labels):
-    """Group the results by each label that covers every task."""
+def grouped_by_label(results, labels):
+    """Group the results by each view whose labels cover every task."""
     report = {}
-    for field in VIEWS:
+    for view, fields in VIEWS.items():
         groups = defaultdict(list)
         for result in results:
-            groups[labels.get(result["task_id"], {}).get(field)].append(result)
+            label = labels.get(result["task_id"], {})
+            values = [label.get(field) for field in fields]
+            groups[None if None in values else " / ".join(values)].append(result)
         if None not in groups:
-            report[field] = {name: summary(groups[name]) for name in sorted(groups)}
+            report[view] = {name: groups[name] for name in sorted(groups)}
     return report
+
+
+def views(results, labels):
+    return {
+        view: {name: summary(group) for name, group in groups.items()}
+        for view, groups in grouped_by_label(results, labels).items()
+    }
 
 
 def score(task, prompt, fixtures, answer):
     _, _, decl, count = interface(prompt)
     result = execute(task, prompt, fixtures, answer)
-    result.update(measure(result, trivial_passes(decl, count, fixtures), len(fixtures)))
+    trivial = trivial_passes(decl, count, fixtures)
+    result.update(measure(result, trivial, len(fixtures), decl, count))
     for case in result["cases"]:
         if len(case.get("output", "")) > SAVED_OUTPUT:
             case.update(output=case["output"][:SAVED_OUTPUT], output_truncated=True)
@@ -423,6 +493,12 @@ def main():
         or any(not isinstance(s, str) for s in answers.values())
     ):
         parser.error("Duplicate, out-of-split, or malformed generations")
+    # Normally one entry. Several mean that the file mixes settings or checkpoints.
+    settings = []
+    for row in outputs:
+        entry = {k: row.get(k) for k in ("checkpoint_sha256", *GENERATION_FIELDS)}
+        if entry not in settings:
+            settings.append(entry)
     results = []
     for (task, prompt), fixture in zip(prompts, fixtures, strict=True):
         if task != fixture["task_id"]:
@@ -433,16 +509,18 @@ def main():
     overall = summary(results)
     families = grouped.get("family_id")
     if families:
-        # Each family counts once, whatever its number of tasks.
-        for metric in ("pass_rate", "logic_score"):
-            overall["family_" + metric] = sum(
-                family[metric] for family in families.values()
-            ) / len(families)
+        # Each family counts once, whatever its number of tasks. A family without
+        # eligible tasks has no adjusted pass rate and is left out of that mean.
+        for metric in ("pass_rate", "adjusted_pass_rate"):
+            overall["family_" + metric] = mean(
+                [f[metric] for f in families.values() if f[metric] is not None]
+            )
     report = dict(
         split=args.split,
         scorer_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         labels_sha256=hashlib.sha256(args.etichette.read_bytes()).hexdigest(),
         generations_sha256=hashlib.sha256(args.generazioni.read_bytes()).hexdigest(),
+        generation=settings,
         received=len(answers),
         compiler=subprocess.check_output(["cobc", "-V"], text=True).splitlines()[0],
         total=len(results),
@@ -452,7 +530,6 @@ def main():
         checks_passed=sum(sum(r["checks"].values()) for r in results),
         checks_total=len(CHECKS) * len(results),
         metrics=overall,
-        trivial_solves_all=sum(r["trivial_passed"] == r["cases_total"] for r in results),
         views=grouped,
         exercises=results,
     )

@@ -100,13 +100,17 @@ Pass@1 stays the main metric. The scorer also reports where each answer stops, u
 | `format` | The answer passes all four instruction checks |
 | `compiles` | The assembled program compiles |
 | `runs` | Every case finishes without a crash or timeout |
-| `reacts_to_input` | The program gives at least two different outputs across the cases |
-| `shows_logic` | It passes more cases than the best trivial program |
+| `reacts_to_input` | At least two valid outputs differ under the scoring rules |
+| `beats_trivial` | It passes more cases than the best trivial program (beats the trivial baseline) |
 | `passed` | It passes every case (Pass@1) |
 
-A trivial program returns one fixed answer or copies one whole input to `RESULT`. The scorer picks whichever passes the most cases of the task. The logic score is `max(0, (passed - trivial) / (all - trivial))`, and 0 when the program does not compile. On a task that a trivial program solves completely, the logic score is 0 for every model. `trivial_solves_all` counts these tasks.
+A trivial program returns one fixed answer or copies one whole input to `RESULT`. The scorer picks the single program that passes the most cases of the task. An answer can beat this baseline by learning a shortcut, so the step does not prove that it solves the task.
 
-Steps are counted independently, so an answer can compile and still fail the format checks. `views` groups the same numbers by family, type of logic and, when the label file has them, level and logic group. `family_pass_rate` and `family_logic_score` average the family results, so large families do not dominate. The labels come from [etichette-valutazione.jsonl](../dati/preparazione/etichette-valutazione.jsonl) and are used only after scoring.
+The **baseline-adjusted pass rate** (`adjusted_pass_rate`) is the share of the gap between the trivial baseline and a perfect solution that the answer closes: `max(0, (passed - trivial) / (all - trivial))`. With 10 cases, a baseline that passes 4 and an answer that passes 7, it is 0.50. An answer that cannot be assembled or compiled gets 0, and crashes and timeouts count as failed cases.
+
+When a trivial program passes every case, the rate is undefined and stored as `null` for every model. The mean covers only the other tasks, which are the same for all models. Report `adjusted_excluded`, the number of tasks left out, next to the mean. These tasks still count in Pass@1 and in the totals of the six steps.
+
+Report each step as a count out of all tasks. They are not a strict sequence: an answer can compile and still fail the format checks. `views` groups the same numbers by family, type of logic and, when the label file has them, level, logic group and both together. Compare trained and new kinds of logic within a level, because the new kinds are more common among the hard tasks. `family_pass_rate` and `family_adjusted_pass_rate` average the family results, so large families do not dominate. The labels come from [etichette-valutazione.jsonl](../dati/preparazione/etichette-valutazione.jsonl) and are used only after scoring.
 
 Each case record keeps up to 2,000 characters of program output, or the error message of a failed run. To score committed answers again without a GPU, pass their paths under `runs/`.
 
@@ -115,6 +119,18 @@ modal run scripts/modal_app.py::rescore --names finale/famiglie,famiglie-dev/dev
 ```
 
 These metrics were chosen after the V2 results were known. Applied to the V2 answers, they are exploratory.
+
+### Compare two models
+
+`confronta_modelli.py` compares two score reports task by task. The main comparison is V3.3 against V2 family on the new final test.
+
+```bash
+python scripts/confronta_modelli.py --new <V3.3 report>.json --old <V2 family report>.json
+```
+
+It reports wins (tasks only the new model solves), losses, ties, the Pass@1 difference with a 95% paired interval, and the two-sided exact McNemar p-value. The interval is the Wald interval with the Bonett-Price adjustment, checked against [a published example](https://cran.r-project.org/web/packages/ratesci/vignettes/paired_contrasts.html). The script stops if the scorer, cases, prompts or decoding settings differ.
+
+Both the interval and the p-value assume independent tasks. Many development tasks share a family, so read them there with caution. Results by group are exploratory. Attribute a difference to the whole training recipe, since the data, the sampling and the token budget all changed.
 
 ## 5. Measure general capability retention
 

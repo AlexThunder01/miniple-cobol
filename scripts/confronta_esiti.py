@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from valuta_cobol import ROOT, rows
+from valuta_cobol import GENERATION_FIELDS, ROOT, rows
 
 
 def successes(directory, name, ids):
@@ -20,22 +20,8 @@ def successes(directory, name, ids):
         raise ValueError(f"{name}: scores and generations do not match")
     if not raw:
         raise ValueError(f"{name}: missing generation settings")
-    fields = (
-        "prompts_sha256",
-        "device",
-        "torch",
-        "max_new_tokens",
-        "decoding",
-        "dtype",
-        "generator_sha256",
-        "chat_sha256",
-        "miniple_revision",
-        "stopping",
-        "few_shot",
-        "few_shot_format",
-    )
     # Older generators did not record the last three fields.
-    conditions = {tuple(r.get(k) for k in fields) for r in raw}
+    conditions = {tuple(r.get(k) for k in GENERATION_FIELDS) for r in raw}
     checkpoints = {row["checkpoint_sha256"] for row in raw}
     if len(conditions) != 1 or len(checkpoints) != 1:
         raise ValueError(

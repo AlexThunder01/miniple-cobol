@@ -11,7 +11,9 @@ This is a new final test for the models trained on V3.3. **It is a draft: do not
 | Hard: nested loops, queues, parsing, planning | 30 | 18 | 12 |
 | Total | 100 | 70 | 30 |
 
-Each task has a prompt, a COBOL solution and 12 hidden cases, so there are 1,200 cases. Half of the prompts show one worked example. The files are in [`dati/test-finale/v3-bozza/`](../dati/test-finale/v3-bozza).
+The other kinds of logic are more common among the hard tasks, so the two groups are compared within each level and not only overall.
+
+Each task has a prompt, a COBOL solution and 12 hidden cases, so there are 1,200 cases. Half of the prompts show one worked example, in equal parts within each level and group. The files are in [`dati/test-finale/v3-bozza/`](../dati/test-finale/v3-bozza).
 
 ## Who wrote it
 
@@ -21,7 +23,7 @@ Claude wrote the tasks, the COBOL solutions and the Python functions at Luca's r
 
 - **Expected results.** A separate Python function calculates them. Where it was natural, it uses a different method from the COBOL solution.
 - **Solutions.** All 100 compile with GnuCOBOL 3.2 and pass the 1,200 hidden cases. They also agree with Python on 6,000 extra random cases that are not part of the test.
-- **Trivial programs.** A fixed answer or a copy of one input passes at most 4 of the 12 cases of any task.
+- **Trivial programs.** A fixed answer or a copy of one input passes at most 4 of the 12 cases of any task. The general limit is 40% of the cases. A yes/no task may reach 50%, with an even number of cases split equally between the two answers. This draft has no yes/no tasks, and the report must say so.
 - **Wrong solutions.** We made 2,070 copies of the solutions with one small mistake each, such as `<` changed to `<=`. The hidden cases reject 1,897 and 26 do not compile. The other 147 give the same results on all hidden and extra cases. Claude read this list and found only changes that do not alter the result. They are listed under `same_results` in [verifica.json](../dati/test-finale/v3-bozza/verifica.json).
 - **Overlap.** Every task was compared with the source corpus, training V2, training V3.3, development V2.1, final test V2, COBOLEval and the other new tasks. No code or description passes the similarity limits used for V2. COBOLEval gave 8 warnings, all caused by the common words "multiply", "longest" and "compare" in a description.
 - **Close tasks, read one by one.** A spiral walk through a grid was too close to a training task and was replaced. These pairs remain because the rules differ:
