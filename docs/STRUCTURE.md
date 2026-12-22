@@ -73,6 +73,7 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 | `confronta_modelli.py` | Paired comparison of two score reports, such as V3.3 vs. V2 family: wins, losses, ties, 95% interval and exact p-value. | Evaluation |
 | `confronta_esiti.py` | Paired comparison base vs. SFT on the 50 final prompts: tasks gained and lost. | Evaluation |
 | `valuta_loss.py` | Runs the course validation loss with exact token counts, for the retention comparison. | Retention |
+| `dettaglio_sviluppo.py` | Compares V3.3 with V2 family on development v2.2 for the three seeds, and counts unneeded loops. | Evaluation |
 | `grafici.py` | Draws the report figures (training and dev CE curves, dev and final-test results, retention) from `runs/`, with one CSV of plotted values per figure. Needs matplotlib. | Report |
 
 ## `tests/`
@@ -170,7 +171,7 @@ The official course repository (`spindro/miniple-challenge`), pinned at `99aa2da
 
 ## `runs/` and `replications/`
 
-The committed `runs/` folders contain the evidence from the original experiment. New local training, scoring, and downloads use `replications/`. The Modal volume still uses its own `runs/` path. Store the checkpoint files separately and record their URL and SHA-256 in [CHECKPOINTS.md](CHECKPOINTS.md).
+The committed `runs/` folders contain the evidence from the original experiment. The evidence of the V3.3 experiment is in `runs/v33/`. New local training, scoring, and downloads use `replications/`. The Modal volume still uses its own `runs/` path. Store the checkpoint files separately and record their URL and SHA-256 in [CHECKPOINTS.md](CHECKPOINTS.md).
 
 ## Where to look for…
 

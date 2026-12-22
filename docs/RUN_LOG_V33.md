@@ -11,9 +11,9 @@ The V2 experiment and the preparation up to the review of the new test are in th
 | Freeze final test V3 and the scoring rules | Done 2026-12-22 |
 | Add development cases and freeze development v2.2 | Done 2026-12-22 |
 | Train V3.3 with seeds 1337, 1338 and 1339 | Done 2026-12-22 |
-| Score the three models on development | Not started |
-| Measure general ability for seed 1337 | Not started |
-| Run four models once on final test V3 | Not started |
+| Score the three models on development | Done 2026-12-23 |
+| Measure general ability for seed 1337 | Done 2026-12-22 |
+| Run four models once on final test V3 | Not started, waiting for a decision |
 
 ## How to add an entry
 
@@ -142,9 +142,50 @@ Copy this template and fill in every field with measured values.
 - **Notes and decision:** the runs finished without errors. The development loss is **higher than for V2 family sampling**, which reached 0.2458, 0.2506 and 0.2680 with the same seeds. The loss measures how closely a model follows the wording of our solutions, not whether its programs work, so development Pass@1 comes next. The settings and the selection rule stay as planned.
 - **About `"dirty": true` in `config.json`:** the launcher does not upload `replications/`, so Git reports five old audit files there as deleted. Training does not use them.
 
+### 2026-12-22 23:16 CET · General ability of V3.3, seed 1337
+
+- **Who:** Claude, following the plan.
+- **Goal:** Check whether COBOL training made the model worse at other tasks.
+- **Where:** Modal A10G.
+- **Revision:** `750ec4d`.
+- **Command:** `modal run --detach scripts/modal_app.py::retention --names famiglie-v33-s1337`
+- **Outputs:** [`runs/v33/finale/`](../runs/v33/finale).
+- **Results:** course validation loss 3.4814, HellaSwag 39.01, PIQA 66.65, ARC-Easy 56.99, ARC-Challenge 29.78. The loss is higher than for the base model (2.7995) and V2 family (3.2912). The four benchmarks stay within two points of the base model.
+- **Time and cost:** 253 seconds, about $0.08 of GPU time.
+
+### 2026-12-22 23:16 CET · V3.3 on development, three seeds
+
+- **Who:** Claude, following the plan.
+- **Goal:** Measure how many development tasks each V3.3 model solves.
+- **Where:** Modal, one A10G per seed for the answers, CPU for the scoring.
+- **Revision:** `750ec4d` for seed 1337, `f35b3ed` for seeds 1338 and 1339.
+- **Commands:** once per seed, then the comparison with V2.
+
+  ```bash
+  modal run --detach scripts/modal_app.py::dev_eval --checkpoint runs/famiglie-v33-s1337 --name famiglie-v33-s1337
+  python scripts/dettaglio_sviluppo.py
+  ```
+
+- **Outputs:** `runs/v33/famiglie-v33-s<seed>-dev/` and [`confronto-sviluppo.json`](../runs/v33/confronto-sviluppo.json).
+- **Results on v2.2:**
+
+  | Seed | Pass@1, V3.3 | Pass@1, V2 | Only V3.3 solves | Only V2 solves | Difference and 95% interval, in points | p |
+  |---|---:|---:|---:|---:|---:|---:|
+  | 1337 | 2/260 | 31/260 | 1 | 30 | -11.2 (-15.2 to -7.0) | < 0.001 |
+  | 1338 | 23/260 | 30/260 | 4 | 11 | -2.7 (-5.7 to +0.4) | 0.12 |
+  | 1339 | 3/260 | 28/260 | 3 | 28 | -9.6 (-13.7 to -5.4) | < 0.001 |
+
+  On v2.1, V3.3 solves 3, 23 and 4 tasks. V2 solved 32, 32 and 28.
+- **Interruption:** Modal took back the GPUs of seeds 1338 and 1339 after 16 minutes and restarted the calls. The restarts failed, because a file with part of the answers already existed. We changed the launcher to save the answers only when all are ready, deleted the two incomplete files from the volume and ran both seeds again. Seed 1338 was interrupted once more and recovered by itself. The 306 answers of the interrupted runs are identical to the new ones.
+- **Comparison script:** `confronta_modelli.py` refuses these reports, because the V2 answers were made with an earlier `miniple_sft.py`. The only change since then is an option for the training folder, so prompts and chat format are the same. `dettaglio_sviluppo.py` checks for exactly those two versions and then uses the same comparison.
+- **Time and cost:** 1,333, 1,314 and 1,611 seconds for the complete runs, plus 2,471 seconds lost to interruptions. About $2.05 of GPU time.
+- **Notes and decision:** V3.3 solves fewer development tasks than V2 with every seed, and fewer of its programs compile. [Analysis](REPORT_V33.md#what-the-development-results-say). The final test has not run. Luca decides whether to run it now or first improve the training data.
+
 ## Cost of the V3.3 experiment
 
 | Date | Runs | Cost |
 |---|---|---:|
-| 2026-12-22 | All CPU checks of the day, including those in the V2 log | about $0.90: $0.65 until 23:00 in the Modal billing report, the rest estimated |
-| 2026-12-22 | Training, three seeds | about $0.30, estimated from the GPU time |
+| 2026-12-22 | All CPU checks until 23:00, including those in the V2 log | $0.65 |
+| 2026-12-22 | Training, development and general ability, with the interruptions | about $3.40 |
+
+Both values come from the Modal billing report, which also counts CPU and memory. The report can still add the last minutes.

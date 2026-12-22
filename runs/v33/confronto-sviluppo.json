@@ -1,0 +1,316 @@
+{
+  "1337": {
+    "comparison": {
+      "total": 260,
+      "new_passed": 2,
+      "old_passed": 31,
+      "wins": 1,
+      "losses": 30,
+      "ties": 229,
+      "ties_both_passed": 1,
+      "difference_pp": -11.153846153846153,
+      "interval_95_pp": [
+        -15.15173266856914,
+        -6.985671911583531
+      ],
+      "exact_mcnemar_p": 2.9802322387695312e-08,
+      "new_adjusted_pass_rate": 0.015126050420168067,
+      "old_adjusted_pass_rate": 0.12385620915032679,
+      "adjusted_tasks": 255,
+      "adjusted_excluded": 5,
+      "tasks_won": [
+        "COUNT-ZERO"
+      ],
+      "tasks_lost": [
+        "ARRAY-SUM-FLOAT",
+        "DEC-ADD-001",
+        "DEC-ADD-002",
+        "DEC-ADD-003",
+        "DEC-ADD-004",
+        "DEC-ADD-005",
+        "DEC-ADD-006",
+        "DEC-ADD-007",
+        "DEC-ADD-008",
+        "DEC-ADD-009",
+        "DEC-ADD-010",
+        "DEC-ADD-011",
+        "DEC-ADD-012",
+        "DEC-ADD-013",
+        "DEC-ADD-014",
+        "DEC-ADD-015",
+        "DEC-ADD-016",
+        "DEC-ADD-017",
+        "DEC-ADD-018",
+        "DEC-ADD-019",
+        "DEC-ADD-020",
+        "DEC-ADD-021",
+        "DEC-ADD-022",
+        "DEC-ADD-023",
+        "DEC-ADD-024",
+        "DEC-ADD-025",
+        "DEC-ADD-026",
+        "FILTER-NONZERO",
+        "PRESSURE",
+        "V-LESS-OR-EQUAL-K"
+      ]
+    },
+    "v33": {
+      "passed": 2,
+      "passed_outside_dec_add": 2,
+      "steps": {
+        "format": 191,
+        "compiles": 147,
+        "runs": 106,
+        "reacts_to_input": 89,
+        "beats_trivial": 7,
+        "passed": 2
+      },
+      "loops_where_reference_has_none": [
+        94,
+        111
+      ],
+      "answers_stopped_by_length": 34,
+      "short_reference": {
+        "tasks": 85,
+        "compiled": 51,
+        "passed": 1
+      },
+      "longer_reference": {
+        "tasks": 175,
+        "compiled": 96,
+        "passed": 1
+      }
+    },
+    "v2": {
+      "passed": 31,
+      "passed_outside_dec_add": 5,
+      "steps": {
+        "format": 244,
+        "compiles": 220,
+        "runs": 191,
+        "reacts_to_input": 170,
+        "beats_trivial": 35,
+        "passed": 31
+      },
+      "loops_where_reference_has_none": [
+        7,
+        111
+      ],
+      "answers_stopped_by_length": 5,
+      "short_reference": {
+        "tasks": 85,
+        "compiled": 84,
+        "passed": 29
+      },
+      "longer_reference": {
+        "tasks": 175,
+        "compiled": 136,
+        "passed": 2
+      }
+    }
+  },
+  "1338": {
+    "comparison": {
+      "total": 260,
+      "new_passed": 23,
+      "old_passed": 30,
+      "wins": 4,
+      "losses": 11,
+      "ties": 245,
+      "ties_both_passed": 19,
+      "difference_pp": -2.6923076923076925,
+      "interval_95_pp": [
+        -5.739146547616924,
+        0.3956350972352446
+      ],
+      "exact_mcnemar_p": 0.11846923828125,
+      "new_adjusted_pass_rate": 0.09106753812636165,
+      "old_adjusted_pass_rate": 0.11699346405228758,
+      "adjusted_tasks": 255,
+      "adjusted_excluded": 5,
+      "tasks_won": [
+        "CMPF0RSUM528",
+        "CMPF5RSUM576",
+        "INCH-TO-CM",
+        "V-LESS-OR-EQUAL-K"
+      ],
+      "tasks_lost": [
+        "CMPFEM3FOMAF0RSUM2012",
+        "DEC-ADD-001",
+        "DEC-ADD-002",
+        "DEC-ADD-003",
+        "DEC-ADD-005",
+        "DEC-ADD-006",
+        "DEC-ADD-007",
+        "DEC-ADD-011",
+        "DEC-ADD-017",
+        "DEC-ADD-020",
+        "TRIM-LENGTH"
+      ]
+    },
+    "v33": {
+      "passed": 23,
+      "passed_outside_dec_add": 6,
+      "steps": {
+        "format": 195,
+        "compiles": 141,
+        "runs": 118,
+        "reacts_to_input": 89,
+        "beats_trivial": 25,
+        "passed": 23
+      },
+      "loops_where_reference_has_none": [
+        56,
+        111
+      ],
+      "answers_stopped_by_length": 19,
+      "short_reference": {
+        "tasks": 85,
+        "compiled": 52,
+        "passed": 19
+      },
+      "longer_reference": {
+        "tasks": 175,
+        "compiled": 89,
+        "passed": 4
+      }
+    },
+    "v2": {
+      "passed": 30,
+      "passed_outside_dec_add": 4,
+      "steps": {
+        "format": 235,
+        "compiles": 213,
+        "runs": 184,
+        "reacts_to_input": 156,
+        "beats_trivial": 33,
+        "passed": 30
+      },
+      "loops_where_reference_has_none": [
+        12,
+        111
+      ],
+      "answers_stopped_by_length": 6,
+      "short_reference": {
+        "tasks": 85,
+        "compiled": 81,
+        "passed": 27
+      },
+      "longer_reference": {
+        "tasks": 175,
+        "compiled": 132,
+        "passed": 3
+      }
+    }
+  },
+  "1339": {
+    "comparison": {
+      "total": 260,
+      "new_passed": 3,
+      "old_passed": 28,
+      "wins": 3,
+      "losses": 28,
+      "ties": 229,
+      "ties_both_passed": 0,
+      "difference_pp": -9.615384615384615,
+      "interval_95_pp": [
+        -13.681127588694778,
+        -5.40284187695408
+      ],
+      "exact_mcnemar_p": 4.649162292480469e-06,
+      "new_adjusted_pass_rate": 0.013071895424836602,
+      "old_adjusted_pass_rate": 0.11186274509803922,
+      "adjusted_tasks": 255,
+      "adjusted_excluded": 5,
+      "tasks_won": [
+        "COUNT-ZERO",
+        "INCH-TO-CM",
+        "LB-TO-OZ"
+      ],
+      "tasks_lost": [
+        "ANNUAL-SALARY",
+        "AVERAGE-TWO",
+        "DEC-ADD-002",
+        "DEC-ADD-003",
+        "DEC-ADD-004",
+        "DEC-ADD-005",
+        "DEC-ADD-006",
+        "DEC-ADD-007",
+        "DEC-ADD-008",
+        "DEC-ADD-009",
+        "DEC-ADD-010",
+        "DEC-ADD-011",
+        "DEC-ADD-012",
+        "DEC-ADD-013",
+        "DEC-ADD-014",
+        "DEC-ADD-015",
+        "DEC-ADD-016",
+        "DEC-ADD-017",
+        "DEC-ADD-018",
+        "DEC-ADD-019",
+        "DEC-ADD-020",
+        "DEC-ADD-021",
+        "DEC-ADD-022",
+        "DEC-ADD-023",
+        "DEC-ADD-024",
+        "DEC-ADD-025",
+        "DEC-ADD-026",
+        "PRESSURE"
+      ]
+    },
+    "v33": {
+      "passed": 3,
+      "passed_outside_dec_add": 3,
+      "steps": {
+        "format": 179,
+        "compiles": 147,
+        "runs": 119,
+        "reacts_to_input": 80,
+        "beats_trivial": 6,
+        "passed": 3
+      },
+      "loops_where_reference_has_none": [
+        54,
+        111
+      ],
+      "answers_stopped_by_length": 59,
+      "short_reference": {
+        "tasks": 85,
+        "compiled": 32,
+        "passed": 2
+      },
+      "longer_reference": {
+        "tasks": 175,
+        "compiled": 115,
+        "passed": 1
+      }
+    },
+    "v2": {
+      "passed": 28,
+      "passed_outside_dec_add": 3,
+      "steps": {
+        "format": 233,
+        "compiles": 212,
+        "runs": 194,
+        "reacts_to_input": 159,
+        "beats_trivial": 31,
+        "passed": 28
+      },
+      "loops_where_reference_has_none": [
+        7,
+        111
+      ],
+      "answers_stopped_by_length": 10,
+      "short_reference": {
+        "tasks": 85,
+        "compiled": 83,
+        "passed": 28
+      },
+      "longer_reference": {
+        "tasks": 175,
+        "compiled": 129,
+        "passed": 0
+      }
+    }
+  }
+}

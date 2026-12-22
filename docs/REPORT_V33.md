@@ -1,6 +1,6 @@
 # V3.3 experiment: what we are doing and why
 
-This report describes the V3.3 experiment in detail. **The three models are trained, and scoring comes next.** We fill in the result tables as the runs finish. The finished V2 experiment has its own [report](REPORT.md).
+This report describes the V3.3 experiment in detail. The models are trained and scored on development. **The final test has not run yet.** The finished V2 experiment has its own [report](REPORT.md).
 
 [Run log](RUN_LOG_V33.md) · [Replication guide](REPLICATE_V33.md) · [Final test](FINAL_TEST_V3.md)
 
@@ -10,6 +10,7 @@ This report describes the V3.3 experiment in detail. **The three models are trai
 - **Starting point:** V2 taught the model to write programs that compile, but none of its answers solved a task of the old final test (0 of 50).
 - **Main measure:** Pass@1, the share of tasks where the single answer compiles and passes every case.
 - **Main comparison:** V3.3 against V2 family sampling on 100 new tasks that no model has seen.
+- **Result so far:** on development, V3.3 solves **fewer** tasks than V2 with every seed (2, 23 and 3 of 260, against 31, 30 and 28), and fewer of its programs compile.
 - **Fixed before training:** the test, the cases, the scoring rules, the seeds and the models to compare.
 
 ## Why another experiment
@@ -112,11 +113,30 @@ V2 answers were scored again on the new cases, without generating new ones.
 | V2 family, seed 1338 | 30/260 | 213 | 33 | 11.7% | 4.3% |
 | V2 family, seed 1339 | 28/260 | 212 | 31 | 11.2% | 3.8% |
 | V2 row | 10/260 | 151 | 9 | 3.5% | 3.1% |
-| V3.3, seed 1337 | not run yet | | | | |
-| V3.3, seed 1338 | not run yet | | | | |
-| V3.3, seed 1339 | not run yet | | | | |
+| V3.3, seed 1337 | 2/260 | 147 | 7 | 1.5% | 1.4% |
+| V3.3, seed 1338 | 23/260 | 141 | 25 | 9.1% | 4.0% |
+| V3.3, seed 1339 | 3/260 | 147 | 6 | 1.3% | 2.4% |
 
 The adjusted pass rate leaves out the 5 tasks that a program without logic solves.
+
+#### What the development results say
+
+**Most of the lost tasks belong to one family.** `DEC-ADD` asks 26 times to add two decimal numbers. V2 solves 25 or 26 of them, and V3.3 solves 0, 17 and 0. Outside this family both recipes solve very little: V3.3 solves 2, 6 and 3 tasks, and V2 solves 5, 4 and 3.
+
+**The drop is not only in that family.** V3.3 programs compile in 141 to 147 tasks, against 212 to 220 for V2. With seed 1337, the most common errors are variables that were never declared and loops that were never closed.
+
+**V3.3 writes loops where none are needed.** The solutions of 111 development tasks have no loop. V3.3 adds one in 94, 56 and 54 of them, and V2 in 7, 12 and 7. For example, to add two numbers, seed 1337 writes three loops and never adds them.
+
+**A likely reason is the mix of training examples.** V3.3 added many longer exercises:
+
+| Examples with | V2 | V3.3 | Development |
+|---|---:|---:|---:|
+| A solution of 8 lines or fewer | 36% | 6% | 33% |
+| A solution without loops | 38% | 17% | 43% |
+
+This explanation fits the results, but we have not tested it. A test would train on data with more short exercises and change nothing else.
+
+**The seeds differ a lot.** V3.3 goes from 2 to 23 tasks, almost entirely because of `DEC-ADD`. V2 went from 28 to 31. A single seed says little about this recipe.
 
 ### Final test V3
 
@@ -134,7 +154,9 @@ The adjusted pass rate leaves out the 5 tasks that a program without logic solve
 | Base | 2.7995 | 39.14 | 68.01 | 58.42 | 27.99 |
 | V2 family | 3.2912 | 38.73 | 65.51 | 56.61 | 31.57 |
 | V2 row | 3.1944 | 39.09 | 67.14 | 57.45 | 29.69 |
-| V3.3, seed 1337 | not run yet | | | | |
+| V3.3, seed 1337 | 3.4814 | 39.01 | 66.65 | 56.99 | 29.78 |
+
+The validation loss rises more than with V2, so V3.3 moves further from the base model. The four benchmarks stay within two points of the base model.
 
 ## Limits
 

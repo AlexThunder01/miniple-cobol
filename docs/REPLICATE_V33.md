@@ -10,11 +10,11 @@ Results go in the [V3.3 run log](RUN_LOG_V33.md) and the [report](REPORT_V33.md)
 |---|---|---|---:|
 | 1. Prepare | A verified copy of the project | 20 min the first time | a few cents |
 | 2. Train three models | One model per seed | about 6 min each | $0.30 in total, measured |
-| 3. Score on development | Pass@1 and the other metrics | about 15 min each | $1.65 in total |
-| 4. Measure general ability | Course loss and four benchmarks | 5 min | $0.15 |
-| 5. Final test, once | The main result | about 30 min | $1.10 |
+| 3. Score on development | Pass@1 and the other metrics | about 25 min each | $1.30 in total, measured |
+| 4. Measure general ability | Course loss and four benchmarks | 5 min | $0.10, measured |
+| 5. Final test, once | The main result | about 45 min | $1.50, estimated |
 
-Training uses the values of our own runs. The other estimates come from V2, and we replace them after each step.
+The measured values count GPU time only. CPU and memory add about 40%. Our own cost was higher, because Modal interrupted some runs.
 
 ## 1. Prepare
 
@@ -120,10 +120,10 @@ New-Item -ItemType Directory -Force replications/v33/famiglie-v33-s1337-dev
 foreach ($file in "dev.jsonl", "dev.json", "dev-v22.json") { modal volume get miniple-cobol runs/famiglie-v33-s1337-dev/$file replications/v33/famiglie-v33-s1337-dev/$file }
 ```
 
-Compare V3.3 with V2 family sampling, task by task:
+Compare V3.3 with V2 family sampling, task by task, for all three seeds. This command reads the results saved in `runs/v33/`:
 
 ```powershell
-python scripts/confronta_modelli.py --new replications/v33/famiglie-v33-s1337-dev/dev-v22.json --old runs/v33/dev-v2.2-modelli-v2/famiglie.json
+python scripts/dettaglio_sviluppo.py
 ```
 
 The output gives the tasks that only one of the two models solves, the difference in Pass@1 with its 95% interval, and the p-value. [What the metrics mean](EXPERIMENT.md#read-the-stepwise-metrics)
