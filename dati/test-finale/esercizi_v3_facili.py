@@ -58,8 +58,9 @@ easy(
 
 easy(
     "SNAKE-SEAT", "conditional",
-    """Seats are numbered from 1 with WIDTH seats in each row. Odd rows are
-    numbered from left to right and even rows from right to left. Return the
+    """Seats are numbered from 1 with WIDTH seats in each row. Rows
+    are also numbered from 1. Odd rows are numbered from left to right and
+    even rows from right to left. Return the
     column of seat SEAT, counted from 1 at the left.""",
     "SEAT:9(3) WIDTH:n", NUMBER, "N,ROW-NO,OFFSET:9(3)",
     """
@@ -136,8 +137,8 @@ easy(
     "LIFT-SECONDS", "conditional",
     """A lift waits at floor HERE. It travels to floor PICKUP, then to floor
     DEST. Each floor travelled takes 3 seconds. The stop at PICKUP adds 8
-    seconds and the stop at DEST adds 5. If PICKUP equals DEST, the call is
-    cancelled and the answer is zero. Floors below ground are negative.""",
+    seconds and the stop at DEST adds 5. Return the total time in seconds. If
+    PICKUP equals DEST, the call is cancelled and the answer is zero. Floors below ground are negative.""",
     "HERE:S9(3) PICKUP:S9(3) DEST:S9(3)", NUMBER, "",
     """
     MOVE 0 TO RESULT
@@ -468,8 +469,8 @@ easy(
 easy(
     "SALES-BONUS", "conditional",
     """A seller sold SOLD items against a goal of GOAL. Below the goal the
-    bonus is zero. At the goal it is 100, plus 10 for every 5 full items
-    above the goal. If STREAK is at least 3, the bonus is doubled. Return the
+    bonus is zero. At the goal it is 100, plus 10 for every full group
+    of 5 items above the goal. If STREAK is at least 3, the bonus is doubled. Return the
     bonus.""",
     "SOLD:9(3) GOAL:9(3) STREAK:n", NUMBER, "FIVES:9(3)",
     """

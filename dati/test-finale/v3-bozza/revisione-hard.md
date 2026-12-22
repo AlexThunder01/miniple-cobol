@@ -18,9 +18,9 @@ The first COUNT entries (1..12) are weights in 1..99. Put every weight into one 
 | `DATA=[16, 13, 10, 75, 40, 57, 82, 23, 82], COUNT=7` | `3` |
 | `DATA=[33, 95, 58, 92, 7], COUNT=3` | `4` |
 | `DATA=[57, 19, 88, 23], COUNT=3` | `12` |
-| `DATA=[72, 79, 51], COUNT=2` | `7` |
-| `DATA=[88, 72], COUNT=2` | `16` |
-| `DATA=[88, 85, 50, 21], COUNT=3` | `47` |
+| `DATA=[40, 82, 97, 46, 39, 4, 72, 30], COUNT=8` | `2` |
+| `DATA=[68, 71, 16, 86, 69, 66, 46, 36], COUNT=6` | `30` |
+| `DATA=[92, 86, 55, 88, 93, 90, 90], COUNT=5` | `44` |
 | `DATA=[37, 8, 81, 58, 29, 50, 62, 94, 30], COUNT=7` | `5` |
 
 ```cobol
@@ -207,11 +207,11 @@ The first COUNT entries (1..12) are the prices of one item on consecutive days. 
 | `DATA=[1, 5, 2, 8], COUNT=4, REST=1` | `7` |
 | `DATA=[1, 5, 2, 8, 1, 9], COUNT=6, REST=2` | `12` |
 | `DATA=[3, 38, 53, 23, 8, 4, 54, 60], COUNT=8, REST=3` | `91` |
-| `DATA=[50, 38, 27, 30, 48], COUNT=5, REST=3` | `21` |
+| `DATA=[57, 26, 28, 20, 48, 34, 47, 33, 53, 17, 48, 52], COUNT=11, REST=3` | `59` |
 | `DATA=[11, 26, 14, 46, 12, 49, 43, 16, 2, 9, 43, 17], COUNT=12, REST=2` | `93` |
 | `DATA=[14, 25, 3, 35, 3, 43, 33, 29], COUNT=7, REST=1` | `51` |
-| `DATA=[36, 7, 55, 9, 23, 2, 39, 33], COUNT=6, REST=3` | `48` |
-| `DATA=[42, 46, 2, 12, 38, 40, 5, 55], COUNT=7, REST=2` | `38` |
+| `DATA=[36, 56, 3, 38, 19, 37, 54, 39, 48, 44], COUNT=9, REST=2` | `55` |
+| `DATA=[40, 51, 51, 3, 16, 49, 35, 54, 27, 22], COUNT=10, REST=1` | `62` |
 | `DATA=[57, 17, 19, 8, 17, 47, 15, 47, 43, 23], COUNT=9, REST=3` | `39` |
 
 ```cobol
@@ -325,121 +325,118 @@ Closest known tasks:
 - V3-2054 (training v3.3): The first HEIGHT times WIDTH cells form a row-major rectangular grid. Dimensions are positive with product at most 12. Qualify cells in cells with even row-plus-column parity whose value is at or above EDGE. The qualifying value is the cell's signed value. Return the number of qualifying values.
 - V3-2053 (training v3.3): The first HEIGHT times WIDTH cells form a row-major rectangular grid. Dimensions are positive with product at most 12. Qualify cells in cells with even row-plus-column parity whose value is above EDGE. The qualifying value is the cell's signed value. Return the number of qualifying values.
 
-## FT3-BOUNCE-SUM
+## FT3-MAGNITUDE-ORDER
 
-grid traversal, trained kind of logic
+sorting and selection, trained kind of logic
 
-CELLS holds a grid with 3 rows and 4 columns, row by row. A ball starts on the top left cell and moves diagonally, one row down and one column to the right at each step. When the next step would leave the grid at the top or bottom, the ball first reverses its row direction. When it would leave at the left or right, it first reverses its column direction. Both can happen at once. Return the sum of the values of the first COUNT cells the ball stands on, including the start. Count a cell again each time the ball comes back to it. COUNT is in 0..40.
-
-| Inputs | Expected |
-|---|---|
-| `CELLS=[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], COUNT=0` | `0` |
-| `CELLS=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], COUNT=4` | `26` |
-| `CELLS=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], COUNT=7` | `44` |
-| `CELLS=[0, 0, 1, 0, 0, 0, 0, 0, 9, 0, 0, 0], COUNT=13` | `11` |
-| `CELLS=[12, 21, -11, 31, -10, 40, 43, 10, -20, 36, -16, 16], COUNT=28` | `282` |
-| `CELLS=[18, 14, 2, 12, -5, -22, 43, -18, -19, 78, 28, 61], COUNT=36` | `-195` |
-| `CELLS=[24, 8, -10, -11, 1, 79, 78, -9, 49, 37, 52, 18], COUNT=20` | `798` |
-| `CELLS=[51, 87, -7, 64, 30, 39, 80, -38, -34, -10, 34, -23], COUNT=24` | `302` |
-| `CELLS=[63, -2, 75, 81, -5, 67, 22, 40, -21, -1, -12, 24], COUNT=15` | `634` |
-| `CELLS=[-32, 27, 35, -14, 12, 0, 63, 64, 15, 88, 46, 57], COUNT=19` | `401` |
-| `CELLS=[-35, -35, 56, 44, -21, -28, 78, -7, 21, 57, 66, 62], COUNT=13` | `69` |
-| `CELLS=[78, 17, -14, 62, -16, -30, -25, 42, 65, 54, 48, 13], COUNT=40` | `663` |
-
-```cobol
-       01 WS-I PIC S99.
-       01 WS-R PIC S99.
-       01 WS-C PIC S99.
-       01 WS-P PIC S99.
-       01 WS-DR PIC S9.
-       01 WS-DC PIC S9.
-
-       PROCEDURE DIVISION USING LINKED-ITEMS.
-           MOVE 0 TO RESULT
-           MOVE 1 TO WS-R WS-C WS-DR WS-DC
-           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT
-               COMPUTE WS-P = (WS-R - 1) * 4 + WS-C
-               ADD L-CELLS(WS-P) TO RESULT
-               IF WS-R + WS-DR < 1 OR WS-R + WS-DR > 3
-                   COMPUTE WS-DR = 0 - WS-DR
-               END-IF
-               IF WS-C + WS-DC < 1 OR WS-C + WS-DC > 4
-                   COMPUTE WS-DC = 0 - WS-DC
-               END-IF
-               ADD WS-DR TO WS-R
-               ADD WS-DC TO WS-C
-           END-PERFORM
-           GOBACK.
-
-       END PROGRAM FT3-BOUNCE-SUM.
-```
-
-Closest known tasks:
-
-- V32-0474 (training v3.3): CELLS is a 3 by 4 grid in row order. Start at the top left. Cells exceeding LIMIT are blocked. Allowed moves are right, down, down-right, two cells right. A move tests its landing cell only. Count paths from the start, including the empty path at the start if open. STEPS is unused. Return the count at bottom right.
-- V32-0452 (training v3.3): CELLS is a 3 by 4 grid in row order. Start at the top left. Cells exceeding LIMIT are blocked. Allowed moves are right, down, down-right. A move tests its landing cell only. Count paths from the start, including the empty path at the start if open. STEPS is unused. Return the count at bottom right.
-- V32-0463 (training v3.3): CELLS is a 3 by 4 grid in row order. Start at the top left. Cells exceeding LIMIT are blocked. Allowed moves are right, down, two cells right. A move tests its landing cell only. Count paths from the start, including the empty path at the start if open. STEPS is unused. Return the count at bottom right.
-
-## FT3-ROVER-FACING
-
-simulation, trained kind of logic
-
-A rover stands on a square field whose coordinates X and Y both go from 0 to 9. It starts at X = 5 and Y = 5 and faces north. Read the first COUNT characters of TEXT (0..24): L turns it left by a quarter, R turns it right by a quarter, and F moves it one square forward. North increases Y and east increases X. A move that would leave the field is skipped. Return 100 times X plus 10 times Y plus the final direction, which is 1 for north, 2 for east, 3 for south and 4 for west.
+Sort the first COUNT values (0..12) by absolute value, smallest first. If two values have the same absolute value, the negative one comes first. Return the sorted values and leave the unused entries of RESULT at zero.
 
 | Inputs | Expected |
 |---|---|
-| `TEXT="F", COUNT=0` | `551` |
-| `TEXT="FFFFFFF", COUNT=7` | `591` |
-| `TEXT="LFFFFFFFL", COUNT=9` | `53` |
-| `TEXT="RFFFFFRFFFFFFFF", COUNT=15` | `903` |
-| `TEXT="RR", COUNT=2` | `553` |
-| `TEXT="LFFFFFFRFFRFFFFLLFRFFLF", COUNT=23` | `294` |
-| `TEXT="FFFFFRFLFFFFFLFFFLLF", COUNT=17` | `394` |
-| `TEXT="FLFRFFFRFFFFFFFFFFRFFF", COUNT=19` | `993` |
-| `TEXT="LFFFFRFRLF", COUNT=8` | `162` |
-| `TEXT="RRLRRFFFFLFFLRRF", COUNT=16` | `34` |
-| `TEXT="FFFFFFFLFFFFRFRLRFRFF", COUNT=20` | `283` |
-| `TEXT="FFLFFFRFFFFFFRFLFFLFFF", COUNT=21` | `194` |
+| `DATA=[5, 1], COUNT=0` | `[]` |
+| `DATA=[5, -5], COUNT=2` | `[-5, 5]` |
+| `DATA=[-3, 3, -3, 2], COUNT=4` | `[2, -3, -3, 3]` |
+| `DATA=[1, 2, 3], COUNT=3` | `[1, 2, 3]` |
+| `DATA=[-12, -12, -15, -5, 14, -1, -3, -6, 14, -10, 7, 6], COUNT=11` | `[-1, -3, -5, -6, 7, -10, -12, -12, 14, 14, -15]` |
+| `DATA=[5, 9, -5, -8, 14, -8, -8], COUNT=6` | `[-5, 5, -8, -8, 9, 14]` |
+| `DATA=[13, -10, 6, 13, 12, 14, 8], COUNT=5` | `[6, -10, 12, 13, 13]` |
+| `DATA=[0, 2, -12, -11, -1, -3], COUNT=6` | `[0, -1, 2, -3, -11, -12]` |
+| `DATA=[1, -6, 1, -13, -15, 2, 3, 0, -4, -1], COUNT=9` | `[0, 1, 1, 2, 3, -4, -6, -13, -15]` |
+| `DATA=[-2, 1, 15, -13, 7, -12, -5, 14, -14], COUNT=7` | `[1, -2, -5, 7, -12, -13, 15]` |
+| `DATA=[-2, -4, 8, -14], COUNT=4` | `[-2, -4, 8, -14]` |
+| `DATA=[6, -15, 1, 2, -4, 9, -8, 5, -7, 14, 11], COUNT=10` | `[1, 2, -4, 5, 6, -7, -8, 9, 14, -15]` |
 
 ```cobol
        01 WS-I PIC 99.
-       01 WS-X PIC 9(2).
-       01 WS-Y PIC 9(2).
-       01 WS-DIR PIC 9.
+       01 WS-J PIC 99.
+       01 WS-K PIC 99.
+       01 WS-SWAP PIC S9(9).
+       01 WS-A PIC S9(9).
+       01 WS-B PIC S9(9).
 
        PROCEDURE DIVISION USING LINKED-ITEMS.
-           MOVE 5 TO WS-X WS-Y
-           MOVE 1 TO WS-DIR
-           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT
-               EVALUATE L-TEXT(WS-I:1)
-                   WHEN "R"
-                       COMPUTE WS-DIR = FUNCTION MOD(WS-DIR, 4) + 1
-                   WHEN "L"
-                       COMPUTE WS-DIR = FUNCTION MOD(WS-DIR + 2, 4) + 1
-                   WHEN "F"
-                       EVALUATE TRUE
-                           WHEN WS-DIR = 1 AND WS-Y < 9
-                               ADD 1 TO WS-Y
-                           WHEN WS-DIR = 2 AND WS-X < 9
-                               ADD 1 TO WS-X
-                           WHEN WS-DIR = 3 AND WS-Y > 0
-                               SUBTRACT 1 FROM WS-Y
-                           WHEN WS-DIR = 4 AND WS-X > 0
-                               SUBTRACT 1 FROM WS-X
-                       END-EVALUATE
-               END-EVALUATE
+           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12
+               MOVE 0 TO RESULT(WS-I)
            END-PERFORM
-           COMPUTE RESULT = 100 * WS-X + 10 * WS-Y + WS-DIR
+           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT
+               MOVE L-DATA(WS-I) TO RESULT(WS-I)
+           END-PERFORM
+           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I >= L-COUNT
+               COMPUTE WS-K = WS-I + 1
+               PERFORM VARYING WS-J FROM WS-K BY 1 UNTIL WS-J > L-COUNT
+                   COMPUTE WS-A = FUNCTION ABS(RESULT(WS-I))
+                   COMPUTE WS-B = FUNCTION ABS(RESULT(WS-J))
+                   IF WS-B < WS-A
+                       OR (WS-B = WS-A AND RESULT(WS-J) < RESULT(WS-I))
+                       MOVE RESULT(WS-I) TO WS-SWAP
+                       MOVE RESULT(WS-J) TO RESULT(WS-I)
+                       MOVE WS-SWAP TO RESULT(WS-J)
+                   END-IF
+               END-PERFORM
+           END-PERFORM
            GOBACK.
 
-       END PROGRAM FT3-ROVER-FACING.
+       END PROGRAM FT3-MAGNITUDE-ORDER.
 ```
 
 Closest known tasks:
 
-- SQUARE (corpus): Return the square of an integer.
-- QUARTER-OF-MONTH (corpus): Return the calendar quarter (1-4) that contains the given month.
-- SQUARE-DIAGONAL (corpus): Return the diagonal of a square.
+- ABS-SUM (corpus): Return the sum of absolute values of the first count entries.
+- FT3-NEXT-ORDER (this test): List all different orders of the first COUNT values (1..8) from smallest to largest. Compare two orders by the first position where they differ. Return the order that comes directly after the given one. After the last order comes the first. Values can repeat. Leave the unused entries of RESULT at zero.
+- SUM-ABS (corpus): Return the sum of absolute values of the first count values.
+
+## FT3-RATE-LIMITER
+
+stack or queue, trained kind of logic
+
+Requests arrive at the first COUNT times (0..12), in seconds and in nondecreasing order. Accept a request at time T only if fewer than QUOTA earlier requests were accepted at times greater than T minus SPAN. Rejected requests never count. QUOTA and SPAN are positive. Return the number of accepted requests.
+
+| Inputs | Expected |
+|---|---|
+| `DATA=[3], COUNT=0, SPAN=5, QUOTA=1` | `0` |
+| `DATA=[3, 7, 8], COUNT=3, SPAN=5, QUOTA=1` | `2` |
+| `DATA=[1, 1, 1], COUNT=3, SPAN=9, QUOTA=2` | `2` |
+| `DATA=[0, 4, 5, 9, 10], COUNT=5, SPAN=5, QUOTA=1` | `3` |
+| `DATA=[5, 5, 5, 5, 9, 11, 13, 13, 14], COUNT=9, SPAN=13, QUOTA=3` | `3` |
+| `DATA=[3, 5, 9, 13, 16, 17, 20, 25, 28, 31, 34], COUNT=11, SPAN=11, QUOTA=4` | `11` |
+| `DATA=[2, 3, 5, 10, 14, 18, 22], COUNT=7, SPAN=6, QUOTA=2` | `6` |
+| `DATA=[0, 0, 3, 7, 13, 17, 19, 23, 25, 26, 31], COUNT=11, SPAN=6, QUOTA=4` | `11` |
+| `DATA=[2, 3, 9, 13, 17, 17, 23, 28, 34, 38], COUNT=10, SPAN=8, QUOTA=3` | `10` |
+| `DATA=[1, 7, 11, 15, 16, 21, 25, 27, 32, 32, 38, 44], COUNT=12, SPAN=10, QUOTA=3` | `10` |
+| `DATA=[3, 3, 5, 5, 6, 8, 11, 13, 15, 20, 23, 29], COUNT=12, SPAN=15, QUOTA=4` | `7` |
+| `DATA=[1, 5, 7, 10, 10, 12, 17, 21, 25], COUNT=9, SPAN=10, QUOTA=4` | `8` |
+
+```cobol
+       01 WS-I PIC 99.
+       01 WS-HEAD PIC 99.
+       01 WS-T-TABLE.
+           05 WS-T PIC S9(6) OCCURS 12 TIMES.
+
+       PROCEDURE DIVISION USING LINKED-ITEMS.
+           MOVE 0 TO RESULT
+           MOVE 1 TO WS-HEAD
+           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT
+               PERFORM VARYING WS-HEAD FROM WS-HEAD BY 1
+                   UNTIL WS-HEAD > RESULT
+                   IF WS-T(WS-HEAD) > L-DATA(WS-I) - L-SPAN
+                       EXIT PERFORM
+                   END-IF
+               END-PERFORM
+               IF RESULT - WS-HEAD + 1 < L-QUOTA
+                   ADD 1 TO RESULT
+                   MOVE L-DATA(WS-I) TO WS-T(RESULT)
+               END-IF
+           END-PERFORM
+           GOBACK.
+
+       END PROGRAM FT3-RATE-LIMITER.
+```
+
+Closest known tasks:
+
+- FNL-QUEUE-DEADLINE (final test v2): One server starts idle at time zero. Read the first COUNT requests in the given order, with nondecreasing nonnegative arrivals. Service takes DUR units for every accepted request. At arrival, reject a request if its earliest possible service start is more than WAIT units later. Rejecting a request occupies no time. Return the number rejected. DUR is positive and COUNT is 0..12.
+- V3-1658 (training v3.3): Four bins start with START units each (0 <= START <= CAP). Apply the first SIZE requests (0..12) from the parallel FROM, TO and UNITS tables. Bin IDs are 1..4 and quantities are in 0..99. Each move goes from TO to FROM. A self-move transfers zero. For each request, transfer the largest feasible even amount, or zero when fewer than two can be moved. Count requests that transfer a positive amount strictly smaller than requested.
+- V3-1657 (training v3.3): Four bins start with START units each (0 <= START <= CAP). Apply the first SIZE requests (0..12) from the parallel FROM, TO and UNITS tables. Bin IDs are 1..4 and quantities are in 0..99. Each move goes from FROM to TO. A self-move transfers zero. For each request, transfer the largest feasible even amount, or zero when fewer than two can be moved. Count requests that transfer a positive amount strictly smaller than requested.
 
 ## FT3-SHORTEST-JOB
 
@@ -1375,7 +1372,7 @@ Towns are numbered 1..12. For each I in 1..COUNT, a one-way road leads from town
 Closest known tasks:
 
 - FNL-DUAL-PRINTERS (final test v2): Two printers start at time zero. The first finishes a page every A minutes and the second every B minutes. Both intervals are positive. Return the first integer minute at which their total finished pages reach GOAL. A goal of zero is reached at time zero.
-- FT3-SALES-BONUS (this test): A seller sold SOLD items against a goal of GOAL. Below the goal the bonus is zero. At the goal it is 100, plus 10 for every 5 full items above the goal. If STREAK is at least 3, the bonus is doubled. Return the bonus.
+- FT3-SALES-BONUS (this test): A seller sold SOLD items against a goal of GOAL. Below the goal the bonus is zero. At the goal it is 100, plus 10 for every full group of 5 items above the goal. If STREAK is at least 3, the bonus is doubled. Return the bonus.
 - FT3-WORD-EDITS (this test): FIRST and SECOND each hold one word of 1 to 8 letters, followed by spaces. Turn the first word into the second one. Inserting a letter costs 2, deleting a letter costs 2, and replacing a letter with another one costs 3. Return the lowest total cost.
 
 ## FT3-PROJECT-END
@@ -1456,10 +1453,10 @@ A memory with SLOTS places (1..6) starts empty. Read the first COUNT page number
 | `DATA=[1, 2, 1, 3, 1, 2], COUNT=6, SLOTS=2` | `4` |
 | `DATA=[1, 2, 3, 1, 2, 3], COUNT=6, SLOTS=2` | `6` |
 | `DATA=[0, 0, 7, 0], COUNT=4, SLOTS=3` | `2` |
-| `DATA=[1, 3, 3, 1, 3, 4, 2, 4, 2, 4, 4, 4], COUNT=12, SLOTS=4` | `4` |
-| `DATA=[2, 2, 2, 1, 2, 1, 2, 2, 2, 2, 1], COUNT=11, SLOTS=3` | `2` |
+| `DATA=[3, 6, 2, 5, 1, 1, 4, 6, 3, 1, 6], COUNT=11, SLOTS=3` | `9` |
+| `DATA=[5, 2, 4, 3, 5, 1, 6, 2, 2], COUNT=9, SLOTS=4` | `7` |
 | `DATA=[4, 3, 3, 2, 4, 3, 3, 4, 4, 1], COUNT=9, SLOTS=3` | `3` |
-| `DATA=[2, 3, 2, 3, 3, 2, 1, 2, 2, 2, 1, 2], COUNT=12, SLOTS=4` | `3` |
+| `DATA=[6, 4, 2, 3, 5, 4, 6, 2, 4, 5, 1, 3], COUNT=10, SLOTS=2` | `10` |
 | `DATA=[4, 2, 4, 2, 3, 4, 4, 1, 4, 1, 2], COUNT=11, SLOTS=2` | `6` |
 | `DATA=[1, 5, 5, 4, 6, 1, 3, 3, 6, 2, 2, 6], COUNT=10, SLOTS=2` | `8` |
 | `DATA=[1, 1, 2, 4, 4, 3, 1, 3, 1, 4], COUNT=8, SLOTS=2` | `5` |
@@ -1828,54 +1825,60 @@ Closest known tasks:
 - FT3-PEAK-CELLS (this test): CELLS holds a grid with 3 rows and 4 columns, row by row. A cell is a peak if it is strictly greater than every cell that shares a side with it. Return the sum of the values of all peaks, or zero if there are none.
 - FT3-LARGEST-PATCH (this test): CELLS holds a grid with 3 rows and 4 columns, row by row. Its values are in 1..9. A patch is a group of cells with the same value in which every cell can be reached from every other one by steps between cells that share a side. Find the patch with the most cells and, on a tie, the one with the larger value. Return 100 times its number of cells plus its value.
 
-## FT3-BANK-CODE
+## FT3-XOR-ROW
 
-check digits, new kind of logic
+cellular automata, new kind of logic
 
-The first COUNT characters of TEXT (1..12) are digits and uppercase letters. Replace each letter with two digits: A becomes 10, B becomes 11, and so on up to Z, which becomes 35. Read the resulting row of digits as one whole number and find its remainder after division by 97. Return 98 minus this remainder.
+The first COUNT cells (1..12) are 0 or 1. In each round all cells change at the same time. A cell becomes 1 if exactly one of its left and right neighbours was 1, and 0 otherwise. Neighbours outside the row count as 0. Return the row after ROUNDS rounds (0..20) and leave the unused entries of RESULT at zero.
 
 | Inputs | Expected |
 |---|---|
-| `TEXT="0", COUNT=1` | `98` |
-| `TEXT="97", COUNT=2` | `98` |
-| `TEXT="96", COUNT=2` | `2` |
-| `TEXT="A", COUNT=1` | `88` |
-| `TEXT="Z9Z9Z9Z9Z9Z9", COUNT=12` | `89` |
-| `TEXT="AE50M9I8L3XR", COUNT=12` | `80` |
-| `TEXT="PP6W5X", COUNT=4` | `55` |
-| `TEXT="TUJ92JY", COUNT=4` | `75` |
-| `TEXT="TZKG4YXSW1", COUNT=10` | `32` |
-| `TEXT="JZ08JG", COUNT=6` | `88` |
-| `TEXT="MRMYX4KQF", COUNT=8` | `96` |
-| `TEXT="KH5X25VX3SS", COUNT=11` | `35` |
+| `DATA=[1], COUNT=1, ROUNDS=1` | `[0]` |
+| `DATA=[1, 0, 1], COUNT=3, ROUNDS=0` | `[1, 0, 1]` |
+| `DATA=[0, 1, 0], COUNT=3, ROUNDS=1` | `[1, 0, 1]` |
+| `DATA=[1, 1, 1, 1], COUNT=4, ROUNDS=1` | `[1, 0, 0, 1]` |
+| `DATA=[0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1], COUNT=12, ROUNDS=1` | `[1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1]` |
+| `DATA=[1, 0, 0, 0, 0, 1, 0, 0, 1], COUNT=8, ROUNDS=1` | `[0, 1, 0, 0, 1, 0, 1, 0]` |
+| `DATA=[0, 1, 0, 1, 1, 1, 0], COUNT=6, ROUNDS=8` | `[1, 0, 1, 0, 0, 1]` |
+| `DATA=[0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0], COUNT=12, ROUNDS=9` | `[0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0]` |
+| `DATA=[1, 1, 1, 0, 0, 0, 1], COUNT=6, ROUNDS=2` | `[0, 0, 1, 1, 1, 0]` |
+| `DATA=[1, 1, 1, 0, 0, 0, 1, 0, 1], COUNT=7, ROUNDS=5` | `[1, 1, 1, 0, 1, 1, 1]` |
+| `DATA=[0, 1, 0, 1, 1, 1, 1, 1, 1, 1], COUNT=9, ROUNDS=3` | `[1, 1, 1, 0, 0, 1, 1, 0, 1]` |
+| `DATA=[0, 1, 1, 0, 0, 1, 0], COUNT=7, ROUNDS=5` | `[0, 1, 0, 0, 0, 1, 0]` |
 
 ```cobol
        01 WS-I PIC 99.
-       01 WS-V PIC 99.
-       01 WS-D PIC 9.
-       01 WS-R PIC 9(5).
+       01 WS-K PIC 99.
+       01 WS-OLD-TABLE.
+           05 WS-OLD PIC 9 OCCURS 14 TIMES.
 
        PROCEDURE DIVISION USING LINKED-ITEMS.
-           MOVE 0 TO WS-R
-           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT
-               IF L-TEXT(WS-I:1) >= "0" AND L-TEXT(WS-I:1) <= "9"
-                   MOVE L-TEXT(WS-I:1) TO WS-D
-                   COMPUTE WS-R = WS-R * 10 + WS-D
-               ELSE
-                   COMPUTE WS-V = FUNCTION ORD(L-TEXT(WS-I:1))
-                       - FUNCTION ORD("A") + 10
-                   COMPUTE WS-R = WS-R * 100 + WS-V
+           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12
+               MOVE 0 TO RESULT(WS-I)
+               IF WS-I <= L-COUNT
+                   MOVE L-DATA(WS-I) TO RESULT(WS-I)
                END-IF
-               COMPUTE WS-R = FUNCTION MOD(WS-R, 97)
            END-PERFORM
-           COMPUTE RESULT = 98 - WS-R
+           PERFORM VARYING WS-K FROM 1 BY 1 UNTIL WS-K > L-ROUNDS
+               MOVE 0 TO WS-OLD(1) WS-OLD(L-COUNT + 2)
+               PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT
+                   MOVE RESULT(WS-I) TO WS-OLD(WS-I + 1)
+               END-PERFORM
+               PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT
+                   IF WS-OLD(WS-I) = WS-OLD(WS-I + 2)
+                       MOVE 0 TO RESULT(WS-I)
+                   ELSE
+                       MOVE 1 TO RESULT(WS-I)
+                   END-IF
+               END-PERFORM
+           END-PERFORM
            GOBACK.
 
-       END PROGRAM FT3-BANK-CODE.
+       END PROGRAM FT3-XOR-ROW.
 ```
 
 Closest known tasks:
 
-- DIGIT-COUNT-1 (corpus): Return the number of digits in n.
-- DIGIT-SUM-1 (corpus): Return the sum of digits of n.
-- COUNT-UPPERCASE (corpus): Count the uppercase letters in text.
+- FT3-LIFE-GRID (this test): CELLS holds a grid with 3 rows and 4 columns of zeros and ones, row by row. The neighbours of a cell are the up to eight cells that touch it by a side or a corner. In each round all cells change at the same time. A cell becomes 1 if exactly three neighbours were 1, or if it was 1 and exactly two neighbours were 1. Otherwise it becomes 0. Return the grid after ROUNDS rounds (0..9).
+- FNL-RING-PEAKS (final test v2): Count the indices whose value is strictly greater than both immediate neighbours in a circle. The first and last of the first L-COUNT values are neighbours. Return zero when L-COUNT is less than 3. Equal neighbours prevent a strict peak.
+- FT3-DIGIT-ROUNDS (this test): Start with NUMBER, written without leading zeros. In each round, replace the number with the product of its decimal digits. Stop when it has a single digit. Return the number of rounds. A number that starts with one digit needs zero rounds.

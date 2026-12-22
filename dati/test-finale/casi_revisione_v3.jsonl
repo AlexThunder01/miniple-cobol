@@ -1,0 +1,23 @@
+{"replace_case_id": "FT3-SPACED-PAIR-06", "inputs": {"L-DATA": [67, -46, -60, -50, 77, 75], "L-COUNT": 6, "L-GAP": 3}, "expected": 8}
+{"replace_case_id": "FT3-SPACED-PAIR-11", "inputs": {"L-DATA": [-6, 38, -35, 48, 57, -55, 58], "L-COUNT": 7, "L-GAP": 4}, "expected": 20}
+{"replace_case_id": "FT3-SPACED-PAIR-12", "inputs": {"L-DATA": [55, -15, -61, -50, -50, -25, 16, 27, 10, 65], "L-COUNT": 9, "L-GAP": 3}, "expected": 10}
+{"replace_case_id": "FT3-ZIGZAG-TOTAL-06", "inputs": {"L-DATA": [0, 34, 59, -32, 0, 53, 63], "L-COUNT": 6}, "expected": -110}
+{"replace_case_id": "FT3-ZIGZAG-TOTAL-10", "inputs": {"L-DATA": [22, 56, 0, 53, 0, 49, 66, 65, -24], "L-COUNT": 8}, "expected": -29}
+{"replace_case_id": "FT3-ZIGZAG-TOTAL-12", "inputs": {"L-DATA": [15, 0, 65, 43, 0, 71, -19, -30, 64, 13], "L-COUNT": 9}, "expected": -3}
+{"replace_case_id": "FT3-REST-DAY-TRADES-07", "inputs": {"L-DATA": [57, 26, 28, 20, 48, 34, 47, 33, 53, 17, 48, 52], "L-COUNT": 11, "L-REST": 3}, "expected": 59}
+{"replace_case_id": "FT3-REST-DAY-TRADES-10", "inputs": {"L-DATA": [36, 56, 3, 38, 19, 37, 54, 39, 48, 44], "L-COUNT": 9, "L-REST": 2}, "expected": 55}
+{"replace_case_id": "FT3-REST-DAY-TRADES-11", "inputs": {"L-DATA": [40, 51, 51, 3, 16, 49, 35, 54, 27, 22], "L-COUNT": 10, "L-REST": 1}, "expected": 62}
+{"replace_case_id": "FT3-EXTREME-GAP-06", "inputs": {"L-DATA": [-25, -18, 56, 56, 13, 69, -5, 55], "L-COUNT": 8, "L-TOP": 2}, "expected": 168}
+{"replace_case_id": "FT3-EXTREME-GAP-11", "inputs": {"L-DATA": [-8, -23, -58, 75, 7, 68, -36, 57, 2], "L-COUNT": 9, "L-TOP": 3}, "expected": 317}
+{"replace_case_id": "FT3-EXTREME-GAP-12", "inputs": {"L-DATA": [57, 15, -21, 69, 64, 63, 0, -60, -16, 41], "L-COUNT": 10, "L-TOP": 4}, "expected": 350}
+{"replace_case_id": "FT3-SPLIT-BILL-07", "inputs": {"L-TOTAL": 2639, "L-PEOPLE": 10, "L-WHO": 2}, "expected": 264}
+{"replace_case_id": "FT3-SPLIT-BILL-08", "inputs": {"L-TOTAL": 6638, "L-PEOPLE": 10, "L-WHO": 2}, "expected": 664}
+{"replace_case_id": "FT3-SPLIT-BILL-10", "inputs": {"L-TOTAL": 12267, "L-PEOPLE": 8, "L-WHO": 2}, "expected": 1534}
+{"replace_case_id": "FT3-RECENT-PAGES-06", "inputs": {"L-DATA": [3, 6, 2, 5, 1, 1, 4, 6, 3, 1, 6], "L-COUNT": 11, "L-SLOTS": 3}, "expected": 9}
+{"replace_case_id": "FT3-RECENT-PAGES-07", "inputs": {"L-DATA": [5, 2, 4, 3, 5, 1, 6, 2, 2], "L-COUNT": 9, "L-SLOTS": 4}, "expected": 7}
+{"replace_case_id": "FT3-RECENT-PAGES-09", "inputs": {"L-DATA": [6, 4, 2, 3, 5, 4, 6, 2, 4, 5, 1, 3], "L-COUNT": 10, "L-SLOTS": 2}, "expected": 10}
+{"replace_case_id": "FT3-EVEN-SPLIT-09", "inputs": {"L-DATA": [40, 82, 97, 46, 39, 4, 72, 30], "L-COUNT": 8}, "expected": 2}
+{"replace_case_id": "FT3-EVEN-SPLIT-10", "inputs": {"L-DATA": [68, 71, 16, 86, 69, 66, 46, 36], "L-COUNT": 6}, "expected": 30}
+{"replace_case_id": "FT3-EVEN-SPLIT-11", "inputs": {"L-DATA": [92, 86, 55, 88, 93, 90, 90], "L-COUNT": 5}, "expected": 44}
+{"replace_case_id": "FT3-ABOVE-AVERAGE-05", "inputs": {"L-DATA": [-7, -3, -5, -1, -2], "L-COUNT": 5}, "expected": -6}
+{"replace_case_id": "FT3-RECORD-JUMPS-04", "inputs": {"L-DATA": [4, 6, 7, 9, 10, 12], "L-COUNT": 6, "L-GAP": 3}, "expected": 3}

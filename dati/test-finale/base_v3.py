@@ -2,12 +2,15 @@
 
 Each task states its rules once in English, once in COBOL and once in Python.
 Hidden cases start from hand-picked edge cases. Seeded random inputs fill the
-rest, and their expected results come from the Python function only.
+rest, and their expected results come from the Python function only. The review
+of the draft replaced some of these cases with those in casi_revisione_v3.jsonl.
 """
 
+import json
 import random
 import re
 from collections import Counter
+from pathlib import Path
 from textwrap import dedent, indent
 
 from coboleval_format import build_skeleton
@@ -41,6 +44,14 @@ NUMBER = "PIC S9(9)"
 TABLE = "OCCURS 12 TIMES PIC S9(9)"
 TEXT = "PIC X(24)"
 TASKS = []
+# Cases chosen by the reviewer, removed from here as the tasks use them.
+REVIEWED = {
+    row["replace_case_id"]: row
+    for row in map(
+        json.loads,
+        (Path(__file__).parent / "casi_revisione_v3.jsonl").read_text("utf-8").splitlines(),
+    )
+}
 
 
 class Source(random.Random):
@@ -74,8 +85,9 @@ def storage(spec):
     return lines
 
 
-def shown(value):
-    return f'"{value}"' if isinstance(value, str) else str(value)
+def shown(value, decl):
+    """Quote text only: decimal results are stored as strings."""
+    return f'"{value}"' if "PIC X" in decl else str(value)
 
 
 def select(oracle, make, edges, names, decl, count, rng):
@@ -147,6 +159,14 @@ def task(level, name, kind, text, params, result, ws, code, oracle, make, edges=
         chosen, seen = select(oracle, make, edges, names, decl, count, rng)
     except ValueError as error:
         raise ValueError(f"{task_id}: {error}") from error
+    for number in range(1, CASES + 1):
+        row = REVIEWED.pop(f"{task_id}-{number:02d}", None)
+        if row:
+            values = tuple(row["inputs"][name] for name in names)
+            if repr(values) in seen or oracle(*values) != row["expected"]:
+                raise ValueError(f"Wrong or repeated replacement case: {row}")
+            seen.add(repr(values))
+            chosen[number - 1] = (values, row["expected"])
     cases = [
         {
             "case_id": f"{task_id}-{number:02d}",
@@ -184,7 +204,7 @@ def task(level, name, kind, text, params, result, ws, code, oracle, make, edges=
             if repr(values) not in seen and not empty:
                 break
         call = ", ".join(repr(v) for v in values)
-        spec["docstring"] += [f">>> {spec['entry_point']}({call})", shown(answer)]
+        spec["docstring"] += [f">>> {spec['entry_point']}({call})", shown(answer, decl)]
 
     skeleton = build_skeleton(spec)
     prompt = f"{INTRO}\n\n```cobol\n{skeleton}\n```"

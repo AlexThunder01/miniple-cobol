@@ -7,7 +7,7 @@ from itertools import accumulate
 from math import prod
 import re
 
-from base_v3 import NUMBER, TABLE, TEXT, task
+from base_v3 import NUMBER, TEXT, task
 
 medium = partial(task, "medium")
 UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -520,37 +520,42 @@ medium(
     [([6], 1, 1), ([6, -6], 2, 1), ([4, 4, 9], 3, 2), ([3, 1, 2, 5], 4, 3)],
 )
 
+def bounce_sum(cells, count):
+    rows, columns = (0, 1, 2, 1), (0, 1, 2, 3, 2, 1)
+    return sum(cells[4 * rows[i % 4] + columns[i % 6]] for i in range(count))
+
+
 medium(
-    "MAGNITUDE-ORDER", "sorting and selection",
-    """Sort the first COUNT values (0..12) by absolute value, smallest first.
-    If two values have the same absolute value, the negative one comes first.
-    Return the sorted values and leave the unused entries of RESULT at
-    zero.""",
-    "DATA:A COUNT:n", TABLE, "I,J,K:99 SWAP,A,B:S9(9)",
+    "BOUNCE-SUM", "grid traversal",
+    """CELLS holds a grid with 3 rows and 4 columns, row by row. A ball starts
+    on the top left cell and moves diagonally, one row down and one column to
+    the right at each step. When the next step would leave the grid at the
+    top or bottom, the ball first reverses its row direction. When it would
+    leave at the left or right, it first reverses its column direction. Both
+    can happen at once. Return the sum of the values of the first COUNT cells
+    the ball stands on, including the start. Count a cell again each time the
+    ball comes back to it. COUNT is in 0..40.""",
+    "CELLS:A COUNT:n", NUMBER, "I,R,C,P:S99 DR,DC:S9",
     """
-    PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12
-        MOVE 0 TO RESULT(WS-I)
-    END-PERFORM
+    MOVE 0 TO RESULT
+    MOVE 1 TO WS-R WS-C WS-DR WS-DC
     PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT
-        MOVE L-DATA(WS-I) TO RESULT(WS-I)
-    END-PERFORM
-    PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I >= L-COUNT
-        COMPUTE WS-K = WS-I + 1
-        PERFORM VARYING WS-J FROM WS-K BY 1 UNTIL WS-J > L-COUNT
-            COMPUTE WS-A = FUNCTION ABS(RESULT(WS-I))
-            COMPUTE WS-B = FUNCTION ABS(RESULT(WS-J))
-            IF WS-B < WS-A
-                OR (WS-B = WS-A AND RESULT(WS-J) < RESULT(WS-I))
-                MOVE RESULT(WS-I) TO WS-SWAP
-                MOVE RESULT(WS-J) TO RESULT(WS-I)
-                MOVE WS-SWAP TO RESULT(WS-J)
-            END-IF
-        END-PERFORM
+        COMPUTE WS-P = (WS-R - 1) * 4 + WS-C
+        ADD L-CELLS(WS-P) TO RESULT
+        IF WS-R + WS-DR < 1 OR WS-R + WS-DR > 3
+            COMPUTE WS-DR = 0 - WS-DR
+        END-IF
+        IF WS-C + WS-DC < 1 OR WS-C + WS-DC > 4
+            COMPUTE WS-DC = 0 - WS-DC
+        END-IF
+        ADD WS-DR TO WS-R
+        ADD WS-DC TO WS-C
     END-PERFORM
     """,
-    lambda d, n: sorted(sorted(d[:n]), key=abs),
-    lambda r: (n := r.randint(3, 12), r.table(n, -15, 15))[::-1],
-    [([5, 1], 0), ([5, -5], 2), ([-3, 3, -3, 2], 4), ([1, 2, 3], 3)],
+    bounce_sum,
+    lambda r: ([r.randint(-40, 90) for _ in range(12)], r.randint(3, 40)),
+    [([5] * 12, 0), ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 4),
+     ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 7), ([0, 0, 1, 0, 0, 0, 0, 0, 9, 0, 0, 0], 13)],
 )
 
 
@@ -700,43 +705,55 @@ medium(
 )
 
 
-def rate_limiter(times, n, span, quota):
-    accepted = []
-    for t in times[:n]:
-        if sum(t - span < s for s in accepted) < quota:
-            accepted.append(t)
-    return len(accepted)
+def rover(text, n):
+    place, step = 5 + 5j, 1j
+    for c in text[:n]:
+        if c != "F":
+            step *= 1j if c == "L" else -1j
+        elif 0 <= (place + step).real <= 9 and 0 <= (place + step).imag <= 9:
+            place += step
+    facing = [1j, 1, -1j, -1].index(step) + 1
+    return int(100 * place.real + 10 * place.imag + facing)
 
 
 medium(
-    "RATE-LIMITER", "stack or queue",
-    """Requests arrive at the first COUNT times (0..12), in seconds and in
-    nondecreasing order. Accept a request at time T only if fewer than QUOTA
-    earlier requests were accepted at times greater than T minus SPAN.
-    Rejected requests never count. QUOTA and SPAN are positive. Return the
-    number of accepted requests.""",
-    "DATA:A COUNT:n SPAN:n QUOTA:n", NUMBER, "I,HEAD:99 T*12:S9(6)",
+    "ROVER-FACING", "simulation",
+    """A rover stands on a square field whose coordinates X and Y both go
+    from 0 to 9. It starts at X = 5 and Y = 5 and faces north. Read the first
+    COUNT characters of TEXT (0..24): L turns it left by a quarter, R turns it
+    right by a quarter, and F moves it one square forward. North increases Y
+    and east increases X. A move that would leave the field is skipped.
+    Return 100 times X plus 10 times Y plus the final direction, which is 1
+    for north, 2 for east, 3 for south and 4 for west.""",
+    "TEXT:t COUNT:n", NUMBER, "I:99 X,Y:9(2) DIR:9",
     """
-    MOVE 0 TO RESULT
-    MOVE 1 TO WS-HEAD
+    MOVE 5 TO WS-X WS-Y
+    MOVE 1 TO WS-DIR
     PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT
-        PERFORM VARYING WS-HEAD FROM WS-HEAD BY 1
-            UNTIL WS-HEAD > RESULT
-            IF WS-T(WS-HEAD) > L-DATA(WS-I) - L-SPAN
-                EXIT PERFORM
-            END-IF
-        END-PERFORM
-        IF RESULT - WS-HEAD + 1 < L-QUOTA
-            ADD 1 TO RESULT
-            MOVE L-DATA(WS-I) TO WS-T(RESULT)
-        END-IF
+        EVALUATE L-TEXT(WS-I:1)
+            WHEN "R"
+                COMPUTE WS-DIR = FUNCTION MOD(WS-DIR, 4) + 1
+            WHEN "L"
+                COMPUTE WS-DIR = FUNCTION MOD(WS-DIR + 2, 4) + 1
+            WHEN "F"
+                EVALUATE TRUE
+                    WHEN WS-DIR = 1 AND WS-Y < 9
+                        ADD 1 TO WS-Y
+                    WHEN WS-DIR = 2 AND WS-X < 9
+                        ADD 1 TO WS-X
+                    WHEN WS-DIR = 3 AND WS-Y > 0
+                        SUBTRACT 1 FROM WS-Y
+                    WHEN WS-DIR = 4 AND WS-X > 0
+                        SUBTRACT 1 FROM WS-X
+                END-EVALUATE
+        END-EVALUATE
     END-PERFORM
+    COMPUTE RESULT = 100 * WS-X + 10 * WS-Y + WS-DIR
     """,
-    rate_limiter,
-    lambda r: (
-        n := r.randint(5, 12), [*accumulate(r.randint(0, 6) for _ in range(n))]
-    )[::-1] + (r.randint(4, 20), r.randint(1, 4)),
-    [([3], 0, 5, 1), ([3, 7, 8], 3, 5, 1), ([1, 1, 1], 3, 9, 2), ([0, 4, 5, 9, 10], 5, 5, 1)],
+    rover,
+    lambda r: (n := r.randint(6, 24), r.text(n, "FFFFFLR"))[::-1],
+    [("F", 0), ("FFFFFFF", 7), ("LFFFFFFFL", 9), ("RFFFFFRFFFFFFFF", 15), ("RR", 2),
+     ("LFFFFFFRFFRFFFFLLFRFFLF", 23)],
 )
 
 
@@ -1162,45 +1179,32 @@ medium(
 )
 
 
-def xor_row(data, n, rounds):
-    bits = int("".join(map(str, data[:n])), 2)
-    for _ in range(rounds):
-        bits = ((bits << 1) ^ (bits >> 1)) & ((1 << n) - 1)
-    return [int(b) for b in f"{bits:0{n}b}"]
-
-
 medium(
-    "XOR-ROW", "cellular automata",
-    """The first COUNT cells (1..12) are 0 or 1. In each round all cells
-    change at the same time. A cell becomes 1 if exactly one of its left and
-    right neighbours was 1, and 0 otherwise. Neighbours outside the row count
-    as 0. Return the row after ROUNDS rounds (0..20) and leave the unused
-    entries of RESULT at zero.""",
-    "DATA:A COUNT:n ROUNDS:n", TABLE, "I,K:99 OLD*14:9",
+    "BANK-CODE", "check digits",
+    """The first COUNT characters of TEXT (1..12) are digits and uppercase
+    letters. Replace each letter with two digits: A becomes 10, B becomes 11,
+    and so on up to Z, which becomes 35. Read the resulting row of digits as
+    one whole number and find its remainder after division by 97. Return 98
+    minus this remainder.""",
+    "TEXT:X(12) COUNT:n", NUMBER, "I,V:99 D:9 R:9(5)",
     """
-    PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12
-        MOVE 0 TO RESULT(WS-I)
-        IF WS-I <= L-COUNT
-            MOVE L-DATA(WS-I) TO RESULT(WS-I)
+    MOVE 0 TO WS-R
+    PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT
+        IF L-TEXT(WS-I:1) >= "0" AND L-TEXT(WS-I:1) <= "9"
+            MOVE L-TEXT(WS-I:1) TO WS-D
+            COMPUTE WS-R = WS-R * 10 + WS-D
+        ELSE
+            COMPUTE WS-V = FUNCTION ORD(L-TEXT(WS-I:1))
+                - FUNCTION ORD("A") + 10
+            COMPUTE WS-R = WS-R * 100 + WS-V
         END-IF
+        COMPUTE WS-R = FUNCTION MOD(WS-R, 97)
     END-PERFORM
-    PERFORM VARYING WS-K FROM 1 BY 1 UNTIL WS-K > L-ROUNDS
-        MOVE 0 TO WS-OLD(1) WS-OLD(L-COUNT + 2)
-        PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT
-            MOVE RESULT(WS-I) TO WS-OLD(WS-I + 1)
-        END-PERFORM
-        PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT
-            IF WS-OLD(WS-I) = WS-OLD(WS-I + 2)
-                MOVE 0 TO RESULT(WS-I)
-            ELSE
-                MOVE 1 TO RESULT(WS-I)
-            END-IF
-        END-PERFORM
-    END-PERFORM
+    COMPUTE RESULT = 98 - WS-R
     """,
-    xor_row,
-    lambda r: (n := r.randint(5, 12), r.table(n, 0, 1))[::-1] + (r.randint(1, 9),),
-    [([1], 1, 1), ([1, 0, 1], 3, 0), ([0, 1, 0], 3, 1), ([1, 1, 1, 1], 4, 1)],
+    lambda s, n: 98 - int("".join(str(int(c, 36)) for c in s[:n])) % 97,
+    lambda r: (n := r.randint(4, 12), r.text(n, "0123456789" + UPPER, 12))[::-1],
+    [("0", 1), ("97", 2), ("96", 2), ("A", 1), ("Z9Z9Z9Z9Z9Z9", 12), ("AE50M9I8L3XR", 12)],
 )
 
 

@@ -19,7 +19,7 @@
     "same results": 147,
     "does not compile": 26
   },
-  "tasks_sha256": "915403e87f9720b2eb78f4e10c5bb3aca36d3c95c5d9d597bb1d7b351dd75f76",
+  "tasks_sha256": "0d712f22a8e7fcbd899b01cfb58f3fba1e12a9eaa86adc7603d3478733e8e7be",
   "tokens": {
     "FT3-BREAK-MINUTES": [
       366,
@@ -30,7 +30,7 @@
       136
     ],
     "FT3-SNAKE-SEAT": [
-      343,
+      352,
       213
     ],
     "FT3-COMFORT-GAP": [
@@ -46,7 +46,7 @@
       118
     ],
     "FT3-LIFT-SECONDS": [
-      387,
+      399,
       128
     ],
     "FT3-LIBRARY-FINE": [
@@ -110,7 +110,7 @@
       107
     ],
     "FT3-SALES-BONUS": [
-      375,
+      376,
       176
     ],
     "FT3-TANK-AFTER": [
@@ -209,9 +209,9 @@
       409,
       450
     ],
-    "FT3-MAGNITUDE-ORDER": [
-      341,
-      465
+    "FT3-BOUNCE-SUM": [
+      438,
+      354
     ],
     "FT3-TURNSTILE-LOG": [
       423,
@@ -229,9 +229,9 @@
       330,
       293
     ],
-    "FT3-RATE-LIMITER": [
-      432,
-      306
+    "FT3-ROVER-FACING": [
+      449,
+      443
     ],
     "FT3-FUEL-ROUTE": [
       412,
@@ -281,9 +281,9 @@
       393,
       262
     ],
-    "FT3-XOR-ROW": [
-      394,
-      418
+    "FT3-BANK-CODE": [
+      356,
+      322
     ],
     "FT3-LAST-CHAIR": [
       363,
@@ -321,13 +321,13 @@
       419,
       674
     ],
-    "FT3-BOUNCE-SUM": [
-      438,
-      354
+    "FT3-MAGNITUDE-ORDER": [
+      341,
+      465
     ],
-    "FT3-ROVER-FACING": [
-      449,
-      443
+    "FT3-RATE-LIMITER": [
+      432,
+      306
     ],
     "FT3-SHORTEST-JOB": [
       438,
@@ -417,9 +417,9 @@
       488,
       741
     ],
-    "FT3-BANK-CODE": [
-      356,
-      322
+    "FT3-XOR-ROW": [
+      394,
+      418
     ]
   },
   "signals": [
@@ -967,15 +967,15 @@
     },
     {
       "wrong_versions": {
-        "same results": 4,
-        "found": 20
+        "found": 20,
+        "same results": 4
       },
       "missed": [],
       "same_results": [
-        "line 12, 1 to 2: MOVE L-TEXT(WS-I + 1:1) TO WS-D",
         "line 8, 1 to 2: MOVE L-TEXT(1:1) TO WS-D",
         "line 10, > to >=: PERFORM VARYING WS-I FROM 2 BY 2 UNTIL WS-I > L-COUNT",
-        "line 11, 1 to 2: MOVE L-TEXT(WS-I:1) TO WS-OP"
+        "line 11, 1 to 2: MOVE L-TEXT(WS-I:1) TO WS-OP",
+        "line 12, 1 to 2: MOVE L-TEXT(WS-I + 1:1) TO WS-D"
       ],
       "task_id": "FT3-INFIX-VALUE",
       "compiled": true,
@@ -1017,7 +1017,6 @@
       },
       "missed": [],
       "same_results": [
-        "line 40, > to >=: IF WS-SCORE > RESULT",
         "line 16, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
         "line 16, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
         "line 16, > to >=: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
@@ -1027,7 +1026,8 @@
         "line 18, 4 to 5: PERFORM VARYING WS-K FROM 1 BY 3 UNTIL WS-K > 4",
         "line 21, 13 to 14: MOVE 13 TO WS-Q",
         "line 25, < to <=: IF WS-G(WS-P) < WS-G(WS-Q)",
-        "line 35, 0 to 1: MOVE 0 TO RESULT"
+        "line 35, 0 to 1: MOVE 0 TO RESULT",
+        "line 40, > to >=: IF WS-SCORE > RESULT"
       ],
       "task_id": "FT3-LARGEST-PATCH",
       "compiled": true,
@@ -1150,17 +1150,17 @@
     },
     {
       "wrong_versions": {
+        "same results": 5,
         "found": 21,
-        "does not compile": 1,
-        "same results": 5
+        "does not compile": 1
       },
       "missed": [],
       "same_results": [
-        "line 21, < to <=: OR (WS-B = WS-A AND RESULT(WS-J) < RESULT(WS-I))",
         "line 9, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
         "line 9, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
         "line 9, > to >=: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12",
-        "line 15, >= to >: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I >= L-COUNT"
+        "line 15, >= to >: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I >= L-COUNT",
+        "line 21, < to <=: OR (WS-B = WS-A AND RESULT(WS-J) < RESULT(WS-I))"
       ],
       "task_id": "FT3-MAGNITUDE-ORDER",
       "compiled": true,
@@ -1289,17 +1289,17 @@
     },
     {
       "wrong_versions": {
-        "found": 18,
-        "same results": 6
+        "same results": 6,
+        "found": 18
       },
       "missed": [],
       "same_results": [
+        "line 17, 1 to 2: MOVE L-TEXT(WS-I:1) TO RESULT(WS-TOP:1)",
+        "line 17, 1 to 2: MOVE L-TEXT(WS-I:1) TO RESULT(WS-TOP:1)",
         "line 10, 1 to 2: MOVE L-TEXT(WS-I:1) TO RESULT(1:1)",
         "line 10, 1 to 2: MOVE L-TEXT(WS-I:1) TO RESULT(1:1)",
         "line 12, 1 to 2: IF RESULT(WS-TOP:1) = L-TEXT(WS-I:1)",
-        "line 13, 1 to 2: MOVE SPACE TO RESULT(WS-TOP:1)",
-        "line 17, 1 to 2: MOVE L-TEXT(WS-I:1) TO RESULT(WS-TOP:1)",
-        "line 17, 1 to 2: MOVE L-TEXT(WS-I:1) TO RESULT(WS-TOP:1)"
+        "line 13, 1 to 2: MOVE SPACE TO RESULT(WS-TOP:1)"
       ],
       "task_id": "FT3-PAIR-COLLAPSE",
       "compiled": true,
@@ -1731,13 +1731,13 @@
     },
     {
       "wrong_versions": {
-        "same results": 2,
-        "found": 27
+        "found": 27,
+        "same results": 2
       },
       "missed": [],
       "same_results": [
-        "line 12, > to >=: IF L-DATA(WS-I) > WS-LOW",
-        "line 9, 0 to 1: MOVE 0 TO WS-LOW WS-HIGH"
+        "line 9, 0 to 1: MOVE 0 TO WS-LOW WS-HIGH",
+        "line 12, > to >=: IF L-DATA(WS-I) > WS-LOW"
       ],
       "task_id": "FT3-TEAM-BLOCKS",
       "compiled": true,
@@ -1895,8 +1895,8 @@
       },
       "missed": [],
       "same_results": [
-        "line 15, 1 to 2: MOVE L-TEXT(WS-P + 1:1) TO RESULT(WS-OUT-POS:1)",
-        "line 12, 1 to 2: MOVE L-TEXT(WS-P:1) TO WS-D"
+        "line 12, 1 to 2: MOVE L-TEXT(WS-P:1) TO WS-D",
+        "line 15, 1 to 2: MOVE L-TEXT(WS-P + 1:1) TO RESULT(WS-OUT-POS:1)"
       ],
       "task_id": "FT3-UNPACK-RUNS",
       "compiled": true,
@@ -1928,11 +1928,11 @@
       },
       "missed": [],
       "same_results": [
-        "line 8, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5",
-        "line 8, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5",
         "line 8, > to >=: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5",
         "line 18, > to >=: IF WS-V(WS-I) > WS-W",
-        "line 22, > to >=: IF WS-V(WS-I) > WS-S"
+        "line 22, > to >=: IF WS-V(WS-I) > WS-S",
+        "line 8, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5",
+        "line 8, 1 to 2: PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5"
       ],
       "task_id": "FT3-VOTE-MARGIN",
       "compiled": true,

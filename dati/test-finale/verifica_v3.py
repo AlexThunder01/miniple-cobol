@@ -68,6 +68,9 @@ def load():
         import esercizi_v3_facili  # noqa: F401
         import esercizi_v3_medi  # noqa: F401
         import esercizi_v3_difficili  # noqa: F401
+
+        if base_v3.REVIEWED:
+            raise ValueError(f"Unused replacement cases: {sorted(base_v3.REVIEWED)}")
     return base_v3.TASKS
 
 

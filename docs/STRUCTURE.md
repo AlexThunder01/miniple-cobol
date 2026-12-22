@@ -136,7 +136,8 @@ Claude-authored GnuCOBOL subprogram tasks in COBOLEval format, copied from the o
 | `v1/` | First 19-task version. Input to `prepara_v2.py`. | Historical |
 | `esercizi.py` | Task specs and Python oracles. | Regeneration only |
 | `valida_ed_esporta.py`, `estensione_v2.py`, `esporta_v2.py`, `revisione_v2.json` | Build, verify, and freeze v1 and v2. | Regeneration only |
-| `v3-bozza/` | Draft of the new final test: 100 tasks, 1,200 hidden cases, and pages for the review. [Guide](FINAL_TEST_V3.md) | Draft, not frozen |
+| `v3-bozza/` | New final test: 100 tasks, 1,200 hidden cases, and pages for reading them. [Guide](FINAL_TEST_V3.md) | Reviewed, not frozen |
+| `casi_revisione_v3.jsonl` | The 23 cases that replaced others after the review of the V3 tasks. | Active |
 | `base_v3.py`, `esercizi_v3_facili.py`, `esercizi_v3_medi.py`, `esercizi_v3_difficili.py` | Task builder, and the V3 tasks with their solutions and Python functions. | Active |
 | `verifica_v3.py` | Checks the V3 tasks and exports the draft. | Active |
 

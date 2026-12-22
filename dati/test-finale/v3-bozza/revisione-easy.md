@@ -88,7 +88,7 @@ Closest known tasks:
 
 conditional, trained kind of logic
 
-Seats are numbered from 1 with WIDTH seats in each row. Odd rows are numbered from left to right and even rows from right to left. Return the column of seat SEAT, counted from 1 at the left.
+Seats are numbered from 1 with WIDTH seats in each row. Rows are also numbered from 1. Odd rows are numbered from left to right and even rows from right to left. Return the column of seat SEAT, counted from 1 at the left.
 
 | Inputs | Expected |
 |---|---|
@@ -125,9 +125,9 @@ Seats are numbered from 1 with WIDTH seats in each row. Odd rows are numbered fr
 
 Closest known tasks:
 
-- FT3-BOUNCE-SUM (this test): CELLS holds a grid with 3 rows and 4 columns, row by row. A ball starts on the top left cell and moves diagonally, one row down and one column to the right at each step. When the next step would leave the grid at the top or bottom, the ball first reverses its row direction. When it would leave at the left or right, it first reverses its column direction. Both can happen at once. Return the sum of the values of the first COUNT cells the ball stands on, including the start. Count a cell again each time the ball comes back to it. COUNT is in 0..40.
 - FT3-PEAK-CELLS (this test): CELLS holds a grid with 3 rows and 4 columns, row by row. A cell is a peak if it is strictly greater than every cell that shares a side with it. Return the sum of the values of all peaks, or zero if there are none.
-- MTX-COLSUM (corpus): Sum each column.
+- FT3-BOUNCE-SUM (this test): CELLS holds a grid with 3 rows and 4 columns, row by row. A ball starts on the top left cell and moves diagonally, one row down and one column to the right at each step. When the next step would leave the grid at the top or bottom, the ball first reverses its row direction. When it would leave at the left or right, it first reverses its column direction. Both can happen at once. Return the sum of the values of the first COUNT cells the ball stands on, including the start. Count a cell again each time the ball comes back to it. COUNT is in 0..40.
+- FT3-LARGEST-PATCH (this test): CELLS holds a grid with 3 rows and 4 columns, row by row. Its values are in 1..9. A patch is a group of cells with the same value in which every cell can be reached from every other one by steps between cells that share a side. Find the patch with the most cells and, on a tie, the one with the larger value. Return 100 times its number of cells plus its value.
 
 ## FT3-COMFORT-GAP
 
@@ -227,10 +227,10 @@ PEOPLE friends share a bill of TOTAL cents as evenly as possible. The cents left
 | `TOTAL=101, PEOPLE=3, WHO=3` | `33` |
 | `TOTAL=7, PEOPLE=1, WHO=1` | `7` |
 | `TOTAL=2, PEOPLE=9, WHO=2` | `1` |
-| `TOTAL=14256, PEOPLE=7, WHO=6` | `2036` |
-| `TOTAL=4714, PEOPLE=4, WHO=3` | `1178` |
+| `TOTAL=2639, PEOPLE=10, WHO=2` | `264` |
+| `TOTAL=6638, PEOPLE=10, WHO=2` | `664` |
 | `TOTAL=19523, PEOPLE=11, WHO=8` | `1775` |
-| `TOTAL=7960, PEOPLE=3, WHO=2` | `2653` |
+| `TOTAL=12267, PEOPLE=8, WHO=2` | `1534` |
 | `TOTAL=6597, PEOPLE=11, WHO=10` | `599` |
 | `TOTAL=13315, PEOPLE=4, WHO=3` | `3329` |
 
@@ -257,7 +257,7 @@ Closest known tasks:
 
 conditional, trained kind of logic
 
-A lift waits at floor HERE. It travels to floor PICKUP, then to floor DEST. Each floor travelled takes 3 seconds. The stop at PICKUP adds 8 seconds and the stop at DEST adds 5. If PICKUP equals DEST, the call is cancelled and the answer is zero. Floors below ground are negative.
+A lift waits at floor HERE. It travels to floor PICKUP, then to floor DEST. Each floor travelled takes 3 seconds. The stop at PICKUP adds 8 seconds and the stop at DEST adds 5. Return the total time in seconds. If PICKUP equals DEST, the call is cancelled and the answer is zero. Floors below ground are negative.
 
 | Inputs | Expected |
 |---|---|
@@ -290,8 +290,8 @@ A lift waits at floor HERE. It travels to floor PICKUP, then to floor DEST. Each
 Closest known tasks:
 
 - HMS-TO-SEC (corpus): Convert hours, minutes, seconds to total seconds.
-- FLOOR-SQRT-1 (corpus): Return the floor of sqrt(n).
 - MIN-TO-SEC (corpus): Convert minutes to seconds.
+- SECONDS-TO-DAYS (corpus): Convert a whole number of seconds to days (integer).
 
 ## FT3-LIBRARY-FINE
 
@@ -910,7 +910,7 @@ Closest known tasks:
 
 conditional, trained kind of logic
 
-A seller sold SOLD items against a goal of GOAL. Below the goal the bonus is zero. At the goal it is 100, plus 10 for every 5 full items above the goal. If STREAK is at least 3, the bonus is doubled. Return the bonus.
+A seller sold SOLD items against a goal of GOAL. Below the goal the bonus is zero. At the goal it is 100, plus 10 for every full group of 5 items above the goal. If STREAK is at least 3, the bonus is doubled. Return the bonus.
 
 | Inputs | Expected |
 |---|---|

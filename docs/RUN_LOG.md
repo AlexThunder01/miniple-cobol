@@ -434,6 +434,18 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 - **Time and cost:** 723 s of container time for the scoring and about a minute for the test checks. Estimated at under $0.25.
 - **Notes and decision:** all 29 tests pass. Next: the team reviews the draft of final test V3.
 
+### 2026-12-22 22:32 CET · Checks on final test V3 after the review
+
+- **Who:** Claude, asked by Luca.
+- **Goal:** Check the 100 tasks again after a separate Claude review. No model was run.
+- **Where:** Modal CPU containers (90 with 1 core and 2 GB each), GnuCOBOL 3.2.0. No GPU.
+- **Revision:** branch `eval/v33-metrics`, working tree on top of `5d5d0ae`, committed right after the run.
+- **Command:** `modal run scripts/modal_app.py::check_final_test --out replications/test-v3/evidence-reviewed.json`
+- **What changed:** the text of four tasks, 23 hidden cases in nine tasks, and the level of six tasks. [Details](FINAL_TEST_V3.md#who-wrote-and-reviewed-it)
+- **Results:** all 100 solutions pass 1,200 hidden cases and 6,000 extra cases. The hidden cases reject 1,897 of 2,070 wrong versions and 26 do not compile. The other 147 are the same as before the review. A trivial program passes at most 4 of 12 cases, and no task passes the similarity limits.
+- **Time and cost:** about one minute. Estimated at under $0.15.
+- **Notes and decision:** the test is ready to freeze when Luca approves.
+
 ## Cost so far
 
 | Date | Runs | Estimated cost |
@@ -450,7 +462,8 @@ Modal does not offer the RTX 3090 named in the course protocol, so GPU runs use 
 | 2026-12-22 | Scorer check on the saved V2 answers (CPU) | under $0.10 |
 | 2026-12-22 | Checks on the draft of final test V3 (CPU, four runs) | under $0.50 |
 | 2026-12-22 | Checks after the scoring change (CPU) | under $0.25 |
-| **Total** | | **about $8.15 of the $30 credit** |
+| 2026-12-22 | Checks on final test V3 after the review (CPU) | under $0.15 |
+| **Total** | | **about $8.30 of the $30 credit** |
 
 ## CPU replay of the archived final test
 

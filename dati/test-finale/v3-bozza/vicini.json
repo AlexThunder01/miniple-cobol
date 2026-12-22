@@ -41,22 +41,22 @@
   ],
   "FT3-SNAKE-SEAT": [
     [
-      0.165,
-      "this test",
-      "FT3-BOUNCE-SUM",
-      "CELLS holds a grid with 3 rows and 4 columns, row by row. A ball starts on the top left cell and moves diagonally, one row down and one column to the right at each step. When the next step would leave the grid at the top or bottom, the ball first reverses its row direction. When it would leave at the left or right, it first reverses its column direction. Both can happen at once. Return the sum of the values of the first COUNT cells the ball stands on, including the start. Count a cell again each time the ball comes back to it. COUNT is in 0..40."
-    ],
-    [
-      0.163,
+      0.173,
       "this test",
       "FT3-PEAK-CELLS",
       "CELLS holds a grid with 3 rows and 4 columns, row by row. A cell is a peak if it is strictly greater than every cell that shares a side with it. Return the sum of the values of all peaks, or zero if there are none."
     ],
     [
-      0.155,
-      "corpus",
-      "MTX-COLSUM",
-      "Sum each column."
+      0.162,
+      "this test",
+      "FT3-BOUNCE-SUM",
+      "CELLS holds a grid with 3 rows and 4 columns, row by row. A ball starts on the top left cell and moves diagonally, one row down and one column to the right at each step. When the next step would leave the grid at the top or bottom, the ball first reverses its row direction. When it would leave at the left or right, it first reverses its column direction. Both can happen at once. Return the sum of the values of the first COUNT cells the ball stands on, including the start. Count a cell again each time the ball comes back to it. COUNT is in 0..40."
+    ],
+    [
+      0.145,
+      "this test",
+      "FT3-LARGEST-PATCH",
+      "CELLS holds a grid with 3 rows and 4 columns, row by row. Its values are in 1..9. A patch is a group of cells with the same value in which every cell can be reached from every other one by steps between cells that share a side. Find the patch with the most cells and, on a tie, the one with the larger value. Return 100 times its number of cells plus its value."
     ]
   ],
   "FT3-COMFORT-GAP": [
@@ -101,7 +101,7 @@
   ],
   "FT3-SPLIT-BILL": [
     [
-      0.303,
+      0.304,
       "this test",
       "FT3-FRIEND-GROUPS",
       "There are PEOPLE people (1..12), numbered from 1. For each I in 1..COUNT, persons FIRSTS(I) and SECONDS(I) are friends. COUNT is in 0..12. Two people belong to the same group if a chain of friendships connects them, and a person without friends is a group of one. Return 100 times the number of groups plus the size of the largest group."
@@ -121,22 +121,22 @@
   ],
   "FT3-LIFT-SECONDS": [
     [
-      0.182,
+      0.239,
       "corpus",
       "HMS-TO-SEC",
       "Convert hours, minutes, seconds to total seconds."
     ],
     [
-      0.174,
-      "corpus",
-      "FLOOR-SQRT-1",
-      "Return the floor of sqrt(n)."
-    ],
-    [
-      0.168,
+      0.203,
       "corpus",
       "MIN-TO-SEC",
       "Convert minutes to seconds."
+    ],
+    [
+      0.174,
+      "corpus",
+      "SECONDS-TO-DAYS",
+      "Convert a whole number of seconds to days (integer)."
     ]
   ],
   "FT3-LIBRARY-FINE": [
@@ -233,7 +233,7 @@
       "Two printers start at time zero. The first finishes a page every A minutes and the second every B minutes. Both intervals are positive. Return the first integer minute at which their total finished pages reach GOAL. A goal of zero is reached at time zero."
     ],
     [
-      0.145,
+      0.144,
       "training v2",
       "DEC-QTY-013",
       "Total: 9 × 11.11."
@@ -441,19 +441,19 @@
   ],
   "FT3-SALES-BONUS": [
     [
-      0.249,
+      0.246,
       "final test v2",
       "FNL-DUAL-PRINTERS",
       "Two printers start at time zero. The first finishes a page every A minutes and the second every B minutes. Both intervals are positive. Return the first integer minute at which their total finished pages reach GOAL. A goal of zero is reached at time zero."
     ],
     [
-      0.216,
+      0.213,
       "this test",
       "FT3-CHEAPEST-ROUTE",
       "Towns are numbered 1..12. For each I in 1..COUNT, a one-way road leads from town STARTS(I) to town ENDS(I) and costs TOLLS(I), which is positive. COUNT is in 0..12. Travel from town 1 to town GOAL along these roads. Return the lowest total cost, or -1 if GOAL cannot be reached. The cost is zero if GOAL is 1."
     ],
     [
-      0.212,
+      0.209,
       "corpus",
       "DOUBLE-NUM",
       "Return n doubled."
@@ -939,29 +939,29 @@
       "Find top 3 keys by value (top) Input: 10 records"
     ]
   ],
-  "FT3-MAGNITUDE-ORDER": [
+  "FT3-BOUNCE-SUM": [
     [
-      0.396,
-      "corpus",
-      "ABS-SUM",
-      "Return the sum of absolute values of the first count entries."
+      0.292,
+      "training v3.3",
+      "V32-0474",
+      "CELLS is a 3 by 4 grid in row order. Start at the top left. Cells exceeding LIMIT are blocked. Allowed moves are right, down, down-right, two cells right. A move tests its landing cell only. Count paths from the start, including the empty path at the start if open. STEPS is unused. Return the count at bottom right."
     ],
     [
-      0.394,
-      "this test",
-      "FT3-NEXT-ORDER",
-      "List all different orders of the first COUNT values (1..8) from smallest to largest. Compare two orders by the first position where they differ. Return the order that comes directly after the given one. After the last order comes the first. Values can repeat. Leave the unused entries of RESULT at zero."
+      0.29,
+      "training v3.3",
+      "V32-0452",
+      "CELLS is a 3 by 4 grid in row order. Start at the top left. Cells exceeding LIMIT are blocked. Allowed moves are right, down, down-right. A move tests its landing cell only. Count paths from the start, including the empty path at the start if open. STEPS is unused. Return the count at bottom right."
     ],
     [
-      0.383,
-      "corpus",
-      "SUM-ABS",
-      "Return the sum of absolute values of the first count values."
+      0.288,
+      "training v3.3",
+      "V32-0463",
+      "CELLS is a 3 by 4 grid in row order. Start at the top left. Cells exceeding LIMIT are blocked. Allowed moves are right, down, two cells right. A move tests its landing cell only. Count paths from the start, including the empty path at the start if open. STEPS is unused. Return the count at bottom right."
     ]
   ],
   "FT3-TURNSTILE-LOG": [
     [
-      0.121,
+      0.122,
       "this test",
       "FT3-FRIEND-GROUPS",
       "There are PEOPLE people (1..12), numbered from 1. For each I in 1..COUNT, persons FIRSTS(I) and SECONDS(I) are friends. COUNT is in 0..12. Two people belong to the same group if a chain of friendships connects them, and a person without friends is a group of one. Return 100 times the number of groups plus the size of the largest group."
@@ -1039,24 +1039,24 @@
       "Return how many different letters occur in the first COUNT characters of TEXT (0..24). Uppercase and lowercase forms of a letter are the same letter. Ignore every character that is not a letter from A to Z."
     ]
   ],
-  "FT3-RATE-LIMITER": [
+  "FT3-ROVER-FACING": [
     [
-      0.24,
-      "final test v2",
-      "FNL-QUEUE-DEADLINE",
-      "One server starts idle at time zero. Read the first COUNT requests in the given order, with nondecreasing nonnegative arrivals. Service takes DUR units for every accepted request. At arrival, reject a request if its earliest possible service start is more than WAIT units later. Rejecting a request occupies no time. Return the number rejected. DUR is positive and COUNT is 0..12."
+      0.198,
+      "corpus",
+      "SQUARE",
+      "Return the square of an integer."
     ],
     [
-      0.204,
-      "training v3.3",
-      "V3-1658",
-      "Four bins start with START units each (0 <= START <= CAP). Apply the first SIZE requests (0..12) from the parallel FROM, TO and UNITS tables. Bin IDs are 1..4 and quantities are in 0..99. Each move goes from TO to FROM. A self-move transfers zero. For each request, transfer the largest feasible even amount, or zero when fewer than two can be moved. Count requests that transfer a positive amount strictly smaller than requested."
+      0.192,
+      "corpus",
+      "QUARTER-OF-MONTH",
+      "Return the calendar quarter (1-4) that contains the given month."
     ],
     [
-      0.204,
-      "training v3.3",
-      "V3-1657",
-      "Four bins start with START units each (0 <= START <= CAP). Apply the first SIZE requests (0..12) from the parallel FROM, TO and UNITS tables. Bin IDs are 1..4 and quantities are in 0..99. Each move goes from FROM to TO. A self-move transfers zero. For each request, transfer the largest feasible even amount, or zero when fewer than two can be moved. Count requests that transfer a positive amount strictly smaller than requested."
+      0.173,
+      "corpus",
+      "SQUARE-DIAGONAL",
+      "Return the diagonal of a square."
     ]
   ],
   "FT3-FUEL-ROUTE": [
@@ -1101,7 +1101,7 @@
   ],
   "FT3-TALK-PICKER": [
     [
-      0.147,
+      0.146,
       "this test",
       "FT3-SHORTEST-JOB",
       "Job I arrives at time ARRIVALS(I) and needs LENGTHS(I) minutes, for the first COUNT jobs (0..12). Jobs can be listed in any order of arrival. One machine starts at time zero and finishes each job it starts. When it is free, it takes the job with the smallest length among those that have arrived, and the one with the lower position on a tie. If none is waiting, it idles until the next arrival. Return the sum over all jobs of the start time minus the arrival time."
@@ -1121,7 +1121,7 @@
   ],
   "FT3-TOLL-STAIRS": [
     [
-      0.32,
+      0.321,
       "final test v2",
       "FNL-CHECKPOINT-STEPS",
       "Start at position zero and finish at position COUNT (0..12). Each forward step has length one or three. You may jump over blocked positions, but may only land on entries with value zero. The first COUNT values are the blocked flags for positions 1 through COUNT. Count distinct step sequences reaching COUNT. There is one empty sequence when COUNT is zero."
@@ -1299,24 +1299,24 @@
       "Count the first L-COUNT values in four histogram bins. The bins are values below 10, 10 through 19, 20 through 29, and 30 or more. Negative values go in the first bin. Put the counts in RESULT(1) through RESULT(4)."
     ]
   ],
-  "FT3-XOR-ROW": [
+  "FT3-BANK-CODE": [
     [
-      0.689,
-      "this test",
-      "FT3-LIFE-GRID",
-      "CELLS holds a grid with 3 rows and 4 columns of zeros and ones, row by row. The neighbours of a cell are the up to eight cells that touch it by a side or a corner. In each round all cells change at the same time. A cell becomes 1 if exactly three neighbours were 1, or if it was 1 and exactly two neighbours were 1. Otherwise it becomes 0. Return the grid after ROUNDS rounds (0..9)."
+      0.306,
+      "corpus",
+      "DIGIT-COUNT-1",
+      "Return the number of digits in n."
     ],
     [
-      0.29,
-      "final test v2",
-      "FNL-RING-PEAKS",
-      "Count the indices whose value is strictly greater than both immediate neighbours in a circle. The first and last of the first L-COUNT values are neighbours. Return zero when L-COUNT is less than 3. Equal neighbours prevent a strict peak."
+      0.277,
+      "corpus",
+      "DIGIT-SUM-1",
+      "Return the sum of digits of n."
     ],
     [
-      0.272,
-      "this test",
-      "FT3-DIGIT-ROUNDS",
-      "Start with NUMBER, written without leading zeros. In each round, replace the number with the product of its decimal digits. Stop when it has a single digit. Return the number of rounds. A number that starts with one digit needs zero rounds."
+      0.246,
+      "corpus",
+      "COUNT-UPPERCASE",
+      "Count the uppercase letters in text."
     ]
   ],
   "FT3-LAST-CHAIR": [
@@ -1333,10 +1333,10 @@
       "Insert '*' around each vowel."
     ],
     [
-      0.133,
+      0.132,
       "this test",
-      "FT3-SNAKE-SEAT",
-      "Seats are numbered from 1 with WIDTH seats in each row. Odd rows are numbered from left to right and even rows from right to left. Return the column of seat SEAT, counted from 1 at the left."
+      "FT3-FRIEND-GROUPS",
+      "There are PEOPLE people (1..12), numbered from 1. For each I in 1..COUNT, persons FIRSTS(I) and SECONDS(I) are friends. COUNT is in 0..12. Two people belong to the same group if a chain of friendships connects them, and a person without friends is a group of one. Return 100 times the number of groups plus the size of the largest group."
     ]
   ],
   "FT3-RALLY-GAMES": [
@@ -1401,7 +1401,7 @@
   ],
   "FT3-EVEN-SPLIT": [
     [
-      0.196,
+      0.195,
       "training v3.3",
       "STAT-WMEAN003",
       "Use the first L-COUNT entries (0..10). Return 100 times the weighted mean of L-VALUES with weights L-WEIGHTS, truncated toward zero. Return zero for total weight zero."
@@ -1499,44 +1499,44 @@
       "The first HEIGHT times WIDTH cells form a row-major rectangular grid. Dimensions are positive with product at most 12. Qualify cells in cells with even row-plus-column parity whose value is above EDGE. The qualifying value is the cell's signed value. Return the number of qualifying values."
     ]
   ],
-  "FT3-BOUNCE-SUM": [
+  "FT3-MAGNITUDE-ORDER": [
     [
-      0.292,
-      "training v3.3",
-      "V32-0474",
-      "CELLS is a 3 by 4 grid in row order. Start at the top left. Cells exceeding LIMIT are blocked. Allowed moves are right, down, down-right, two cells right. A move tests its landing cell only. Count paths from the start, including the empty path at the start if open. STEPS is unused. Return the count at bottom right."
+      0.396,
+      "corpus",
+      "ABS-SUM",
+      "Return the sum of absolute values of the first count entries."
     ],
     [
-      0.29,
-      "training v3.3",
-      "V32-0452",
-      "CELLS is a 3 by 4 grid in row order. Start at the top left. Cells exceeding LIMIT are blocked. Allowed moves are right, down, down-right. A move tests its landing cell only. Count paths from the start, including the empty path at the start if open. STEPS is unused. Return the count at bottom right."
+      0.394,
+      "this test",
+      "FT3-NEXT-ORDER",
+      "List all different orders of the first COUNT values (1..8) from smallest to largest. Compare two orders by the first position where they differ. Return the order that comes directly after the given one. After the last order comes the first. Values can repeat. Leave the unused entries of RESULT at zero."
     ],
     [
-      0.288,
-      "training v3.3",
-      "V32-0463",
-      "CELLS is a 3 by 4 grid in row order. Start at the top left. Cells exceeding LIMIT are blocked. Allowed moves are right, down, two cells right. A move tests its landing cell only. Count paths from the start, including the empty path at the start if open. STEPS is unused. Return the count at bottom right."
+      0.383,
+      "corpus",
+      "SUM-ABS",
+      "Return the sum of absolute values of the first count values."
     ]
   ],
-  "FT3-ROVER-FACING": [
+  "FT3-RATE-LIMITER": [
     [
-      0.198,
-      "corpus",
-      "SQUARE",
-      "Return the square of an integer."
+      0.24,
+      "final test v2",
+      "FNL-QUEUE-DEADLINE",
+      "One server starts idle at time zero. Read the first COUNT requests in the given order, with nondecreasing nonnegative arrivals. Service takes DUR units for every accepted request. At arrival, reject a request if its earliest possible service start is more than WAIT units later. Rejecting a request occupies no time. Return the number rejected. DUR is positive and COUNT is 0..12."
     ],
     [
-      0.192,
-      "corpus",
-      "QUARTER-OF-MONTH",
-      "Return the calendar quarter (1-4) that contains the given month."
+      0.204,
+      "training v3.3",
+      "V3-1658",
+      "Four bins start with START units each (0 <= START <= CAP). Apply the first SIZE requests (0..12) from the parallel FROM, TO and UNITS tables. Bin IDs are 1..4 and quantities are in 0..99. Each move goes from TO to FROM. A self-move transfers zero. For each request, transfer the largest feasible even amount, or zero when fewer than two can be moved. Count requests that transfer a positive amount strictly smaller than requested."
     ],
     [
-      0.173,
-      "corpus",
-      "SQUARE-DIAGONAL",
-      "Return the diagonal of a square."
+      0.204,
+      "training v3.3",
+      "V3-1657",
+      "Four bins start with START units each (0 <= START <= CAP). Apply the first SIZE requests (0..12) from the parallel FROM, TO and UNITS tables. Bin IDs are 1..4 and quantities are in 0..99. Each move goes from FROM to TO. A self-move transfers zero. For each request, transfer the largest feasible even amount, or zero when fewer than two can be moved. Count requests that transfer a positive amount strictly smaller than requested."
     ]
   ],
   "FT3-SHORTEST-JOB": [
@@ -1627,13 +1627,13 @@
       "Return the total minutes from hours and minutes."
     ],
     [
-      0.18,
+      0.179,
       "training v2",
       "DEC-QTY-013",
       "Total: 9 × 11.11."
     ],
     [
-      0.18,
+      0.179,
       "training v2",
       "DEC-QTY-004",
       "Total: 8 × 12.5."
@@ -1741,7 +1741,7 @@
   ],
   "FT3-TRIPLE-TARGET": [
     [
-      0.359,
+      0.36,
       "corpus",
       "COUNT-EQUAL-TO",
       "Return how many of the first count values equal target."
@@ -1753,7 +1753,7 @@
       "Return how many of the first count values are strictly above 10."
     ],
     [
-      0.332,
+      0.333,
       "corpus",
       "COUNT-ZERO",
       "Return how many of the first count values equal zero."
@@ -1801,7 +1801,7 @@
   ],
   "FT3-FRIEND-GROUPS": [
     [
-      0.303,
+      0.304,
       "this test",
       "FT3-SPLIT-BILL",
       "PEOPLE friends share a bill of TOTAL cents as evenly as possible. The cents left over after an equal split are paid one each by the first friends in order. Return the cents paid by friend number WHO, where WHO is in 1..PEOPLE."
@@ -1827,10 +1827,10 @@
       "Two printers start at time zero. The first finishes a page every A minutes and the second every B minutes. Both intervals are positive. Return the first integer minute at which their total finished pages reach GOAL. A goal of zero is reached at time zero."
     ],
     [
-      0.216,
+      0.213,
       "this test",
       "FT3-SALES-BONUS",
-      "A seller sold SOLD items against a goal of GOAL. Below the goal the bonus is zero. At the goal it is 100, plus 10 for every 5 full items above the goal. If STREAK is at least 3, the bonus is doubled. Return the bonus."
+      "A seller sold SOLD items against a goal of GOAL. Below the goal the bonus is zero. At the goal it is 100, plus 10 for every full group of 5 items above the goal. If STREAK is at least 3, the bonus is doubled. Return the bonus."
     ],
     [
       0.17,
@@ -1979,24 +1979,24 @@
       "CELLS holds a grid with 3 rows and 4 columns, row by row. Its values are in 1..9. A patch is a group of cells with the same value in which every cell can be reached from every other one by steps between cells that share a side. Find the patch with the most cells and, on a tie, the one with the larger value. Return 100 times its number of cells plus its value."
     ]
   ],
-  "FT3-BANK-CODE": [
+  "FT3-XOR-ROW": [
     [
-      0.306,
-      "corpus",
-      "DIGIT-COUNT-1",
-      "Return the number of digits in n."
+      0.689,
+      "this test",
+      "FT3-LIFE-GRID",
+      "CELLS holds a grid with 3 rows and 4 columns of zeros and ones, row by row. The neighbours of a cell are the up to eight cells that touch it by a side or a corner. In each round all cells change at the same time. A cell becomes 1 if exactly three neighbours were 1, or if it was 1 and exactly two neighbours were 1. Otherwise it becomes 0. Return the grid after ROUNDS rounds (0..9)."
     ],
     [
-      0.277,
-      "corpus",
-      "DIGIT-SUM-1",
-      "Return the sum of digits of n."
+      0.29,
+      "final test v2",
+      "FNL-RING-PEAKS",
+      "Count the indices whose value is strictly greater than both immediate neighbours in a circle. The first and last of the first L-COUNT values are neighbours. Return zero when L-COUNT is less than 3. Equal neighbours prevent a strict peak."
     ],
     [
-      0.246,
-      "corpus",
-      "COUNT-UPPERCASE",
-      "Count the uppercase letters in text."
+      0.272,
+      "this test",
+      "FT3-DIGIT-ROUNDS",
+      "Start with NUMBER, written without leading zeros. In each round, replace the number with the product of its decimal digits. Stop when it has a single digit. Return the number of rounds. A number that starts with one digit needs zero rounds."
     ]
   ]
 }

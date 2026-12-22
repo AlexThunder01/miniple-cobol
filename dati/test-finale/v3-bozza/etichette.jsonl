@@ -45,12 +45,12 @@
 {"task_id": "FT3-PACKING-RATE", "level": "medium", "logic_category": "binary search", "logic_group": "trained", "worked_example": true}
 {"task_id": "FT3-CANOE-PAIRS", "level": "medium", "logic_category": "two pointers", "logic_group": "trained", "worked_example": false}
 {"task_id": "FT3-EXTREME-GAP", "level": "medium", "logic_category": "sorting and selection", "logic_group": "trained", "worked_example": true}
-{"task_id": "FT3-MAGNITUDE-ORDER", "level": "medium", "logic_category": "sorting and selection", "logic_group": "trained", "worked_example": false}
+{"task_id": "FT3-BOUNCE-SUM", "level": "medium", "logic_category": "grid traversal", "logic_group": "trained", "worked_example": false}
 {"task_id": "FT3-TURNSTILE-LOG", "level": "medium", "logic_category": "state machine", "logic_group": "trained", "worked_example": true}
 {"task_id": "FT3-CARET-CAPS", "level": "medium", "logic_category": "state machine", "logic_group": "trained", "worked_example": false}
 {"task_id": "FT3-SNACK-MACHINE", "level": "medium", "logic_category": "state machine", "logic_group": "trained", "worked_example": true}
 {"task_id": "FT3-PAIR-COLLAPSE", "level": "medium", "logic_category": "stack or queue", "logic_group": "trained", "worked_example": false}
-{"task_id": "FT3-RATE-LIMITER", "level": "medium", "logic_category": "stack or queue", "logic_group": "trained", "worked_example": true}
+{"task_id": "FT3-ROVER-FACING", "level": "medium", "logic_category": "simulation", "logic_group": "trained", "worked_example": true}
 {"task_id": "FT3-FUEL-ROUTE", "level": "medium", "logic_category": "simulation", "logic_group": "trained", "worked_example": false}
 {"task_id": "FT3-PEAK-CELLS", "level": "medium", "logic_category": "grid traversal", "logic_group": "trained", "worked_example": true}
 {"task_id": "FT3-TALK-PICKER", "level": "medium", "logic_category": "greedy allocation", "logic_group": "trained", "worked_example": false}
@@ -63,7 +63,7 @@
 {"task_id": "FT3-THOUSANDS-TEXT", "level": "medium", "logic_category": "number formatting", "logic_group": "new", "worked_example": true}
 {"task_id": "FT3-WEIGHTED-CHECK", "level": "medium", "logic_category": "check digits", "logic_group": "new", "worked_example": false}
 {"task_id": "FT3-FRACTION-SUM", "level": "medium", "logic_category": "fractions", "logic_group": "new", "worked_example": true}
-{"task_id": "FT3-XOR-ROW", "level": "medium", "logic_category": "cellular automata", "logic_group": "new", "worked_example": false}
+{"task_id": "FT3-BANK-CODE", "level": "medium", "logic_category": "check digits", "logic_group": "new", "worked_example": false}
 {"task_id": "FT3-LAST-CHAIR", "level": "medium", "logic_category": "elimination circle", "logic_group": "new", "worked_example": true}
 {"task_id": "FT3-RALLY-GAMES", "level": "medium", "logic_category": "game scoring", "logic_group": "new", "worked_example": false}
 {"task_id": "FT3-CLOCK-GAP", "level": "medium", "logic_category": "time text", "logic_group": "new", "worked_example": true}
@@ -73,8 +73,8 @@
 {"task_id": "FT3-DAY-READINGS", "level": "hard", "logic_category": "dynamic programming", "logic_group": "trained", "worked_example": true}
 {"task_id": "FT3-REST-DAY-TRADES", "level": "hard", "logic_category": "dynamic programming", "logic_group": "trained", "worked_example": false}
 {"task_id": "FT3-LARGEST-PATCH", "level": "hard", "logic_category": "grid traversal", "logic_group": "trained", "worked_example": true}
-{"task_id": "FT3-BOUNCE-SUM", "level": "hard", "logic_category": "grid traversal", "logic_group": "trained", "worked_example": false}
-{"task_id": "FT3-ROVER-FACING", "level": "hard", "logic_category": "simulation", "logic_group": "trained", "worked_example": true}
+{"task_id": "FT3-MAGNITUDE-ORDER", "level": "hard", "logic_category": "sorting and selection", "logic_group": "trained", "worked_example": false}
+{"task_id": "FT3-RATE-LIMITER", "level": "hard", "logic_category": "stack or queue", "logic_group": "trained", "worked_example": true}
 {"task_id": "FT3-SHORTEST-JOB", "level": "hard", "logic_category": "greedy allocation", "logic_group": "trained", "worked_example": false}
 {"task_id": "FT3-TIME-SLICES", "level": "hard", "logic_category": "stack or queue", "logic_group": "trained", "worked_example": true}
 {"task_id": "FT3-WARMER-WAIT", "level": "hard", "logic_category": "stack or queue", "logic_group": "trained", "worked_example": false}
@@ -97,4 +97,4 @@
 {"task_id": "FT3-PEG-FEEDBACK", "level": "hard", "logic_category": "code breaking", "logic_group": "new", "worked_example": true}
 {"task_id": "FT3-NEXT-ORDER", "level": "hard", "logic_category": "permutations", "logic_group": "new", "worked_example": false}
 {"task_id": "FT3-LIFE-GRID", "level": "hard", "logic_category": "cellular automata", "logic_group": "new", "worked_example": true}
-{"task_id": "FT3-BANK-CODE", "level": "hard", "logic_category": "check digits", "logic_group": "new", "worked_example": false}
+{"task_id": "FT3-XOR-ROW", "level": "hard", "logic_category": "cellular automata", "logic_group": "new", "worked_example": false}
