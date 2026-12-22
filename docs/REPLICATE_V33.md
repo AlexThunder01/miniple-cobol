@@ -222,6 +222,7 @@ python dati/test-finale/verifica_v3.py --evidence replications/check-final.json 
 |---|---|
 | `FileExistsError` or "The output file already exists" | That name was already used. Check the volume with `modal volume ls miniple-cobol runs` before choosing a new name. |
 | `Unexpected SHA-256` | A frozen file changed. Undo the change, or clone again as in the V2 guide. |
+| "Container terminated due to preemption" | Modal took the GPU back and restarts the command by itself. Generation starts again from the first task, and incomplete answers are never saved. Training stops with `FileExistsError`: log the failure and train again with a new name. |
 | `App create rate limit exceeded` | Wait one minute and run the command again. |
 | `charmap` or `UnicodeDecodeError` | Set the two variables of step 1 again. |
 | "The reports differ in ..." | The two reports used different cases, scorers or settings. Score both again with the same version. |

@@ -28,6 +28,7 @@ Examples, from the repository root:
 
 import os
 import shlex
+import shutil
 import subprocess
 import tempfile
 import time
@@ -188,10 +189,16 @@ def train(
 def generate(checkpoint: str, out: str, split: str = "dev", limit: int = 0, few_shot: int = 0, few_shot_format: str = "plain"):
     started = time.monotonic()
     link_weights()
+    target = volume_path(out)
+    if target.exists():
+        raise FileExistsError(target)
+    # Modal can stop a GPU container and restart the call. Answers reach the
+    # volume only when all of them are written, so a restart begins again.
+    local = Path(tempfile.mkdtemp()) / target.name
     command = shlex.join([
         "python", "scripts/genera_cobol.py", "--device", "cuda",
         "--checkpoint", str(volume_path(checkpoint)), "--split", split,
-        "--out", str(volume_path(out)),
+        "--out", str(local),
     ])
     if limit:
         command += f" --limit {limit}"
@@ -199,6 +206,8 @@ def generate(checkpoint: str, out: str, split: str = "dev", limit: int = 0, few_
         command += f" --few-shot {few_shot} --few-shot-format {shlex.quote(few_shot_format)}"
     try:
         sh(command)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(local, target)
     finally:
         volume.commit()
         gpu_report(started, "generate")
