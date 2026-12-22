@@ -1,6 +1,8 @@
 # Run the MiniPLE COBOL experiment
 
-Run the commands from the repository root. The committed `runs/` files are original evidence. The commands below write to `replications/`; use a new directory for further attempts. The pilot uses development data. After checkpoint selection, compare the models on 50 unseen COBOL tasks and the four course benchmarks. [Research question and success criteria](../PROPOSAL.md)
+For the next training run, use the V3.2.1 export and its one-epoch command, available for Modal and local Linux GPUs. [Launch the next run](DATA.md#launch-the-next-run)
+
+Run the commands below from the repository root to reproduce the published V2 experiment. They use the original training budget and write to `replications/`. The committed files in `runs/` contain the original evidence. In the V2 experiment, the pilot used development data. After checkpoint selection, the team compared the models on 50 held-out COBOL tasks and the four course benchmarks. Any further evaluation on Final V2 is a follow-up on an already examined split. [Research question and success criteria](../PROPOSAL.md)
 
 ## 1. Run the CPU checks
 

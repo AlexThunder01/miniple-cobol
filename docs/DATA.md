@@ -281,6 +281,47 @@ Use [V3.2.1](../dati/preparazione/v3.2.1/) for the next run. It widens COBOL num
 
 The [regression cases](../dati/preparazione/casi-overflow-v321.jsonl) cover absolute differences, sums of pairs, container areas and trapped water. The original programs failed 26 of 176 cases. The revised programs passed all 176. This brings the [exported checks](../dati/preparazione/v3.2.1/riepilogo.json) to 44,204 cases for 2,355 programs, including 44,028 cases reused from V3.2. The remaining 1,145 inherited rows have no fixtures in this export. The local replay used GnuCOBOL 3.2 with runtime checks and process limits because the Bubblewrap namespace quota was still exhausted.
 
+#### Launch the next run
+
+Start from an up-to-date checkout of `main`. From the repository root, initialize the course submodule and verify the project and the V3.2.1 files.
+
+```bash
+git submodule update --init --recursive
+python scripts/verifica_progetto.py
+python -c "from pathlib import Path; from scripts.verifica_progetto import checksums, verify_files; p = Path('dati/preparazione/v3.2.1').resolve(); verify_files(p, checksums(p / 'SHA256SUMS')); print('V3.2.1 checksums verified')"
+```
+
+Sign in to the team's intended Modal workspace and use the same volume for the base weights, training, and evaluation. The launcher defaults to `miniple-cobol`. If you select a different volume, set `MINIPLE_MODAL_VOLUME` before running any Modal commands. Follow the [Modal setup and checkpoint instructions](REPLICATE.md#1-install-the-tools) through step 5.
+
+Use a fresh run name. This command starts the paid A10G run from the official MiniPLE 50B checkpoint with a fresh optimizer.
+
+```bash
+modal run scripts/modal_app.py::pilot --steps 0 --one-pass --dataset v3.2.1 --arm famiglie --seed 1337 --name famiglie-v321-one-pass
+```
+
+The scheduler rotates through families and visits all 3,500 examples once. The plan totals 2,442,583 input positions and 1,142,159 assistant targets. The trainer checks the dataset and base checkpoint hashes. Look for `config.json`, `ordine.txt`, `metrics.jsonl`, and `result.json` under `runs/famiglie-v321-one-pass/` on the selected Modal volume. Use `ordine.txt` to confirm exposure and `result.json` to identify the selected checkpoint.
+
+For a Linux GPU with the official checkpoint installed locally, follow the [experiment setup](EXPERIMENT.md#2-run-a-gpu-pilot) and use the same dataset and schedule.
+
+```bash
+python scripts/train_sft.py --device cuda --train-dir dati/preparazione/v3.2.1 --one-pass --arm famiglie --seed 1337 --out replications/famiglie-v321-one-pass
+```
+
+#### Evaluate the selected checkpoint
+
+On Modal, pass the run folder to the development evaluator and the same run name to the retention evaluator. Use your actual run name if you changed it at launch.
+
+```bash
+modal run scripts/modal_app.py::dev_eval --checkpoint runs/famiglie-v321-one-pass --name famiglie-v321-one-pass
+modal run scripts/modal_app.py::retention --names famiglie-v321-one-pass
+```
+
+These commands score the selected checkpoint on development V2.1 and measure course validation loss, HellaSwag, PIQA, ARC-Easy, and ARC-Challenge. Compare retention with the archived [base validation loss](../runs/finale/base-ce.json) and [base benchmark scores](../runs/finale/base-benchmark.json) using the same evaluator settings. For a local run, use the [local evaluation commands](EXPERIMENT.md#5-measure-general-capability-retention) with the V3.2.1 run folder.
+
+Record the actual configuration, token totals, GPU time, and results in the [run log](RUN_LOG.md). Relative to the published V2 runs, the corpus, sampling schedule, and token budget differ. V3.2 priorities were informed by the team's previous analysis of Final V2. Report any further evaluation on that split as a follow-up on an examined benchmark.
+
+#### Reproduce the dataset export
+
 To reproduce the corrections on a host with GnuCOBOL 3.2 and Bubblewrap, run the [generator](../dati/preparazione/genera_v321.py) from the repository root.
 
 ```bash
@@ -289,14 +330,6 @@ python dati/preparazione/genera_v321.py --out replications/v3.2.1
 cmp dati/preparazione/v3.2.1/SHA256SUMS replications/v3.2.1/SHA256SUMS
 ```
 
-For local training, pass `--one-pass --train-dir dati/preparazione/v3.2.1` to `scripts/train_sft.py`. With a prepared Modal volume containing the official base weights, the following command starts a paid A10G run over all 3,500 examples.
-
-```bash
-modal run scripts/modal_app.py::pilot --steps 0 --one-pass --dataset v3.2.1 --arm famiglie --seed 1337 --name famiglie-v321-one-pass
-```
-
-The full pass plans 2,442,583 input positions and 1,142,159 assistant targets.
-The 500 new rows account for 14.3% of all rows and approximately 24.3% of
-assistant targets. They raise the number of fixed-point outputs from 14 to 94.
-
-V3.2 priorities were informed by the team's previous analysis of Final V2. Any further evaluation on that split must be reported as a follow-up on an examined benchmark.
+The 500 rows added in V3.2 account for 14.3% of all rows and approximately
+24.3% of assistant targets. They raise the number of fixed-point outputs from
+14 to 94.

@@ -2,6 +2,8 @@
 
 8 December 2026 · MiniPLE COBOL team
 
+This report covers the completed V2 experiment. The V3.2.1 follow-up uses an expanded training export and a one-epoch schedule. [Training guide](DATA.md#training-with-v321) · [Related work](RELATED_WORK.md)
+
 ## Summary
 
 Full-weight supervised fine-tuning (SFT) of the 146.5M-parameter MiniPLE 50B checkpoint taught the model the GnuCOBOL completion format, but it solved none of the 50 unseen final-test tasks. The hypothesis that SFT improves Pass@1 is therefore not supported.

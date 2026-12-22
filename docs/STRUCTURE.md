@@ -4,7 +4,7 @@ This page maps every folder and top-level file in `miniple-cobol`, says what it 
 
 Status labels:
 
-- **Active**: read or written by the current pipeline (training v2, development v2.1, final test v2).
+- **Active**: read or written by the current pipeline, including training V3.2.1 and development V2.1. Final V2 is available for historical reproduction and disclosed follow-up evaluation.
 - **Frozen**: must not be edited. Files are pinned by `SHA256SUMS` or manifests and checked by `scripts/verifica_progetto.py`.
 - **Historical**: superseded, but still read by regeneration scripts or cited in `docs/DATA.md`. Keep in place.
 - **Reference**: third-party or course material, vendored as-is.
@@ -20,7 +20,7 @@ miniple-cobol/
 ├── tests/                   CPU tests for the team pipeline
 ├── dati/                    All COBOL data, from source corpus to frozen splits
 │   ├── qwen-cobol/          Source corpus and its generators (Claude-authored tasks)
-│   ├── preparazione/        Inventory, family map, train/dev splits (v1, v2, v2.1)
+│   ├── preparazione/        Inventory, family map, frozen training exports and development splits
 │   └── test-finale/         Frozen final test (v1, v2) and its builders
 ├── verifiche-preliminari/   Early audits plus a helper module the data scripts import
 ├── riferimenti/coboleval/   Vendored COBOLEval benchmark (for decontamination)
@@ -48,8 +48,9 @@ miniple-cobol/
 | `CHECKPOINTS.md` | The two selected fine-tuned checkpoints: SHA-256, size, location, format, loading commands. |
 | `COURSE.md` | Course notes: tracks A–F, dates (orals Dec 14/17/18/23, report Dec 29), resources. |
 | `DATA.md` | Full data audit: v1 split, v1 audit findings, v2 fixes, v2.1 development revision, final test v2, scoring rubric, provenance, regeneration commands. |
-| `EXPERIMENT.md` | Step-by-step commands: CPU checks, RTX 3090 pilot, training both arms, final comparison, benchmark retention. |
-| `REPLICATE.md` | Step-by-step guide to repeat the experiment by hand on Modal. |
+| `EXPERIMENT.md` | V2 reproduction commands and a link to the current V3.2.1 launch guide. |
+| `RELATED_WORK.md` | References for training data, COBOL specialization, and functional evaluation. |
+| `REPLICATE.md` | Modal setup and step-by-step V2 reproduction, with a link to the V3.2.1 launch guide. |
 | `REPORT.md` | Full project write-up: what we did, results, interpretation, validity checks, limitations, notes for the oral. |
 | `RUN_LOG.md` | Timestamped log of every run: command, revision, outputs, results, cost. Add an entry for each run. |
 | `grafici/` | Report figures (PNG, SVG) and their data (CSV), written by `scripts/grafici.py`. |
@@ -99,8 +100,11 @@ Claude-authored GnuCOBOL subprogram tasks in COBOLEval format, copied from the o
 
 | Content | What it is | Status |
 |---|---|---|
-| **`v2/train.jsonl`** | **Training set used by `train_sft.py`**: 1,567 examples, 594 families. | **Active, frozen** |
-| `v2/registro.jsonl`, `v2/riepilogo.json`, `v2/SHA256SUMS` | Per-ID ledger of changes and collapses, summary with counts and hashes. | Active, frozen |
+| **`v3.2.1/`** | **Training export for the next run**, with 3,500 examples across 1,247 families, regression cases, a ledger, and checksums. | **Active, frozen** |
+| `v3.2/`, `genera_v32.py`, `specifiche_v32.py` | Parent export and the generator for its 500 added examples. | Frozen parent and regeneration sources |
+| `genera_v321.py`, `casi-overflow-v321.jsonl` | V3.2.1 repair generator and its regression cases. | Regeneration only |
+| `v2/train.jsonl` | Training export used in the published runs and kept as the CLI default. Contains 1,567 examples across 594 families. | Historical, frozen |
+| `v2/registro.jsonl`, `v2/riepilogo.json`, `v2/SHA256SUMS` | Per-ID ledger of changes and collapses, summary with counts and hashes. | Historical, frozen |
 | `v2/dev.jsonl` | Development v2. Superseded by v2.1 (only HA-SLIDE-03 differs). | Historical |
 | **`sviluppo-v2.1/dev.jsonl`** | **Development set used for checkpoint selection**: 260 examples, 105 families. | **Active, frozen** |
 | **`sviluppo-v2.1/casi.jsonl`** | **920 functional cases for the 260 dev tasks**, read by `valuta_cobol.py --split dev`. | **Active, frozen** |
@@ -155,8 +159,9 @@ The committed `runs/` folders contain the evidence from the original experiment.
 
 | I want to… | Go to |
 |---|---|
-| Run the pilot or training | `docs/EXPERIMENT.md`, `scripts/train_sft.py` |
-| See the training data | `dati/preparazione/v2/train.jsonl` |
+| Launch the next training run | [V3.2.1 launch guide](DATA.md#launch-the-next-run) |
+| Reproduce the published V2 runs | [Experiment guide](EXPERIMENT.md) and [Modal reproduction guide](REPLICATE.md) |
+| See the dataset for the next run | [Training V3.2.1](../dati/preparazione/v3.2.1/) |
 | See dev data and cases | `dati/preparazione/sviluppo-v2.1/` |
 | See final-test prompts | `dati/test-finale/v2/prompt.jsonl` |
 | Understand why the data looks like it does | `docs/DATA.md` |

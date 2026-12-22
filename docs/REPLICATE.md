@@ -4,6 +4,12 @@ This guide takes you from an empty computer to the results in the [run log](RUN_
 
 Commands are written for **Windows PowerShell**. On Linux or macOS they are the same, except for the PowerShell environment assignments. Use `export NAME=value` on Linux or macOS. To reproduce the scoring without cloud access, start with the [CPU demo](DEMO.md) and saved files in `runs/`.
 
+## Choose the run
+
+For the next training run, complete steps 1–5 to prepare Modal and the official weights. Then use the V3.2.1 one-epoch command. [Launch the next run](DATA.md#launch-the-next-run)
+
+Use steps 6–11 to reproduce the published V2 experiment. The training commands in those steps use the launcher's V2 default and the original token budget. Costs and timings below refer to that experiment.
+
 ## What you are replicating
 
 We take the MiniPLE 50B checkpoint (146.5 million parameters, pretrained only) and fine-tune it to complete GnuCOBOL subprograms. We compare:
@@ -124,7 +130,7 @@ modal volume ls $env:MINIPLE_MODAL_VOLUME runs
 
 ## 6. Run the pilot
 
-Twenty training updates, to check that everything works before paying for full runs.
+This 20-update pilot is part of the V2 reproduction. For the V3.2.1 follow-up, use the [one-epoch training command](DATA.md#launch-the-next-run).
 
 ```powershell
 modal run scripts/modal_app.py::pilot --steps 20 --name pilot
