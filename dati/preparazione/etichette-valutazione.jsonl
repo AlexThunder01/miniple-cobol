@@ -1,0 +1,310 @@
+{"split": "dev", "task_id": "ACRONYM", "family_id": "F-ACRONYM", "logic_category": "single loop"}
+{"split": "dev", "task_id": "ANNUAL-SALARY", "family_id": "F-ANNUAL-SALARY", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "ANNULUS-AREA", "family_id": "F-ANNULUS-AREA", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "APPEND", "family_id": "F-APPEND", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "ARRAY-CONTAINS", "family_id": "F-ARRAY-CONTAINS", "logic_category": "single loop"}
+{"split": "dev", "task_id": "ARRAY-MIN", "family_id": "F-ARRAY-MIN", "logic_category": "single loop"}
+{"split": "dev", "task_id": "ARRAY-PRODUCT", "family_id": "F-ARRAY-PRODUCT", "logic_category": "single loop"}
+{"split": "dev", "task_id": "ARRAY-RANGE", "family_id": "F-ARRAY-RANGE", "logic_category": "single loop"}
+{"split": "dev", "task_id": "ARRAY-SUM", "family_id": "F-ARRAY-SUM", "logic_category": "single loop"}
+{"split": "dev", "task_id": "ARRAY-SUM-FLOAT", "family_id": "F-ARRAY-SUM", "logic_category": "single loop"}
+{"split": "dev", "task_id": "AVERAGE-FOUR", "family_id": "F-AVERAGE-FOUR", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "AVERAGE-TWO", "family_id": "F-AVERAGE-TWO", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "BMI", "family_id": "F-BMI", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "CLAMP", "family_id": "F-CLAMP", "logic_category": "conditional"}
+{"split": "dev", "task_id": "CMPF0RSUM528", "family_id": "F-CMPF0RSUM528", "logic_category": "multiple loops"}
+{"split": "dev", "task_id": "CMPF10RSUM624", "family_id": "F-CMPF0RSUM528", "logic_category": "multiple loops"}
+{"split": "dev", "task_id": "CMPF20RSUM672", "family_id": "F-CMPF0RSUM528", "logic_category": "multiple loops"}
+{"split": "dev", "task_id": "CMPF5RSUM576", "family_id": "F-CMPF0RSUM528", "logic_category": "multiple loops"}
+{"split": "dev", "task_id": "CMPFEM3FOMAF0RSUM2012", "family_id": "F-CMPFEM3FOMAF0RSUM2012", "logic_category": "multiple loops"}
+{"split": "dev", "task_id": "CMPFERSUM720", "family_id": "F-CMPFERSUM720", "logic_category": "multiple loops"}
+{"split": "dev", "task_id": "CMPFOM3RSUM861", "family_id": "F-CMPFOM3RSUM861", "logic_category": "multiple loops"}
+{"split": "dev", "task_id": "CMPFOM5FEM2RSUM1626", "family_id": "F-CMPFOM5FEM2RSUM1626", "logic_category": "multiple loops"}
+{"split": "dev", "task_id": "CMPFORSUM768", "family_id": "F-CMPFERSUM720", "logic_category": "multiple loops"}
+{"split": "dev", "task_id": "CMPM5F0M2FERSUM1506", "family_id": "F-CMPM5F0M2FERSUM1506", "logic_category": "multiple loops"}
+{"split": "dev", "task_id": "CMPM7FOM3RSUM1236", "family_id": "F-CMPM7FOM3RSUM1236", "logic_category": "multiple loops"}
+{"split": "dev", "task_id": "CMPMAM2FERSUM1380", "family_id": "F-CMPMAM2FERSUM1380", "logic_category": "multiple loops"}
+{"split": "dev", "task_id": "CMPMARCNT372", "family_id": "F-CMPMARCNT372", "logic_category": "multiple loops"}
+{"split": "dev", "task_id": "CONE-VOLUME", "family_id": "F-CONE-VOLUME", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "CONTAINS-VALUE", "family_id": "F-ARRAY-CONTAINS", "logic_category": "single loop"}
+{"split": "dev", "task_id": "COUNT-EQUAL", "family_id": "F-COUNT-EQUAL", "logic_category": "single loop"}
+{"split": "dev", "task_id": "COUNT-RANGE", "family_id": "F-COUNT-RANGE", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "COUNT-ZERO", "family_id": "F-COUNT-ZERO", "logic_category": "single loop"}
+{"split": "dev", "task_id": "COUNT-ZEROS", "family_id": "F-COUNT-ZERO", "logic_category": "single loop"}
+{"split": "dev", "task_id": "CSV-LAST-2-0", "family_id": "F-CSV-LAST-2-0", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "CSV-LAST-3-0", "family_id": "F-CSV-LAST-2-0", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "CSV-LAST-4-0", "family_id": "F-CSV-LAST-2-0", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "DAY-OF-YEAR", "family_id": "F-DAY-OF-YEAR", "logic_category": "single loop"}
+{"split": "dev", "task_id": "DEC-ADD-001", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-002", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-003", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-004", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-005", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-006", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-007", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-008", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-009", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-010", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-011", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-012", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-013", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-014", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-015", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-016", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-017", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-018", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-019", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-020", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-021", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-022", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-023", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-024", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-025", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-ADD-026", "family_id": "F-DEC-ADD-001", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "DEC-PCTOF-001", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-002", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-003", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-004", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-005", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-006", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-007", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-008", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-009", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-010", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-011", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-012", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-013", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-014", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-015", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-016", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-017", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-018", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-019", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-020", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-021", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-022", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-023", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-024", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-PCTOF-025", "family_id": "F-DEC-PCTOF-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-001", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-002", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-003", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-004", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-005", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-006", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-007", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-008", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-009", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-010", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-011", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-012", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-013", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-014", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-015", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-016", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-017", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-018", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-019", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-020", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-021", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-022", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-023", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-024", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DEC-WAVG-025", "family_id": "F-DEC-WAVG-001", "logic_category": "conditional"}
+{"split": "dev", "task_id": "DOLLARS-TO-CENTS", "family_id": "F-DOLLARS-TO-CENTS", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "FACTORIAL-1", "family_id": "F-FACTORIAL-1", "logic_category": "single loop"}
+{"split": "dev", "task_id": "FILTER-NONZERO", "family_id": "F-FILTER-NONZERO", "logic_category": "single loop"}
+{"split": "dev", "task_id": "FIRST-DIGIT-VAL-1", "family_id": "F-FIRST-DIGIT-VAL-1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "FIRST-VOWEL-POS", "family_id": "F-FIRST-VOWEL-POS", "logic_category": "single loop"}
+{"split": "dev", "task_id": "FT-TO-M", "family_id": "F-FT-TO-M", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "GCD-TWO", "family_id": "F-GCD-TWO", "logic_category": "single loop"}
+{"split": "dev", "task_id": "HA-BASE-GCD-1", "family_id": "F-HA-BASE-GCD-1", "logic_category": "single loop"}
+{"split": "dev", "task_id": "HA-BASE-LCM-1", "family_id": "F-HA-BASE-LCM-1", "logic_category": "single loop"}
+{"split": "dev", "task_id": "HA-MERGE-MED-1", "family_id": "F-HA-MERGE-MED-1", "logic_category": "single loop"}
+{"split": "dev", "task_id": "HA-SLIDE-01", "family_id": "F-HA-SLIDE-01", "logic_category": "window aggregation"}
+{"split": "dev", "task_id": "HA-SLIDE-03", "family_id": "F-HA-SLIDE-03", "logic_category": "window aggregation"}
+{"split": "dev", "task_id": "HA-SLIDE-MIN-1", "family_id": "F-HA-SLIDE-MIN-1", "logic_category": "window aggregation"}
+{"split": "dev", "task_id": "HA-SLIDE-VAR-1", "family_id": "F-HA-SLIDE-01", "logic_category": "window aggregation"}
+{"split": "dev", "task_id": "HA-SLIDE-VAR-2", "family_id": "F-HA-SLIDE-01", "logic_category": "window aggregation"}
+{"split": "dev", "task_id": "HA-SLIDE-VAR-3", "family_id": "F-HA-SLIDE-01", "logic_category": "window aggregation"}
+{"split": "dev", "task_id": "HA-SLIDE-VAR-4", "family_id": "F-HA-SLIDE-01", "logic_category": "window aggregation"}
+{"split": "dev", "task_id": "ID-CLAMP-ALT1", "family_id": "F-CLAMP", "logic_category": "single loop"}
+{"split": "dev", "task_id": "ID-IDX-CH-ALT1", "family_id": "F-ID-IDX-CH-ALT1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "ID-KP-VOW-ALT1", "family_id": "F-ID-KP-VOW-ALT1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "ID-RM-DUPL-ALT1", "family_id": "F-ID-RM-DUPL-ALT1", "logic_category": "single loop"}
+{"split": "dev", "task_id": "ID-ROT-R-ALT1", "family_id": "F-ID-ROT-R-ALT1", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "ID-RTRIM-ALT1", "family_id": "F-ID-RTRIM-ALT1", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "ID-RUNNING-MIN-ALT1", "family_id": "F-ID-RUNNING-MIN-ALT1", "logic_category": "single loop"}
+{"split": "dev", "task_id": "ID-SUB-STR-ALT1", "family_id": "F-ID-SUB-STR-ALT1", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "IDX-CH", "family_id": "F-ID-IDX-CH-ALT1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "INCH-TO-CM", "family_id": "F-INCH-TO-CM", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "INDEX-OF-CHAR", "family_id": "F-ID-IDX-CH-ALT1", "logic_category": "single loop"}
+{"split": "dev", "task_id": "INT-LEAF", "family_id": "F-INT-LEAF", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "INT-TO-ROMAN", "family_id": "F-INT-TO-ROMAN", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "INVERT-CASE", "family_id": "F-INVERT-CASE", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "IS-ALPHA", "family_id": "F-IS-ALPHA", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "KG-TO-TONNES", "family_id": "F-KG-TO-TONNES", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "KP-VOW", "family_id": "F-ID-KP-VOW-ALT1", "logic_category": "single loop"}
+{"split": "dev", "task_id": "LAST-DIGIT", "family_id": "F-LAST-DIGIT", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "LAST-DIGIT-VAL-1", "family_id": "F-LAST-DIGIT-VAL-1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "LB-TO-OZ", "family_id": "F-LB-TO-OZ", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "LCM-2", "family_id": "F-LCM-2", "logic_category": "single loop"}
+{"split": "dev", "task_id": "LCM-TWO", "family_id": "F-LCM-2", "logic_category": "single loop"}
+{"split": "dev", "task_id": "LESS-OR-EQUAL-K", "family_id": "F-LESS-OR-EQUAL-K", "logic_category": "single loop"}
+{"split": "dev", "task_id": "LOCATE-CHAR", "family_id": "F-LOCATE-CHAR", "logic_category": "single loop"}
+{"split": "dev", "task_id": "LST-ANYGTK", "family_id": "F-LST-ANYGTK", "logic_category": "single loop"}
+{"split": "dev", "task_id": "LST-RANGE", "family_id": "F-ARRAY-RANGE", "logic_category": "single loop"}
+{"split": "dev", "task_id": "LST-WIND4-V1", "family_id": "F-LST-WIND4-V1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "MAX-TWO", "family_id": "F-MAX-TWO", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "MEDIAN-SIMPLE", "family_id": "F-MEDIAN-SIMPLE", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "MIR-DIGIT-COUNT", "family_id": "F-MIR-DIGIT-COUNT", "logic_category": "single loop"}
+{"split": "dev", "task_id": "MIR-EXACTLY-ONE-ZERO", "family_id": "F-MIR-EXACTLY-ONE-ZERO", "logic_category": "single loop"}
+{"split": "dev", "task_id": "MIR-MAX-SUM-WINDOW", "family_id": "F-MIR-MAX-SUM-WINDOW", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "MIR-MOD-EACH", "family_id": "F-MIR-MOD-EACH", "logic_category": "single loop"}
+{"split": "dev", "task_id": "MIR-SUM-RANGE", "family_id": "F-MIR-SUM-RANGE", "logic_category": "single loop"}
+{"split": "dev", "task_id": "MOD-EXP-3", "family_id": "F-MOD-EXP-3", "logic_category": "single loop"}
+{"split": "dev", "task_id": "MTX-COLMAX", "family_id": "F-MTX-COLMAX", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "MTX-ROWMAX", "family_id": "F-MTX-ROWMAX", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "MTX-TRAN4X2", "family_id": "F-MTX-TRAN4X2", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "MTX-TRANS-2X3", "family_id": "F-MTX-TRAN4X2", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "MTX-TRANS-3X2", "family_id": "F-MTX-TRAN4X2", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "NEXT-PRIME", "family_id": "F-NEXT-PRIME", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "NTH-EVEN", "family_id": "F-NTH-EVEN", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "OFFSET-RANGE", "family_id": "F-OFFSET-RANGE", "logic_category": "single loop"}
+{"split": "dev", "task_id": "PARITY-BIT", "family_id": "F-PARITY-BIT", "logic_category": "single loop"}
+{"split": "dev", "task_id": "PLURALIZE", "family_id": "F-PLURALIZE", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "POWER-INT", "family_id": "F-POWER-INT", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "PRESENT-VALUE", "family_id": "F-PRESENT-VALUE", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "PRESSURE", "family_id": "F-PRESSURE", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "PRIME-FLAG", "family_id": "F-PRIME-FLAG", "logic_category": "single loop"}
+{"split": "dev", "task_id": "PROFIT-MARGIN", "family_id": "F-PROFIT-MARGIN", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "QUARTER-OF-MONTH", "family_id": "F-QUARTER-OF-MONTH", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "RAD-TO-DEG", "family_id": "F-RAD-TO-DEG", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "RANGE-SPAN", "family_id": "F-ARRAY-RANGE", "logic_category": "single loop"}
+{"split": "dev", "task_id": "REC2-MERGE-000", "family_id": "F-REC2-MERGE-000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "REC2-MERGE-010", "family_id": "F-REC2-MERGE-000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "REC2-MERGE-020", "family_id": "F-REC2-MERGE-000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "REC2-MERGE-030", "family_id": "F-REC2-MERGE-000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "REC2-MERGE-040", "family_id": "F-REC2-MERGE-000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "REC2-MERGE-050", "family_id": "F-REC2-MERGE-000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "REC2-MERGE-060", "family_id": "F-REC2-MERGE-000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "REC2-MERGE-070", "family_id": "F-REC2-MERGE-000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "REC2-MERGE-080", "family_id": "F-REC2-MERGE-000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "REC2-MERGE-090", "family_id": "F-REC2-MERGE-000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "REC2-MERGE-100", "family_id": "F-REC2-MERGE-000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "REC2-MERGE-110", "family_id": "F-REC2-MERGE-000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "REM-VOWEL", "family_id": "F-REM-VOWEL", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "REMOVE-SUFFIX-CH", "family_id": "F-REMOVE-SUFFIX-CH", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "REVERSE-DIGITS", "family_id": "F-REVERSE-DIGITS", "logic_category": "single loop"}
+{"split": "dev", "task_id": "RM-DUPL", "family_id": "F-ID-RM-DUPL-ALT1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "ROT-R", "family_id": "F-ID-ROT-R-ALT1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "RTRIM", "family_id": "F-ID-RTRIM-ALT1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "RUNNING-MIN", "family_id": "F-ID-RUNNING-MIN-ALT1", "logic_category": "single loop"}
+{"split": "dev", "task_id": "SECTOR-AREA", "family_id": "F-SECTOR-AREA", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "SIMPLE-TOTAL", "family_id": "F-SIMPLE-TOTAL", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "SKIP-FIRST-N", "family_id": "F-SKIP-FIRST-N", "logic_category": "single loop"}
+{"split": "dev", "task_id": "SLICE", "family_id": "F-SLICE", "logic_category": "single loop"}
+{"split": "dev", "task_id": "SQUARE-PERIM", "family_id": "F-SQUARE-PERIM", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "STAT-MED000", "family_id": "F-STAT-MED000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "STAT-MED001", "family_id": "F-STAT-MED000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "STAT-MED005", "family_id": "F-STAT-MED000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "STAT-MED009", "family_id": "F-STAT-MED000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "STAT-MED013", "family_id": "F-STAT-MED000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "STAT-MED014", "family_id": "F-STAT-MED000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "STAT-MED020", "family_id": "F-STAT-MED000", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "STRAIGHT-LINE-DEP", "family_id": "F-STRAIGHT-LINE-DEP", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "SUB-STR", "family_id": "F-ID-SUB-STR-ALT1", "logic_category": "single loop"}
+{"split": "dev", "task_id": "SUM-RANGE-2", "family_id": "F-MIR-SUM-RANGE", "logic_category": "single loop"}
+{"split": "dev", "task_id": "THRESHOLD-BINARY", "family_id": "F-THRESHOLD-BINARY", "logic_category": "single loop"}
+{"split": "dev", "task_id": "TOTAL-MINUTES", "family_id": "F-TOTAL-MINUTES", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "TRIM-LENGTH", "family_id": "F-TRIM-LENGTH", "logic_category": "single loop"}
+{"split": "dev", "task_id": "TWO-DISCOUNTS", "family_id": "F-TWO-DISCOUNTS", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "V-ACRONYM", "family_id": "F-ACRONYM", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-APPEND", "family_id": "F-APPEND", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "V-CLAMP", "family_id": "F-CLAMP", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-FACTORIAL-1", "family_id": "F-FACTORIAL-1", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-FILTER-NONZERO", "family_id": "F-FILTER-NONZERO", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-FIRST-DIGIT-VAL-1", "family_id": "F-FIRST-DIGIT-VAL-1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "V-IDX-CH", "family_id": "F-ID-IDX-CH-ALT1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "V-INT-LEAF", "family_id": "F-INT-LEAF", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "V-INVERT-CASE", "family_id": "F-INVERT-CASE", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "V-IS-ALPHA", "family_id": "F-IS-ALPHA", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "V-KP-VOW", "family_id": "F-ID-KP-VOW-ALT1", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-LAST-DIGIT-VAL-1", "family_id": "F-LAST-DIGIT-VAL-1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "V-LCM-2", "family_id": "F-LCM-2", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-LESS-OR-EQUAL-K", "family_id": "F-LESS-OR-EQUAL-K", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-MEDIAN-SIMPLE", "family_id": "F-MEDIAN-SIMPLE", "logic_category": "straight-line"}
+{"split": "dev", "task_id": "V-MIR-DIGIT-COUNT", "family_id": "F-MIR-DIGIT-COUNT", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-MIR-EXACTLY-ONE-ZERO", "family_id": "F-MIR-EXACTLY-ONE-ZERO", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-MIR-MAX-SUM-WINDOW", "family_id": "F-MIR-MAX-SUM-WINDOW", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "V-MIR-MOD-EACH", "family_id": "F-MIR-MOD-EACH", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-MIR-SUM-RANGE", "family_id": "F-MIR-SUM-RANGE", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-MOD-EXP-3", "family_id": "F-MOD-EXP-3", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-PLURALIZE", "family_id": "F-PLURALIZE", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "V-REM-VOWEL", "family_id": "F-REM-VOWEL", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "V-REMOVE-SUFFIX-CH", "family_id": "F-REMOVE-SUFFIX-CH", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "V-RM-DUPL", "family_id": "F-ID-RM-DUPL-ALT1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "V-ROT-R", "family_id": "F-ID-ROT-R-ALT1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "V-RTRIM", "family_id": "F-ID-RTRIM-ALT1", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "V-RUNNING-MIN", "family_id": "F-ID-RUNNING-MIN-ALT1", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-SKIP-FIRST-N", "family_id": "F-SKIP-FIRST-N", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-SLICE", "family_id": "F-SLICE", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-SUB-STR", "family_id": "F-ID-SUB-STR-ALT1", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-SUM-RANGE-2", "family_id": "F-MIR-SUM-RANGE", "logic_category": "single loop"}
+{"split": "dev", "task_id": "V-THRESHOLD-BINARY", "family_id": "F-THRESHOLD-BINARY", "logic_category": "single loop"}
+{"split": "dev", "task_id": "VARIANCE", "family_id": "F-VARIANCE", "logic_category": "multiple loops"}
+{"split": "dev", "task_id": "WORD-NO-VOW-0", "family_id": "F-WORD-NO-VOW-0", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "WORD-NO-VOW-1", "family_id": "F-WORD-NO-VOW-0", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "WORD-NO-VOW-2", "family_id": "F-WORD-NO-VOW-0", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "WORD-NO-VOW-3", "family_id": "F-WORD-NO-VOW-0", "logic_category": "nested loops"}
+{"split": "dev", "task_id": "WORD-NO-VOW-4", "family_id": "F-WORD-NO-VOW-0", "logic_category": "nested loops"}
+{"split": "finale", "task_id": "FNL-ISBN13-CHECK", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-EVEN-ROUND", "logic_category": "conditional"}
+{"split": "finale", "task_id": "FNL-LIMITED-CHANGE", "logic_category": "nested loops"}
+{"split": "finale", "task_id": "FNL-BUSINESS-SPAN", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-INTERVAL-COVER", "logic_category": "straight-line"}
+{"split": "finale", "task_id": "FNL-PROGRESSIVE-DELTA", "logic_category": "straight-line"}
+{"split": "finale", "task_id": "FNL-CYCLE-SORT", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-SWING-RUN", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-RESERVE-MIN", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-HYSTERESIS", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-RING-PEAKS", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-VERIFY-STACK", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-PIPE-ESC", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-PATH-DEPTH", "logic_category": "nested loops"}
+{"split": "finale", "task_id": "FNL-FIRST-UNIQUE", "logic_category": "nested loops"}
+{"split": "finale", "task_id": "FNL-PROPER-PERIOD", "logic_category": "nested loops"}
+{"split": "finale", "task_id": "FNL-GRID-ROBOT", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-MISSING-AP", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-LOCK-TRIES", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-OVERNIGHT-XOR", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-SYNC-OFFSET", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-TIERED-PARCELS", "logic_category": "conditional"}
+{"split": "finale", "task_id": "FNL-DUAL-PRINTERS", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-WINDOWED-COUPONS", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-SUPPORT-SPANS", "logic_category": "nested loops"}
+{"split": "finale", "task_id": "FNL-SECOND-CROSSING", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-BALANCED-TRANSFER", "logic_category": "multiple loops"}
+{"split": "finale", "task_id": "FNL-LEVEL-DEBOUNCE", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-PLATEAU-TURN", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-MARKED-TOKENS", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-QUOTED-COMMAS", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-PAIRED-KEYS", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-WILDCARD-OFFSET", "logic_category": "nested loops"}
+{"split": "finale", "task_id": "FNL-LEDGER-CHUNKS", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-FRAME-LENGTH", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-BOUNDED-TAPE", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-NESTING-AREA", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-DIFF-FRAGMENTS", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-PAIRED-SYMBOL-ID", "logic_category": "conditional"}
+{"split": "finale", "task_id": "FNL-WEIGHTED-WINDOW", "logic_category": "nested loops"}
+{"split": "finale", "task_id": "FNL-FIRST-FIT-DOCKS", "logic_category": "nested loops"}
+{"split": "finale", "task_id": "FNL-AGE-BAND-PAIRS", "logic_category": "nested loops"}
+{"split": "finale", "task_id": "FNL-STOCK-FIFO", "logic_category": "nested loops"}
+{"split": "finale", "task_id": "FNL-LOCKER-CYCLES", "logic_category": "nested loops"}
+{"split": "finale", "task_id": "FNL-SIGNAL-SPREAD", "logic_category": "multiple loops"}
+{"split": "finale", "task_id": "FNL-CHECKPOINT-STEPS", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-DEPOT-WEIGHT", "logic_category": "nested loops"}
+{"split": "finale", "task_id": "FNL-QUEUE-DEADLINE", "logic_category": "single loop"}
+{"split": "finale", "task_id": "FNL-PULSE-MAJORITY", "logic_category": "nested loops"}
+{"split": "finale", "task_id": "FNL-FRAME-BUDGET", "logic_category": "single loop"}

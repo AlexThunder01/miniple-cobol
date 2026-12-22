@@ -127,6 +127,16 @@ class Valutatore(unittest.TestCase):
         self.assertTrue(outcome["compiled"])
         self.assertEqual(outcome["cases"][0]["state"], "mismatch")
         self.assertFalse(outcome["passed"])
+        self.assertTrue(outcome["steps"]["runs"])
+        self.assertFalse(outcome["steps"]["reacts_to_input"])
+        self.assertEqual(outcome["cases"][0]["output"].strip(), "")
+
+    def test_saved_outputs_of_the_reference(self):
+        outcome = score(self.task, self.prompt, self.cases, self.answer)
+        self.assertTrue(all(outcome["steps"].values()))
+        self.assertEqual(outcome["logic_score"], 1)
+        for case, record in zip(self.cases, outcome["cases"], strict=True):
+            self.assertEqual(record["output"].strip(), case["expected"])
 
     def test_format_uses_diagnostic_before_display_truncation(self):
         def compiler_error(args, *, stderr, **kwargs):

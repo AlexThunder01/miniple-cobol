@@ -19,6 +19,7 @@ Examples, from the repository root:
     modal run scripts/modal_app.py::dev_eval --checkpoint runs/pilot --name pilot --limit 20
     modal run scripts/modal_app.py::retention --names base,famiglie,righe
     modal run scripts/modal_app.py::ce_curve --names famiglie,righe
+    modal run scripts/modal_app.py::rescore --names finale/famiglie,famiglie-dev/dev --out replications/rescore
     modal volume get miniple-cobol runs/pilot replications/pilot
 """
 
@@ -208,6 +209,18 @@ def score(generations: str, out: str, split: str = "dev"):
     volume.commit()
 
 
+@app.function(cpu=2, memory=2048, timeout=3600)
+def score_saved(generations: str, split: str):
+    # Reads the committed answers from the image, so it needs no volume or GPU.
+    started = time.monotonic()
+    sh(shlex.join([
+        "python", "scripts/valuta_cobol.py", "--split", split,
+        "--generazioni", generations, "--out", "/tmp/score.json",
+    ]))
+    print(f"[{generations}] container wall time {time.monotonic() - started:.0f} s", flush=True)
+    return Path("/tmp/score.json").read_text()
+
+
 @app.function(image=eval_image, gpu="A10G", volumes={VOL: volume}, cpu=4, memory=16384, timeout=4 * 3600)
 def benchmarks(name: str, limit: int = 0):
     # name: "base", or a training run such as "famiglie" (uses its selected checkpoint).
@@ -281,6 +294,24 @@ def ce_curve(names: str = "famiglie,righe,famiglie-s1338,famiglie-s1339"):
 def retention(names: str = "base,famiglie,righe", limit: int = 0):
     names = names.split(",")
     list(benchmarks.map(names, kwargs={"limit": limit}))
+
+
+@app.local_entrypoint()
+def rescore(names: str, out: str):
+    # names: committed answers under runs/, such as finale/base,famiglie-dev/dev.
+    names = names.split(",")
+    paths = [Path(out) / f"{name}.json" for name in names]
+    for path in paths:
+        if path.exists():
+            raise FileExistsError(path)
+    jobs = [
+        (f"runs/{name}.jsonl", "finale" if name.startswith("finale/") else "dev")
+        for name in names
+    ]
+    for path, report in zip(paths, score_saved.starmap(jobs)):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(report, encoding="utf-8", newline="\n")
+        print(path)
 
 
 @app.local_entrypoint()

@@ -1,8 +1,14 @@
-"""Score raw GnuCOBOL completions in an isolated Linux environment."""
+"""Score raw GnuCOBOL completions in an isolated Linux environment.
+
+Pass@1 is the main metric. The other steps in STEPS show where an answer stops.
+Each step is counted on its own, so an answer can compile and still fail the
+format checks.
+"""
 
 import argparse
 import hashlib
 import signal
+from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
@@ -13,6 +19,11 @@ import tempfile
 from verifica_progetto import DEV, ROOT
 
 CHECKS = ("suffix_only", "procedure_signature", "return_instruction", "end_program_id")
+STEPS = ("format", "compiles", "runs", "reacts_to_input", "shows_logic", "passed")
+# Fields of the label file that group the results.
+VIEWS = ("logic_category", "level", "logic_group", "family_id")
+LABELS = ROOT / "dati/preparazione/etichette-valutazione.jsonl"
+SAVED_OUTPUT = 2000
 # Remove escaped COBOL literals and inline comments before matching statements.
 LEX = re.compile(r"""(?:"(?:[^"]|"")*"|'(?:[^']|'')*')|(\*>.*)""")
 
@@ -222,11 +233,8 @@ def matches(output, expected, decl, count):
         return False
 
 
-def score(task, prompt, fixtures, answer):
-    checks = rubrica(answer or "", task)
-    result = dict(task_id=task, checks=checks, compiled=False, passed=False, cases=[])
-    if not answer:
-        return {**result, "state": "missing"}
+def interface(prompt):
+    """Return the skeleton, the record layout, the RESULT declaration and size."""
     skeleton = prompt.split("```cobol\n", 1)[1].rsplit("\n```", 1)[0]
     layout = (
         "       01 LINKED-ITEMS.\n"
@@ -234,7 +242,106 @@ def score(task, prompt, fixtures, answer):
     )
     decl = layout.upper().rsplit("05 RESULT ", 1)[1]
     occurs = re.search(r"OCCURS (\d+) TIMES", decl)
-    count = int(occurs[1]) if occurs else 0
+    return skeleton, layout, decl, int(occurs[1]) if occurs else 0
+
+
+def displayed(value, decl, count):
+    """Format a value as the caller would display it from RESULT."""
+    if count:
+        return "\n".join(str(v) for v in (value + [0] * count)[:count])
+    size = re.search(r"PIC X\((\d+)\)", decl)
+    return str(value)[: int(size[1])] if size else str(value)
+
+
+def trivial_passes(decl, count, fixtures):
+    """Count the cases passed by the best program without logic.
+
+    Such a program returns one fixed answer or copies one input to RESULT. Only
+    whole inputs count: arrays to arrays and single values to single values.
+    """
+    fixed = [[case["expected"]] * len(fixtures) for case in fixtures]
+    copies = [
+        [case["inputs"][field] for case in fixtures]
+        for field, value in fixtures[0]["inputs"].items()
+        if isinstance(value, list) == bool(count)
+        and all(field in case["inputs"] for case in fixtures)
+    ]
+    return max(
+        sum(
+            matches(displayed(value, decl, count), case["expected"], decl, count)
+            for value, case in zip(values, fixtures)
+        )
+        for values in fixed + copies
+    )
+
+
+def measure(result, trivial, total):
+    """Derive the steps and the logic score from the outcome of one task."""
+    states = [case["state"] for case in result["cases"]]
+    # Compare complete outputs. A case that crashed or timed out has none.
+    outputs = {case["output"] for case in result["cases"] if "output" in case}
+    passed = states.count("pass")
+    return dict(
+        steps=dict(
+            zip(
+                STEPS,
+                (
+                    all(result["checks"].values()),
+                    result["compiled"],
+                    result["compiled"] and set(states) <= {"pass", "mismatch"},
+                    len(outputs) > 1,
+                    passed > trivial,
+                    result["passed"],
+                ),
+            )
+        ),
+        cases_passed=passed,
+        cases_total=total,
+        trivial_passed=trivial,
+        # A task that a trivial program solves completely cannot show logic.
+        logic_score=max(0, passed - trivial) / (total - trivial)
+        if total > trivial
+        else 0.0,
+    )
+
+
+def summary(results):
+    return dict(
+        total=len(results),
+        steps={step: sum(r["steps"][step] for r in results) for step in STEPS},
+        pass_rate=sum(r["passed"] for r in results) / len(results),
+        logic_score=sum(r["logic_score"] for r in results) / len(results),
+    )
+
+
+def views(results, labels):
+    """Group the results by each label that covers every task."""
+    report = {}
+    for field in VIEWS:
+        groups = defaultdict(list)
+        for result in results:
+            groups[labels.get(result["task_id"], {}).get(field)].append(result)
+        if None not in groups:
+            report[field] = {name: summary(groups[name]) for name in sorted(groups)}
+    return report
+
+
+def score(task, prompt, fixtures, answer):
+    _, _, decl, count = interface(prompt)
+    result = execute(task, prompt, fixtures, answer)
+    result.update(measure(result, trivial_passes(decl, count, fixtures), len(fixtures)))
+    for case in result["cases"]:
+        if len(case.get("output", "")) > SAVED_OUTPUT:
+            case.update(output=case["output"][:SAVED_OUTPUT], output_truncated=True)
+    return result
+
+
+def execute(task, prompt, fixtures, answer):
+    checks = rubrica(answer or "", task)
+    result = dict(task_id=task, checks=checks, compiled=False, passed=False, cases=[])
+    if not answer:
+        return {**result, "state": "missing"}
+    skeleton, layout, decl, count = interface(prompt)
     try:
         program = assemble(skeleton, answer)
     except ValueError as error:
@@ -265,13 +372,17 @@ def score(task, prompt, fixtures, answer):
         result["compiled"] = True
         for number, case in enumerate(fixtures, 1):
             status, output = sandbox(work, ["./runner", str(number)], 5)
+            record = {"case_id": case["case_id"], "state": status}
             if status == "ok":
-                status = (
+                record["state"] = (
                     "pass"
                     if matches(output, case["expected"], decl, count)
                     else "mismatch"
                 )
-            result["cases"].append({"case_id": case["case_id"], "state": status})
+                record["output"] = output
+            elif output:
+                record["message"] = output[:500]
+            result["cases"].append(record)
     result["passed"] = all(case["state"] == "pass" for case in result["cases"])
     result["state"] = "pass" if result["passed"] else "failed_cases"
     return result
@@ -287,6 +398,7 @@ def main():
     parser.add_argument("--split", required=True, choices=["dev", "finale"])
     parser.add_argument("--generazioni", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--etichette", type=Path, default=LABELS)
     args = parser.parse_args()
     if args.out.exists():
         parser.error("The output file already exists")
@@ -315,9 +427,20 @@ def main():
         if task != fixture["task_id"]:
             raise ValueError("Case order does not match prompt order")
         results.append(score(task, prompt, fixture["cases"], answers.get(task)))
+    labels = {r["task_id"]: r for r in rows(args.etichette) if r["split"] == args.split}
+    grouped = views(results, labels)
+    overall = summary(results)
+    families = grouped.get("family_id")
+    if families:
+        # Each family counts once, whatever its number of tasks.
+        for metric in ("pass_rate", "logic_score"):
+            overall["family_" + metric] = sum(
+                family[metric] for family in families.values()
+            ) / len(families)
     report = dict(
         split=args.split,
         scorer_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        labels_sha256=hashlib.sha256(args.etichette.read_bytes()).hexdigest(),
         generations_sha256=hashlib.sha256(args.generazioni.read_bytes()).hexdigest(),
         received=len(answers),
         compiler=subprocess.check_output(["cobc", "-V"], text=True).splitlines()[0],
@@ -327,12 +450,17 @@ def main():
         prompts_all_checks=sum(all(r["checks"].values()) for r in results),
         checks_passed=sum(sum(r["checks"].values()) for r in results),
         checks_total=len(CHECKS) * len(results),
+        metrics=overall,
+        trivial_solves_all=sum(r["trivial_passed"] == r["cases_total"] for r in results),
+        views=grouped,
         exercises=results,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("x", encoding="utf-8") as file:
         print(json.dumps(report, indent=2), file=file)
-    print(json.dumps({k: v for k, v in report.items() if k != "exercises"}))
+    print(
+        json.dumps({k: v for k, v in report.items() if k not in ("exercises", "views")})
+    )
 
 
 if __name__ == "__main__":
