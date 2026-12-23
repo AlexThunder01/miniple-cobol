@@ -1,6 +1,6 @@
 # Final test V3
 
-This is a new final test for the models trained on V3.3. **It was frozen on 2026-12-22, before V3.3 training. No model has run on it.** Each model runs on it once, after development scoring is complete. Four models were planned. On 2026-12-23, before the test ran, Luca approved a fifth: V3.3 trained in random order. [Reason and rules](RUN_LOG_V33.md)
+This is a new final test for the models trained on V3.3. **It was frozen on 2026-12-22, before V3.3 training, and used on 2026-12-23.** Five models ran on it once, after development scoring, and none solved a task. [Results](REPORT_V33.md#final-test-v3-1) Four models were planned. On 2026-12-23, before the test ran, Luca approved a fifth: V3.3 trained in random order. [Reason and rules](RUN_LOG_V33.md)
 
 ## What it contains
 
@@ -57,7 +57,7 @@ Luca read some of the tasks and approved the freeze on 2026-12-22. [`manifest-v3
 
 ## If a mistake is found later
 
-Do not edit `v3/`. A mistake found before any model has run on the test needs a new folder and a new version, with the reason in the [run log](RUN_LOG_V33.md). After the run, report the mistake and keep the published numbers. These commands rebuild and check the test from its sources:
+Do not edit `v3/`. The models have run on it, so report the mistake in the [run log](RUN_LOG_V33.md) and keep the published numbers. These commands rebuild and check the test from its sources:
 
 ```bash
 modal run scripts/modal_app.py::check_final_test --out replications/test-v3/evidence-new.json

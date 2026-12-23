@@ -17,7 +17,7 @@ The V2 experiment and the preparation up to the review of the new test are in th
 | Test the two likely causes with new training runs | Done 2026-12-23 |
 | Check the code and the logic of the whole V3.3 path | Done 2026-12-23 |
 | Test the order of the exercises (test C) | Done 2026-12-23 |
-| Run five models once on final test V3 | Approved 2026-12-23, plan recorded below |
+| Run five models once on final test V3 | Done 2026-12-23: no model solves a task |
 
 ## How to add an entry
 
@@ -303,6 +303,48 @@ Copy this template and fill in every field with measured values.
 - **Seed:** 1337, chosen before any V3.3 training. It solves the fewest development tasks of the three random-order models.
 - **Unchanged:** the test, the hidden cases, the generator, the scorer and the comparison script. Each model runs once, and the results are reported whatever they are.
 
+### 2026-12-23 14:10 CET · Final test V3, five models
+
+- **Who:** Claude, approved by Luca.
+- **Goal:** Measure Pass@1 once per model on the 100 frozen tasks.
+- **Where:** Modal, five A10G GPUs at the same time. CPU for the scoring.
+- **Revision:** `12ab009` for all five models.
+- **Commands:** once per model, with the checkpoints and names in the [replication guide](REPLICATE_V33.md#5-final-test-only-once). For the fifth model:
+
+  ```bash
+  modal run --detach scripts/modal_app.py::generate --split finale-v3 --checkpoint runs/prova-random-s1337 --out runs/finale-v3/random-v33.jsonl
+  modal run --detach scripts/modal_app.py::score --split finale-v3 --generations runs/finale-v3/random-v33.jsonl --out runs/finale-v3/random-v33.json
+  python scripts/confronta_modelli.py --new runs/v33/finale-v3/random-v33.json --old runs/v33/finale-v3/famiglie-v2.json
+  ```
+
+- **Config:** greedy decoding, at most 1,024 new tokens, no examples in the prompt. Seed 1337 for every trained model.
+- **Outputs:** `runs/v33/finale-v3/`, with answers, scores and five comparisons (`confronto-<new>-<old>.json`).
+- **Results:**
+
+  | Model | Pass@1 | Correct format | Compiles | Runs | Reacts to input | Beats trivial | Cases passed, of 1,200 |
+  |---|---:|---:|---:|---:|---:|---:|---:|
+  | Base | 0/100 | 0 | 0 | 0 | 0 | 0 | 0 |
+  | V2 family | 0/100 | 88 | 73 | 52 | 39 | 1 | 56 |
+  | V2 row | 0/100 | 60 | 25 | 18 | 10 | 0 | 26 |
+  | V3.3, planned order | 0/100 | 50 | 32 | 22 | 12 | 0 | 24 |
+  | V3.3, random order | 0/100 | 44 | 29 | 23 | 12 | 3 | 33 |
+
+- **Main comparison:** V3.3 in random order minus V2 family is 0 points, with a 95% interval from -2.7 to +2.7. No wins and no losses. Every other pair gives the same result.
+- **Hashes:**
+
+  | Model | Checkpoint SHA-256 | Answers SHA-256 |
+  |---|---|---|
+  | Base | `957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898` | `1c94a88d8b01b0259a96c4c9d1330d55e341196010d79bc9e9bcf45d5f7849e2` |
+  | V2 family | `9286cd77473f4dfbca553549219e53f79303e0b96af804d921bf00a2ccaca073` | `d2c61d56fe213f570d1116dfefdd122b3a2b7383461cb86b1c38cdcddc91052d` |
+  | V2 row | `93727280c5672dd651a9f6646389eac091f2107138e28546e5977f541b051033` | `6600f218e397a74d2cafea74f061fff4af1394a763edb640ba395fb37514940e` |
+  | V3.3, planned order | `d70bfce3a7368438141f1b39e6f7c11a7f2a1d6faf1f1f83b1fa22f4fd942447` | `b2efbea9b6e72346efe368a46a654670489c0efcbf055d55030a89e87580c503` |
+  | V3.3, random order | `1a6ecb8ecf5790264937a55038b7cc724943a7ca9e6b25e52d023e4b9b1e70b5` | `9f5c4dcde739c1db479177b30501422b4cfa8fe51f7edad0c5b8a5bdf0bfa866` |
+
+- **Checks:** the frozen files passed `verifica_progetto.py` before the run. The checkpoints are the selected ones. Separate code gives the same result on every case that ran. The reference solutions pass all 1,200 cases with this scorer, so the zeros are not a scoring error.
+- **Interruptions:** Modal stopped the GPU once for V2 family, after 14 seconds, and once for the planned V3.3, after 370 seconds. Both started again from the first task. No partial answers were saved or read, so each model has one complete set of answers.
+- **Time and cost:** 1,401, 287, 642, 699 and 627 seconds of generation in the order of the table, plus the 14 and 370 seconds lost. $1.59 in the Modal billing report, read just after the runs ended.
+- **Notes and decision:** no recipe improves Pass@1 on this test. **Final test V3 is now used.** It must not guide new models, and any later run on it must be disclosed. [Findings](REPORT_V33.md#final-test-v3-1)
+
 ## Cost of the V3.3 experiment
 
 | Date | Runs | Cost |
@@ -312,5 +354,6 @@ Copy this template and fill in every field with measured values.
 | 2026-12-23 | Diagnosis on CPU | $2.10 |
 | 2026-12-23 | Controlled tests A and B, six runs | about $3.50 |
 | 2026-12-23 | Controlled test C, three runs | $1.66 |
+| 2026-12-23 | Final test V3, five models | $1.59 |
 
 The values come from the Modal billing report, which also counts CPU and memory.

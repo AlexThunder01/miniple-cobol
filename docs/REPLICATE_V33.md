@@ -152,7 +152,9 @@ Compare with the base model and V2 in the [V2 guide](REPLICATE.md#11-course-benc
 
 > Start only when steps 2 to 4 are finished and logged. Run each model once and report the result whatever it is. If a command fails before it writes any answer, log the failure and run it again. After the first answer, do not change the models, the generator, the scorer or the test.
 
-Four models take the test: the base model, V2 with family sampling, V2 with row sampling, and V3.3 with seed 1337. Seed 1337 was chosen before training, so the choice does not depend on the results. Use the same commit for all four.
+The team ran this test on 2026-12-23. Disclose any new run on it as a repetition.
+
+Five models take the test: the base model, V2 with family sampling, V2 with row sampling, V3.3 with seed 1337, and V3.3 in random order with seed 1337. The fifth was added after the development results and before the test. Seed 1337 was chosen before training, so the choice does not depend on the results. Use the same commit for all five.
 
 Generate the answers:
 
@@ -172,10 +174,14 @@ modal run scripts/modal_app.py::generate --split finale-v3 --checkpoint runs/rig
 modal run scripts/modal_app.py::generate --split finale-v3 --checkpoint runs/famiglie-v33-s1337 --out runs/finale-v3/famiglie-v33.jsonl
 ```
 
+```powershell
+modal run scripts/modal_app.py::generate --split finale-v3 --checkpoint runs/prova-random-s1337 --out runs/finale-v3/random-v33.jsonl
+```
+
 Score them:
 
 ```powershell
-foreach ($model in "base", "famiglie-v2", "righe-v2", "famiglie-v33") { modal run scripts/modal_app.py::score --split finale-v3 --generations runs/finale-v3/$model.jsonl --out runs/finale-v3/$model.json }
+foreach ($model in "base", "famiglie-v2", "righe-v2", "famiglie-v33", "random-v33") { modal run scripts/modal_app.py::score --split finale-v3 --generations runs/finale-v3/$model.jsonl --out runs/finale-v3/$model.json }
 ```
 
 Download everything and run the main comparison:
@@ -185,10 +191,10 @@ modal volume get miniple-cobol runs/finale-v3 replications/v33/
 ```
 
 ```powershell
-python scripts/confronta_modelli.py --new replications/v33/finale-v3/famiglie-v33.json --old replications/v33/finale-v3/famiglie-v2.json
+python scripts/confronta_modelli.py --new replications/v33/finale-v3/random-v33.json --old replications/v33/finale-v3/famiglie-v2.json
 ```
 
-Repeat the comparison with `base.json` and `righe-v2.json` as `--old`.
+Repeat the comparison with `base.json` and `righe-v2.json` as `--old`, and with `famiglie-v33.json` as `--new`.
 
 ## Optional: V3.3 in random order (test C)
 

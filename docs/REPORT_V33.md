@@ -1,6 +1,6 @@
 # V3.3 experiment: what we are doing and why
 
-This report describes the V3.3 experiment in detail. The models are trained and scored on development. **The final test has not run yet.** The finished V2 experiment has its own [report](REPORT.md).
+This report describes the V3.3 experiment in detail. The models are trained and scored on development and on the final test. **No model solves a task of the final test.** The finished V2 experiment has its own [report](REPORT.md).
 
 [Run log](RUN_LOG_V33.md) · [Replication guide](REPLICATE_V33.md) · [Final test](FINAL_TEST_V3.md)
 
@@ -9,12 +9,12 @@ This report describes the V3.3 experiment in detail. The models are trained and 
 - **Question:** does the new training data (V3.3) help MiniPLE write COBOL programs that work, compared with the V2 data?
 - **Starting point:** V2 taught the model to write programs that compile, but none of its answers solved a task of the old final test (0 of 50).
 - **Main measure:** Pass@1, the share of tasks where the single answer compiles and passes every case.
-- **Main comparison:** V3.3 against V2 family sampling on 100 new tasks that no model has seen.
-- **Result so far:** on development, V3.3 solves **fewer** tasks than V2 with every seed (2, 23 and 3 of 260, against 31, 30 and 28), and fewer of its programs compile.
+- **Main comparison:** V3.3 in random order against V2 family sampling on 100 new tasks. The original plan compared V3.3 in the planned order. We changed it after the development results and before the test.
+- **Final result:** all five models solve **0 of 100** tasks. The new data does not improve Pass@1. V2 family compiles 73 programs, and V3.3 compiles 32 in the planned order and 29 in random order. [Results](#final-test-v3-1)
+- **On development,** the planned V3.3 solves **fewer** tasks than V2 with every seed (2, 23 and 3 of 260, against 31, 30 and 28), and fewer of its programs compile.
 - **How solid this is:** the drop in programs that compile is clear. The drop in solved tasks comes almost entirely from one family of 26 near-identical additions.
 - **Why:** mostly the order of the exercises. The planned order put most short exercises early. With the same data in random order, V3.3 solves 17, 31 and 30 tasks and about 205 programs compile, close to V2. [Test C](#test-c-the-same-data-in-random-order)
-- **What we still cannot show:** that V3.3 is better than V2. In random order the two are level on development.
-- **Fixed before training:** the test, the cases, the scoring rules, the seeds and the models to compare.
+- **Fixed before training:** the test, the cases, the scoring rules, the seeds and four of the five models. V3.3 in random order was added later, before the test.
 
 ## Why another experiment
 
@@ -56,7 +56,7 @@ We start from the official MiniPLE 50B model, which has 146.5 million parameters
 
 The test has 100 new tasks: 30 easy, 40 medium and 30 hard. Each has 12 hidden cases. In 70 tasks the kind of logic is common in the V3.3 training data, and in 30 it is not.
 
-We froze it on 2026-12-22, before training, together with the scripts that score the answers. Each planned model runs on it once.
+We froze it on 2026-12-22, before training, together with the scripts that score the answers. Each model ran on it once, on 2026-12-23.
 
 **Who wrote it.** Claude wrote the tasks, the solutions and the Python functions at Luca's request, after reading the training data to avoid copying it. A separate Claude review solved all 100 tasks again from their descriptions, and its corrections were applied. Luca read some of the tasks and approved them. No person or independent reviewer has checked every task. [Details and checks](FINAL_TEST_V3.md)
 
@@ -155,10 +155,23 @@ The [diagnosis](#why-v33-does-worse) below looks at this in detail.
 
 | Model | Pass@1 | Compiles | Beats trivial | Adjusted pass rate |
 |---|---:|---:|---:|---:|
-| Base | not run yet | | | |
-| V2 family | not run yet | | | |
-| V2 row | not run yet | | | |
-| V3.3, seed 1337 | not run yet | | | |
+| Base | 0/100 | 0 | 0 | 0.0% |
+| V2 family | 0/100 | 73 | 1 | 0.5% |
+| V2 row | 0/100 | 25 | 0 | 0.0% |
+| V3.3, planned order | 0/100 | 32 | 0 | 0.0% |
+| V3.3, random order | 0/100 | 29 | 3 | 0.5% |
+
+Every trained model uses seed 1337. V3.3 in random order was added after the development results and before any model ran on the test.
+
+**No model solves a task.** The main comparison is a tie: V3.3 in random order minus V2 family is 0 points, with a 95% interval from -2.7 to +2.7. With 0 of 100, the true rate of one model could still be as high as 3.6%. The test cannot rank the models on Pass@1.
+
+**The programs that compile do not solve the problem.** The best answer passes 7 of 12 cases. Over the whole test, V2 family passes 56 of 1,200 cases and V3.3 in random order passes 33. The best programs without logic would pass 198.
+
+**V2 family compiles far more programs than V3.3.** The gap is 44 tasks against random order and 41 against the planned order, too large to be chance on these tasks. We looked at this after seeing the results, with one seed per recipe, so it describes these models and does not prove a general rule.
+
+**Development did not predict this.** There, random order compiled almost as many programs as V2 with this seed (215 and 220 of 260). Development comes from the same source as the older exercises, and the final test has new tasks. The answers of V3.3 are also longer: the median is 347 tokens, against 146 for V2 family. Longer programs leave more room for mistakes, which may explain part of the gap, but we did not test it.
+
+**The zeros are not a scoring error.** The reference solutions pass all 1,200 cases with the same scorer, and separate code gives the same result on every case that ran.
 
 ### General ability
 
@@ -292,7 +305,7 @@ Differences in points, with a 95% interval by family:
 
 **The low V3.3 scores came mainly from a flaw in our training plan, not from the data.** The planned order seemed fair, because every family appears in each round, but it left mostly new and long exercises for the end.
 
-**V3.3 is still not better than V2.** In random order the two recipes are level, and the small differences are within chance. Outside the additions, every recipe solves only a few tasks.
+**V3.3 is still not better than V2.** On development, in random order, the two recipes are level, and the small differences are within chance. Outside the additions, every recipe solves only a few tasks.
 
 **The seeds still differ.** Test C solves 17, 31 and 30 tasks. Again the gap comes from the additions, with 11, 25 and 25 solved. Outside them the seeds solve 6, 6 and 5.
 
@@ -315,7 +328,8 @@ The new version should be compared with tests B and C over three seeds, not only
 
 - **One change is not isolated.** Data, order and amount of training change together. V3.3 also shows each older exercise once, while V2 repeated each family about four times.
 - **Development favors the older exercises.** It comes from the same source, so it says little about the new kinds of logic. The checkpoints are also selected on it.
-- **The final test may not separate the models.** Outside the additions they solve 1% to 3% of the development tasks. A model that solves 3% of tasks gets 6 or more out of 100 only 8% of the time, and 6 wins are the least needed for a clear result.
+- **The final test does not separate the models on Pass@1.** All of them score zero, so it is too hard for models of this size and training. It cannot show small improvements.
+- **The final test is now used.** We have seen its results, so it cannot guide new models. A new recipe would need a new test, or a disclosed second run.
 - **Some new exercises declare variables they never use.** They are 372 of 2,451. The programs work, but they teach a bad habit.
 - **The test comes from the same source as the data.** Claude wrote both the training tasks and the test, so the test may favor a familiar style. We checked it for copies and close tasks.
 - **The new metrics came after V2.** We chose them after seeing the V2 results, so on V2 answers they only describe. For V3.3 they were fixed before training.

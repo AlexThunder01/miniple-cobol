@@ -1,0 +1,1022 @@
+{
+  "split": "finale-v3",
+  "different_settings": {},
+  "overall": {
+    "total": 100,
+    "new_passed": 0,
+    "old_passed": 0,
+    "wins": 0,
+    "losses": 0,
+    "ties": 100,
+    "ties_both_passed": 0,
+    "difference_pp": 0.0,
+    "interval_95_pp": [
+      -2.7174585005519813,
+      2.7174585005519813
+    ],
+    "exact_mcnemar_p": 1.0,
+    "new_adjusted_pass_rate": 0.00502020202020202,
+    "old_adjusted_pass_rate": 0.0,
+    "adjusted_tasks": 100,
+    "adjusted_excluded": 0,
+    "tasks_won": [],
+    "tasks_lost": []
+  },
+  "exploratory_groups": {
+    "logic_category": {
+      "binary search": {
+        "total": 2,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 2,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -69.29519176407553,
+          69.29519176407553
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "caching": {
+        "total": 1,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -92.39358901876736,
+          92.39358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "cellular automata": {
+        "total": 2,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 2,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -69.29519176407553,
+          69.29519176407553
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "check digits": {
+        "total": 3,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -55.43615341126041,
+          55.43615341126041
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 3,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "code breaking": {
+        "total": 1,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -92.39358901876736,
+          92.39358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "conditional": {
+        "total": 16,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 16,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -15.398931503127894,
+          15.398931503127894
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 16,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "connected groups": {
+        "total": 1,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -92.39358901876736,
+          92.39358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "decoding": {
+        "total": 1,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -92.39358901876736,
+          92.39358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "dependency ordering": {
+        "total": 1,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -92.39358901876736,
+          92.39358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "dynamic programming": {
+        "total": 6,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 6,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -34.64759588203776,
+          34.64759588203776
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 6,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "elimination circle": {
+        "total": 1,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -92.39358901876736,
+          92.39358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "expression evaluation": {
+        "total": 2,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 2,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -69.29519176407553,
+          69.29519176407553
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "fractions": {
+        "total": 2,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 2,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -69.29519176407553,
+          69.29519176407553
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "game scoring": {
+        "total": 2,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 2,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -69.29519176407553,
+          69.29519176407553
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "greedy allocation": {
+        "total": 4,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 4,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -46.19679450938368,
+          46.19679450938368
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 4,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "grid traversal": {
+        "total": 3,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -55.43615341126041,
+          55.43615341126041
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 3,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "long arithmetic": {
+        "total": 1,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -92.39358901876736,
+          92.39358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "multiple loops": {
+        "total": 2,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 2,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -69.29519176407553,
+          69.29519176407553
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.15,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "nested loops": {
+        "total": 5,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 5,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -39.59725243661458,
+          39.59725243661458
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 5,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "number formatting": {
+        "total": 1,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -92.39358901876736,
+          92.39358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "number parsing": {
+        "total": 1,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -92.39358901876736,
+          92.39358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "packed codes": {
+        "total": 2,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 2,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -69.29519176407553,
+          69.29519176407553
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "permutations": {
+        "total": 1,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -92.39358901876736,
+          92.39358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "pointer chasing": {
+        "total": 1,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -92.39358901876736,
+          92.39358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "positional codes": {
+        "total": 1,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -92.39358901876736,
+          92.39358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "shortest path": {
+        "total": 1,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -92.39358901876736,
+          92.39358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "simulation": {
+        "total": 2,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 2,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -69.29519176407553,
+          69.29519176407553
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "single loop": {
+        "total": 8,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 8,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -27.718076705630207,
+          27.718076705630207
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.013888888888888888,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 8,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "sorting and selection": {
+        "total": 3,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -55.43615341126041,
+          55.43615341126041
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 3,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "stack or queue": {
+        "total": 4,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 4,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -46.19679450938368,
+          46.19679450938368
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.022727272727272728,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 4,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "state machine": {
+        "total": 3,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -55.43615341126041,
+          55.43615341126041
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 3,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "straight-line": {
+        "total": 8,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 8,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -27.718076705630207,
+          27.718076705630207
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 8,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "tallying": {
+        "total": 1,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -92.39358901876736,
+          92.39358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "time text": {
+        "total": 3,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -55.43615341126041,
+          55.43615341126041
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 3,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "two pointers": {
+        "total": 2,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 2,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -69.29519176407553,
+          69.29519176407553
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "window aggregation": {
+        "total": 2,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 2,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -69.29519176407553,
+          69.29519176407553
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      }
+    },
+    "level": {
+      "easy": {
+        "total": 30,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 30,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -8.66189897050944,
+          8.66189897050944
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 30,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "hard": {
+        "total": 30,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 30,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -8.66189897050944,
+          8.66189897050944
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0030303030303030303,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 30,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "medium": {
+        "total": 40,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 40,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -6.599542072769098,
+          6.599542072769098
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.010277777777777778,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 40,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      }
+    },
+    "logic_group": {
+      "new": {
+        "total": 30,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 30,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -8.66189897050944,
+          8.66189897050944
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 30,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "trained": {
+        "total": 70,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 70,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -3.8497328757819735,
+          3.8497328757819735
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.007171717171717172,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 70,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      }
+    },
+    "level_and_logic_group": {
+      "easy / new": {
+        "total": 6,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 6,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -34.64759588203776,
+          34.64759588203776
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 6,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "easy / trained": {
+        "total": 24,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 24,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -10.660798732934698,
+          10.660798732934698
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 24,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "hard / new": {
+        "total": 12,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 12,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -19.79862621830729,
+          19.79862621830729
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 12,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "hard / trained": {
+        "total": 18,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 18,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -13.859038352815103,
+          13.859038352815103
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.005050505050505051,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 18,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "medium / new": {
+        "total": 12,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 12,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -19.79862621830729,
+          19.79862621830729
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.0,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 12,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      },
+      "medium / trained": {
+        "total": 28,
+        "new_passed": 0,
+        "old_passed": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 28,
+        "ties_both_passed": 0,
+        "difference_pp": 0.0,
+        "interval_95_pp": [
+          -9.239358901876736,
+          9.239358901876736
+        ],
+        "exact_mcnemar_p": 1.0,
+        "new_adjusted_pass_rate": 0.014682539682539682,
+        "old_adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 28,
+        "adjusted_excluded": 0,
+        "tasks_won": [],
+        "tasks_lost": []
+      }
+    }
+  }
+}
