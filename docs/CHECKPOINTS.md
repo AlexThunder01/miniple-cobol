@@ -31,7 +31,7 @@ On Windows PowerShell use `Get-FileHash -Algorithm SHA256 artifacts\checkpoints\
 
 ## V3.3 checkpoints
 
-These are the selected checkpoints of the [V3.3 follow-up](REPORT_V33.md). The first two ran on final test V3. All of them are on the Modal volume `miniple-cobol`, under `runs/<run>/`. On 23 December 2026 we also downloaded them and checked their SHA-256, so that Luca can add them to the team's Google Drive folder. They are not in the shared ZIP.
+These are the selected checkpoints of the [V3.3 follow-up](REPORT_V33.md). The first two ran on final test V3. All of them are on the Modal volume `miniple-cobol`, under `runs/<run>/`. On 23 December 2026 we downloaded them and checked their SHA-256, and Luca uploaded them to the team's [Google Drive folder](https://drive.google.com/drive/folders/17HJ5KFuS9pwh_9JUAwProc-BnqIJ7psN?usp=drive_link). The folder needs a Google sign-in, and the uploaded copies have not been checked again, so verify the SHA-256 after downloading. They are not in the shared ZIP.
 
 | Recipe | Seed | File on the volume | SFT input positions | Assistant targets | SHA-256 |
 |---|---:|---|---:|---:|---|
@@ -44,7 +44,7 @@ These are the selected checkpoints of the [V3.3 follow-up](REPORT_V33.md). The f
 
 The hashes of tests A and B are in the `result.json` of each run, under `runs/v33/prova-short-s<seed>/` and `runs/v33/prova-older-s<seed>/`.
 
-The downloaded copies are named `famiglie-v33-s<seed>-step-<n>.pt` and `random-v33-s<seed>-step-<n>.pt`, with a `SHA256SUMS` file. To download the two that ran on the final test yourself, use these commands and check their SHA-256:
+The uploaded copies are named `famiglie-v33-s<seed>-step-<n>.pt` and `random-v33-s<seed>-step-<n>.pt`, with a `SHA256SUMS` file. To download the two that ran on the final test from Modal instead, use these commands and check their SHA-256:
 
 ```bash
 modal volume get miniple-cobol runs/famiglie-v33-s1337/step-168.pt artifacts/checkpoints/famiglie-v33-s1337-step-168.pt

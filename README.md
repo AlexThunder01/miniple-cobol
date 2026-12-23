@@ -65,7 +65,7 @@ This test was written for the V3.3 models and frozen before their training. It c
 - Papers and benchmark citations for the project. [Related work](docs/RELATED_WORK.md)
 - Timestamped record of every GPU run and evaluation, with commands, results, and costs. Add an entry for each run. [V2 run log](docs/RUN_LOG.md) · [V3.3 run log](docs/RUN_LOG_V33.md)
 - Short oral demonstration with an exact archived prompt, the answers of the base, V2 and V3.3 models, and the scoring command. [Demo](docs/DEMO.md)
-- Download the two V2 checkpoints and verify their hashes before inference. [Checkpoint folder on Google Drive](https://drive.google.com/drive/folders/17HJ5KFuS9pwh_9JUAwProc-BnqIJ7psN?usp=drive_link) · [Hashes and loading instructions](docs/CHECKPOINTS.md)
+- Download the V2 and V3.3 checkpoints and verify their hashes before inference. [Checkpoint folder on Google Drive](https://drive.google.com/drive/folders/17HJ5KFuS9pwh_9JUAwProc-BnqIJ7psN?usp=drive_link) · [Hashes and loading instructions](docs/CHECKPOINTS.md)
 - Full write-up of the project: question, data, method, results, follow-up, interpretation, validity checks, limitations, and notes for the oral. [Report](docs/REPORT.md)
 - Detailed report and commands of the V3.3 follow-up. [V3.3 report](docs/REPORT_V33.md) · [V3.3 replication guide](docs/REPLICATE_V33.md)
 - Track summaries, course dates, and resources. [Course notes](docs/COURSE.md)

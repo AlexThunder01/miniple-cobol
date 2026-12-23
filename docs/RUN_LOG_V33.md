@@ -357,7 +357,7 @@ Copy this template and fill in every field with measured values.
 - **Results:** course validation loss 3.5563, HellaSwag 39.10, PIQA 66.49, ARC-Easy 57.41, ARC-Challenge 30.55. The loss is the highest of all measured models. The benchmarks stay within 2.6 points of the base model.
 - **Time and cost:** 254 seconds, $0.09 in the Modal billing report, read just after the run.
 - **Notes and decision:** the run came after the final test and changes no model or choice. [Table](REPORT_V33.md#general-ability)
-- **Other work on the same day, without a run:** `scripts/compila_result.py` now also fills the course result files of the two V3.3 models in `docs/risultati/`. The six selected V3.3 checkpoints were downloaded outside the repository, and their SHA-256 values match. Luca uploads them to the team's Drive folder.
+- **Other work on the same day, without a run:** `scripts/compila_result.py` now also fills the course result files of the two V3.3 models in `docs/risultati/`. The six selected V3.3 checkpoints were downloaded outside the repository, and their SHA-256 values match. Luca uploaded them to the team's Drive folder the same evening. The uploaded copies were not checked again.
 
 ## Cost of the V3.3 experiment
 
