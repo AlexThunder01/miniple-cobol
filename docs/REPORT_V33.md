@@ -178,7 +178,7 @@ The chance is the median over the 81 tasks.
 
 ### 2. It has not learned which formula to write
 
-**The right start does not fix the logic.** With that help, V3.3 solves only 3, 23 and 2 of the 81 tasks. On "add two numbers", seeds 1337 and 1339 still solve none of the 26, because they mostly multiply or subtract.
+**The right start does not fix the logic.** With that help, V3.3 solves only 3, 23 and 2 of the 81 tasks. On "add two numbers", seeds 1337 and 1339 still solve none of the 26, because they multiply the two numbers in 51 of the 52 answers.
 
 **A likely reason is less practice.** V3.3 saw 71 examples with a single operation, such as `A * B`. V2 family saw about 250, because it repeated each family about four times. Only two exercises in either training set are plain additions.
 
