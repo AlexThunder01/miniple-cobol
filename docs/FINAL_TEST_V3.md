@@ -1,6 +1,6 @@
 # Final test V3
 
-This is a new final test for the models trained on V3.3. **It was frozen on 2026-12-22, before V3.3 training. No model has run on it.** Each of the four planned models runs on it once, after development scoring is complete.
+This is a new final test for the models trained on V3.3. **It was frozen on 2026-12-22, before V3.3 training. No model has run on it.** Each model runs on it once, after development scoring is complete. Four models were planned. On 2026-12-23, before the test ran, Luca approved a fifth: V3.3 trained in random order. [Reason and rules](RUN_LOG_V33.md)
 
 ## What it contains
 

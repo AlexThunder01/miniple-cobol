@@ -334,3 +334,4 @@ The new version should be compared with tests B and C over three seeds, not only
 | 2026-12-22 | Add development cases and keep v2.1 unchanged | Fewer lucky passes, and the V2 numbers stay comparable |
 | 2026-12-23 | Train V3.3 again in random order, three seeds, development only (test C) | The planned order puts most short exercises early, and its effect is unknown |
 | 2026-12-23 | Correct four conclusions of this report after a second review | They were stronger than the evidence |
+| 2026-12-23 | Add V3.3 in random order, seed 1337, as a fifth model on the final test and make it the main comparison with V2 family | Test C showed that the planned order had a flaw. Decided after the development results and before any model ran on the test |

@@ -17,7 +17,7 @@ The V2 experiment and the preparation up to the review of the new test are in th
 | Test the two likely causes with new training runs | Done 2026-12-23 |
 | Check the code and the logic of the whole V3.3 path | Done 2026-12-23 |
 | Test the order of the exercises (test C) | Done 2026-12-23 |
-| Run four models once on final test V3 | On hold until Luca chooses which V3.3 recipe takes the test |
+| Run five models once on final test V3 | Approved 2026-12-23, plan recorded below |
 
 ## How to add an entry
 
@@ -293,6 +293,15 @@ Copy this template and fill in every field with measured values.
 - **Checks:** each order is the seeded shuffle of the 3,500 exercises, the answers come from the selected checkpoints, and separate code gives the same scores.
 - **Time and cost:** 320, 322 and 311 seconds of training, then 771, 967 and 1,051 seconds of generation. $1.66 in the Modal billing report, read just after the runs ended. No interruptions.
 - **Notes and decision:** the order explains most of the V3.3 drop. In random order V3.3 is level with V2 on development, not better. [Findings](REPORT_V33.md#test-c-the-same-data-in-random-order). The final test stays unused. Luca decides whether the random-order recipe replaces the planned one there.
+
+### 2026-12-23 14:10 CET · Plan of the final test, written before it runs
+
+- **Who:** Claude, approved by Luca.
+- **Change from the original plan:** five models instead of four. The four planned ones stay: base, V2 family, V2 row and V3.3 with seed 1337. We add V3.3 in random order with seed 1337 (`prova-random-s1337`).
+- **Why:** test C showed that the planned order caused most of the V3.3 drop. **The fifth model was added after the development results and before any model ran on this test.**
+- **Main comparison:** V3.3 in random order against V2 family. The planned V3.3 against V2 family, which was the main comparison before, is also reported.
+- **Seed:** 1337, chosen before any V3.3 training. It solves the fewest development tasks of the three random-order models.
+- **Unchanged:** the test, the hidden cases, the generator, the scorer and the comparison script. Each model runs once, and the results are reported whatever they are.
 
 ## Cost of the V3.3 experiment
 
