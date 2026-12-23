@@ -12,7 +12,7 @@ The V2 experiment and the preparation up to the review of the new test are in th
 | Add development cases and freeze development v2.2 | Done 2026-12-22 |
 | Train V3.3 with seeds 1337, 1338 and 1339 | Done 2026-12-22 |
 | Score the three models on development | Done 2026-12-23 |
-| Measure general ability for seed 1337 | Done 2026-12-22 |
+| Measure general ability for seed 1337 | Done 2026-12-22, and 2026-12-23 for random order |
 | Study why V3.3 does worse | Done 2026-12-23 |
 | Test the two likely causes with new training runs | Done 2026-12-23 |
 | Check the code and the logic of the whole V3.3 path | Done 2026-12-23 |
@@ -345,6 +345,20 @@ Copy this template and fill in every field with measured values.
 - **Time and cost:** 1,401, 287, 642, 699 and 627 seconds of generation in the order of the table, plus the 14 and 370 seconds lost. $1.59 in the Modal billing report, read just after the runs ended.
 - **Notes and decision:** no recipe improves Pass@1 on this test. **Final test V3 is now used.** It must not guide new models, and any later run on it must be disclosed. [Findings](REPORT_V33.md#final-test-v3-1)
 
+### 2026-12-23 19:07 CET · General ability of V3.3 in random order, seed 1337
+
+- **Who:** Claude, approved by Luca.
+- **Goal:** Close a gap in the report: general ability was measured only for the planned order.
+- **Where:** Modal A10G.
+- **Revision:** `379f5e0`.
+- **Command:** `modal run --detach scripts/modal_app.py::retention --names prova-random-s1337`
+- **Config:** course validation loss on 262,144 targets and the four full benchmarks, zero-shot, as for the other models.
+- **Outputs:** `runs/v33/finale/prova-random-s1337-ce.json` and `runs/v33/finale/prova-random-s1337-benchmark.json`. Checkpoint `step-219.pt`, SHA-256 `1a6ecb8ecf5790264937a55038b7cc724943a7ca9e6b25e52d023e4b9b1e70b5`.
+- **Results:** course validation loss 3.5563, HellaSwag 39.10, PIQA 66.49, ARC-Easy 57.41, ARC-Challenge 30.55. The loss is the highest of all measured models. The benchmarks stay within 2.6 points of the base model.
+- **Time and cost:** 254 seconds, $0.09 in the Modal billing report, read just after the run.
+- **Notes and decision:** the run came after the final test and changes no model or choice. [Table](REPORT_V33.md#general-ability)
+- **Other work on the same day, without a run:** `scripts/compila_result.py` now also fills the course result files of the two V3.3 models in `docs/risultati/`. The six selected V3.3 checkpoints were downloaded outside the repository, and their SHA-256 values match. Luca uploads them to the team's Drive folder.
+
 ## Cost of the V3.3 experiment
 
 | Date | Runs | Cost |
@@ -355,5 +369,6 @@ Copy this template and fill in every field with measured values.
 | 2026-12-23 | Controlled tests A and B, six runs | about $3.50 |
 | 2026-12-23 | Controlled test C, three runs | $1.66 |
 | 2026-12-23 | Final test V3, five models | $1.59 |
+| 2026-12-23 | General ability of V3.3 in random order | $0.09 |
 
 The values come from the Modal billing report, which also counts CPU and memory.

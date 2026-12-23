@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "status": "filled",
+  "track": "E",
+  "run_name": "prova-random-s1337",
+  "hypothesis": "Full-weight SFT of the MiniPLE 50B checkpoint on the larger and more varied V3.3 training set improves Pass@1 on 100 new subprogram tasks over V2 family sampling. V3.3 in random order (test C): every exercise once, in a seeded shuffle.",
+  "code_revision_or_patch": "0a1ba7b36009da9c4f426352d0b79aff6126ede7 (dirty: True, because the launcher does not upload replications/; see docs/RUN_LOG_V33.md)",
+  "command": "python scripts/train_sft.py --device cuda --arm righe --out /vol/runs/prova-random-s1337 --train-dir dati/preparazione/v3.3 --one-pass",
+  "seed": 1337,
+  "starting_condition": "Official MiniPLE 50B checkpoint baselines/50b/final_l3_mix.pt, fresh AdamW and schedule",
+  "base_checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+  "inherited_training_tokens": 49999872000,
+  "parameters": {
+    "unique_total_during_training": 146496016,
+    "trainable": 146496016,
+    "active_per_token": 108748432,
+    "auxiliary": 0,
+    "deployed": 146496016
+  },
+  "data": {
+    "manifest": "dati/preparazione/v3.3/SHA256SUMS (training), dati/preparazione/sviluppo-v2.1/SHA256SUMS (development)",
+    "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+    "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+    "sources_and_revisions": [
+      "Claude-authored GnuCOBOL tasks, training V3.3: 3,500 examples, 1,274 families (docs/DATA.md)",
+      "train.jsonl sha256 b0d763b7cf505b4f78d53473ace1ef5630c0f4efc3fd465604d95086cb3d5f0f",
+      "development v2.1 dev.jsonl sha256 97a2800c2e4ea5ac1fa83b76393bc6a440e918dc8803f3b880c6f6a099451fcf"
+    ],
+    "mixture_by_token_count": "100% COBOL SFT data",
+    "nonpadding_token_exposures": 2444186,
+    "replayed_tokens": "None: 3500 sequences, 3500 distinct examples, each read once",
+    "auxiliary_prediction_events": 0,
+    "sft_unmasked_response_tokens": 1143416
+  },
+  "training": {
+    "effective_batch_tokens": "Variable: up to 16 unpadded sequences per update, about 11,160 input positions on average",
+    "context_length": 2048,
+    "optimizer_and_schedule": "AdamW lr 5e-5, weight decay 0.01 on all parameters, clip 1.0, 5% linear warmup, cosine to 5e-6",
+    "precision": "bf16 autocast",
+    "eval_grid_tokens": "Not the A-D grid: development CE at step 0 and at the first update reaching 25, 50, 75, 100% of 2,444,186 input positions",
+    "all_attempts_gpu_hours": "About 6.6 A10G GPU-hours for the whole V3.3 follow-up, including the controlled tests, final test V3 and runs lost to interruptions. The cost was about $13, including CPU checks. Per-run figures in docs/RUN_LOG_V33.md and PROPOSAL.md. This run's training: 0.09 h."
+  },
+  "evaluation": {
+    "final_ce": 3.5563077181577682,
+    "target_ce": "Not applicable to Track E (pretraining target of A-C). Kept from the template.",
+    "target_reached": null,
+    "preceding_evaluation": null,
+    "qualifying_evaluation": null,
+    "actual_evaluation_token_positions": [
+      0,
+      618050,
+      1232995,
+      1835513,
+      2444186
+    ],
+    "checkpoint_sha256": "1a6ecb8ecf5790264937a55038b7cc724943a7ca9e6b25e52d023e4b9b1e70b5",
+    "benchmark_outputs": [
+      "runs/v33/finale/prova-random-s1337-benchmark.json",
+      "runs/v33/finale/prova-random-s1337-ce.json",
+      "runs/finale/base-benchmark.json",
+      "runs/finale/base-ce.json"
+    ],
+    "task_specific_outputs": [
+      "runs/v33/finale-v3/random-v33.jsonl",
+      "runs/v33/finale-v3/random-v33.json",
+      "runs/v33/prova-random-s1337-dev/dev.jsonl",
+      "runs/v33/prova-random-s1337-dev/dev-v22.json",
+      "Final test V3: Pass@1 0/100, compiled 29/100, prompts with all checks 44/100, instruction checks 322/400, beats the best program without logic 3/100",
+      "Selected checkpoint step-219.pt: development CE 0.3023 after 2,444,186 input positions"
+    ],
+    "test_set_status": "Frozen final test V3 (100 tasks, 1,200 hidden cases), frozen on 2026-12-22 before V3.3 training, run once on 2026-12-23 after checkpoint selection on development CE. This model was added to the planned four after the development results and before any model ran on the test"
+  },
+  "timing": {
+    "definition": "Not a Track C timing claim. Trainer elapsed time from result.json, including validations and checkpoint writes",
+    "process_to_target_seconds": null,
+    "training_start_to_target_seconds": null,
+    "compile_cache_policy": "No torch.compile in SFT training",
+    "segments_and_interruptions": [
+      "One uninterrupted run"
+    ],
+    "preprocessing_seconds": null,
+    "peak_allocated_gib": 4.121,
+    "peak_reserved_gib": null
+  },
+  "environment": {
+    "gpu_model_and_uuid": "NVIDIA A10 on Modal (A10G, 24 GB) as the RTX 3090 stand-in; UUID not recorded",
+    "gpu_power_clock_policy": "Modal default, not controlled",
+    "driver_cuda_pytorch": "driver 620.70.10, PyTorch 2.8.0+cu128",
+    "package_versions_file": "runs/prova-random-s1337-ambiente.txt on the Modal volume",
+    "cpu_ram_storage": "Modal container: 4 CPU, 16 GiB RAM, volume miniple-cobol",
+    "compile_and_thread_settings": "flash attention, chunked loss, microbatch 1"
+  },
+  "correctness_checks": [
+    "tests/test_progetto.py: masked loss and gradients match a padded reference batch; message boundaries; checkpoint reload after one update",
+    "Scorer accepts all 260 development references (2,883 cases of v2.2) and all 100 final references (1,200 cases)",
+    "A second review recalculated token counts, order, learning rate and checkpoint choice of this run, and scored its answers again with separate code",
+    "Course loss and benchmarks of the base checkpoint reproduce the published 50B values"
+  ],
+  "limitations": [
+    "Final comparison uses one seed per recipe: preliminary",
+    "No model solves any task of final test V3 (0/100), so the hypothesis is not supported",
+    "Data, order and amount of training all differ from V2, so the comparison is between whole recipes",
+    "Development Pass@1 is dominated by one family of near-identical tasks (F-DEC-ADD-001)",
+    "Claude wrote the training tasks and the final test; no person or independent reviewer checked every task",
+    "Runs used a Modal A10G, not an RTX 3090; greedy BF16 generation is not bit-reproducible across containers"
+  ]
+}

@@ -95,8 +95,7 @@ Retention after SFT, measured 2026-12-08 (accuracies in percent):
 | `famiglie` | 3.2912 (26.9) | 38.73 | 65.51 | 56.61 | 31.57 |
 | `righe` | 3.1944 (24.4) | 39.09 | 67.14 | 57.45 | 29.69 |
 | `famiglie-v33-s1337`, measured 2026-12-22 | 3.4814 (32.5) | 39.01 | 66.65 | 56.99 | 29.78 |
-
-Retention was not measured for V3.3 in random order.
+| `prova-random-s1337`, measured 2026-12-23 | 3.5563 (35.0) | 39.10 | 66.49 | 57.41 | 30.55 |
 
 GPU-hours are A10G container wall time from the run logs. Training covers the trainer function. Evaluation covers generation and the course benchmarks; CPU scoring is not included.
 
@@ -122,7 +121,7 @@ Each row covers seeds 1337, 1338 and 1339. Positions and targets are per seed. D
 | V3.3 | 3,500 exercises once, one per family in each round | 2,444,186 and 1,143,416 | 0.27 | 1.94 (dev 1.87 incl. 0.69 lost to interruptions, benchmarks 0.07) | Done 2026-12-23 | Dev Pass@1 2, 23 and 3 of 260; 147, 141 and 147 compile |
 | Test A | Short exercises repeated to 30% of the examples | about 2.11 million and 0.91 million | 0.27 | 0.81 (dev) | Done 2026-12-23 | Dev Pass@1 13, 6 and 29; 203, 193 and 156 compile |
 | Test B | Only the 1,049 older exercises, repeated | about 1.92 million and 0.86 million | 0.27 | 0.80 (dev) | Done 2026-12-23 | Dev Pass@1 17, 16 and 31; 176, 221 and 203 compile |
-| Test C | V3.3 data in random order | 2,444,186 and 1,143,416 | 0.26 | 0.77 (dev) | Done 2026-12-23 | Dev Pass@1 17, 31 and 30; 215, 199 and 200 compile |
+| Test C | V3.3 data in random order | 2,444,186 and 1,143,416 | 0.26 | 0.84 (dev 0.77, benchmarks 0.07) | Done 2026-12-23 | Dev Pass@1 17, 31 and 30; 215, 199 and 200 compile |
 | Final test V3 | Base, V2 family, V2 row, V3.3 and test C, seed 1337 | 0 and 0 | 0 | 1.12 (incl. 0.11 lost to interruptions) | Done 2026-12-23 | 0/100 for every model; 0, 73, 25, 32 and 29 compile |
 
-Total spend for the follow-up: about $12.90, including CPU checks and the diagnosis. [Cost table](docs/RUN_LOG_V33.md#cost-of-the-v33-experiment)
+Total spend for the follow-up: about $13, including CPU checks and the diagnosis. [Cost table](docs/RUN_LOG_V33.md#cost-of-the-v33-experiment)

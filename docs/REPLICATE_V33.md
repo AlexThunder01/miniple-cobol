@@ -133,7 +133,7 @@ Read some wrong answers yourself. In `dev.jsonl`, `completion` is the answer. In
 
 ## 4. Measure general ability
 
-This checks whether training on COBOL made the model worse at other tasks. Run it for seed 1337:
+This checks whether training on COBOL made the model worse at other tasks. Run it for seed 1337. After test C, repeat it with `prova-random-s1337` instead of `famiglie-v33-s1337`:
 
 ```powershell
 modal run scripts/modal_app.py::retention --names famiglie-v33-s1337

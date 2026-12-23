@@ -24,7 +24,7 @@ For changes to the data, read the [provenance and audit](docs/DATA.md). Follow t
 - The old final test is in `dati/test-finale/v2/`, with 50 prompts and 529 hidden cases. The reference solutions have been evaluated.
 - The V2 pilot, SFT arms, extra seeds, and evaluations completed on the approved Modal A10G (24 GB) by 2026-12-08. See the [run log](docs/RUN_LOG.md) and the [proposal ledger](PROPOSAL.md#run-ledger).
 - **Final test V2 has been used once.** Do not change models, the generator, or the scorer to improve its numbers. Any new final-test run must be disclosed as added after the first one.
-- The report, plots, filled result metadata, and primary raw results are committed. The main [report](docs/REPORT.md) and the [demo](docs/DEMO.md) include the V3.3 follow-up. The demo replays archived development responses. The [checkpoint guide](docs/CHECKPOINTS.md) includes the team’s Drive folder and verified hashes. The V3.3 checkpoints are only on the Modal volume. Rehearse the demo before the oral.
+- The report, plots, filled result metadata, and primary raw results are committed. The main [report](docs/REPORT.md) and the [demo](docs/DEMO.md) include the V3.3 follow-up. The demo replays archived development responses. The [checkpoint guide](docs/CHECKPOINTS.md) includes the team’s Drive folder and verified hashes. The V3.3 checkpoints are on the Modal volume, and Luca is adding them to the Drive folder. Rehearse the demo before the oral.
 
 ## Experiment constraints
 

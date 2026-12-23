@@ -13,7 +13,7 @@ Full-weight supervised fine-tuning (SFT) of the 146.5M-parameter MiniPLE 50B che
 - **Correctness not learned:** final-test Pass@1 is 0/50 for all three models. Development Pass@1 is 32/260 for the main arm, but 26 of those 32 come from one family of near-identical tasks.
 - **Sampling ablation:** family sampling beats row sampling on development (Pass@1 32 vs 10; compiled 220 vs 151). The gap in real correctness is small once the dominant family is removed.
 - **Retention:** course validation CE rises from 2.80 to 3.29 (family) and 3.19 (row). It rises steadily during SFT in every run. The four multiple-choice benchmarks move by at most 3.6 percentage points in either direction.
-- **Cost:** about 5 A10G GPU-hours and $7.35 on Modal for the V2 experiment, including failed and superseded runs. The follow-up cost about $12.90 more.
+- **Cost:** about 5 A10G GPU-hours and $7.35 on Modal for the V2 experiment, including failed and superseded runs. The follow-up cost about $13 more.
 - **Follow-up (V3.3):** we trained on 3,500 more varied exercises and wrote a new final test of 100 tasks. All five models solve 0 of 100, so more varied data did not improve Pass@1 either.
 
 ## Research question and hypothesis
@@ -254,7 +254,16 @@ The first V3.3 runs took one exercise per family in each round. They did much wo
 
 ### Retention
 
-V3.3 with the planned order and seed 1337 has a course validation CE of 3.4814, against 2.7995 for the base model and 3.2912 for V2 family. HellaSwag is 39.01, PIQA 66.65, ARC-Easy 56.99 and ARC-Challenge 29.78, all within two points of the base model. We did not measure retention for V3.3 in random order.
+V3.3 moves further from the base model than V2 on general text, while the four benchmarks change little. Both V3.3 models use seed 1337.
+
+| Model | Validation CE (perplexity) | HellaSwag `acc_norm` | PIQA `acc` | ARC-Easy `acc` | ARC-Challenge `acc_norm` |
+| --- | --- | --- | --- | --- | --- |
+| Base 50B | 2.7995 (16.4) | 39.14 | 68.01 | 58.42 | 27.99 |
+| V2 family | 3.2912 (26.9) | 38.73 | 65.51 | 56.61 | 31.57 |
+| V3.3, planned order | 3.4814 (32.5) | 39.01 | 66.65 | 56.99 | 29.78 |
+| V3.3, random order | 3.5563 (35.0) | 39.10 | 66.49 | 57.41 | 30.55 |
+
+The benchmarks stay within 2.6 points of the base model for both V3.3 models. The random-order model has the highest CE. Its selected checkpoint was also trained the longest, 2,444,186 input positions against 1,842,372 for the planned order, so we cannot attribute the gap to the order.
 
 ### Checks
 
@@ -299,7 +308,7 @@ The negative result is solid for this setup, but the comparisons between arms re
 
 ## Reproducibility, artifacts and cost
 
-The V2 experiment used about 5 A10G GPU-hours and $7.35 of Modal credit. The follow-up used about 6.5 GPU-hours and $12.90, including CPU checks. The commands to repeat every run are in `docs/REPLICATE.md` for V2 and `docs/REPLICATE_V33.md` for V3.3. This table covers V2, and the V3.3 costs are in its [run log](RUN_LOG_V33.md#cost-of-the-v33-experiment).
+The V2 experiment used about 5 A10G GPU-hours and $7.35 of Modal credit. The follow-up used about 6.6 GPU-hours and $13, including CPU checks. The commands to repeat every run are in `docs/REPLICATE.md` for V2 and `docs/REPLICATE_V33.md` for V3.3. This table covers V2, and the V3.3 costs are in its [run log](RUN_LOG_V33.md#cost-of-the-v33-experiment).
 
 | Work | A10G hours | Approximate cost |
 | --- | --- | --- |
@@ -318,8 +327,8 @@ Generation, not training, dominated cost: a full arm trains in about 5 minutes, 
 - Data: training v2, development v2.1 and final test v2 in `dati/`, all pinned by SHA-256 and checked by `scripts/verifica_progetto.py`.
 - Follow-up data: training V3.3, development v2.2 and final test V3, also in `dati/` and checked by the same script. Its raw outputs are in `runs/v33/`.
 - Run logs: `docs/RUN_LOG.md` for V2 and `docs/RUN_LOG_V33.md` for V3.3, one entry per run with command, revision, outputs, results and cost; ledger in `PROPOSAL.md`.
-- Figures: `docs/grafici/` (PNG, SVG, CSV). Course result metadata: `docs/risultati/result-famiglie.json` and `result-righe.json`.
-- Checkpoints: `step-144.pt` (family, SHA-256 `9286cd77…a073`) and `step-98.pt` (row, `93727280…1033`), 586 MB each, on the original Modal volume and shared with all four team members. [Checkpoint folder on Google Drive](https://drive.google.com/drive/folders/17HJ5KFuS9pwh_9JUAwProc-BnqIJ7psN?usp=drive_link) · [Exact hashes and loading commands](CHECKPOINTS.md) The V3.3 checkpoints are only on the Modal volume, and the same page lists their hashes.
+- Figures: `docs/grafici/` (PNG, SVG, CSV). Course result metadata: `docs/risultati/`, with `result-famiglie.json` and `result-righe.json` for V2, and `result-famiglie-v33-s1337.json` and `result-prova-random-s1337.json` for the two V3.3 models of the final test.
+- Checkpoints: `step-144.pt` (family, SHA-256 `9286cd77…a073`) and `step-98.pt` (row, `93727280…1033`), 586 MB each, on the original Modal volume and shared with all four team members. [Checkpoint folder on Google Drive](https://drive.google.com/drive/folders/17HJ5KFuS9pwh_9JUAwProc-BnqIJ7psN?usp=drive_link) · [Exact hashes and loading commands](CHECKPOINTS.md) The same page lists the V3.3 checkpoints and their hashes.
 - The committed [raw outputs](../runs/) include the training curves, generated responses, evaluation JSON, and retention measurements. The original final test and its diagnostic replay are documented in the [run log](RUN_LOG.md).
 
 ## For the oral

@@ -180,9 +180,12 @@ Every trained model uses seed 1337. V3.3 in random order was added after the dev
 | Base | 2.7995 | 39.14 | 68.01 | 58.42 | 27.99 |
 | V2 family | 3.2912 | 38.73 | 65.51 | 56.61 | 31.57 |
 | V2 row | 3.1944 | 39.09 | 67.14 | 57.45 | 29.69 |
-| V3.3, seed 1337 | 3.4814 | 39.01 | 66.65 | 56.99 | 29.78 |
+| V3.3, planned order, seed 1337 | 3.4814 | 39.01 | 66.65 | 56.99 | 29.78 |
+| V3.3, random order, seed 1337 | 3.5563 | 39.10 | 66.49 | 57.41 | 30.55 |
 
-The validation loss rises more than with V2, so V3.3 moves further from the base model. The four benchmarks stay within two points of the base model. We did not measure V3.3 in random order.
+The validation loss rises more than with V2, so V3.3 moves further from the base model. For both V3.3 models, the four benchmarks stay within 2.6 points of the base model.
+
+The random-order model has the highest validation loss. Its selected checkpoint was trained longer, on 2,444,186 input positions against 1,842,372 for the planned order, so the gap may come from the length of training and not from the order.
 
 ## Why V3.3 does worse
 

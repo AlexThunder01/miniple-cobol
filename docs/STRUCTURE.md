@@ -56,6 +56,7 @@ miniple-cobol/
 | `RUN_LOG.md` | Timestamped log of the V2 runs and of the preparation for V3.3. New runs go in `RUN_LOG_V33.md`. |
 | `FINAL_TEST_V3.md` | Final test V3: contents, checks, and what is frozen. Used once on 2026-12-23. |
 | `RUN_LOG_V33.md`, `REPLICATE_V33.md`, `REPORT_V33.md` | The V3.3 experiment: log of every run, commands to repeat it by hand, and detailed report. |
+| `risultati/` | Course result metadata of the two V2 models and the two V3.3 models of the final test, written by `scripts/compila_result.py`, and the domain table. |
 | `grafici/` | Report figures (PNG, SVG) and their data (CSV), written by `scripts/grafici.py`. |
 | `STRUCTURE.md` | This page. |
 
@@ -79,6 +80,7 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 | `analisi_semi.py` | Prints how the seeds differ, the intervals by family and the order of the exercises, from saved results. | Evaluation |
 | `diagnosi_v33.py` | Prints the numbers behind the diagnosis of V3.3, from saved results. | Evaluation |
 | `perdita_per_esercizio.py`, `prova_apertura.py` | Diagnosis tests: loss on each task, and answers continued from a given first line. | Evaluation |
+| `compila_result.py` | Fills the course result template for the V2 and V3.3 models. | Report |
 | `grafici.py` | Draws the report figures (training and dev CE curves, dev and final-test results, retention) from `runs/`, with one CSV of plotted values per figure. Needs matplotlib. | Report |
 
 ## `tests/`
