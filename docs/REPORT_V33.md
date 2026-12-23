@@ -134,7 +134,7 @@ The adjusted pass rate leaves out the 5 tasks that a program without logic solve
 | A solution of 8 lines or fewer | 36% | 6% | 33% |
 | A solution without loops | 38% | 17% | 43% |
 
-This explanation fits the results, but we have not tested it. A test would train on data with more short exercises and change nothing else.
+The [diagnosis](#why-v33-does-worse) below looks at this in detail.
 
 **The seeds differ a lot.** V3.3 goes from 2 to 23 tasks, almost entirely because of `DEC-ADD`. V2 went from 28 to 31. A single seed says little about this recipe.
 
@@ -157,6 +157,69 @@ This explanation fits the results, but we have not tested it. A test would train
 | V3.3, seed 1337 | 3.4814 | 39.01 | 66.65 | 56.99 | 29.78 |
 
 The validation loss rises more than with V2, so V3.3 moves further from the base model. The four benchmarks stay within two points of the base model.
+
+## Why V3.3 does worse
+
+We studied the saved answers and ran small tests on CPU, all on development. `python scripts/diagnosi_v33.py` prints the numbers.
+
+### 1. It starts the answer the wrong way
+
+In 81 development tasks the solution needs no variables, so it starts directly with `PROCEDURE DIVISION`. V3.3 usually declares variables instead. It then has to use them, and writes loops that make no sense.
+
+| Model | Training examples that start directly | Tasks started the right way | Chance the model gives to the right start |
+|---|---:|---:|---:|
+| V2 family, three seeds | 30% to 34% | 79, 75 and 79 of 81 | about 90% |
+| V2 row | 32% | 71 of 81 | 83% |
+| V3.3, three seeds | 6% to 8% | 13, 42 and 14 of 81 | 44%, 57% and 37% |
+
+The chance is the median over the 81 tasks.
+
+**The first line causes many of the compile errors.** We wrote the correct first line for the model and let it continue. On the 81 tasks, compiled programs rise from 46, 51 and 27 to 76, 79 and 74.
+
+### 2. It has not learned which formula to write
+
+**The right start does not fix the logic.** With that help, V3.3 solves only 3, 23 and 2 of the 81 tasks. On "add two numbers", seeds 1337 and 1339 still solve none of the 26, because they mostly multiply or subtract.
+
+**A likely reason is less practice.** V3.3 saw 71 examples with a single operation, such as `A * B`. V2 family saw about 250, because it repeated each family about four times. Only two exercises in either training set are plain additions.
+
+Practice may not be the whole story. V2 row saw 180 such examples and solved 7 of the 26 additions, against 25 or 26 for V2 family.
+
+### 3. The new exercises did not help the other tasks
+
+Without the three large decimal families, 184 tasks remain. V2 solves 4.0 of them on average and V3.3 solves 3.7. They beat a program without logic in 7.3 and 7.0 tasks. The 2,451 new exercises brought **no visible gain** there.
+
+### Why the seeds differ
+
+Seed 1338 gives the right start a chance of 60% on the addition tasks, and seeds 1337 and 1339 give it 45% and 38%. The model always picks the most likely option, so a small difference decides almost all 26 tasks together. Seed 1338 is not a better model in general: outside this family it solves 6 tasks, and the others solve 2 and 3.
+
+### What we ruled out
+
+- **A mistake in the scoring or the chat format.** The prompts are the same as for V2, and answers from an interrupted run came out identical.
+- **Forgetting the short exercises.** V3.3 meets most of them in the first 1,500 examples. Its loss on 60 of them keeps falling or stays level until the end, so it does not forget them. It learns them less well than V2: about 0.13 against 0.06.
+- **Copying the new exercises.** Only 2% to 4% of the word sequences in the answers come only from them.
+
+### What the new training data should look like
+
+These are suggestions from development. The final test was not used.
+
+1. **About 30% of the examples should start directly with `PROCEDURE DIVISION`**, as in V2 and in development. V3.3 has 6%.
+2. **More exercises with one formula**, with all four operations, whole and decimal numbers, and different wordings. Plain addition is almost missing.
+3. **Several exercises for each simple skill**, instead of one.
+4. **Short exercises spread over the whole training**, not mostly in the first half.
+5. **Fewer of the new long exercises**, unless a test shows that they help.
+
+These changes should bring back what V2 could do. They may not improve the longer tasks, where both versions solve almost nothing.
+
+### Two tests before building it
+
+Both train three seeds with the same number of examples as V3.3 and use only existing exercises. The findings above come from comparing models that differ in several ways, so only a controlled test can confirm the cause.
+
+| Test | Training data | What it tells us |
+|---|---|---|
+| A. More short exercises | V3.3, with the short exercises repeated until 30% of the examples start directly, in place of some new ones | Whether the mix is the cause, and whether repeating simple exercises is enough |
+| B. No new exercises | Only the 1,049 older exercises of V3.3, each seen about three times | Whether the new exercises help, do nothing or get in the way |
+
+Estimated cost: about $5 for both, including development scoring.
 
 ## Limits
 

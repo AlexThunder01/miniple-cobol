@@ -1,0 +1,230 @@
+{
+ "famiglie": {
+  "step-48.pt": {
+   "development": 0.3477,
+   "short_training": 0.1563,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0783,
+    "F-DEC-PCTOF-001": 0.4788,
+    "F-DEC-WAVG-001": 0.6856
+   }
+  },
+  "step-97.pt": {
+   "development": 0.2798,
+   "short_training": 0.1104,
+   "by_family": {
+    "F-DEC-ADD-001": 0.09,
+    "F-DEC-PCTOF-001": 0.3226,
+    "F-DEC-WAVG-001": 0.5927
+   }
+  },
+  "step-144.pt": {
+   "development": 0.2453,
+   "short_training": 0.0816,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0414,
+    "F-DEC-PCTOF-001": 0.1936,
+    "F-DEC-WAVG-001": 0.4956
+   }
+  },
+  "step-192.pt": {
+   "development": 0.255,
+   "short_training": 0.0714,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0459,
+    "F-DEC-PCTOF-001": 0.2187,
+    "F-DEC-WAVG-001": 0.5966
+   }
+  }
+ },
+ "famiglie-s1338": {
+  "step-49.pt": {
+   "development": 0.3137,
+   "short_training": 0.1467,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0651,
+    "F-DEC-PCTOF-001": 0.2744,
+    "F-DEC-WAVG-001": 0.5613
+   }
+  },
+  "step-98.pt": {
+   "development": 0.2705,
+   "short_training": 0.0916,
+   "by_family": {
+    "F-DEC-ADD-001": 0.1357,
+    "F-DEC-PCTOF-001": 0.1661,
+    "F-DEC-WAVG-001": 0.5414
+   }
+  },
+  "step-148.pt": {
+   "development": 0.25,
+   "short_training": 0.0677,
+   "by_family": {
+    "F-DEC-ADD-001": 0.1129,
+    "F-DEC-PCTOF-001": 0.178,
+    "F-DEC-WAVG-001": 0.5575
+   }
+  },
+  "step-195.pt": {
+   "development": 0.2561,
+   "short_training": 0.0484,
+   "by_family": {
+    "F-DEC-ADD-001": 0.1342,
+    "F-DEC-PCTOF-001": 0.2171,
+    "F-DEC-WAVG-001": 0.5909
+   }
+  }
+ },
+ "famiglie-s1339": {
+  "step-49.pt": {
+   "development": 0.3222,
+   "short_training": 0.159,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0453,
+    "F-DEC-PCTOF-001": 0.4488,
+    "F-DEC-WAVG-001": 0.5861
+   }
+  },
+  "step-97.pt": {
+   "development": 0.2843,
+   "short_training": 0.1217,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0878,
+    "F-DEC-PCTOF-001": 0.4522,
+    "F-DEC-WAVG-001": 0.5589
+   }
+  },
+  "step-145.pt": {
+   "development": 0.2674,
+   "short_training": 0.061,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0913,
+    "F-DEC-PCTOF-001": 0.3977,
+    "F-DEC-WAVG-001": 0.5849
+   }
+  },
+  "step-193.pt": {
+   "development": 0.27,
+   "short_training": 0.0566,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0823,
+    "F-DEC-PCTOF-001": 0.3685,
+    "F-DEC-WAVG-001": 0.6167
+   }
+  }
+ },
+ "famiglie-v33-s1337": {
+  "step-60.pt": {
+   "development": 0.3551,
+   "short_training": 0.183,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0752,
+    "F-DEC-PCTOF-001": 0.5863,
+    "F-DEC-WAVG-001": 0.7481
+   }
+  },
+  "step-115.pt": {
+   "development": 0.319,
+   "short_training": 0.1381,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0583,
+    "F-DEC-PCTOF-001": 0.5387,
+    "F-DEC-WAVG-001": 0.7188
+   }
+  },
+  "step-168.pt": {
+   "development": 0.311,
+   "short_training": 0.1233,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0707,
+    "F-DEC-PCTOF-001": 0.5791,
+    "F-DEC-WAVG-001": 0.6966
+   }
+  },
+  "step-219.pt": {
+   "development": 0.3168,
+   "short_training": 0.1276,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0695,
+    "F-DEC-PCTOF-001": 0.6063,
+    "F-DEC-WAVG-001": 0.7438
+   }
+  }
+ },
+ "famiglie-v33-s1338": {
+  "step-59.pt": {
+   "development": 0.3698,
+   "short_training": 0.1806,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0377,
+    "F-DEC-PCTOF-001": 0.588,
+    "F-DEC-WAVG-001": 0.807
+   }
+  },
+  "step-114.pt": {
+   "development": 0.3256,
+   "short_training": 0.1429,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0757,
+    "F-DEC-PCTOF-001": 0.5059,
+    "F-DEC-WAVG-001": 0.7271
+   }
+  },
+  "step-168.pt": {
+   "development": 0.3305,
+   "short_training": 0.1376,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0536,
+    "F-DEC-PCTOF-001": 0.5735,
+    "F-DEC-WAVG-001": 0.82
+   }
+  },
+  "step-219.pt": {
+   "development": 0.3212,
+   "short_training": 0.1327,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0476,
+    "F-DEC-PCTOF-001": 0.5653,
+    "F-DEC-WAVG-001": 0.7968
+   }
+  }
+ },
+ "famiglie-v33-s1339": {
+  "step-59.pt": {
+   "development": 0.3764,
+   "short_training": 0.1977,
+   "by_family": {
+    "F-DEC-ADD-001": 0.1071,
+    "F-DEC-PCTOF-001": 0.6586,
+    "F-DEC-WAVG-001": 0.8145
+   }
+  },
+  "step-115.pt": {
+   "development": 0.3261,
+   "short_training": 0.1676,
+   "by_family": {
+    "F-DEC-ADD-001": 0.0828,
+    "F-DEC-PCTOF-001": 0.5214,
+    "F-DEC-WAVG-001": 0.7445
+   }
+  },
+  "step-168.pt": {
+   "development": 0.3211,
+   "short_training": 0.1375,
+   "by_family": {
+    "F-DEC-ADD-001": 0.093,
+    "F-DEC-PCTOF-001": 0.5212,
+    "F-DEC-WAVG-001": 0.7482
+   }
+  },
+  "step-219.pt": {
+   "development": 0.3305,
+   "short_training": 0.1286,
+   "by_family": {
+    "F-DEC-ADD-001": 0.068,
+    "F-DEC-PCTOF-001": 0.5994,
+    "F-DEC-WAVG-001": 0.8334
+   }
+  }
+ }
+}

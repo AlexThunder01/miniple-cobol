@@ -13,7 +13,8 @@ The V2 experiment and the preparation up to the review of the new test are in th
 | Train V3.3 with seeds 1337, 1338 and 1339 | Done 2026-12-22 |
 | Score the three models on development | Done 2026-12-23 |
 | Measure general ability for seed 1337 | Done 2026-12-22 |
-| Run four models once on final test V3 | Not started, waiting for a decision |
+| Study why V3.3 does worse | Done 2026-12-23 |
+| Run four models once on final test V3 | On hold until the training data is improved |
 
 ## How to add an entry
 
@@ -181,11 +182,32 @@ Copy this template and fill in every field with measured values.
 - **Time and cost:** 1,333, 1,314 and 1,611 seconds for the complete runs, plus 2,471 seconds lost to interruptions. About $2.05 of GPU time.
 - **Notes and decision:** V3.3 solves fewer development tasks than V2 with every seed, and fewer of its programs compile. [Analysis](REPORT_V33.md#what-the-development-results-say). The final test has not run. Luca decides whether to run it now or first improve the training data.
 
+### 2026-12-23 01:15 CET · Diagnosis of the V3.3 models
+
+- **Who:** Claude. Luca asked for tests before any new training version.
+- **Goal:** Find out why V3.3 does worse than V2 on development, and what the new training data should look like.
+- **Where:** Modal CPU containers with 8 cores. No GPU and no training.
+- **Revision:** working tree on top of `dc5f0bd`, committed after the tests.
+- **Commands:** loss of 24 checkpoints on each development task and on 60 short training tasks, then the first line of the answer.
+
+  ```bash
+  modal run scripts/modal_app.py::task_loss --checkpoints <checkpoints> --out replications/v33/analisi/loss.json
+  modal run scripts/modal_app.py::opening --parts 13 --checkpoints <V3.3 checkpoints> --out replications/v33/analisi/apertura.json
+  modal run scripts/modal_app.py::opening --parts 1 --only-probability --checkpoints <checkpoints> --out replications/v33/analisi/apertura-prob.json
+  python scripts/diagnosi_v33.py
+  ```
+
+- **Outputs:** [`runs/v33/diagnosi/`](../runs/v33/diagnosi). The answers with a given first line are a diagnosis, not results of the models.
+- **Results:** V3.3 often starts short answers the wrong way, and has not learned simple formulas well. The new exercises brought no visible gain on the other tasks. [Full findings](REPORT_V33.md#why-v33-does-worse)
+- **Time and cost:** about $2.10. The test of the first line cost $1.40, because generating text on CPU is slow. A GPU would have been cheaper.
+- **Notes and decision:** two controlled training tests are proposed, for about $5. They have not started and wait for Luca. The final test stays unused.
+
 ## Cost of the V3.3 experiment
 
 | Date | Runs | Cost |
 |---|---|---:|
 | 2026-12-22 | All CPU checks until 23:00, including those in the V2 log | $0.65 |
-| 2026-12-22 | Training, development and general ability, with the interruptions | about $3.40 |
+| 2026-12-22 | Training, development and general ability, with the interruptions | $3.40 |
+| 2026-12-23 | Diagnosis on CPU | $2.10 |
 
-Both values come from the Modal billing report, which also counts CPU and memory. The report can still add the last minutes.
+The values come from the Modal billing report, which also counts CPU and memory.

@@ -396,6 +396,62 @@ def check_final_test(out: str, shards: int = 90):
     print(path)
 
 
+@app.function(volumes={VOL: volume}, cpu=8, memory=8192, timeout=1800)
+def task_loss_part(checkpoint: str):
+    import json
+
+    out = Path(tempfile.mkdtemp()) / "loss.json"
+    started = time.monotonic()
+    sh(shlex.join([
+        "python", "scripts/perdita_per_esercizio.py",
+        "--checkpoint", str(volume_path(checkpoint)), "--out", str(out),
+    ]))
+    print(f"[{checkpoint}] {time.monotonic() - started:.0f} s", flush=True)
+    return json.loads(out.read_text(encoding="utf-8"))
+
+
+@app.local_entrypoint()
+def task_loss(checkpoints: str, out: str):
+    # checkpoints: files on the volume, such as runs/famiglie/step-48.pt,runs/famiglie/step-97.pt
+    import json
+
+    names = checkpoints.split(",")
+    path = Path(out)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    result = dict(zip(names, task_loss_part.map(names)))
+    path.write_text(json.dumps(result), encoding="utf-8", newline="\n")
+    print(path)
+
+
+@app.function(volumes={VOL: volume}, cpu=8, memory=8192, timeout=1800)
+def opening_part(checkpoint: str, part: int, parts: int, only_probability: bool):
+    import json
+
+    out = Path(tempfile.mkdtemp()) / "opening.json"
+    command = shlex.join([
+        "python", "scripts/prova_apertura.py", "--checkpoint", str(volume_path(checkpoint)),
+        "--part", str(part), "--parts", str(parts), "--out", str(out),
+    ])
+    sh(command + (" --only-probability" if only_probability else ""))
+    return json.loads(out.read_text(encoding="utf-8"))
+
+
+@app.local_entrypoint()
+def opening(checkpoints: str, out: str, parts: int = 9, only_probability: bool = False):
+    # Diagnosis on development: write the first line of short answers for the model.
+    import json
+
+    names = checkpoints.split(",")
+    calls = [(name, part, parts, only_probability) for name in names for part in range(parts)]
+    result = {name: [] for name in names}
+    for (name, *_), rows in zip(calls, opening_part.starmap(calls)):
+        result[name] += rows
+    path = Path(out)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(result), encoding="utf-8", newline="\n")
+    print(path)
+
+
 @app.local_entrypoint()
 def pilot(
     steps: int = 20,
