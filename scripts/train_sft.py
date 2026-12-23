@@ -74,6 +74,16 @@ def plan_one_pass(rows, arm, seed):
     return result
 
 
+def plan_from_file(rows, path):
+    """Follow a saved list of task IDs, which may repeat or leave out examples."""
+    by_task = {row.task: row for row in rows}
+    names = path.read_text(encoding="utf-8").split()
+    unknown = sorted(set(names) - set(by_task))
+    if not names or unknown:
+        raise ValueError(f"Empty order or unknown tasks: {unknown[:3]}")
+    return [by_task[name] for name in names]
+
+
 def lr_at(step, steps):
     warmup = max(1, math.ceil(steps * 0.05))
     if step <= warmup:
@@ -192,6 +202,9 @@ def main():
     length.add_argument(
         "--one-pass", action="store_true", help="Train once on every row in the export"
     )
+    length.add_argument(
+        "--order", type=Path, help="Train on the task IDs of this file, in this order"
+    )
     parser.add_argument(
         "--seed",
         type=int,
@@ -212,6 +225,9 @@ def main():
     if args.one_pass:
         sequence = plan_one_pass(rows, args.arm, seed)
         budget = sum(row.inputs for row in sequence)
+    elif args.order:
+        sequence = plan_from_file(rows, args.order)
+        budget = sum(row.inputs for row in sequence)
     else:
         budget = BUDGET
         plans = {arm: plan(rows, arm, seed, budget) for arm in ("famiglie", "righe")}
@@ -226,6 +242,7 @@ def main():
         arm=args.arm,
         seed=seed,
         one_pass=args.one_pass,
+        order_sha256=sha(args.order) if args.order else None,
         pilot_steps=args.pilot_steps,
         device=args.device,
         torch=str(torch.__version__),

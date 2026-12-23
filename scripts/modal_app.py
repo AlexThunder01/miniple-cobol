@@ -152,11 +152,14 @@ def train(
     seed: int = 1337,
     dataset: str = "v2",
     one_pass: bool = False,
+    order: str = "",
 ):
     if dataset not in {"v2", "v3", "v3.1", "v3.1.1", "v3.2", "v3.2.1", "v3.3"}:
         raise ValueError(f"Unknown training export: {dataset}")
     if one_pass and steps != 0:
         raise ValueError("--one-pass requires --steps 0")
+    if order and (one_pass or steps):
+        raise ValueError("--order requires --steps 0 and no --one-pass")
     started = time.monotonic()
     link_weights()
     out = volume_path(Path("runs") / name)
@@ -174,6 +177,8 @@ def train(
         command += f" --train-dir dati/preparazione/{dataset}"
     if one_pass:
         command += " --one-pass"
+    elif order:
+        command += f" --order {shlex.quote(order)}"
     elif steps:
         command += f" --pilot-steps {steps}"
     if seed != 1337:
@@ -460,11 +465,13 @@ def pilot(
     seed: int = 1337,
     dataset: str = "v2",
     one_pass: bool = False,
+    order: str = "",
 ):
     if one_pass and steps != 0:
         raise ValueError("--one-pass requires --steps 0")
     train.remote(
-        arm=arm, name=name, steps=steps, seed=seed, dataset=dataset, one_pass=one_pass
+        arm=arm, name=name, steps=steps, seed=seed, dataset=dataset, one_pass=one_pass,
+        order=order,
     )
 
 

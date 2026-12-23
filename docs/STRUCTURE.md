@@ -122,6 +122,7 @@ Claude-authored GnuCOBOL subprogram tasks in COBOLEval format, copied from the o
 | **`sviluppo-v2.1/casi.jsonl`** | **920 functional cases for the 260 dev tasks**, read by `valuta_cobol.py --split dev`. | **Active, frozen** |
 | `sviluppo-v2.1/riepilogo.json`, `SHA256SUMS` | Summary and checksums. | Active, frozen |
 | **`sviluppo-v2.2/`** | **2,883 functional cases for the same 260 dev tasks**: the 920 of v2.1 and 1,963 new ones. Read by `valuta_cobol.py --split dev-v2.2`. Prompts stay in v2.1. | **Active, frozen** |
+| `prove-v3.3/` | Training orders of the two controlled tests on V3.3, with checksums. Made by `scripts/ordini_prova.py`. | Test |
 | `oracoli_v22.py`, `amplia_sviluppo.py` | Python functions and input generators for the new cases, and the script that builds, checks and exports them. | Frozen |
 | `etichette-valutazione.jsonl` | Type of logic for the 260 dev and 50 final tasks, plus dev family IDs. Groups the scores. | Active |
 | `etichetta_valutazione.py` | Writes the labels with the V3.3 training rules. | Regeneration only |
