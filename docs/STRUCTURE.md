@@ -74,6 +74,7 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 | `confronta_esiti.py` | Paired comparison base vs. SFT on the 50 final prompts: tasks gained and lost. | Evaluation |
 | `valuta_loss.py` | Runs the course validation loss with exact token counts, for the retention comparison. | Retention |
 | `dettaglio_sviluppo.py` | Compares V3.3 with V2 family on development v2.2 for the three seeds, and counts unneeded loops. | Evaluation |
+| `ordini_prova.py`, `confronta_prove.py` | Training orders of the two controlled tests, and their comparison with V2 and V3.3. | Test |
 | `diagnosi_v33.py` | Prints the numbers behind the diagnosis of V3.3, from saved results. | Evaluation |
 | `perdita_per_esercizio.py`, `prova_apertura.py` | Diagnosis tests: loss on each task, and answers continued from a given first line. | Evaluation |
 | `grafici.py` | Draws the report figures (training and dev CE curves, dev and final-test results, retention) from `runs/`, with one CSV of plotted values per figure. Needs matplotlib. | Report |

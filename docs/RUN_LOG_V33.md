@@ -14,6 +14,7 @@ The V2 experiment and the preparation up to the review of the new test are in th
 | Score the three models on development | Done 2026-12-23 |
 | Measure general ability for seed 1337 | Done 2026-12-22 |
 | Study why V3.3 does worse | Done 2026-12-23 |
+| Test the two likely causes with new training runs | Done 2026-12-23 |
 | Run four models once on final test V3 | On hold until the training data is improved |
 
 ## How to add an entry
@@ -200,7 +201,38 @@ Copy this template and fill in every field with measured values.
 - **Outputs:** [`runs/v33/diagnosi/`](../runs/v33/diagnosi). The answers with a given first line are a diagnosis, not results of the models.
 - **Results:** V3.3 often starts short answers the wrong way, and has not learned simple formulas well. The new exercises brought no visible gain on the other tasks. [Full findings](REPORT_V33.md#why-v33-does-worse)
 - **Time and cost:** about $2.10. The test of the first line cost $1.40, because generating text on CPU is slow. A GPU would have been cheaper.
-- **Notes and decision:** two controlled training tests are proposed, for about $5. They have not started and wait for Luca. The final test stays unused.
+- **Notes and decision:** two controlled training tests are proposed, for about $5. The final test stays unused.
+
+### 2026-12-23 01:09 CET · Controlled tests A and B
+
+- **Who:** Claude, approved by Luca.
+- **Goal:** Check whether the mix of exercises explains the drop of V3.3, and whether its new exercises help.
+- **Where:** Modal, six A10G GPUs at the same time, one per run. CPU for the scoring.
+- **Revision:** `80acab2`.
+- **Commands:** the training orders, then two commands per run. `short` is test A and `older` is test B.
+
+  ```bash
+  python scripts/ordini_prova.py --out-dir dati/preparazione/prove-v3.3
+  modal run --detach scripts/modal_app.py::pilot --steps 0 --dataset v3.3 --arm famiglie --seed 1337 --order dati/preparazione/prove-v3.3/short-1337.txt --name prova-short-s1337
+  modal run --detach scripts/modal_app.py::dev_eval --checkpoint runs/prova-short-s1337 --name prova-short-s1337
+  python scripts/confronta_prove.py
+  ```
+
+- **Config:** 219 updates and 3,500 examples per run, with the same settings as V3.3. The examples are shorter, so test A reads about 2.11 million input positions and test B about 1.92 million, against 2.44 million for V3.3.
+- **Outputs:** `runs/v33/prova-<test>-s<seed>/` and `runs/v33/prova-<test>-s<seed>-dev/`. The checkpoints are on the Modal volume.
+- **Results on v2.2:**
+
+  | Run | Selected checkpoint | Development loss | Pass@1 | Compiles |
+  |---|---|---:|---:|---:|
+  | Test A, seed 1337 | `step-219.pt` | 0.3074 | 13/260 | 203 |
+  | Test A, seed 1338 | `step-165.pt` | 0.2953 | 6/260 | 193 |
+  | Test A, seed 1339 | `step-110.pt` | 0.3122 | 29/260 | 156 |
+  | Test B, seed 1337 | `step-165.pt` | 0.2683 | 17/260 | 176 |
+  | Test B, seed 1338 | `step-165.pt` | 0.2577 | 16/260 | 221 |
+  | Test B, seed 1339 | `step-165.pt` | 0.2642 | 31/260 | 203 |
+
+- **Time and cost:** about 5 minutes of training and 13 to 19 minutes of generation per run. About $3.50 in total, against $5 estimated.
+- **Notes and decision:** the mix explains the wrong starts, and the new exercises bring no gain. Simple formulas stay unreliable, and no recipe goes clearly beyond V2. [Findings and suggestions for the data](REPORT_V33.md#two-controlled-tests). Building a new training version waits for Luca. The final test stays unused.
 
 ## Cost of the V3.3 experiment
 
@@ -209,5 +241,6 @@ Copy this template and fill in every field with measured values.
 | 2026-12-22 | All CPU checks until 23:00, including those in the V2 log | $0.65 |
 | 2026-12-22 | Training, development and general ability, with the interruptions | $3.40 |
 | 2026-12-23 | Diagnosis on CPU | $2.10 |
+| 2026-12-23 | Controlled tests A and B, six runs | about $3.50 |
 
 The values come from the Modal billing report, which also counts CPU and memory.

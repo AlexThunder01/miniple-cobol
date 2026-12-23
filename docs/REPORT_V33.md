@@ -11,6 +11,7 @@ This report describes the V3.3 experiment in detail. The models are trained and 
 - **Main measure:** Pass@1, the share of tasks where the single answer compiles and passes every case.
 - **Main comparison:** V3.3 against V2 family sampling on 100 new tasks that no model has seen.
 - **Result so far:** on development, V3.3 solves **fewer** tasks than V2 with every seed (2, 23 and 3 of 260, against 31, 30 and 28), and fewer of its programs compile.
+- **Why:** V3.3 has too few short exercises that start directly with the program logic, and its new long exercises bring no gain. [Two controlled tests](#two-controlled-tests) support this.
 - **Fixed before training:** the test, the cases, the scoring rules, the seeds and the models to compare.
 
 ## Why another experiment
@@ -198,28 +199,44 @@ Seed 1338 gives the right start a chance of 60% on the addition tasks, and seeds
 - **Forgetting the short exercises.** V3.3 meets most of them in the first 1,500 examples. Its loss on 60 of them keeps falling or stays level until the end, so it does not forget them. It learns them less well than V2: about 0.13 against 0.06.
 - **Copying the new exercises.** Only 2% to 4% of the word sequences in the answers come only from them.
 
+### Two controlled tests
+
+To check these causes, we trained two more recipes with three seeds each. Both read 3,500 examples, like V3.3, and use only V3.3 exercises. `python scripts/confronta_prove.py` prints the results.
+
+- **Test A, more short exercises:** the 222 exercises that start directly are repeated until they are 30% of the examples, spread over the whole training. They replace 828 of the new exercises.
+- **Test B, only older exercises:** the 1,049 exercises that V3.3 kept from V2, each seen three or four times. About 23% of the examples start directly.
+
+Mean of three seeds on development v2.2, with the lowest and highest seed in brackets:
+
+| | V2 family | V3.3 | Test A | Test B |
+|---|---:|---:|---:|---:|
+| Right start, of 81 tasks | 78 (75 to 79) | 23 (13 to 42) | 74 (65 to 79) | 77 (76 to 77) |
+| Compiles, of 260 | 215 (212 to 220) | 145 (141 to 147) | 184 (156 to 203) | 200 (176 to 221) |
+| Pass@1, of 260 | 29.7 (28 to 31) | 9.3 (2 to 23) | 16.0 (6 to 29) | 21.3 (16 to 31) |
+| Additions solved, of 26 | 25.7 (25 to 26) | 5.7 (0 to 17) | 11.3 (1 to 26) | 15.7 (9 to 24) |
+| Solved outside the decimal families, of 184 | 4.0 (3 to 5) | 3.7 (2 to 6) | 4.7 (3 to 6) | 5.7 (3 to 7) |
+| Mean family pass rate | 4.1% | 2.6% | 4.5% | 4.3% |
+
+**The wrong start is explained.** Both tests bring it back to the level of V2, and more programs compile. V3.3 had too few examples that start directly, and most of them came early.
+
+**The new exercises do not help.** Test B has none of them and does at least as well as test A on almost every row. The differences between A and B are smaller than those between seeds, so we cannot say that the new exercises do harm.
+
+**Simple formulas stay unreliable.** The additions go from 1 to 26 depending on the seed. Test A saw about as many one-operation examples as V2 (256 and 262 on average), but they were the same 71 exercises repeated. Repeating them is not enough. V2 had many variants with other numbers and wordings, and V3.3 dropped 337 of them. That could be the reason, but V2 row had the variants too and solved only 7 additions, so it is not proven.
+
+**No recipe goes clearly beyond V2.** With each family counted once, tests A and B are level with V2. Outside the decimal families, every recipe solves 2 to 7 of 184 tasks. Fixing the mix repairs what V3.3 lost, but does not teach the model harder logic.
+
 ### What the new training data should look like
 
 These are suggestions from development. The final test was not used.
 
-1. **About 30% of the examples should start directly with `PROCEDURE DIVISION`**, as in V2 and in development. V3.3 has 6%.
-2. **More exercises with one formula**, with all four operations, whole and decimal numbers, and different wordings. Plain addition is almost missing.
-3. **Several exercises for each simple skill**, instead of one.
-4. **Short exercises spread over the whole training**, not mostly in the first half.
-5. **Fewer of the new long exercises**, unless a test shows that they help.
+1. **Start from the 1,049 older exercises**, the recipe of test B.
+2. **Add about 1,000 new short and medium exercises**: one formula, one condition or one loop. Cover the four operations, whole and decimal numbers.
+3. **Write several different exercises for each skill**, with other numbers, names and wordings, instead of repeating the same one.
+4. **Keep 25% to 30% of the examples starting directly**, spread evenly over the training.
+5. **Leave out most of the new long exercises.** Add them back only if a test shows a gain.
+6. **Keep the development families out**, including the plain addition of two decimals. Otherwise the results on development would mean nothing.
 
-These changes should bring back what V2 could do. They may not improve the longer tasks, where both versions solve almost nothing.
-
-### Two tests before building it
-
-Both train three seeds with the same number of examples as V3.3 and use only existing exercises. The findings above come from comparing models that differ in several ways, so only a controlled test can confirm the cause.
-
-| Test | Training data | What it tells us |
-|---|---|---|
-| A. More short exercises | V3.3, with the short exercises repeated until 30% of the examples start directly, in place of some new ones | Whether the mix is the cause, and whether repeating simple exercises is enough |
-| B. No new exercises | Only the 1,049 older exercises of V3.3, each seen about three times | Whether the new exercises help, do nothing or get in the way |
-
-Estimated cost: about $5 for both, including development scoring.
+The new version should be compared with test B over three seeds, not only with V3.3. Use the mean family pass rate and the tasks outside the decimal families next to Pass@1, because the 26 additions can change the total by chance.
 
 ## Limits
 
