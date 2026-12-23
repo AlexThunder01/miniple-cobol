@@ -12,9 +12,10 @@ Results go in the [V3.3 run log](RUN_LOG_V33.md) and the [report](REPORT_V33.md)
 | 2. Train three models | One model per seed | about 6 min each | $0.30 in total, measured |
 | 3. Score on development | Pass@1 and the other metrics | about 25 min each | $1.30 in total, measured |
 | 4. Measure general ability | Course loss and four benchmarks | 5 min | $0.10, measured |
-| 5. Final test, once | The main result | about 45 min | $1.50, estimated |
+| Optional: test C, V3.3 in random order | Three more models. The final test needs seed 1337 | about 25 min each | $1.66 in total, measured with CPU and memory |
+| 5. Final test, once | The main result | about 25 min in parallel | $1.59, measured with CPU and memory |
 
-The measured values count GPU time only. CPU and memory add about 40%. Our own cost was higher, because Modal interrupted some runs.
+Unless the table says otherwise, the measured values count GPU time only. CPU and memory add about 40%. Our own cost was higher, because Modal interrupted some runs.
 
 ## 1. Prepare
 
@@ -154,7 +155,7 @@ Compare with the base model and V2 in the [V2 guide](REPLICATE.md#11-course-benc
 
 The team ran this test on 2026-12-23. Disclose any new run on it as a repetition.
 
-Five models take the test: the base model, V2 with family sampling, V2 with row sampling, V3.3 with seed 1337, and V3.3 in random order with seed 1337. The fifth was added after the development results and before the test. Seed 1337 was chosen before training, so the choice does not depend on the results. Use the same commit for all five.
+Five models take the test: the base model, V2 with family sampling, V2 with row sampling, V3.3 with seed 1337, and V3.3 in random order with seed 1337. The fifth was added after the development results and before the test. Seed 1337 was chosen before training, so the choice does not depend on the results. Use the same commit for all five. Train the fifth model first, with the commands of [test C](#optional-v33-in-random-order-test-c).
 
 Generate the answers:
 

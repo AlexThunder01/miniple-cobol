@@ -1,6 +1,6 @@
 # MiniPLE COBOL experiment proposal
 
-**Track E · Fundamentals of Data Science · Draft dated December 1, 2026 · Run ledger updated December 8, 2026**
+**Track E · Fundamentals of Data Science · Draft dated December 1, 2026 · Run ledger updated December 23, 2026**
 
 We test whether supervised fine-tuning of MiniPLE 50B increases the number of unseen GnuCOBOL subprograms the model completes correctly. The original plan called for a pilot on an RTX 3090. The completed runs used the approved Modal A10G. The run ledger below records the measurements.
 
@@ -72,9 +72,19 @@ Recorded after the runs, as the [course deliverables](miniple-challenge/docs/DEL
 - **Few-shot control.** A few-shot base baseline was added to the generator. It was tried only on 20 development prompts (0 passes for every variant), not on the full development split or the final test.
 - **Generator.** Early stopping was added before the extra evaluations. A bug in that change applied the few-shot stopping rule to zero-shot prompts. It affected two development runs and changed no completion. It was fixed before the final test.
 
+### Follow-up with training V3.3
+
+This follow-up was not in the proposal of December 1. We planned it after seeing the V2 results. [Report](docs/REPORT_V33.md)
+
+- **Question.** Does a larger and more varied training set (3,500 exercises, each read once) improve Pass@1 over V2 family sampling?
+- **New final test.** 100 tasks with 1,200 hidden cases, frozen with the scoring rules on December 22, before V3.3 training. The V2 test had already been examined.
+- **Three extra recipes.** V3.3 did worse than V2 on development. Tests A and B changed the mix of exercises, and test C trained on the same data in random order.
+- **Fifth model on the final test.** The plan had four models: base, V2 family, V2 row and V3.3. On December 23, after the development results and before any model ran on the test, we added V3.3 in random order and made it the main comparison with V2 family.
+- **Outcome.** Every model solves 0 of 100 tasks. The follow-up does not support the idea that more varied data improves Pass@1.
+
 ## Run ledger
 
-The [run log](docs/RUN_LOG.md) has a timestamped entry for every run, with commands, outputs, costs, and notes.
+The [V2 run log](docs/RUN_LOG.md) and the [V3.3 run log](docs/RUN_LOG_V33.md) have a timestamped entry for every run, with commands, outputs, costs, and notes.
 
 Retention after SFT, measured 2026-12-08 (accuracies in percent):
 
@@ -84,8 +94,11 @@ Retention after SFT, measured 2026-12-08 (accuracies in percent):
 | Base 50B (our run) | 2.7995 (16.4) | 39.14 | 68.01 | 58.42 | 27.99 |
 | `famiglie` | 3.2912 (26.9) | 38.73 | 65.51 | 56.61 | 31.57 |
 | `righe` | 3.1944 (24.4) | 39.09 | 67.14 | 57.45 | 29.69 |
+| `famiglie-v33-s1337`, measured 2026-12-22 | 3.4814 (32.5) | 39.01 | 66.65 | 56.99 | 29.78 |
 
-GPU-hours are A10G container wall time from the [run log](docs/RUN_LOG.md). Training covers the trainer function. Evaluation covers generation and the course benchmarks; CPU scoring is not included.
+Retention was not measured for V3.3 in random order.
+
+GPU-hours are A10G container wall time from the run logs. Training covers the trainer function. Evaluation covers generation and the course benchmarks; CPU scoring is not included.
 
 | Run | Condition | Seed | New input positions and assistant targets | Training GPU-hours | Evaluation GPU-hours | Status | Decision |
 |---|---|---:|---|---:|---:|---|---|
@@ -98,4 +111,18 @@ GPU-hours are A10G container wall time from the [run log](docs/RUN_LOG.md). Trai
 | Generator checks | Early stopping and few-shot, 20 dev prompts each | – | 0 and 0 | 0 | not recorded (about $0.60) | Done 2026-12-07 | Early stopping gives the same completions as the old generator on 20 prompts. [Run log](docs/RUN_LOG.md) |
 | CE curve | Course CE on all saved checkpoints | – | 0 and 0 | 0 | about 0.07 | Done 2026-12-08 | Course CE rises from 2.80 to 3.13–3.15 after 0.4M positions and to 3.38–3.40 at the end; never improves. [Run log](docs/RUN_LOG.md) |
 
-Total estimated spend: about $7.35 (see the cost table in the run log).
+Total estimated spend for V2: about $7.35 (see the cost table in the run log).
+
+### Follow-up runs
+
+Each row covers seeds 1337, 1338 and 1339. Positions and targets are per seed. Development results are on the v2.2 cases, where V2 family solves 31, 30 and 28 tasks and compiles 220, 213 and 212.
+
+| Run | Condition | New input positions and assistant targets | Training GPU-hours | Evaluation GPU-hours | Status | Result |
+|---|---|---|---:|---:|---|---|
+| V3.3 | 3,500 exercises once, one per family in each round | 2,444,186 and 1,143,416 | 0.27 | 1.94 (dev 1.87 incl. 0.69 lost to interruptions, benchmarks 0.07) | Done 2026-12-23 | Dev Pass@1 2, 23 and 3 of 260; 147, 141 and 147 compile |
+| Test A | Short exercises repeated to 30% of the examples | about 2.11 million and 0.91 million | 0.27 | 0.81 (dev) | Done 2026-12-23 | Dev Pass@1 13, 6 and 29; 203, 193 and 156 compile |
+| Test B | Only the 1,049 older exercises, repeated | about 1.92 million and 0.86 million | 0.27 | 0.80 (dev) | Done 2026-12-23 | Dev Pass@1 17, 16 and 31; 176, 221 and 203 compile |
+| Test C | V3.3 data in random order | 2,444,186 and 1,143,416 | 0.26 | 0.77 (dev) | Done 2026-12-23 | Dev Pass@1 17, 31 and 30; 215, 199 and 200 compile |
+| Final test V3 | Base, V2 family, V2 row, V3.3 and test C, seed 1337 | 0 and 0 | 0 | 1.12 (incl. 0.11 lost to interruptions) | Done 2026-12-23 | 0/100 for every model; 0, 73, 25, 32 and 29 compile |
+
+Total spend for the follow-up: about $12.90, including CPU checks and the diagnosis. [Cost table](docs/RUN_LOG_V33.md#cost-of-the-v33-experiment)

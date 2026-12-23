@@ -1,8 +1,8 @@
 # MiniPLE COBOL · Track E: what we did, results, and why
 
-8 December 2026 · MiniPLE COBOL team
+8 December 2026, follow-up added on 23 December 2026 · MiniPLE COBOL team
 
-This report covers the completed V2 experiment. The V3.3 follow-up uses an expanded training export and a one-epoch schedule. [Training guide](DATA.md#training-with-v33) · [Related work](RELATED_WORK.md)
+This report covers the V2 experiment and summarizes the [V3.3 follow-up](#follow-up-training-v33), which has its own [detailed report](REPORT_V33.md). The V2 numbers have not changed since 8 December. [Related work](RELATED_WORK.md)
 
 ## Summary
 
@@ -13,7 +13,8 @@ Full-weight supervised fine-tuning (SFT) of the 146.5M-parameter MiniPLE 50B che
 - **Correctness not learned:** final-test Pass@1 is 0/50 for all three models. Development Pass@1 is 32/260 for the main arm, but 26 of those 32 come from one family of near-identical tasks.
 - **Sampling ablation:** family sampling beats row sampling on development (Pass@1 32 vs 10; compiled 220 vs 151). The gap in real correctness is small once the dominant family is removed.
 - **Retention:** course validation CE rises from 2.80 to 3.29 (family) and 3.19 (row). It rises steadily during SFT in every run. The four multiple-choice benchmarks move by at most 3.6 percentage points in either direction.
-- **Cost:** about 5 A10G GPU-hours and $7.35 on Modal for everything, including failed and superseded runs.
+- **Cost:** about 5 A10G GPU-hours and $7.35 on Modal for the V2 experiment, including failed and superseded runs. The follow-up cost about $12.90 more.
+- **Follow-up (V3.3):** we trained on 3,500 more varied exercises and wrote a new final test of 100 tasks. All five models solve 0 of 100, so more varied data did not improve Pass@1 either.
 
 ## Research question and hypothesis
 
@@ -219,6 +220,46 @@ SFT clearly costs general language modelling: course validation CE rises from 2.
 
 Changes in brackets are percentage points against our base run. The largest are family sampling on PIQA (down 2.5) and ARC-Challenge (up 3.6). We did not estimate uncertainty for the paired differences, so the benchmark table describes the observed scores.
 
+## Follow-up: training V3.3
+
+After V2, we asked whether more varied training data would teach the model to solve new tasks. It did not: **no model solves any of the 100 tasks of the new final test.** [Detailed report](REPORT_V33.md) · [Run log](RUN_LOG_V33.md)
+
+### What changed
+
+- **Training data:** 3,500 exercises in 1,274 families, against 1,567 in 594. Each exercise is read exactly once, for 2,444,186 input positions and 1,143,416 assistant targets.
+- **New final test:** 100 tasks with 1,200 hidden cases, frozen before V3.3 training together with the scoring rules. We had studied the results of the old test, so it could not judge V3.3. Claude wrote the new tasks and a separate Claude review checked them. No person or independent reviewer has checked every task. [Details](FINAL_TEST_V3.md)
+- **Development v2.2:** the same 260 tasks with 2,883 cases instead of 920. V2 answers were scored again on these cases, so V2 numbers here can differ slightly from the sections above.
+
+Data, order and amount of training all changed, so the comparison with V2 is between whole recipes.
+
+### Results
+
+The first V3.3 runs took one exercise per family in each round. They did much worse than V2 on development. Three more recipes, trained on the same exercises, looked for the reason. Development values are means over seeds 1337, 1338 and 1339, with the lowest and highest seed in brackets. The final test uses seed 1337 only.
+
+| Recipe | Development: solved, of 260 | Development: compiles, of 260 | Final test V3: solved, of 100 | Final test V3: compiles, of 100 |
+| --- | --- | --- | --- | --- |
+| Base 50B | 0 | 0 | 0 | 0 |
+| V2, family sampling | 29.7 (28 to 31) | 215 (212 to 220) | 0 | 73 |
+| V2, row sampling (one seed) | 10 | 151 | 0 | 25 |
+| V3.3, planned order | 9.3 (2 to 23) | 145 (141 to 147) | 0 | 32 |
+| V3.3, random order (test C) | 26.0 (17 to 31) | 205 (199 to 215) | 0 | 29 |
+| Test A, more short exercises | 16.0 (6 to 29) | 184 (156 to 203) | not run | not run |
+| Test B, only older exercises | 21.3 (16 to 31) | 200 (176 to 221) | not run | not run |
+
+- **Main comparison:** V3.3 in random order minus V2 family is 0 points on the final test, with a 95% interval from -2.7 to +2.7. We added the random-order model after the development results and before any model ran on the test. The original plan compared V3.3 in the planned order, which also ties at 0.
+- **The order of the exercises caused most of the drop on development.** The planned order put most short exercises early in training. With the same data in random order, V3.3 is level with V2 there, but not better.
+- **V2 family compiles the most programs on the final test,** 73 against 29 and 32 for V3.3. We looked at this after seeing the results and have one seed per recipe, so it is an observation and not a general rule. Development did not predict it.
+- **The seeds differ mainly through one family.** The 26 near-identical additions of `F-DEC-ADD-001` are solved almost all together or not at all. Outside them, every family-sampled or V3.3 run solves 2 to 7 of 234 tasks.
+- **Programs that compile are still wrong.** The best answer of the final test passes 7 of 12 cases. V2 family passes 56 of all 1,200 cases, and the best programs without logic would pass 198.
+
+### Retention
+
+V3.3 with the planned order and seed 1337 has a course validation CE of 3.4814, against 2.7995 for the base model and 3.2912 for V2 family. HellaSwag is 39.01, PIQA 66.65, ARC-Easy 56.99 and ARC-Challenge 29.78, all within two points of the base model. We did not measure retention for V3.3 in random order.
+
+### Checks
+
+A second Claude review recalculated the token counts, training orders, learning rates and checkpoint choices, and scored the V3.3 answers again with separate code. It found no error that changes a result. The reference solutions pass all 1,200 cases of the new test with the same scorer, so the zeros are not a scoring error.
+
 ## Interpretation
 
 SFT taught the model the form of a COBOL answer, which every training example repeats, but not how to turn a specification into a correct algorithm. The points below are our reading of the evidence; the ones marked as hypotheses were not tested directly.
@@ -227,7 +268,7 @@ SFT taught the model the form of a COBOL answer, which every training example re
 2. **Low token loss does not mean correct programs.** Dev CE of 0.25 sounds good, but most completion tokens are predictable boilerplate (declarations, keywords, layout). One wrong operator or variable makes a program fail, and those few tokens weigh little in the average. This is why dev CE kept improving while Pass@1 stayed low.
 3. **The development passes are one learned pattern.** 26 of 32 passes come from one family of near-identical decimal-addition tasks: solving one solves them all. The family-level pass rate (3.8–5.2%) and the 2.6% outside that family are the honest measure, and they match the 0/50 on the final test.
 4. **The model is small and saw little COBOL.** *Hypothesis.* A 146M model pretrained on general web text, then given about 350,000 assistant tokens per pass of COBOL, may lack the capacity or prior knowledge for algorithmic code. The base model fails even with few-shot examples, which suggests the ability is missing, not only the format.
-5. **Overfitting sets in early.** Training CE falls below 0.1 while dev CE stalls at 0.25–0.27 and rises slightly in the last quarter. More epochs on the same 1,567 examples would not help.
+5. **Overfitting sets in early.** Training CE falls below 0.1 while dev CE stalls at 0.25–0.27 and rises slightly in the last quarter. More epochs on the same 1,567 examples would probably not help. The follow-up tried more varied exercises instead, and Pass@1 on new tasks stayed at zero.
 6. **Why family sampling does better on format.** It covers 592 of 594 training families, while row sampling covers 551 and repeats the large families. Broader coverage of interfaces plausibly explains 220 vs 151 compiled dev programs. On correctness the two arms are close once the DEC-ADD family is set aside.
 7. **Retention.** Updating all weights on a narrow domain shifts the model away from general text, so course CE rises with every update (classic forgetting). The benchmarks compare the likelihood of a few fixed answer choices, which is more robust; their changes are mostly within one or two standard errors. We do not read the ARC-Challenge gain (+3.6 points) as a real improvement.
 
@@ -247,16 +288,18 @@ A full audit on 2026-12-08 matched every reported number to its result file and 
 
 The negative result is solid for this setup, but the comparisons between arms rest on one seed and the control is weak.
 
-- **Seeds:** the final comparison and the ablation use seed 1337 only, so they are preliminary. Seeds 1338 and 1339 of the main arm were evaluated on development only.
+- **Used tests:** we have seen the results of both final tests. Neither can guide a new model, and any new run on them must be disclosed.
+- **Seeds:** both final comparisons and the row-sampling ablation use seed 1337 only, so they are preliminary. Seeds 1338 and 1339 of the main arm were evaluated on development only.
 - **Weak control:** the zero-shot base model cannot produce the format, so "SFT beats base" on compilation is almost guaranteed. A full few-shot base run was planned as a fairer control but only tried on 20 development prompts.
 - **Synthetic data:** every task and solution was written by Claude. Its style and difficulty may differ from real COBOL code.
 - **Hardware:** the approved A10G runs provide A10G-specific speed and cost figures. The comparison used the same GPU class across the three conditions.
 - **Small test:** with 50 tasks one task equals 2 points, so only large differences could have been detected.
-- **Next steps we would try** (not run): a larger or code-pretrained base model; more varied tasks instead of more epochs; partial-credit metrics such as per-case pass rate on compiled programs; mixing general text into SFT to limit the CE loss; and a lower learning rate or adapters to protect the base model.
+- **Next steps tried in the follow-up:** more varied tasks instead of more epochs, and partial-credit metrics. Neither showed a gain on new tasks.
+- **Next steps we would still try** (not run): a larger or code-pretrained base model; mixing general text into SFT to limit the CE loss; and a lower learning rate or adapters to protect the base model.
 
 ## Reproducibility, artifacts and cost
 
-The whole project used about 5 A10G GPU-hours and $7.35 of Modal credit, and every run can be repeated from the repository with the commands in `docs/REPLICATE.md`.
+The V2 experiment used about 5 A10G GPU-hours and $7.35 of Modal credit. The follow-up used about 6.5 GPU-hours and $12.90, including CPU checks. The commands to repeat every run are in `docs/REPLICATE.md` for V2 and `docs/REPLICATE_V33.md` for V3.3. This table covers V2, and the V3.3 costs are in its [run log](RUN_LOG_V33.md#cost-of-the-v33-experiment).
 
 | Work | A10G hours | Approximate cost |
 | --- | --- | --- |
@@ -273,22 +316,24 @@ Generation, not training, dominated cost: a full arm trains in about 5 minutes, 
 
 - Code: `scripts/` (trainer `train_sft.py`, generator `genera_cobol.py`, scorer `valuta_cobol.py`, comparison `confronta_esiti.py`, loss wrapper `valuta_loss.py`, Modal launcher `modal_app.py`, figures `grafici.py`, result metadata `compila_result.py`) and CPU tests in `tests/`.
 - Data: training v2, development v2.1 and final test v2 in `dati/`, all pinned by SHA-256 and checked by `scripts/verifica_progetto.py`.
-- Run log: `docs/RUN_LOG.md`, one entry per run with command, revision, outputs, results and cost; ledger in `PROPOSAL.md`.
+- Follow-up data: training V3.3, development v2.2 and final test V3, also in `dati/` and checked by the same script. Its raw outputs are in `runs/v33/`.
+- Run logs: `docs/RUN_LOG.md` for V2 and `docs/RUN_LOG_V33.md` for V3.3, one entry per run with command, revision, outputs, results and cost; ledger in `PROPOSAL.md`.
 - Figures: `docs/grafici/` (PNG, SVG, CSV). Course result metadata: `docs/risultati/result-famiglie.json` and `result-righe.json`.
-- Checkpoints: `step-144.pt` (family, SHA-256 `9286cd77…a073`) and `step-98.pt` (row, `93727280…1033`), 586 MB each, on the original Modal volume and shared with all four team members. [Checkpoint folder on Google Drive](https://drive.google.com/drive/folders/17HJ5KFuS9pwh_9JUAwProc-BnqIJ7psN?usp=drive_link) · [Exact hashes and loading commands](CHECKPOINTS.md)
+- Checkpoints: `step-144.pt` (family, SHA-256 `9286cd77…a073`) and `step-98.pt` (row, `93727280…1033`), 586 MB each, on the original Modal volume and shared with all four team members. [Checkpoint folder on Google Drive](https://drive.google.com/drive/folders/17HJ5KFuS9pwh_9JUAwProc-BnqIJ7psN?usp=drive_link) · [Exact hashes and loading commands](CHECKPOINTS.md) The V3.3 checkpoints are only on the Modal volume, and the same page lists their hashes.
 - The committed [raw outputs](../runs/) include the training curves, generated responses, evaluation JSON, and retention measurements. The original final test and its diagnostic replay are documented in the [run log](RUN_LOG.md).
 
 ## For the oral
 
 The story to tell is a controlled negative result: SFT changed how the model answers, not whether it can solve the task, and we can show exactly why we believe that.
 
-### Storyline (about 10 minutes)
+### Storyline (about 11 minutes)
 
 1. **Question** (1 min): can SFT make the 50B MiniPLE solve unseen COBOL tasks? Why COBOL: answers are checked by compiling and running them, with no judge.
 2. **Data** (2 min): Claude-authored corpus, family map, the v1 audit (wrong references, broken prompts) and the collapse to v2. A test frozen before training.
 3. **Method** (2 min): chat template and mask, unpadded token-weighted accumulation, matched budgets, family vs row sampling, selection on dev CE.
 4. **Results** (3 min): format learned (0 to 46/50 prompts with all checks, 0 to 32/50 compiling), Pass@1 0/50; the DEC-ADD family explains the dev passes; course CE rises, benchmarks barely move.
 5. **Lessons** (2 min): token loss is not correctness; check what dominates a metric; family coverage helps format; full-weight SFT costs general CE.
+6. **Follow-up** (1 min): more varied data also gives 0/100 on a new test; the order of the exercises alone changed the development score a lot.
 
 ### Demo
 
@@ -300,7 +345,10 @@ The story to tell is a controlled negative result: SFT changed how the model ans
 
 - **"Is 0/50 a bug in your scorer?"** No: the scorer accepts all 50 reference solutions on all 529 cases and rejects deliberate mutations, and the same scorer gives 32/260 on development.
 - **"Why is the base model at zero? Isn't the comparison unfair?"** Yes, zero-shot is a floor because the base model never saw the chat markers. We tried few-shot on 20 prompts and it also scored 0, but a full few-shot control was not run; we state this as a limitation.
-- **"Did you tune on the test?"** No. The test was frozen on 2026-12-01, selection used dev CE only, the test ran once after selection, and nothing was changed afterwards.
+- **"Did you tune on the test?"** No. The V2 test was frozen on 2026-12-01, selection used dev CE only, the test ran once after selection, and the V2 models were not changed afterwards. Its results did influence the V3 data, so we froze a new test before training V3.3 and ran it once.
+- **"Did more data help?"** No. V3.3 has more than twice the exercises and families, and every model still solves 0 of 100 new tasks.
+- **"Why did V3.3 first look so much worse?"** The planned order put most short exercises early. The same data in random order recovered most of the drop on development.
+- **"Why did you add a fifth model to the final test?"** We found the order problem on development. We added the random-order model before any model ran on the test, wrote the change down first, and report the original comparison too.
 - **"Is family sampling better?"** For format and compilation, yes (220 vs 151 dev programs compile). For correctness the evidence is weak: most of the Pass@1 gap is one family, and the ablation has one seed.
 - **"Why did validation CE get worse?"** Full-weight updates on a narrow domain shift the model away from general text; it rises at every checkpoint, and the row arm looks better only because it was selected earlier.
 - **"How do you know the seeds don't change the story?"** Three family seeds give dev Pass@1 of 32, 32 and 28 and select the same 75% checkpoint, with dev CE 0.246–0.268.

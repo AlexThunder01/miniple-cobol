@@ -182,7 +182,7 @@ Every trained model uses seed 1337. V3.3 in random order was added after the dev
 | V2 row | 3.1944 | 39.09 | 67.14 | 57.45 | 29.69 |
 | V3.3, seed 1337 | 3.4814 | 39.01 | 66.65 | 56.99 | 29.78 |
 
-The validation loss rises more than with V2, so V3.3 moves further from the base model. The four benchmarks stay within two points of the base model.
+The validation loss rises more than with V2, so V3.3 moves further from the base model. The four benchmarks stay within two points of the base model. We did not measure V3.3 in random order.
 
 ## Why V3.3 does worse
 
@@ -313,7 +313,9 @@ The development loss hardly shows any of this. It is 0.302 to 0.307 for test C a
 
 ### What the new training data should look like
 
-These are suggestions from development, written after tests A and B. The final test was not used. **Test C changes them:** use random order first, and treat points 1, 4 and 5 as open, because V3.3 does as well as its older exercises alone once its order is random.
+We recommend stopping the training here, because no recipe shows a gain on new tasks. If the team continues, a new version needs a new final test.
+
+These are suggestions from development, written after tests A and B and before the final test ran. **Test C changes them:** use random order first, and treat points 1, 4 and 5 as open, because V3.3 does as well as its older exercises alone once its order is random.
 
 1. **Start from the 1,049 older exercises**, the recipe of test B.
 2. **Add about 1,000 new short and medium exercises**: one formula, one condition or one loop. Cover the four operations, whole and decimal numbers.

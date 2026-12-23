@@ -34,9 +34,9 @@ The opening instruction is identical throughout. The example marker `>>>` occurs
 
 ## What V3.3 changes
 
-We replaced 16 repeated word-capitalization tasks and added 72 text tasks in 18 families. The net increase is 56. Variants share an interface while changing the operation. They exercise character selection, paired strings, section boundaries and runs of characters. Tests include empty strings, padding and full-width inputs. This is a coverage choice. We have no V3.3 model results yet.
+We replaced 16 repeated word-capitalization tasks and added 72 text tasks in 18 families. The net increase is 56. Variants share an interface while changing the operation. They exercise character selection, paired strings, section boundaries and runs of characters. Tests include empty strings, padding and full-width inputs. This is a coverage choice.
 
-After training, compare the same 45 tasks by assembly, compilation, case outcomes and full-task passes. Keep the overall development score alongside this diagnostic slice. Development informed the design, and the original final test has also been examined.
+The V3.3 models were trained on 2026-12-22 and do not improve Pass@1. We have not repeated this analysis of the 45 text tasks for them. [V3.3 results](REPORT_V33.md#results) Development informed the design, and the original final test has also been examined.
 
 ## Reproduce the tables
 

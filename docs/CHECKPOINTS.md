@@ -1,6 +1,6 @@
 # Checkpoints
 
-This page describes the two fine-tuned checkpoints selected on development and used on the frozen final test and the course benchmarks. Checkpoints are not stored in git (`*.pt` and `artifacts/` are ignored).
+This page describes the two V2 checkpoints selected on development and used on both final tests and the course benchmarks, and lists the [V3.3 checkpoints](#v33-checkpoints). Checkpoints are not stored in git (`*.pt` and `artifacts/` are ignored).
 
 ## The selected checkpoints
 
@@ -28,6 +28,28 @@ sha256sum artifacts/checkpoints/*.pt
 ```
 
 On Windows PowerShell use `Get-FileHash -Algorithm SHA256 artifacts\checkpoints\*.pt`.
+
+## V3.3 checkpoints
+
+These are the selected checkpoints of the [V3.3 follow-up](REPORT_V33.md). The first two ran on final test V3. All of them are **only on the Modal volume** `miniple-cobol`, under `runs/<run>/`. They are not in the shared ZIP or in the Google Drive folder.
+
+| Recipe | Seed | File on the volume | SFT input positions | Assistant targets | SHA-256 |
+|---|---:|---|---:|---:|---|
+| V3.3, planned order | 1337 | `famiglie-v33-s1337/step-168.pt` | 1,842,372 | 856,285 | `d70bfce3a7368438141f1b39e6f7c11a7f2a1d6faf1f1f83b1fa22f4fd942447` |
+| V3.3, random order (test C) | 1337 | `prova-random-s1337/step-219.pt` | 2,444,186 | 1,143,416 | `1a6ecb8ecf5790264937a55038b7cc724943a7ca9e6b25e52d023e4b9b1e70b5` |
+| V3.3, planned order | 1338 | `famiglie-v33-s1338/step-219.pt` | 2,444,186 | 1,143,416 | `a39a8b82521b799d9c6d8db2ad6f344e13a4ab0f82f9e9e0cdace8541aacb4d9` |
+| V3.3, planned order | 1339 | `famiglie-v33-s1339/step-168.pt` | 1,843,308 | 856,096 | `463b2647f72c541a6a4a36d4bbc6e708eb704a5ca39414790f556048a88b207a` |
+| V3.3, random order (test C) | 1338 | `prova-random-s1338/step-219.pt` | 2,444,186 | 1,143,416 | `b46389f1db054e0ef0395c74cb32e6ccc399a63146e346f799d9c6baae3986ae` |
+| V3.3, random order (test C) | 1339 | `prova-random-s1339/step-219.pt` | 2,444,186 | 1,143,416 | `5f6827ced0237743241bcd2a3cfa6eac251701f3fa26acd2ee8d52e60b011621` |
+
+The hashes of tests A and B are in the `result.json` of each run, under `runs/v33/prova-short-s<seed>/` and `runs/v33/prova-older-s<seed>/`.
+
+Download the two that ran on the final test, then check their SHA-256:
+
+```bash
+modal volume get miniple-cobol runs/famiglie-v33-s1337/step-168.pt artifacts/checkpoints/famiglie-v33-step-168.pt
+modal volume get miniple-cobol runs/prova-random-s1337/step-219.pt artifacts/checkpoints/random-v33-step-219.pt
+```
 
 ## Format
 

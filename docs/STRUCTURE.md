@@ -45,15 +45,16 @@ miniple-cobol/
 
 | File | What it is |
 |---|---|
-| `CHECKPOINTS.md` | The two selected fine-tuned checkpoints: SHA-256, size, location, format, loading commands. |
+| `CHECKPOINTS.md` | The two selected V2 checkpoints and the V3.3 checkpoints: SHA-256, location, format, loading commands. |
 | `COURSE.md` | Course notes: tracks A–F, dates (orals Dec 14/17/18/23, report Dec 29), resources. |
 | `DATA.md` | Full data audit: v1 split, v1 audit findings, v2 fixes, v2.1 development revision, final test v2, scoring rubric, provenance, regeneration commands. |
-| `EXPERIMENT.md` | V2 reproduction commands and a link to the current V3.3 launch guide. |
+| `EXPERIMENT.md` | V2 reproduction commands, the metrics, and a link to the V3.3 commands. |
 | `RELATED_WORK.md` | References for training data, COBOL specialization, and functional evaluation. |
 | `REPLICATE.md` | Modal setup and step-by-step V2 reproduction, with a link to the V3.3 launch guide. |
-| `REPORT.md` | Full project write-up: what we did, results, interpretation, validity checks, limitations, notes for the oral. |
+| `REPORT.md` | Full project write-up: V2 experiment, summary of the V3.3 follow-up, interpretation, validity checks, limitations, notes for the oral. |
+| `DEMO.md` | Oral demo with archived answers of the base, V2 and V3.3 models. |
 | `RUN_LOG.md` | Timestamped log of the V2 runs and of the preparation for V3.3. New runs go in `RUN_LOG_V33.md`. |
-| `FINAL_TEST_V3.md` | Final test V3: contents, checks, and what is frozen. |
+| `FINAL_TEST_V3.md` | Final test V3: contents, checks, and what is frozen. Used once on 2026-12-23. |
 | `RUN_LOG_V33.md`, `REPLICATE_V33.md`, `REPORT_V33.md` | The V3.3 experiment: log of every run, commands to repeat it by hand, and detailed report. |
 | `grafici/` | Report figures (PNG, SVG) and their data (CSV), written by `scripts/grafici.py`. |
 | `STRUCTURE.md` | This page. |
@@ -74,7 +75,8 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 | `confronta_esiti.py` | Paired comparison base vs. SFT on the 50 final prompts: tasks gained and lost. | Evaluation |
 | `valuta_loss.py` | Runs the course validation loss with exact token counts, for the retention comparison. | Retention |
 | `dettaglio_sviluppo.py` | Compares V3.3 with V2 family on development v2.2 for the three seeds, and counts unneeded loops. | Evaluation |
-| `ordini_prova.py`, `confronta_prove.py` | Training orders of the two controlled tests, and their comparison with V2 and V3.3. | Test |
+| `ordini_prova.py`, `confronta_prove.py` | Training orders of controlled tests A and B, and the comparison of tests A, B and C with V2 and V3.3. | Test |
+| `analisi_semi.py` | Prints how the seeds differ, the intervals by family and the order of the exercises, from saved results. | Evaluation |
 | `diagnosi_v33.py` | Prints the numbers behind the diagnosis of V3.3, from saved results. | Evaluation |
 | `perdita_per_esercizio.py`, `prova_apertura.py` | Diagnosis tests: loss on each task, and answers continued from a given first line. | Evaluation |
 | `grafici.py` | Draws the report figures (training and dev CE curves, dev and final-test results, retention) from `runs/`, with one CSV of plotted values per figure. Needs matplotlib. | Report |
@@ -110,7 +112,7 @@ Claude-authored GnuCOBOL subprogram tasks in COBOLEval format, copied from the o
 
 | Content | What it is | Status |
 |---|---|---|
-| **`v3.3/`** | **Training export for the next run**, with 3,500 examples across 1,274 families, regression cases, a ledger, and checksums. | **Active, frozen** |
+| **`v3.3/`** | **Training export of the V3.3 runs**, with 3,500 examples across 1,274 families, regression cases, a ledger, and checksums. | **Active, frozen** |
 | `genera_v33.py`, `specifiche_v33.py`, `casi-ereditati-v33.jsonl` | V3.3 generator, replacement tasks and inherited fixtures. | Regeneration only |
 | `analizza_testo.py` | Reproduce the [text task audit](TEXT_AUDIT.md) from frozen inputs and V2 results. | Analysis |
 | `v3.2.1/` | Parent of V3.3 with overflow corrections. | Frozen |
@@ -140,14 +142,14 @@ Claude-authored GnuCOBOL subprogram tasks in COBOLEval format, copied from the o
 
 | Content | What it is | Status |
 |---|---|---|
-| **`v2/prompt.jsonl`** | **The 50 prompts sent to models after checkpoint selection.** | **Active, frozen** |
+| **`v2/prompt.jsonl`** | **The 50 prompts sent to the V2 models after checkpoint selection.** Used once. | **Active, frozen** |
 | `v2/casi-nascosti.jsonl`, `v2/riferimenti.jsonl` | 529 hidden cases and reference solutions. Read only by the scorer. | Active, frozen |
 | `v2/rubrica.json` | Frozen scoring rubric. | Active, frozen |
 | `v2/manifest-v2.json`, `v2/SHA256SUMS`, `v2/verifica-riferimenti.json`, `v2/confronto-con-corpus.json`, `v2/revisione-sovrapposizioni.json` | Hashes, reference checks, and overlap checks. | Active, frozen |
 | `v1/` | First 19-task version. Input to `prepara_v2.py`. | Historical |
 | `esercizi.py` | Task specs and Python oracles. | Regeneration only |
 | `valida_ed_esporta.py`, `estensione_v2.py`, `esporta_v2.py`, `revisione_v2.json` | Build, verify, and freeze v1 and v2. | Regeneration only |
-| **`v3/`** | **Final test for the V3.3 models**: 100 tasks, 1,200 hidden cases, labels, pages for reading them, and a manifest that also pins the scoring scripts. [Guide](FINAL_TEST_V3.md) | **Active, frozen** |
+| **`v3/`** | **Final test for the V3.3 models**: 100 tasks, 1,200 hidden cases, labels, pages for reading them, and a manifest that also pins the scoring scripts. Used once on 2026-12-23. [Guide](FINAL_TEST_V3.md) | **Active, frozen** |
 | `casi_revisione_v3.jsonl` | The 23 cases that replaced others after the review of the V3 tasks. | Frozen |
 | `base_v3.py`, `esercizi_v3_facili.py`, `esercizi_v3_medi.py`, `esercizi_v3_difficili.py` | Task builder, and the V3 tasks with their solutions and Python functions. | Frozen |
 | `verifica_v3.py` | Checks the V3 tasks and writes the frozen export. | Frozen |
@@ -181,12 +183,12 @@ The committed `runs/` folders contain the evidence from the original experiment.
 
 | I want to… | Go to |
 |---|---|
-| Launch the next training run | [V3.3 replication guide](REPLICATE_V33.md) |
+| Repeat the V3.3 runs | [V3.3 replication guide](REPLICATE_V33.md) |
 | Reproduce the published V2 runs | [Experiment guide](EXPERIMENT.md) and [Modal reproduction guide](REPLICATE.md) |
-| See the dataset for the next run | [Training V3.3](../dati/preparazione/v3.3/) |
+| See the V3.3 dataset | [Training V3.3](../dati/preparazione/v3.3/) |
 | See dev data and cases | `dati/preparazione/sviluppo-v2.1/`, and `sviluppo-v2.2/` for the larger set of cases |
-| See final-test prompts | `dati/test-finale/v2/prompt.jsonl` |
-| Read the new final test | [Final test V3](FINAL_TEST_V3.md) |
+| See the V2 final-test prompts | `dati/test-finale/v2/prompt.jsonl` |
+| Read final test V3 | [Final test V3](FINAL_TEST_V3.md) |
 | Understand why the data looks like it does | `docs/DATA.md` |
 | Check deadlines and track rules | `docs/COURSE.md`, `miniple-challenge/docs/TRACKS.md` |
 | Know what to submit | `miniple-challenge/docs/DELIVERABLES.md`, `miniple-challenge/templates/REPORT.md` |

@@ -218,7 +218,7 @@ selected training file.
 
 ### Training with V3.1.1
 
-The [V3.1.1 export](../dati/preparazione/v3.1.1/) is retained for reproduction. For the next run, use [V3.3](#training-with-v33).
+The [V3.1.1 export](../dati/preparazione/v3.1.1/) is retained for reproduction. The V3.3 runs used [V3.3](#training-with-v33).
 It fixes eight numeric overflows in V3.1 and adds 42 targeted cases.
 The [audit](../replications/audit-v31/README.md) includes the reproduction
 steps and separate stress checks. The trainer reads only the training pairs
@@ -297,7 +297,7 @@ The 500 rows added in V3.2 account for 14.3% of all rows and approximately
 
 ### Training with V3.3
 
-Use [training V3.3](../dati/preparazione/v3.3/) for the next run. It keeps 3,500 examples and changes the mix within that budget. Development V2.1, Final V2 and all earlier exports remain frozen. We have no model results for V3.3 yet.
+[Training V3.3](../dati/preparazione/v3.3/) keeps 3,500 examples and changes the mix within that budget. Development V2.1, Final V2 and all earlier exports remain frozen. The models trained on it do not improve Pass@1. [V3.3 report](REPORT_V33.md)
 
 | Measure | V3.2.1 | V3.3 |
 |---|---:|---:|
@@ -334,11 +334,13 @@ Each family has one domain. For 69 families with mixed labels, the generator pre
 
 The [generator](../dati/preparazione/genera_v33.py) pools earlier fixtures, including [cases reconstructed from inherited examples and additional edge cases](../dati/preparazione/casi-ereditati-v33.jsonl), by input and rejects conflicting expectations. It checks for at least eight distinct inputs and two distinct expected outputs per new or consolidated reference.
 
-GnuCOBOL 3.2 passed all 2,719 cases on the 108 new and 20 consolidated references. We ran these team-authored programs locally with runtime checks, timeouts and process limits because the Bubblewrap namespace quota was exhausted. The committed generator retains the standard sandbox. The export also reuses 44,093 checks on 2,348 unchanged programs, for **46,812 cases across 2,476 references**. The other 1,024 inherited rows lack exported fixtures. These counts describe the reference programs. Model performance requires a training and evaluation run.
+GnuCOBOL 3.2 passed all 2,719 cases on the 108 new and 20 consolidated references. We ran these team-authored programs locally with runtime checks, timeouts and process limits because the Bubblewrap namespace quota was exhausted. The committed generator retains the standard sandbox. The export also reuses 44,093 checks on 2,348 unchanged programs, for **46,812 cases across 2,476 references**. The other 1,024 inherited rows lack exported fixtures. These counts describe the reference programs, not the models. [Model results](REPORT_V33.md#results)
 
-#### Launch the next run
+<a id="launch-the-next-run"></a>
 
-The team's V3.3 runs follow the [V3.3 replication guide](REPLICATE_V33.md), which trains three seeds and uses development v2.2 and final test V3. The commands below show a single run.
+#### Train on V3.3
+
+The team's V3.3 runs are finished. They follow the [V3.3 replication guide](REPLICATE_V33.md), which trains three seeds and uses development v2.2 and final test V3. The commands below show a single run in random order (`--arm righe`). The first V3.3 runs used `--arm famiglie`, which puts most short exercises early and gives a lower development score. [Why](REPORT_V33.md#the-order-of-the-exercises)
 
 Start from an up-to-date checkout of `main`. From the repository root, initialize the course submodule and verify the project, including V3.3 checksums, family labels and token totals.
 
@@ -352,15 +354,15 @@ Sign in to the team's intended Modal workspace and use the same volume for the b
 Use a fresh run name. This command starts the paid A10G run from the official MiniPLE 50B checkpoint with a fresh optimizer.
 
 ```bash
-modal run scripts/modal_app.py::pilot --steps 0 --one-pass --dataset v3.3 --arm famiglie --seed 1337 --name famiglie-v33-one-pass
+modal run scripts/modal_app.py::pilot --steps 0 --one-pass --dataset v3.3 --arm righe --seed 1337 --name random-v33-one-pass
 ```
 
-The scheduler rotates through families and visits all 3,500 examples once. The plan totals 2,444,186 input positions and 1,143,416 assistant targets. The trainer checks the dataset and base checkpoint hashes. Look for `config.json`, `ordine.txt`, `metrics.jsonl`, and `result.json` under `runs/famiglie-v33-one-pass/` on the selected Modal volume. Use `ordine.txt` to confirm exposure and `result.json` to identify the selected checkpoint.
+The scheduler shuffles the 3,500 examples and visits each one once. The plan totals 2,444,186 input positions and 1,143,416 assistant targets. The trainer checks the dataset and base checkpoint hashes. Look for `config.json`, `ordine.txt`, `metrics.jsonl`, and `result.json` under `runs/random-v33-one-pass/` on the selected Modal volume. Use `ordine.txt` to confirm exposure and `result.json` to identify the selected checkpoint.
 
 For a Linux GPU with the official checkpoint installed locally, follow the [experiment setup](EXPERIMENT.md#2-run-a-gpu-pilot) and use the same dataset and schedule.
 
 ```bash
-python scripts/train_sft.py --device cuda --train-dir dati/preparazione/v3.3 --one-pass --arm famiglie --seed 1337 --out replications/famiglie-v33-one-pass
+python scripts/train_sft.py --device cuda --train-dir dati/preparazione/v3.3 --one-pass --arm righe --seed 1337 --out replications/random-v33-one-pass
 ```
 
 #### Evaluate the selected checkpoint
@@ -368,13 +370,13 @@ python scripts/train_sft.py --device cuda --train-dir dati/preparazione/v3.3 --o
 On Modal, pass the run folder to the development evaluator and the same run name to the retention evaluator. Use your actual run name if you changed it at launch.
 
 ```bash
-modal run scripts/modal_app.py::dev_eval --checkpoint runs/famiglie-v33-one-pass --name famiglie-v33-one-pass
-modal run scripts/modal_app.py::retention --names famiglie-v33-one-pass
+modal run scripts/modal_app.py::dev_eval --checkpoint runs/random-v33-one-pass --name random-v33-one-pass
+modal run scripts/modal_app.py::retention --names random-v33-one-pass
 ```
 
-These commands score the selected checkpoint on development V2.1 and measure course validation loss, HellaSwag, PIQA, ARC-Easy, and ARC-Challenge. Compare retention with the archived [base validation loss](../runs/finale/base-ce.json) and [base benchmark scores](../runs/finale/base-benchmark.json) using the same evaluator settings. For a local run, use the [local evaluation commands](EXPERIMENT.md#5-measure-general-capability-retention) with the V3.3 run folder.
+These commands score the selected checkpoint on development v2.1 and v2.2 and measure course validation loss, HellaSwag, PIQA, ARC-Easy, and ARC-Challenge. Compare retention with the archived [base validation loss](../runs/finale/base-ce.json) and [base benchmark scores](../runs/finale/base-benchmark.json) using the same evaluator settings. For a local run, use the [local evaluation commands](EXPERIMENT.md#5-measure-general-capability-retention) with the V3.3 run folder.
 
-Record the actual configuration, token totals, GPU time, and results in the [run log](RUN_LOG.md). Relative to the published V2 runs, the corpus, sampling schedule, and token budget differ. V3.2 priorities were informed by the team's previous analysis of Final V2. Report any further evaluation on that split as a follow-up on an examined benchmark.
+Record the actual configuration, token totals, GPU time, and results in the [V3.3 run log](RUN_LOG_V33.md). Relative to the published V2 runs, the corpus, sampling schedule, and token budget differ. V3.2 priorities were informed by the team's previous analysis of Final V2. Final test V3 has also been used. Report any further evaluation on either test as a follow-up on an examined benchmark.
 
 #### Reproduce V3.3
 

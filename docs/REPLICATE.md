@@ -6,7 +6,7 @@ Commands are written for **Windows PowerShell**. On Linux or macOS they are the 
 
 ## Choose the run
 
-For the next training run, complete steps 1–5 to prepare Modal and the official weights. Then use the V3.3 one-epoch command. [Launch the next run](DATA.md#launch-the-next-run)
+For the V3.3 follow-up, complete steps 1–5 to prepare Modal and the official weights. Then use the [V3.3 guide](REPLICATE_V33.md).
 
 Use steps 6–11 to reproduce the published V2 experiment. The training commands in those steps use the launcher's V2 default and the original token budget. Costs and timings below refer to that experiment.
 
@@ -130,7 +130,7 @@ modal volume ls $env:MINIPLE_MODAL_VOLUME runs
 
 ## 6. Run the pilot
 
-This 20-update pilot is part of the V2 reproduction. For the V3.3 follow-up, use the [one-epoch training command](DATA.md#launch-the-next-run).
+This 20-update pilot is part of the V2 reproduction. For the V3.3 follow-up, use the [V3.3 guide](REPLICATE_V33.md#2-train-three-models).
 
 ```powershell
 modal run scripts/modal_app.py::pilot --steps 20 --name pilot

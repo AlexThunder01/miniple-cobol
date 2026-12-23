@@ -1,6 +1,6 @@
 # Run the MiniPLE COBOL experiment
 
-For the next training run, use the V3.3 export and its one-epoch command, available for Modal and local Linux GPUs. [Launch the next run](DATA.md#launch-the-next-run)
+For the V3.3 follow-up, which is finished, use its own guide. [V3.3 commands](REPLICATE_V33.md) · [V3.3 report](REPORT_V33.md)
 
 Run the commands below from the repository root to reproduce the published V2 experiment. They use the original training budget and write to `replications/`. The committed files in `runs/` contain the original evidence. In the V2 experiment, the pilot used development data. After checkpoint selection, the team compared the models on 50 held-out COBOL tasks and the four course benchmarks. Any further evaluation on Final V2 is a follow-up on an already examined split. [Research question and success criteria](../PROPOSAL.md)
 
@@ -118,13 +118,13 @@ Each case record keeps up to 2,000 characters of program output, or the error me
 modal run scripts/modal_app.py::rescore --names finale/famiglie,famiglie-dev/dev --out replications/rescore
 ```
 
-`--split dev-v2.2` scores development answers on the larger set of cases. `--split finale-v3` is for the [new final test](FINAL_TEST_V3.md), with its own labels.
+`--split dev-v2.2` scores development answers on the larger set of cases. `--split finale-v3` is for [final test V3](FINAL_TEST_V3.md), with its own labels. That test was used on 2026-12-23, so disclose any new run on it.
 
 These metrics were chosen after the V2 results were known. Applied to the V2 answers, they are exploratory.
 
 ### Compare two models
 
-`confronta_modelli.py` compares two score reports task by task. The main comparison is V3.3 against V2 family on the new final test.
+`confronta_modelli.py` compares two score reports task by task. The main comparison was V3.3 in random order against V2 family on final test V3. [Results](REPORT_V33.md#final-test-v3-1)
 
 ```bash
 python scripts/confronta_modelli.py --new <V3.3 report>.json --old <V2 family report>.json
