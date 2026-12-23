@@ -15,6 +15,8 @@ The V2 experiment and the preparation up to the review of the new test are in th
 | Measure general ability for seed 1337 | Done 2026-12-22 |
 | Study why V3.3 does worse | Done 2026-12-23 |
 | Test the two likely causes with new training runs | Done 2026-12-23 |
+| Check the code and the logic of the whole V3.3 path | Done 2026-12-23 |
+| Test the order of the exercises (test C) | Running since 2026-12-23 |
 | Run four models once on final test V3 | On hold until the training data is improved |
 
 ## How to add an entry
@@ -233,6 +235,20 @@ Copy this template and fill in every field with measured values.
 
 - **Time and cost:** about 5 minutes of training and 13 to 19 minutes of generation per run. About $3.50 in total, against $5 estimated.
 - **Notes and decision:** the mix explains the wrong starts, and the new exercises bring no gain. Simple formulas stay unreliable, and no recipe goes clearly beyond V2. [Findings and suggestions for the data](REPORT_V33.md#two-controlled-tests). Building a new training version waits for Luca. The final test stays unused.
+
+### 2026-12-23 13:16 CET · Check of the V3.3 code and logic
+
+- **Who:** Claude, in a new conversation that had not written the code. Luca asked for the check before spending more.
+- **Goal:** Rule out coding and logic errors, and explain why the seeds give such different results.
+- **Where:** Luca's computer, CPU only. No Modal, no model, and no use of the final test by a model.
+- **Revision:** `0a1ba7b`, with no uncommitted changes.
+- **Command:** `python scripts/analisi_semi.py` prints the numbers on seeds, families and order. The script was added after the check. The other checks used temporary scripts that are not in the repository.
+- **What was checked:** file checksums, token counts with a separate tokenizer, the loss positions, the order and learning rate of 13 runs, the checkpoint selection, the V2 and V3.3 versions of the trainer and generator, 69 GPU answers against the slower CPU method, the scores of the nine runs on V3.3 data with separate code, development v2.2, the orders of tests A and B, and the final test files.
+- **Results:** no coding error that changes a result. The training order has a flaw in its plan, because most short exercises come early. The seeds differ mainly through the 26 additions of `DEC-ADD` and the selected checkpoint. [Details](REPORT_V33.md#why-the-seeds-differ)
+- **Corrections:** the p-values below 0.001 in the entry "V3.3 on development, three seeds" treat 26 near-identical tasks as separate evidence. By family, V3.3 minus V2 is -7.8 points, with a 95% interval from -22.0 to +0.8. The report also claimed too much about forgetting, the new exercises and the causes of the wrong start. All four points are corrected there.
+- **Limits:** this computer has no COBOL compiler or PyTorch, so training, generation and compilation were not repeated.
+- **Time and cost:** no Modal cost.
+- **Notes and decision:** Luca approved test C, the same V3.3 data in random order, for about $1.75. The final test stays unused. [Full write-up](https://claude.ai/artifact/QhjaphfLC3R6oo17rM4aq5)
 
 ## Cost of the V3.3 experiment
 

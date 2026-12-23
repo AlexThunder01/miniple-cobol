@@ -11,7 +11,8 @@ This report describes the V3.3 experiment in detail. The models are trained and 
 - **Main measure:** Pass@1, the share of tasks where the single answer compiles and passes every case.
 - **Main comparison:** V3.3 against V2 family sampling on 100 new tasks that no model has seen.
 - **Result so far:** on development, V3.3 solves **fewer** tasks than V2 with every seed (2, 23 and 3 of 260, against 31, 30 and 28), and fewer of its programs compile.
-- **Why:** V3.3 has too few short exercises that start directly with the program logic, and its new long exercises bring no gain. [Two controlled tests](#two-controlled-tests) support this.
+- **How solid this is:** the drop in programs that compile is clear. The drop in solved tasks comes almost entirely from one family of 26 near-identical additions.
+- **Why:** V3.3 has few short exercises that start directly with the program logic, and they come early in training. On development, its new long exercises bring no gain. [Two controlled tests](#two-controlled-tests) support this, but they do not separate the mix of exercises from their order.
 - **Fixed before training:** the test, the cases, the scoring rules, the seeds and the models to compare.
 
 ## Why another experiment
@@ -124,6 +125,16 @@ The adjusted pass rate leaves out the 5 tasks that a program without logic solve
 
 **Most of the lost tasks belong to one family.** `DEC-ADD` asks 26 times to add two decimal numbers. V2 solves 25 or 26 of them, and V3.3 solves 0, 17 and 0. Outside this family both recipes solve very little: V3.3 solves 2, 6 and 3 tasks, and V2 solves 5, 4 and 3.
 
+**Only the drop in compiled programs is certain.** The 26 additions are almost one task counted 26 times, so we also calculate the interval by family. V3.3 minus V2, over the three seeds:
+
+| Measure | Difference in points | 95% interval, by family |
+|---|---:|---|
+| Tasks solved | -7.8 | -22.0 to +0.8 |
+| Tasks solved without `DEC-ADD` | -0.1 | -1.5 to +1.2 |
+| Programs that compile | -26.9 | -36.7 to -14.3 |
+
+The p-values below 0.001 in the run log treat the 26 additions as separate evidence, so they are too strong. `python scripts/analisi_semi.py` prints these numbers.
+
 **The drop is not only in that family.** V3.3 programs compile in 141 to 147 tasks, against 212 to 220 for V2. With seed 1337, the most common errors are variables that were never declared and loops that were never closed.
 
 **V3.3 writes loops where none are needed.** The solutions of 111 development tasks have no loop. V3.3 adds one in 94, 56 and 54 of them, and V2 in 7, 12 and 7. For example, to add two numbers, seed 1337 writes three loops and never adds them.
@@ -189,15 +200,46 @@ Practice may not be the whole story. V2 row saw 180 such examples and solved 7 o
 
 Without the three large decimal families, 184 tasks remain. V2 solves 4.0 of them on average and V3.3 solves 3.7. They beat a program without logic in 7.3 and 7.0 tasks. The 2,451 new exercises brought **no visible gain** there.
 
+This holds for development only. Development comes from the same source as the older exercises and has none of the new families, so it cannot show a gain on the new kinds of logic.
+
 ### Why the seeds differ
 
-Seed 1338 gives the right start a chance of 60% on the addition tasks, and seeds 1337 and 1339 give it 45% and 38%. The model always picks the most likely option, so a small difference decides almost all 26 tasks together. Seed 1338 is not a better model in general: outside this family it solves 6 tasks, and the others solve 2 and 3.
+In V3.3 the seed changes only the order of the exercises. The starting weights are the same and the model has no dropout. Three things turn a different order into a very different score:
+
+1. **The first line.** Seed 1338 gives the right start a chance of 60% on the addition tasks, and seeds 1337 and 1339 give it 45% and 38%. The model always picks the most likely option, so a small difference decides almost all 26 tasks together.
+2. **The formula.** In tests A and B below, every seed starts all 26 additions the right way, and the score still goes from 1 to 26. There the seeds differ in the formula they write.
+3. **The selected checkpoint.** The chance of the right start on the additions moves a lot within one run:
+
+   | Seed | About update 60 | Update 168 | Update 219 |
+   |---|---:|---:|---:|
+   | 1337 | 37% | 45%, selected | 25% |
+   | 1338 | 89% | not measured | 60%, selected |
+   | 1339 | 8% | 38%, selected | 54% |
+
+   With seed 1339, the last checkpoint gives the right start more than 50% on 25 of the 26 additions, and the selected one on none. Their development losses are close, 0.3311 and 0.3218. The additions hold 2.5% of the tokens in that loss, so the selection hardly sees them.
+
+Seed 1338 is not a better model in general: outside this family it solves 6 tasks, and the others solve 2 and 3.
+
+### The order of the exercises
+
+The one-pass order takes one exercise per family in each round. Most older families have one or two exercises and most new ones have four, so the older families run out first.
+
+| Part of the training | Examples that start directly | New exercises |
+|---|---:|---:|
+| First 1,000 examples | 14% to 17% | 51% to 54% |
+| Last 2,000 examples | about 1% | 70% to 89% |
+
+None of the 2,451 new exercises starts directly. The loss counts tokens, so short exercises also weigh little: those that start directly hold 1.5% of the V3.3 answer tokens, against about 10% in V2.
+
+The code follows the plan, so this is a flaw in the plan and not a bug. Tests A and B change the mix and the order together, so they cannot say how much the order matters. Test C uses the same V3.3 data in random order to find out.
 
 ### What we ruled out
 
 - **A mistake in the scoring or the chat format.** The prompts are the same as for V2, and answers from an interrupted run came out identical.
-- **Forgetting the short exercises.** V3.3 meets most of them in the first 1,500 examples. Its loss on 60 of them keeps falling or stays level until the end, so it does not forget them. It learns them less well than V2: about 0.13 against 0.06.
 - **Copying the new exercises.** Only 2% to 4% of the word sequences in the answers come only from them.
+- **A coding error.** A second Claude review on 2026-12-23 recalculated the token counts, training orders, learning rates and checkpoint choices, and scored the V3.3 answers again with separate code. It found no error that changes a result.
+
+**Not ruled out: forgetting how to start short answers.** V3.3 meets most short exercises in the first 1,500 examples. Its average loss on 60 of them keeps falling or stays level, about 0.13 at the end against 0.06 for V2. That average hides the first line. With seed 1338 the chance of the right start on the 81 tasks fell from 88% to 57% during training, but with seed 1339 it rose from 8% to 53%.
 
 ### Two controlled tests
 
@@ -217,9 +259,9 @@ Mean of three seeds on development v2.2, with the lowest and highest seed in bra
 | Solved outside the decimal families, of 184 | 4.0 (3 to 5) | 3.7 (2 to 6) | 4.7 (3 to 6) | 5.7 (3 to 7) |
 | Mean family pass rate | 4.1% | 2.6% | 4.5% | 4.3% |
 
-**The wrong start is explained.** Both tests bring it back to the level of V2, and more programs compile. V3.3 had too few examples that start directly, and most of them came early.
+**The wrong start can be repaired.** Both tests bring it back to about the level of V2, and more programs compile. V3.3 had few examples that start directly, and most of them came early. These tests do not tell which of the two matters more.
 
-**The new exercises do not help.** Test B has none of them and does at least as well as test A on almost every row. The differences between A and B are smaller than those between seeds, so we cannot say that the new exercises do harm.
+**On development, the new exercises do not help.** Test B has none of them and does at least as well as test A on almost every row. The differences between A and B are smaller than those between seeds, so we cannot say that the new exercises do harm.
 
 **Simple formulas stay unreliable.** The additions go from 1 to 26 depending on the seed. Test A saw about as many one-operation examples as V2 (256 and 262 on average), but they were the same 71 exercises repeated. Repeating them is not enough. V2 had many variants with other numbers and wordings, and V3.3 dropped 337 of them. That could be the reason, but V2 row had the variants too and solved only 7 additions, so it is not proven.
 
@@ -240,7 +282,10 @@ The new version should be compared with test B over three seeds, not only with V
 
 ## Limits
 
-- **One change is not isolated.** Data, order and amount of training change together.
+- **One change is not isolated.** Data, order and amount of training change together. V3.3 also shows each older exercise once, while V2 repeated each family about four times.
+- **Development favors the older exercises.** It comes from the same source, so it says little about the new kinds of logic. The checkpoints are also selected on it.
+- **The final test may not separate the models.** Outside the additions they solve 1% to 3% of the development tasks. A model that solves 3% of tasks gets 6 or more out of 100 only 8% of the time, and 6 wins are the least needed for a clear result.
+- **Some new exercises declare variables they never use.** They are 372 of 2,451. The programs work, but they teach a bad habit.
 - **The test comes from the same source as the data.** Claude wrote both the training tasks and the test, so the test may favor a familiar style. We checked it for copies and close tasks.
 - **The new metrics came after V2.** We chose them after seeing the V2 results, so on V2 answers they only describe. For V3.3 they were fixed before training.
 - **Development is uneven.** Three families hold 76 of the 260 tasks. Read the mean family pass rate next to Pass@1.
@@ -256,3 +301,5 @@ The new version should be compared with test B over three seeds, not only with V
 | 2026-12-22 | Leave a task out of the adjusted rate when a program without logic solves it | The rate has no meaning there |
 | 2026-12-22 | Freeze the test and the rules before training | The results cannot influence them |
 | 2026-12-22 | Add development cases and keep v2.1 unchanged | Fewer lucky passes, and the V2 numbers stay comparable |
+| 2026-12-23 | Train V3.3 again in random order, three seeds, development only (test C) | The planned order puts most short exercises early, and its effect is unknown |
+| 2026-12-23 | Correct four conclusions of this report after a second review | They were stronger than the evidence |
