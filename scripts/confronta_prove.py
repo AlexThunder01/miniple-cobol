@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare V2, V3.3 and the two controlled tests on development v2.2.
+"""Compare V2, V3.3 and the three controlled tests on development v2.2.
 
 It prints one row per seed and the mean of each recipe, from saved results.
 """
@@ -47,6 +47,7 @@ def main():
     }
     for label, name in (
         ("V3.3", "famiglie-v33"), ("A, more short", "prova-short"), ("B, only older", "prova-older"),
+        ("C, random", "prova-random"),
     ):
         recipes[label] = [
             (f"v33/{name}-s{seed}", RUNS / f"v33/{name}-s{seed}-dev/dev.jsonl",

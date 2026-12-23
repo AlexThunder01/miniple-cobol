@@ -12,7 +12,8 @@ This report describes the V3.3 experiment in detail. The models are trained and 
 - **Main comparison:** V3.3 against V2 family sampling on 100 new tasks that no model has seen.
 - **Result so far:** on development, V3.3 solves **fewer** tasks than V2 with every seed (2, 23 and 3 of 260, against 31, 30 and 28), and fewer of its programs compile.
 - **How solid this is:** the drop in programs that compile is clear. The drop in solved tasks comes almost entirely from one family of 26 near-identical additions.
-- **Why:** V3.3 has few short exercises that start directly with the program logic, and they come early in training. On development, its new long exercises bring no gain. [Two controlled tests](#two-controlled-tests) support this, but they do not separate the mix of exercises from their order.
+- **Why:** mostly the order of the exercises. The planned order put most short exercises early. With the same data in random order, V3.3 solves 17, 31 and 30 tasks and about 205 programs compile, close to V2. [Test C](#test-c-the-same-data-in-random-order)
+- **What we still cannot show:** that V3.3 is better than V2. In random order the two are level on development.
 - **Fixed before training:** the test, the cases, the scoring rules, the seeds and the models to compare.
 
 ## Why another experiment
@@ -231,7 +232,7 @@ The one-pass order takes one exercise per family in each round. Most older famil
 
 None of the 2,451 new exercises starts directly. The loss counts tokens, so short exercises also weigh little: those that start directly hold 1.5% of the V3.3 answer tokens, against about 10% in V2.
 
-The code follows the plan, so this is a flaw in the plan and not a bug. Tests A and B change the mix and the order together, so they cannot say how much the order matters. Test C uses the same V3.3 data in random order to find out.
+The code follows the plan, so this is a flaw in the plan and not a bug. Tests A and B change the mix and the order together, so they cannot say how much the order matters. [Test C](#test-c-the-same-data-in-random-order) changes only the order and shows that it explains most of the drop.
 
 ### What we ruled out
 
@@ -259,7 +260,7 @@ Mean of three seeds on development v2.2, with the lowest and highest seed in bra
 | Solved outside the decimal families, of 184 | 4.0 (3 to 5) | 3.7 (2 to 6) | 4.7 (3 to 6) | 5.7 (3 to 7) |
 | Mean family pass rate | 4.1% | 2.6% | 4.5% | 4.3% |
 
-**The wrong start can be repaired.** Both tests bring it back to about the level of V2, and more programs compile. V3.3 had few examples that start directly, and most of them came early. These tests do not tell which of the two matters more.
+**The wrong start can be repaired.** Both tests bring it back to about the level of V2, and more programs compile. V3.3 had few examples that start directly, and most of them came early. These two tests do not tell which of the two matters more. Test C below does.
 
 **On development, the new exercises do not help.** Test B has none of them and does at least as well as test A on almost every row. The differences between A and B are smaller than those between seeds, so we cannot say that the new exercises do harm.
 
@@ -267,9 +268,39 @@ Mean of three seeds on development v2.2, with the lowest and highest seed in bra
 
 **No recipe goes clearly beyond V2.** With each family counted once, tests A and B are level with V2. Outside the decimal families, every recipe solves 2 to 7 of 184 tasks. Fixing the mix repairs what V3.3 lost, but does not teach the model harder logic.
 
+### Test C: the same data in random order
+
+Test C trains on the 3,500 V3.3 exercises, each exactly once, in plain random order. The data, the tokens, the 219 updates and the settings are the same as in V3.3. **Only the order changes.** We ran the same three seeds.
+
+| Mean of three seeds, development v2.2 | V2 family | V3.3, planned order | Test C, random order |
+|---|---:|---:|---:|
+| Right start, of 81 tasks | 78 (75 to 79) | 23 (13 to 42) | 67 (57 to 75) |
+| Compiles, of 260 | 215 (212 to 220) | 145 (141 to 147) | 205 (199 to 215) |
+| Pass@1, of 260 | 29.7 (28 to 31) | 9.3 (2 to 23) | 26.0 (17 to 31) |
+| Additions solved, of 26 | 25.7 (25 to 26) | 5.7 (0 to 17) | 20.3 (11 to 25) |
+| Other tasks solved, of 234 | 4.0 (3 to 5) | 3.7 (2 to 6) | 5.7 (5 to 6) |
+| Mean family pass rate | 4.1% | 2.6% | 4.6% |
+
+Differences in points, with a 95% interval by family:
+
+| Comparison | Programs that compile | Tasks solved | Tasks solved without `DEC-ADD` |
+|---|---:|---:|---:|
+| Test C minus V3.3 | +22.9 (+12.3 to +30.5) | +6.4 (0.0 to +17.2) | +0.9 (-0.3 to +2.5) |
+| Test C minus V2 | -4.0 (-8.3 to +0.4) | -1.4 (-5.4 to +2.3) | +0.7 (-1.1 to +2.7) |
+
+**The order caused most of the drop.** With the same exercises, about 60 more programs compile and the right start comes back. Only 6% of the examples start directly in both cases, so a larger share is not needed when they are spread over the whole training.
+
+**The low V3.3 scores came mainly from a flaw in our training plan, not from the data.** The planned order seemed fair, because every family appears in each round, but it left mostly new and long exercises for the end.
+
+**V3.3 is still not better than V2.** In random order the two recipes are level, and the small differences are within chance. Outside the additions, every recipe solves only a few tasks.
+
+**The seeds still differ.** Test C solves 17, 31 and 30 tasks. Again the gap comes from the additions, with 11, 25 and 25 solved. Outside them the seeds solve 6, 6 and 5.
+
+The development loss hardly shows any of this. It is 0.302 to 0.307 for test C and 0.312 to 0.322 for V3.3, and it was still falling at the last checkpoint of every test C run.
+
 ### What the new training data should look like
 
-These are suggestions from development. The final test was not used.
+These are suggestions from development, written after tests A and B. The final test was not used. **Test C changes them:** use random order first, and treat points 1, 4 and 5 as open, because V3.3 does as well as its older exercises alone once its order is random.
 
 1. **Start from the 1,049 older exercises**, the recipe of test B.
 2. **Add about 1,000 new short and medium exercises**: one formula, one condition or one loop. Cover the four operations, whole and decimal numbers.
@@ -278,7 +309,7 @@ These are suggestions from development. The final test was not used.
 5. **Leave out most of the new long exercises.** Add them back only if a test shows a gain.
 6. **Keep the development families out**, including the plain addition of two decimals. Otherwise the results on development would mean nothing.
 
-The new version should be compared with test B over three seeds, not only with V3.3. Use the mean family pass rate and the tasks outside the decimal families next to Pass@1, because the 26 additions can change the total by chance.
+The new version should be compared with tests B and C over three seeds, not only with V3.3. Use the mean family pass rate and the tasks outside the decimal families next to Pass@1, because the 26 additions can change the total by chance.
 
 ## Limits
 

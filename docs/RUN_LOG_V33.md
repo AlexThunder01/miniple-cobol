@@ -16,8 +16,8 @@ The V2 experiment and the preparation up to the review of the new test are in th
 | Study why V3.3 does worse | Done 2026-12-23 |
 | Test the two likely causes with new training runs | Done 2026-12-23 |
 | Check the code and the logic of the whole V3.3 path | Done 2026-12-23 |
-| Test the order of the exercises (test C) | Running since 2026-12-23 |
-| Run four models once on final test V3 | On hold until the training data is improved |
+| Test the order of the exercises (test C) | Done 2026-12-23 |
+| Run four models once on final test V3 | On hold until Luca chooses which V3.3 recipe takes the test |
 
 ## How to add an entry
 
@@ -250,6 +250,50 @@ Copy this template and fill in every field with measured values.
 - **Time and cost:** no Modal cost.
 - **Notes and decision:** Luca approved test C, the same V3.3 data in random order, for about $1.75. The final test stays unused. [Full write-up](https://claude.ai/artifact/QhjaphfLC3R6oo17rM4aq5)
 
+### 2026-12-23 13:28 CET · Controlled test C, random order
+
+- **Who:** Claude, approved by Luca.
+- **Goal:** Find out how much of the V3.3 drop comes from the order of the exercises.
+- **Where:** Modal, three A10G GPUs at the same time, one per seed. CPU for the scoring.
+- **Revision:** `0a1ba7b` for training and `4dac130` for the answers. Only documents and one analysis script changed between the two.
+- **Commands:** once per seed, then the comparison. `--arm righe` with `--one-pass` shuffles all the exercises, so no code was changed.
+
+  ```bash
+  modal run --detach scripts/modal_app.py::pilot --steps 0 --one-pass --dataset v3.3 --arm righe --seed 1337 --name prova-random-s1337
+  modal run --detach scripts/modal_app.py::dev_eval --checkpoint runs/prova-random-s1337 --name prova-random-s1337
+  python scripts/confronta_prove.py
+  python scripts/analisi_semi.py
+  ```
+
+- **Config:** 219 updates, 2,444,186 input positions and 1,143,416 assistant targets per seed, as in V3.3. Every example is read once. The configuration differs from V3.3 only in the order.
+- **Outputs:** `runs/v33/prova-random-s<seed>/` and `runs/v33/prova-random-s<seed>-dev/`. The checkpoints are on the Modal volume under `runs/prova-random-s<seed>/`.
+- **Development loss at the four checkpoints.** The last one is selected in every run.
+
+  | Seed | 25% | 50% | 75% | 100% |
+  |---|---:|---:|---:|---:|
+  | 1337 | 0.4182 | 0.3723 | 0.3247 | **0.3023** |
+  | 1338 | 0.4161 | 0.3596 | 0.3093 | **0.3065** |
+  | 1339 | 0.4187 | 0.3392 | 0.3276 | **0.3063** |
+
+  | Seed | Selected checkpoint | SHA-256 |
+  |---|---|---|
+  | 1337 | `step-219.pt` | `1a6ecb8ecf5790264937a55038b7cc724943a7ca9e6b25e52d023e4b9b1e70b5` |
+  | 1338 | `step-219.pt` | `b46389f1db054e0ef0395c74cb32e6ccc399a63146e346f799d9c6baae3986ae` |
+  | 1339 | `step-219.pt` | `5f6827ced0237743241bcd2a3cfa6eac251701f3fa26acd2ee8d52e60b011621` |
+
+- **Results on v2.2:**
+
+  | Seed | Pass@1 | Compiles | Right start, of 81 | Additions, of 26 | Other tasks, of 234 |
+  |---|---:|---:|---:|---:|---:|
+  | 1337 | 17/260 | 215 | 75 | 11 | 6 |
+  | 1338 | 31/260 | 199 | 57 | 25 | 6 |
+  | 1339 | 30/260 | 200 | 68 | 25 | 5 |
+
+  On v2.1 the three runs solve 20, 31 and 31 tasks.
+- **Checks:** each order is the seeded shuffle of the 3,500 exercises, the answers come from the selected checkpoints, and separate code gives the same scores.
+- **Time and cost:** 320, 322 and 311 seconds of training, then 771, 967 and 1,051 seconds of generation. $1.66 in the Modal billing report, read just after the runs ended. No interruptions.
+- **Notes and decision:** the order explains most of the V3.3 drop. In random order V3.3 is level with V2 on development, not better. [Findings](REPORT_V33.md#test-c-the-same-data-in-random-order). The final test stays unused. Luca decides whether the random-order recipe replaces the planned one there.
+
 ## Cost of the V3.3 experiment
 
 | Date | Runs | Cost |
@@ -258,5 +302,6 @@ Copy this template and fill in every field with measured values.
 | 2026-12-22 | Training, development and general ability, with the interruptions | $3.40 |
 | 2026-12-23 | Diagnosis on CPU | $2.10 |
 | 2026-12-23 | Controlled tests A and B, six runs | about $3.50 |
+| 2026-12-23 | Controlled test C, three runs | $1.66 |
 
 The values come from the Modal billing report, which also counts CPU and memory.

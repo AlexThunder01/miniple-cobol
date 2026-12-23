@@ -190,6 +190,28 @@ python scripts/confronta_modelli.py --new replications/v33/finale-v3/famiglie-v3
 
 Repeat the comparison with `base.json` and `righe-v2.json` as `--old`.
 
+## Optional: V3.3 in random order (test C)
+
+This is the test that showed how much the order of the exercises matters. It uses the same data, with `--arm righe` instead of `--arm famiglie`. It costs about $0.55 per seed. Run both commands for seeds 1337, 1338 and 1339:
+
+```powershell
+modal run scripts/modal_app.py::pilot --steps 0 --one-pass --dataset v3.3 --arm righe --seed 1337 --name prova-random-s1337
+```
+
+```powershell
+modal run scripts/modal_app.py::dev_eval --checkpoint runs/prova-random-s1337 --name prova-random-s1337
+```
+
+Compare all the recipes from the results saved in `runs/v33/`:
+
+```powershell
+python scripts/confronta_prove.py
+```
+
+```powershell
+python scripts/analisi_semi.py
+```
+
 ## 6. Save the evidence
 
 Copy the downloaded files from `replications/v33/` to `runs/v33/`. Do not add checkpoints, which are too large for Git. Then fill in the [run log](RUN_LOG_V33.md) and the tables in the [report](REPORT_V33.md), and commit.

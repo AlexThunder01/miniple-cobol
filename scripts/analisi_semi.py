@@ -76,6 +76,8 @@ def main():
     print("\nDifference in points, with a 95% interval over families: solved, solved without the additions, compiled")
     pairs = [(label, "V2 family") for label in recipes if label != "V2 family"]
     pairs += [(label, "V3.3") for label in recipes if label.startswith(("A", "B", "C"))]
+    if {"B, only older", "C, random order"} <= recipes.keys():
+        pairs.append(("C, random order", "B, only older"))
     for new, old in pairs:
         a, b = recipes[new], recipes[old]
         print(
