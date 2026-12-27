@@ -441,6 +441,18 @@ Copy this template and fill in every field with measured values.
 - **Time and cost:** 717 and 703 GPU seconds. $0.66 in the Modal billing report, read just after the runs.
 - **Notes and decision:** exploratory. Both models fail on most exercises they trained on, so weak learning comes before weak generalization. It changes no model or choice.
 
+### 2026-12-27 18:53 CET · Three epochs of V3.3, plan written before the runs
+
+- **Who:** Claude. Luca asked why V3.3 had only one epoch and chose three seeds, for about $3.
+- **Goal:** See whether reading each V3.3 exercise three times helps on development, and whether the model then learns its training exercises better.
+- **Runs:** V3.3 in random order for 3 epochs, seeds 1337, 1338 and 1339, from the base model. Each epoch has a new random order. The first one is the order of test C with the same seed.
+- **Config:** as in test C, with 10,500 examples, 657 updates and 7,332,558 input positions per run. The learning rate falls over all three epochs. So the first epoch is not a copy of test C.
+- **Main comparison:** Pass@1 on development v2.2 for the checkpoint with the lowest development loss, as in all other runs. The trainer saves checkpoints after 0.75, 1.5, 2.25 and 3 epochs. The comparison is with test C and V2 family, three seeds each, with intervals by family.
+- **Learning check:** the last checkpoint of seed 1337 answers the 200 exercises seen in training, because it has had all three epochs. One-epoch V3.3 solves 18 of them.
+- **If the loss selects an earlier checkpoint for seed 1337:** its last checkpoint also answers the development tasks, as a secondary result.
+- **Expected cost:** about $2.85, from the times of test C, plus about $0.40 for the secondary result.
+- **Status:** exploratory, because the test was chosen after all other results. The final tests are not used.
+
 ## Cost of the V3.3 experiment
 
 | Date | Runs | Cost |
