@@ -459,6 +459,76 @@ def pass_k(checkpoint: str, name: str, split: str = "dev", samples: int = 10, pa
     list(score_sample.starmap((folder, cases, index) for index in range(samples)))
 
 
+@app.function(cpu=1, memory=2048, timeout=1200)
+def seen_cases_part(part: int, parts: int):
+    import json
+    import sys
+
+    sys.path[:0] = [f"{REPO}/scripts", f"{REPO}/dati/preparazione"]
+    import esercizi_visti
+
+    started = time.monotonic()
+    report = esercizi_visti.cases_part(part, parts)
+    print(f"[part {part}] {time.monotonic() - started:.0f} s", flush=True)
+    return json.dumps(report)
+
+
+@app.local_entrypoint()
+def seen_cases(parts: int = 10):
+    # Cases for the training exercises in dati/preparazione/esercizi-visti.
+    import json
+
+    out = LOCAL / "dati/preparazione/esercizi-visti/casi.jsonl"
+    if out.exists():
+        raise FileExistsError(out)
+    done = {}
+    for report in seen_cases_part.starmap((part, parts) for part in range(parts)):
+        done.update((row["task_id"], row) for row in json.loads(report))
+    with (out.parent / "esercizi.jsonl").open(encoding="utf-8") as file:
+        order = [json.loads(line)["task_id"] for line in file]
+    text = "".join(json.dumps(done[task], ensure_ascii=False) + "\n" for task in order)
+    out.write_text(text, encoding="utf-8", newline="\n")
+    print(out)
+
+
+@app.function(gpu="A10G", volumes={VOL: volume}, cpu=4, memory=16384, timeout=3600)
+def generate_seen(checkpoint: str, out: str):
+    started = time.monotonic()
+    link_weights()
+    target = volume_path(out)
+    if target.exists():
+        raise FileExistsError(target)
+    # As in generate: a restarted call begins again, and saves only full files.
+    local = Path(tempfile.mkdtemp()) / target.name
+    try:
+        sh(shlex.join([
+            "python", "scripts/esercizi_visti.py", "generate",
+            "--checkpoint", str(volume_path(checkpoint)), "--out", str(local),
+        ]))
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(local, target)
+    finally:
+        volume.commit()
+        gpu_report(started, f"generate {out}")
+
+
+@app.function(volumes={VOL: volume}, cpu=4, memory=4096, timeout=3600)
+def score_seen(answers: str, out: str):
+    volume.reload()
+    sh(shlex.join([
+        "python", "scripts/esercizi_visti.py", "score",
+        "--generazioni", str(volume_path(answers)), "--out", str(volume_path(out)),
+    ]))
+    volume.commit()
+
+
+@app.local_entrypoint()
+def seen_eval(checkpoint: str, name: str):
+    folder = f"runs/visti/{name}"
+    generate_seen.remote(checkpoint=checkpoint, out=f"{folder}/answers.jsonl")
+    score_seen.remote(answers=f"{folder}/answers.jsonl", out=f"{folder}/score.json")
+
+
 @app.function(volumes={VOL: volume}, cpu=8, memory=8192, timeout=1800)
 def task_loss_part(checkpoint: str):
     import json
