@@ -407,6 +407,16 @@ Copy this template and fill in every field with measured values.
 - **Time and cost:** 656 GPU seconds for V2 family and 1,176 for V3.3. $1.00 in the Modal billing report, read just after the runs.
 - **Notes and decision:** the conclusion does not change. No recipe solves a task on this test, even with 10 tries.
 
+### 2026-12-27 · Closeness to the training solutions (no GPU)
+
+- **Who:** Claude, after Luca asked for a metric on generalization.
+- **Goal:** See whether the models solve only tasks that look like their training exercises.
+- **Where:** Luca's computer, from saved orders, answers and scores.
+- **Command:** `python scripts/vicinanza_training.py`
+- **Config:** V2 family and V3.3 in random order, seed 1337. Only training solutions seen before the chosen checkpoint count: 890 for V2 and 3,500 for V3.3. Closeness is the share of common runs of four symbols (Jaccard), with variable names removed.
+- **Results:** with closeness below 0.5, both models solve 0 of 88 tasks, even within 10 answers. With the same code apart from the names, they solve 31 and 25 of 32 within 10 answers. [Table](REPORT_V33.md#do-the-models-generalize)
+- **Notes and decision:** exploratory, on development only. It shows that success depends on similarity to training. It does not show that the size of the model is the cause.
+
 ## Cost of the V3.3 experiment
 
 | Date | Runs | Cost |

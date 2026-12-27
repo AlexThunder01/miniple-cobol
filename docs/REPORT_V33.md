@@ -210,6 +210,23 @@ Each model wrote 10 answers for each of the 260 development tasks, with temperat
 
 None of the 1,000 answers of either model passes all 12 cases of a task. The best one passes 7. With 0 of 100 tasks solved, the true rate for 10 tries could still be up to about 3.6%. V2 writes programs that compile more often than V3.3 on these new tasks, while on development the two are equal.
 
+### Do the models generalize?
+
+The models solve almost only tasks whose solution looks like one they trained on. For each development task, we compared the reference solution with every training solution that the model had seen. Closeness 1 means the same code with other variable names. We made this comparison on 2026-12-27, from the saved answers.
+
+| Closeness to the nearest training solution | Development tasks | V2: solved with one answer | V2: solved within 10 | V3.3 random: solved with one answer | V3.3 random: solved within 10 |
+|---|---:|---:|---:|---:|---:|
+| Below 0.5 | 88 | 0 | 0 | 0 | 0 |
+| 0.5 to 1 | 140 | 4 | 14 | 5 | 13 |
+| 1, same code with other names | 32 | 27 | 31 | 12 | 25 |
+
+- **Length does not explain the zeros.** Of the 88 distant tasks, 36 have a solution no longer than the median. Neither model solves any of them.
+- **The final test is almost all distant tasks.** On the same scale, 99 of its 100 tasks are below 0.5 for both models, because we removed tasks close to the training data. This fits the zeros there.
+- **Many wrong answers copy a training solution.** On development, this holds for 57 of 229 wrong answers of V2 and 82 of 243 of V3.3, apart from the names. Nearly all are short formulas used for the wrong task.
+- **This does not show that the size of the model is the cause.** We have no larger model trained on the same data. The training data or the amount of training could also limit the models.
+
+Of the 32 tasks in the last row, 26 are the near-identical additions, so that row covers only 7 families. The comparison has one seed per model and was designed after we had seen the results. `python scripts/vicinanza_training.py` prints these numbers.
+
 ### General ability
 
 | Model | Validation loss | HellaSwag | PIQA | ARC-Easy | ARC-Challenge |
