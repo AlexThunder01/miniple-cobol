@@ -219,6 +219,17 @@ python scripts/confronta_prove.py
 python scripts/analisi_semi.py
 ```
 
+## Optional: Pass@5 and Pass@10
+
+Sample 10 answers per development task for two models and score them. It takes about 15 minutes and costs about $0.90 per model.
+
+```powershell
+modal run --detach scripts/modal_app.py::pass_k --checkpoint runs/famiglie --name famiglie --parts 5
+modal run --detach scripts/modal_app.py::pass_k --checkpoint runs/prova-random-s1337 --name prova-random-s1337 --parts 5
+```
+
+[Read the results](EXPERIMENT.md#passk)
+
 ## 6. Save the evidence
 
 Copy the downloaded files from `replications/v33/` to `runs/v33/`. Do not add checkpoints, which are too large for Git. Then fill in the [run log](RUN_LOG_V33.md) and the tables in the [report](REPORT_V33.md), and commit.

@@ -12,7 +12,7 @@ These references support three parts of the Track E project. They cover training
 
 ## Functional evaluation
 
-**Chen et al. (2021).** Mark Chen, Jerry Tworek, Heewoo Jun, et al. *Evaluating Large Language Models Trained on Code.* arXiv preprint 2107.03374. This paper introduces HumanEval and uses execution-based tests and Pass@k for code generation. MiniPLE COBOL reports Pass@1 from one generated completion per task. The checker records format and compilation outcomes and runs the task’s hidden cases. [Preprint](https://arxiv.org/abs/2107.03374)
+**Chen et al. (2021).** Mark Chen, Jerry Tworek, Heewoo Jun, et al. *Evaluating Large Language Models Trained on Code.* arXiv preprint 2107.03374. This paper introduces HumanEval and uses execution-based tests and Pass@k for code generation. MiniPLE COBOL reports Pass@1 from one generated completion per task, and Pass@5 and Pass@10 from 10 sampled answers on development only. The checker records format and compilation outcomes and runs the task’s hidden cases. [Preprint](https://arxiv.org/abs/2107.03374)
 
 **BloopAI.** *COBOLEval: LLM Evaluation for COBOL.* Software and benchmark. This translation of HumanEval supplies the precedent for the project’s COBOL subprogram format. The project also uses COBOLEval for overlap screening. MiniPLE COBOL reports its own development and final-test scores, each tied to its own suite. [Pinned repository revision](https://github.com/BloopAI/COBOLEval/tree/0bb96c3114bb2bb28e221e9d6000614781f8609d)
 

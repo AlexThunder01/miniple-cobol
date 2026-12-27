@@ -18,6 +18,7 @@ The V2 experiment and the preparation up to the review of the new test are in th
 | Check the code and the logic of the whole V3.3 path | Done 2026-12-23 |
 | Test the order of the exercises (test C) | Done 2026-12-23 |
 | Run five models once on final test V3 | Done 2026-12-23: no model solves a task |
+| Measure Pass@5 and Pass@10 on development, two models | Done 2026-12-27: V3.3 is not better than V2 |
 
 ## How to add an entry
 
@@ -359,6 +360,29 @@ Copy this template and fill in every field with measured values.
 - **Notes and decision:** the run came after the final test and changes no model or choice. [Table](REPORT_V33.md#general-ability)
 - **Other work on the same day, without a run:** `scripts/compila_result.py` now also fills the course result files of the two V3.3 models in `docs/risultati/`. The six selected V3.3 checkpoints were downloaded outside the repository, and their SHA-256 values match. Luca uploaded them to the team's Drive folder the same evening. The uploaded copies were not checked again.
 
+### 2026-12-27 14:06 CET · Pass@5 and Pass@10 on development
+
+- **Who:** Claude, approved by Luca with a limit of $4.
+- **Goal:** See how many tasks the models solve when they can try more than once. Until now every run had one answer per task.
+- **Where:** Modal, five A10G GPUs per model at the same time. CPU for the scoring.
+- **Revision:** `3c5fed3`. The runs report `dirty` because the launcher does not upload `replications/`.
+- **Commands:**
+
+  ```bash
+  modal run --detach scripts/modal_app.py::pass_k --checkpoint runs/famiglie --name famiglie --parts 5
+  modal run --detach scripts/modal_app.py::pass_k --checkpoint runs/prova-random-s1337 --name prova-random-s1337 --parts 5
+  python scripts/calcola_pass_k.py --split dev-v2.2 --scores runs/v33/pass-k/famiglie
+  python scripts/calcola_pass_k.py --split dev-v2.2 --scores runs/v33/pass-k/prova-random-s1337 --minus runs/v33/pass-k/famiglie
+  ```
+
+- **Config:** 10 answers per task, temperature 0.8, top-p 0.95, no top-k, sampling seed 1337, at most 1,024 new tokens. Checkpoints `step-144.pt` (`9286cd77…`) and `step-219.pt` (`1a6ecb8e…`). The settings were fixed before any run. A value of 0.85 was committed first and replaced before anything ran.
+- **Trial:** 8 tasks before the full run. With temperature 0, the batch gives the saved answer on 6 of 8 tasks. The other two are long answers that differ, as in earlier repeated runs. Compiling the decoder saved no time on 8 tasks, so the full run does not use it.
+- **Outputs:** `runs/v33/pass-k/`, with every answer, 10 score reports per model and the summaries.
+- **Results:** Pass@1, Pass@5 and Pass@10 are 6.7%, 14.6% and 17.3% for V2 family, and 3.0%, 10.4% and 14.6% for V3.3 in random order. Without the 26 additions they are 1.6%, 5.3% and 8.1%, and 1.1%, 4.2% and 6.4%. The difference between the models is within chance at every k. [Table](REPORT_V33.md#pass5-and-pass10)
+- **Checks:** each model has 2,600 answers, 10 for each task, from the right checkpoint. Separate code that tries every choice of k answers gives the same values.
+- **Time and cost:** 1,817 GPU seconds for V2 family, 1,564 for V3.3 and 286 for the trials. $1.89 in the Modal billing report, read just after the runs.
+- **Notes and decision:** exploratory, after all other results. It changes no model or choice. The final test was not run with several answers.
+
 ## Cost of the V3.3 experiment
 
 | Date | Runs | Cost |
@@ -370,5 +394,6 @@ Copy this template and fill in every field with measured values.
 | 2026-12-23 | Controlled test C, three runs | $1.66 |
 | 2026-12-23 | Final test V3, five models | $1.59 |
 | 2026-12-23 | General ability of V3.3 in random order | $0.09 |
+| 2026-12-27 | Pass@5 and Pass@10 on development, two models | $1.89 |
 
 The values come from the Modal billing report, which also counts CPU and memory.

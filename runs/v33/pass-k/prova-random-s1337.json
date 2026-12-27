@@ -1,0 +1,122 @@
+{
+  "split": "dev-v2.2",
+  "answers_per_task": 10,
+  "tasks": 260,
+  "generation": {
+    "checkpoint_sha256": "1a6ecb8ecf5790264937a55038b7cc724943a7ca9e6b25e52d023e4b9b1e70b5",
+    "prompts_sha256": "97a2800c2e4ea5ac1fa83b76393bc6a440e918dc8803f3b880c6f6a099451fcf",
+    "device": "cuda",
+    "torch": "2.8.0+cu128",
+    "max_new_tokens": 1024,
+    "decoding": "sample t=0.8 top_p=0.95 n=10",
+    "dtype": "torch.bfloat16",
+    "generator_sha256": "0ec07b04b3dcaece63601b4c6d06092ffbb7690de315f4e7c433e8977f4c57ae",
+    "chat_sha256": "d6852353022c4afc632bb235717660f6ec0230bcc1f41611a4b2a1e8d6354367",
+    "miniple_revision": "99aa2da1d91f8873be886a2662cdc4d8d21f2547",
+    "stopping": "assistant_end",
+    "few_shot": 0,
+    "few_shot_format": null
+  },
+  "solved_at_least_once": 38,
+  "correct_answers": 78,
+  "pass": {
+    "@1": {
+      "value": 0.029999999999999995,
+      "low": 0.006637168141592919,
+      "high": 0.06706827309236947,
+      "family_mean": 0.02106984126984127
+    },
+    "@5": {
+      "value": 0.10390720390720391,
+      "low": 0.02723944875107666,
+      "high": 0.22400650907845154,
+      "family_mean": 0.07659608116750974
+    },
+    "@10": {
+      "value": 0.14615384615384616,
+      "low": 0.041666666666666664,
+      "high": 0.30434782608695654,
+      "family_mean": 0.1095995115995116
+    }
+  },
+  "pass_without_additions": {
+    "@1": {
+      "value": 0.01111111111111111,
+      "low": 0.005128205128205127,
+      "high": 0.019653179190751446,
+      "family_mean": 0.019349358974358973
+    },
+    "@5": {
+      "value": 0.04239587572920906,
+      "low": 0.020655270655270654,
+      "high": 0.07131731197151757,
+      "family_mean": 0.07101037851037852
+    },
+    "@10": {
+      "value": 0.0641025641025641,
+      "low": 0.03237410071942446,
+      "high": 0.10526315789473684,
+      "family_mean": 0.1021474358974359
+    }
+  },
+  "compile": {
+    "@1": {
+      "value": 0.7092307692307692,
+      "low": 0.6048672566371681,
+      "high": 0.7865889212827989,
+      "family_mean": 0.6955985347985348
+    },
+    "@5": {
+      "value": 0.948580586080586,
+      "low": 0.8714834172151246,
+      "high": 0.989880214787278,
+      "family_mean": 0.9610376849152359
+    },
+    "@10": {
+      "value": 0.9692307692307692,
+      "low": 0.9159663865546218,
+      "high": 1.0,
+      "family_mean": 0.9761904761904762
+    }
+  },
+  "correct_by_task": {
+    "ARRAY-SUM": 1,
+    "CMPF0RSUM528": 1,
+    "CMPFOM3RSUM861": 1,
+    "CMPMARCNT372": 1,
+    "COUNT-EQUAL": 2,
+    "COUNT-ZERO": 2,
+    "COUNT-ZEROS": 1,
+    "DEC-ADD-001": 1,
+    "DEC-ADD-003": 3,
+    "DEC-ADD-004": 2,
+    "DEC-ADD-005": 1,
+    "DEC-ADD-006": 3,
+    "DEC-ADD-008": 3,
+    "DEC-ADD-009": 2,
+    "DEC-ADD-010": 1,
+    "DEC-ADD-012": 2,
+    "DEC-ADD-013": 4,
+    "DEC-ADD-014": 1,
+    "DEC-ADD-015": 2,
+    "DEC-ADD-016": 2,
+    "DEC-ADD-017": 4,
+    "DEC-ADD-018": 1,
+    "DEC-ADD-019": 2,
+    "DEC-ADD-020": 4,
+    "DEC-ADD-021": 1,
+    "DEC-ADD-022": 2,
+    "DEC-ADD-023": 5,
+    "DEC-ADD-024": 1,
+    "DEC-ADD-025": 1,
+    "DEC-ADD-026": 4,
+    "DEC-PCTOF-009": 1,
+    "INCH-TO-CM": 4,
+    "KG-TO-TONNES": 2,
+    "LAST-DIGIT": 1,
+    "LB-TO-OZ": 2,
+    "LESS-OR-EQUAL-K": 3,
+    "PRESSURE": 3,
+    "V-RTRIM": 1
+  }
+}

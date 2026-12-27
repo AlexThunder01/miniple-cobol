@@ -173,6 +173,31 @@ Every trained model uses seed 1337. V3.3 in random order was added after the dev
 
 **The zeros are not a scoring error.** The reference solutions pass all 1,200 cases with the same scorer, and separate code gives the same result on every case that ran.
 
+### Pass@5 and Pass@10
+
+Pass@1 allows one answer. Pass@k is more forgiving: a task counts as solved if at least one of k answers passes every case. We measured it on 2026-12-27, after the final test, to see how much the models gain from more tries.
+
+Each model wrote 10 answers for each of the 260 development tasks, with temperature 0.8 and top-p 0.95. We fixed these settings before any run. Every value comes from the same 10 answers, with the usual formula for Pass@k. [Method](EXPERIMENT.md#passk)
+
+| Development v2.2, seed 1337 | V2 family | V3.3, random order | Difference in points, 95% interval by family |
+|---|---:|---:|---|
+| One most likely answer, the published Pass@1 | 11.9% | 6.5% | |
+| Pass@1, sampled | 6.7% | 3.0% | -3.7 (-9.7 to +0.1) |
+| Pass@5 | 14.6% | 10.4% | -4.2 (-10.3 to +0.4) |
+| Pass@10 | 17.3% | 14.6% | -2.7 (-6.2 to +0.8) |
+| Pass@1 without the 26 additions | 1.6% | 1.1% | -0.5 (-1.7 to +0.2) |
+| Pass@5 without the 26 additions | 5.3% | 4.2% | -1.1 (-3.4 to +0.7) |
+| Pass@10 without the 26 additions | 8.1% | 6.4% | -1.7 (-5.2 to +1.0) |
+| At least one of 10 programs compiles | 95.0% | 96.9% | +1.9 (-1.3 to +6.6) |
+
+**More tries help, but mostly on easy tasks.** V2 solves 45 of 260 tasks at least once, and 26 of them are the near-identical additions. V3.3 solves 38, with 23 additions. The others are mainly one formula or one short loop, such as inches to centimetres or counting zeros, and most of them succeed in only 1 to 3 of the 10 answers.
+
+**V3.3 is still not better than V2.** Its values are lower at every k, but every interval includes zero.
+
+**Compiling is not the main obstacle.** For about 95% of the tasks, at least one of the 10 programs compiles. The logic is what is missing.
+
+**Limits.** This covers development only, with one seed per model. The sampled Pass@1 is lower than the published one because random choices replace the most likely ones. For each model, two of the tasks solved outside the additions can also be solved by a program without logic. We did not run Pass@k on the final test, whose results we had already seen, so its 0 of 100 describes one answer per task.
+
 ### General ability
 
 | Model | Validation loss | HellaSwag | PIQA | ARC-Easy | ARC-Challenge |
@@ -354,3 +379,4 @@ The new version should be compared with tests B and C over three seeds, not only
 | 2026-12-23 | Train V3.3 again in random order, three seeds, development only (test C) | The planned order puts most short exercises early, and its effect is unknown |
 | 2026-12-23 | Correct four conclusions of this report after a second review | They were stronger than the evidence |
 | 2026-12-23 | Add V3.3 in random order, seed 1337, as a fifth model on the final test and make it the main comparison with V2 family | Test C showed that the planned order had a flaw. Decided after the development results and before any model ran on the test |
+| 2026-12-27 | Measure Pass@5 and Pass@10 on development for V2 family and V3.3 in random order, seed 1337 | Pass@1 does not show whether a model can solve a task with more tries. Exploratory, after all other results |

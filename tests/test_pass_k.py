@@ -9,7 +9,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from calcola_pass_k import ADDITIONS, pass_at_k, read_scores, report  # noqa: E402
+from calcola_pass_k import ADDITIONS, difference, pass_at_k, read_scores, report  # noqa: E402
 from valuta_cobol import LABELS, split_labels  # noqa: E402
 
 TASKS = split_labels("dev-v2.2", LABELS)
@@ -69,6 +69,17 @@ class Report(unittest.TestCase):
         self.assertAlmostEqual(result["pass_without_additions"]["@5"]["value"], 0.5 / 234)
         self.assertEqual(result["compile"]["@1"]["value"], 1)
         self.assertEqual(result["solved_at_least_once"], 2)
+
+    def test_difference_between_two_models(self):
+        other = next(t for t, r in TASKS.items() if r["family_id"] != ADDITIONS)
+        new, old = self.folder / "new", self.folder / "old"
+        for folder, solved in ((new, [{other}] * 2), (old, [{other}, set()])):
+            folder.mkdir()
+            write_scores(folder, solved)
+        rows = difference(new, old, "dev-v2.2", [1, 2])
+        self.assertAlmostEqual(rows["pass"]["@1"]["value"], 0.5 / 260)
+        self.assertAlmostEqual(rows["pass"]["@2"]["value"], 0)
+        self.assertAlmostEqual(rows["compile"]["@1"]["value"], 0)
 
     def test_rejects_reports_that_do_not_belong_together(self):
         for change in (

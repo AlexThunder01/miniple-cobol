@@ -134,6 +134,18 @@ It reports wins (tasks only the new model solves), losses, ties, the Pass@1 diff
 
 Both the interval and the p-value assume independent tasks. Many development tasks share a family, so read them there with caution. Results by group are exploratory. Attribute a difference to the whole training recipe, since the data, the sampling and the token budget all changed.
 
+### Pass@k
+
+Pass@k is the chance that at least one of k answers passes every case. `campiona_cobol.py` samples 10 answers per task, and `valuta_cobol.py` scores each one as usual. `calcola_pass_k.py` then estimates Pass@k for every task as `1 - C(n-c, k) / C(n, k)`, with n answers and c correct ones, and takes the mean over the tasks. The [paper of Chen et al.](https://arxiv.org/abs/2107.03374) introduces this formula. The intervals draw whole families again.
+
+```bash
+modal run --detach scripts/modal_app.py::pass_k --checkpoint runs/famiglie --name famiglie --parts 5
+modal volume get miniple-cobol runs/pass-k/famiglie/dev replications/pass-k/famiglie
+python scripts/calcola_pass_k.py --split dev-v2.2 --scores replications/pass-k/famiglie/dev
+```
+
+Add `--minus` with the folder of a second model to get the paired difference. Sampled Pass@1 is not comparable with the published Pass@1, which uses the most likely answer. [Results](REPORT_V33.md#pass5-and-pass10)
+
 ## 5. Measure general capability retention
 
 Install evaluation dependencies in the same environment and run the full suite with identical batch sizes for the three checkpoints. The loss wrapper calls the course evaluator on the first 262,144 targets and records the exact token counts for variable-length SFT batches. The original course command's `training_tokens` field assumes a fixed number of tokens per update. For SFT checkpoints the wrapper now writes `inherited_training_tokens` (49,999,872,000), `sft_input_positions`, `assistant_targets`, and `training_tokens` as their sum. The archived files in `runs/finale/` were written before this change: there, `training_tokens` of an SFT checkpoint holds only the SFT input positions.

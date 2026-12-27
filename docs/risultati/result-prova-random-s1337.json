@@ -38,7 +38,7 @@
     "optimizer_and_schedule": "AdamW lr 5e-5, weight decay 0.01 on all parameters, clip 1.0, 5% linear warmup, cosine to 5e-6",
     "precision": "bf16 autocast",
     "eval_grid_tokens": "Not the A-D grid: development CE at step 0 and at the first update reaching 25, 50, 75, 100% of 2,444,186 input positions",
-    "all_attempts_gpu_hours": "About 6.6 A10G GPU-hours for the whole V3.3 follow-up, including the controlled tests, final test V3 and runs lost to interruptions. The cost was about $13, including CPU checks. Per-run figures in docs/RUN_LOG_V33.md and PROPOSAL.md. This run's training: 0.09 h."
+    "all_attempts_gpu_hours": "About 7.6 A10G GPU-hours for the whole V3.3 follow-up, including the controlled tests, final test V3, Pass@k and runs lost to interruptions. The cost was about $15, including CPU checks. Per-run figures in docs/RUN_LOG_V33.md and PROPOSAL.md. This run's training: 0.09 h."
   },
   "evaluation": {
     "final_ce": 3.5563077181577682,

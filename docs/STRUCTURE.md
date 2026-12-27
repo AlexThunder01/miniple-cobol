@@ -77,6 +77,7 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 | `valuta_loss.py` | Runs the course validation loss with exact token counts, for the retention comparison. | Retention |
 | `dettaglio_sviluppo.py` | Compares V3.3 with V2 family on development v2.2 for the three seeds, and counts unneeded loops. | Evaluation |
 | `ordini_prova.py`, `confronta_prove.py` | Training orders of controlled tests A and B, and the comparison of tests A, B and C with V2 and V3.3. | Test |
+| `campiona_cobol.py`, `calcola_pass_k.py` | Sample several answers per task on a GPU, and compute Pass@k from their scores. | Evaluation |
 | `analisi_semi.py` | Prints how the seeds differ, the intervals by family and the order of the exercises, from saved results. | Evaluation |
 | `diagnosi_v33.py` | Prints the numbers behind the diagnosis of V3.3, from saved results. | Evaluation |
 | `perdita_per_esercizio.py`, `prova_apertura.py` | Diagnosis tests: loss on each task, and answers continued from a given first line. | Evaluation |
@@ -90,6 +91,7 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 | `test_progetto.py` | CPU tests: masked loss and gradients vs. a padded reference, message boundaries, checkpoint reload after one update, the zero-shot stopping rule of the generator, the settings check of the paired comparison, scorer edge cases (wrong result, wrong signature, `GOBACK` inside a literal). Run with `python -m unittest discover -s tests -v`. |
 | `test_finale_v3.py` | The frozen final test V3 matches its sources and follows its rules. |
 | `test_sviluppo_v22.py` | The frozen development v2.2 cases match their sources, are new, and defeat programs without logic. |
+| `test_pass_k.py` | Pass@k: the formula against a full count, known outcomes, and reports that do not belong together. Needs neither GnuCOBOL nor PyTorch. |
 | `test_metriche.py` | Stepwise metrics: trivial programs, baseline-adjusted pass rate, grouped views, paired comparison, and the V2 counts reproduced from the published scores. Needs neither GnuCOBOL nor PyTorch. |
 
 ## `dati/`: COBOL data

@@ -123,5 +123,6 @@ Each row covers seeds 1337, 1338 and 1339. Positions and targets are per seed. D
 | Test B | Only the 1,049 older exercises, repeated | about 1.92 million and 0.86 million | 0.27 | 0.80 (dev) | Done 2026-12-23 | Dev Pass@1 17, 16 and 31; 176, 221 and 203 compile |
 | Test C | V3.3 data in random order | 2,444,186 and 1,143,416 | 0.26 | 0.84 (dev 0.77, benchmarks 0.07) | Done 2026-12-23 | Dev Pass@1 17, 31 and 30; 215, 199 and 200 compile |
 | Final test V3 | Base, V2 family, V2 row, V3.3 and test C, seed 1337 | 0 and 0 | 0 | 1.12 (incl. 0.11 lost to interruptions) | Done 2026-12-23 | 0/100 for every model; 0, 73, 25, 32 and 29 compile |
+| Pass@k on development | V2 family and test C, seed 1337, 10 sampled answers per task | 0 and 0 | 0 | 1.02 (incl. 0.08 of trials) | Done 2026-12-27 | Pass@10 17.3% and 14.6%; 8.1% and 6.4% without the 26 additions |
 
-Total spend for the follow-up: about $13, including CPU checks and the diagnosis. [Cost table](docs/RUN_LOG_V33.md#cost-of-the-v33-experiment)
+Total spend for the follow-up: about $15, including CPU checks and the diagnosis. [Cost table](docs/RUN_LOG_V33.md#cost-of-the-v33-experiment)
