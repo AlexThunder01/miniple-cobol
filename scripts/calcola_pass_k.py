@@ -24,6 +24,12 @@ ADDITIONS = "F-DEC-ADD-001"
 SAME = ("split", "scorer_sha256", "cases_sha256", "generation", "total")
 
 
+def task_families(split):
+    """Return the family of each task. Final test V3 has none, so each task is its own."""
+    labels = split_labels(split, SPLITS[split][2])
+    return {task: label.get("family_id", task) for task, label in labels.items()}
+
+
 def pass_at_k(n, correct, k):
     if not 0 <= correct <= n or not 1 <= k <= n:
         raise ValueError(f"Invalid counts: n={n}, correct={correct}, k={k}")
@@ -88,8 +94,7 @@ def report(folder, split, ks):
     n = len(reports)
     if reports[0]["split"] != split:
         raise ValueError(f"The reports belong to {reports[0]['split']}")
-    labels = split_labels(split, SPLITS[split][2])
-    families = {task: label["family_id"] for task, label in labels.items()}
+    families = task_families(split)
     passed = counts(reports, "passed")
     compiled = counts(reports, "compiled")
     others = {task: c for task, c in passed.items() if families[task] != ADDITIONS}
@@ -119,7 +124,7 @@ def difference(new, old, split, ks):
         raise ValueError("The two models were sampled with different settings")
     if any(new[0][f] != old[0][f] for f in SAME if f != "generation"):
         raise ValueError("The two models were scored on different cases")
-    families = {t: r["family_id"] for t, r in split_labels(split, SPLITS[split][2]).items()}
+    families = task_families(split)
     rows = {}
     for name, field, keep in (
         ("pass", "passed", lambda task: True),

@@ -9,7 +9,14 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from calcola_pass_k import ADDITIONS, difference, pass_at_k, read_scores, report  # noqa: E402
+from calcola_pass_k import (  # noqa: E402
+    ADDITIONS,
+    difference,
+    pass_at_k,
+    read_scores,
+    report,
+    task_families,
+)
 from valuta_cobol import LABELS, split_labels  # noqa: E402
 
 TASKS = split_labels("dev-v2.2", LABELS)
@@ -69,6 +76,12 @@ class Report(unittest.TestCase):
         self.assertAlmostEqual(result["pass_without_additions"]["@5"]["value"], 0.5 / 234)
         self.assertEqual(result["compile"]["@1"]["value"], 1)
         self.assertEqual(result["solved_at_least_once"], 2)
+
+    def test_tasks_without_a_family_count_on_their_own(self):
+        families = task_families("finale-v3")
+        self.assertEqual(len(families), 100)
+        self.assertTrue(all(task == family for task, family in families.items()))
+        self.assertEqual(len(set(task_families("dev-v2.2").values())), 105)
 
     def test_difference_between_two_models(self):
         other = next(t for t, r in TASKS.items() if r["family_id"] != ADDITIONS)
