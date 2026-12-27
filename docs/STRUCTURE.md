@@ -78,6 +78,7 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 | `dettaglio_sviluppo.py` | Compares V3.3 with V2 family on development v2.2 for the three seeds, and counts unneeded loops. | Evaluation |
 | `ordini_prova.py`, `confronta_prove.py` | Training orders of controlled tests A and B, and the comparison of tests A, B and C with V2 and V3.3. | Test |
 | `campiona_cobol.py`, `calcola_pass_k.py` | Sample several answers per task on a GPU, and compute Pass@k from their scores. | Evaluation |
+| `esercizi_visti.py` | Picks 200 exercises that V2 family and V3.3 in random order trained on, builds their cases in `dati/preparazione/esercizi-visti/`, and compares the results with development. | Evaluation |
 | `vicinanza_training.py` | Compares the solved tasks with how close they are to the training solutions, from saved results. | Evaluation |
 | `analisi_semi.py` | Prints how the seeds differ, the intervals by family and the order of the exercises, from saved results. | Evaluation |
 | `diagnosi_v33.py` | Prints the numbers behind the diagnosis of V3.3, from saved results. | Evaluation |

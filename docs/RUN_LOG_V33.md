@@ -20,6 +20,7 @@ The V2 experiment and the preparation up to the review of the new test are in th
 | Run five models once on final test V3 | Done 2026-12-23: no model solves a task |
 | Measure Pass@5 and Pass@10 on development, two models | Done 2026-12-27: V3.3 is not better than V2 |
 | Repeat it on final test V3, as an exploratory second run | Done 2026-12-27: both models still solve no task |
+| Test two models on 200 exercises they trained on | Done 2026-12-27: V2 solves 35 and V3.3 solves 18 |
 
 ## How to add an entry
 
@@ -417,6 +418,29 @@ Copy this template and fill in every field with measured values.
 - **Results:** with closeness below 0.5, both models solve 0 of 88 tasks, even within 10 answers. With the same code apart from the names, they solve 31 and 25 of 32 within 10 answers. [Table](REPORT_V33.md#do-the-models-generalize)
 - **Notes and decision:** exploratory, on development only. It shows that success depends on similarity to training. It does not show that the size of the model is the cause.
 
+### 2026-12-27 16:34 CET · Exercises seen in training
+
+- **Who:** Claude, approved by Luca with a limit of $1.50.
+- **Goal:** See whether the models fail on new tasks because they do not generalize, or because they did not learn the exercises.
+- **Where:** Modal, one A10G per model. CPU for the cases and the scoring.
+- **Revision:** `a40b6ca`. The exercises and cases were committed before any result.
+- **Commands:**
+
+  ```bash
+  python scripts/esercizi_visti.py select
+  modal run scripts/modal_app.py::seen_cases
+  modal run --detach scripts/modal_app.py::seen_eval --checkpoint runs/famiglie --name famiglie
+  modal run --detach scripts/modal_app.py::seen_eval --checkpoint runs/prova-random-s1337 --name prova-random-s1337
+  python scripts/esercizi_visti.py compare
+  ```
+
+- **Config:** greedy decoding with the frozen generator and scorer. 200 exercises with seed 1337, one per family, from the 564 families that both models had seen before their checkpoint. 1,885 cases, and the training solutions pass all of them. A program without logic passes 11 exercises. Without them, the results are 15.9% and 9.0%.
+- **Outputs:** `dati/preparazione/esercizi-visti/` for the exercises and `runs/v33/visti/` for the answers and scores.
+- **Results:** V2 family solves 35 of 200 and V3.3 in random order 18. [Table](REPORT_V33.md#do-the-models-generalize)
+- **Checks:** separate code recounted the passed cases, the checkpoints and the training orders. No family is also in development.
+- **Time and cost:** 717 and 703 GPU seconds. $0.66 in the Modal billing report, read just after the runs.
+- **Notes and decision:** exploratory. Both models fail on most exercises they trained on, so weak learning comes before weak generalization. It changes no model or choice.
+
 ## Cost of the V3.3 experiment
 
 | Date | Runs | Cost |
@@ -430,5 +454,6 @@ Copy this template and fill in every field with measured values.
 | 2026-12-23 | General ability of V3.3 in random order | $0.09 |
 | 2026-12-27 | Pass@5 and Pass@10 on development, two models | $1.89 |
 | 2026-12-27 | Pass@5 and Pass@10 on final test V3, two models | $1.00 |
+| 2026-12-27 | 200 exercises seen in training, two models | $0.66 |
 
 The values come from the Modal billing report, which also counts CPU and memory.

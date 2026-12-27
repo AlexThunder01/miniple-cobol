@@ -212,7 +212,28 @@ None of the 1,000 answers of either model passes all 12 cases of a task. The bes
 
 ### Do the models generalize?
 
-The models solve almost only tasks whose solution looks like one they trained on. For each development task, we compared the reference solution with every training solution that the model had seen. Closeness 1 means the same code with other variable names. We made this comparison on 2026-12-27, from the saved answers.
+Very little, but this is only part of the problem. The models also fail on most of the exercises they trained on.
+
+#### Exercises the models had seen
+
+On 2026-12-27 we gave both models 200 training exercises, one per family, drawn at random from those that both had seen. They come from the same older corpus as development, and their solutions have a similar length. The answers use the same generator and scorer as Pass@1. Each exercise has up to 10 cases, 1,885 in total.
+
+| Share of tasks solved, one answer, seed 1337 | V2 family | V3.3, random order |
+|---|---:|---:|
+| Exercises seen in training, 200 | 17.5% (12.0 to 23.0) | 9.0% (5.0 to 13.0) |
+| New development tasks, 234 without the additions | 2.1% (0.4 to 4.5) | 2.6% (0.5 to 5.4) |
+| Seen exercises that compile | 89% | 78% |
+
+- **There is a gap between seen and new tasks.** Both models solve a larger share of the exercises they had seen.
+- **Even seen exercises mostly fail.** V2 solves 35 of 200 and V3.3 solves 18. The solved ones are mainly short formulas: with a solution longer than 172 tokens, the development median, V2 solves 2 of 102 and V3.3 solves 1. So the models did not learn most of the exercises well enough to write them again.
+- **When a model solves a seen exercise, it usually repeats the solution.** 29 of the 35 answers of V2 and 14 of the 18 of V3.3 have the same text as the training solution.
+- **V2 had seen these exercises more often.** It read each one 1 to 9 times, with a median of 3, while V3.3 read each one once. This may explain part of the difference between them.
+
+The intervals draw whole families again. The new inputs are small changes of the original ones, and the training solution gives the expected results. With the original cases alone, V2 passes 40 exercises and V3.3 passes 25. `python scripts/esercizi_visti.py compare` prints these numbers.
+
+#### New tasks by closeness to the training data
+
+On new tasks, the models solve almost only tasks whose solution looks like one they trained on. For each development task, we compared the reference solution with every training solution that the model had seen. Closeness 1 means the same code with other variable names. We made this comparison on 2026-12-27, from the saved answers.
 
 | Closeness to the nearest training solution | Development tasks | V2: solved with one answer | V2: solved within 10 | V3.3 random: solved with one answer | V3.3 random: solved within 10 |
 |---|---:|---:|---:|---:|---:|
@@ -223,7 +244,7 @@ The models solve almost only tasks whose solution looks like one they trained on
 - **Length does not explain the zeros.** Of the 88 distant tasks, 36 have a solution no longer than the median. Neither model solves any of them.
 - **The final test is almost all distant tasks.** On the same scale, 99 of its 100 tasks are below 0.5 for both models, because we removed tasks close to the training data. This fits the zeros there.
 - **Many wrong answers copy a training solution.** On development, this holds for 57 of 229 wrong answers of V2 and 82 of 243 of V3.3, apart from the names. Nearly all are short formulas used for the wrong task.
-- **This does not show that the size of the model is the cause.** We have no larger model trained on the same data. The training data or the amount of training could also limit the models.
+- **Neither check shows that the size of the model is the cause.** We have no larger model trained on the same data. The training data or the amount of training could also limit the models.
 
 Of the 32 tasks in the last row, 26 are the near-identical additions, so that row covers only 7 families. The comparison has one seed per model and was designed after we had seen the results. `python scripts/vicinanza_training.py` prints these numbers.
 

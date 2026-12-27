@@ -29,8 +29,8 @@ ARMS = {
 }
 V33_TRAINING_GPU_HOURS = {"famiglie-v33-s1337": 0.09, "prova-random-s1337": 0.09}
 V33_ALL_ATTEMPTS = (
-    "About 8.1 A10G GPU-hours for the whole V3.3 follow-up, including the controlled "
-    "tests, final test V3, Pass@k and runs lost to interruptions. The cost was about $16, "
+    "About 8.5 A10G GPU-hours for the whole V3.3 follow-up, including the controlled "
+    "tests, final test V3, Pass@k, seen exercises and runs lost to interruptions. The cost was about $17, "
     "including CPU checks. Per-run figures in docs/RUN_LOG_V33.md and PROPOSAL.md."
 )
 V33_ARMS = {

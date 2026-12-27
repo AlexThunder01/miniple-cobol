@@ -11,6 +11,7 @@ small changes of the original ones, and the training solution gives the results.
     python scripts/esercizi_visti.py select
     modal run scripts/modal_app.py::seen_cases
     modal run --detach scripts/modal_app.py::seen_eval --checkpoint runs/famiglie --name famiglie
+    python scripts/esercizi_visti.py compare
 
 The frozen generator and scorer do the rest. This script only gives them other files.
 """
@@ -23,6 +24,7 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from statistics import median
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "dati/preparazione"
@@ -235,12 +237,61 @@ def score(rest):
     valuta_cobol.main()
 
 
+def interval(groups, samples=2000):
+    """Percentage of solved tasks and its 95% interval, drawing whole families again."""
+    rng = random.Random(0)
+    share = lambda sample: 100 * sum(map(sum, sample)) / sum(map(len, sample))
+    draws = sorted(share(rng.choices(groups, k=len(groups))) for _ in range(samples))
+    return f"{share(groups):5.1f}% ({draws[int(samples * 0.025)]:.1f} to {draws[int(samples * 0.975)]:.1f})"
+
+
+def compare(folder):
+    """Compare these exercises with development, whose families no model had seen."""
+    from vicinanza_training import ADDITIONS, MODELS, RUNS, outcomes, symbols
+
+    originals = {r["task_id"]: sum(c["source"] == "original" for c in r["cases"]) for r in rows(CASES)}
+    seen = {row["task_id"]: row for row in rows(TASKS)}
+    dev = {row["task_id"]: row for row in rows(DATA / "sviluppo-v2.1/dev.jsonl")}
+    short = median(row["assistant_targets"] for row in dev.values())
+    for name, _, _, _, dev_score, sampled, _ in MODELS:
+        result = outcomes(folder / sampled / "score.json")
+        answers = {r["task_id"]: r["completion"] for r in rows(folder / sampled / "answers.jsonl")}
+        dev_result = outcomes(RUNS / f"{dev_score}.json")
+        same = sum(symbols(answers[t]) == symbols(r["messages"][1]["content"]) for t, r in seen.items())
+        easy = sum(
+            all(c["state"] == "pass" for c in r["cases"][: originals[t]]) and r["compiled"]
+            for t, r in result.items()
+        )
+        print(f"\n{name}: {sum(r['passed'] for r in result.values())} of {len(result)} exercises solved")
+        print(f"  {same} answers equal the training solution, apart from the names")
+        print(f"  {easy} pass the original cases alone")
+        for label, keep in (
+            ("all", lambda row, r: True),
+            ("a program without logic does not pass", lambda row, r: r["trivial_passed"] < r["cases_total"]),
+            (f"solution up to {short:.0f} tokens", lambda row, r: row["assistant_targets"] <= short),
+            ("longer solution", lambda row, r: row["assistant_targets"] > short),
+        ):
+            line = []
+            for tasks, scores in ((seen, result), (dev, dev_result)):
+                groups = {}
+                for task, row in tasks.items():
+                    if keep(row, scores[task]) and row["family_id"] != ADDITIONS:
+                        groups.setdefault(row["family_id"], []).append(scores[task]["passed"])
+                line.append(f"{interval(list(groups.values()))} of {sum(map(len, groups.values()))}")
+            print(f"  {label}: seen {line[0]}, development without the additions {line[1]}")
+        print(f"  compiled: seen {sum(r['compiled'] for r in result.values()) / len(result):.0%}, "
+              f"development {sum(r['compiled'] for r in dev_result.values()) / len(dev_result):.0%}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("select", "generate", "score"))
+    parser.add_argument("command", choices=("select", "generate", "score", "compare"))
+    parser.add_argument("--runs", type=Path, default=ROOT / "runs/v33/visti", help="For compare")
     args, rest = parser.parse_known_args()
     if args.command == "select":
         select()
+    elif args.command == "compare":
+        compare(args.runs)
     else:
         {"generate": generate, "score": score}[args.command](rest)
 
