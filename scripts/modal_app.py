@@ -23,6 +23,7 @@ Examples, from the repository root:
     modal run scripts/modal_app.py::rescore --names famiglie-dev/dev --split dev-v2.2 --out replications/rescore-v2.2
     modal run scripts/modal_app.py::check_final_test --out replications/test-v3/evidence.json
     modal run scripts/modal_app.py::check_dev_cases --out replications/dev-v2.2/evidence.json
+    modal run --detach scripts/modal_app.py::pass_k --checkpoint runs/famiglie --name famiglie
     modal volume get miniple-cobol runs/pilot replications/pilot
 """
 
@@ -399,6 +400,63 @@ def check_final_test(out: str, shards: int = 90):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(evidence, ensure_ascii=False), encoding="utf-8", newline="\n")
     print(path)
+
+
+@app.function(gpu="A10G", volumes={VOL: volume}, cpu=4, memory=16384, timeout=2 * 3600)
+def sample_part(checkpoint: str, folder: str, split: str, part: int, parts: int, options: str):
+    started = time.monotonic()
+    link_weights()
+    target = volume_path(folder) / f"answers-{part}-of-{parts}.jsonl"
+    if target.exists():
+        raise FileExistsError(target)
+    # As in generate: a restarted call begins again, and saves only full files.
+    local = Path(tempfile.mkdtemp()) / target.name
+    try:
+        sh(shlex.join([
+            "python", "scripts/campiona_cobol.py", "--checkpoint", str(volume_path(checkpoint)),
+            "--split", split, "--part", str(part), "--parts", str(parts),
+            "--out", str(local), *shlex.split(options),
+        ]))
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(local, target)
+    finally:
+        volume.commit()
+        gpu_report(started, f"sample {folder} {part}/{parts}")
+
+
+@app.function(volumes={VOL: volume}, cpu=2, memory=2048, timeout=2 * 3600)
+def score_sample(folder: str, split: str, index: int):
+    # The scorer accepts one answer per task, so each answer index gets its own report.
+    import json
+
+    volume.reload()
+    rows = [
+        line
+        for path in sorted(volume_path(folder).glob("answers-*.jsonl"))
+        for line in path.read_text(encoding="utf-8").splitlines(keepends=True)
+        if json.loads(line)["sample"] == index
+    ]
+    with tempfile.TemporaryDirectory() as temporary:
+        answers, out = Path(temporary) / "answers.jsonl", Path(temporary) / "score.json"
+        answers.write_text("".join(rows), encoding="utf-8")
+        sh(shlex.join([
+            "python", "scripts/valuta_cobol.py", "--split", split,
+            "--generazioni", str(answers), "--out", str(out),
+        ]))
+        shutil.copyfile(out, volume_path(folder) / f"score-{index:02}.json")
+    volume.commit()
+
+
+@app.local_entrypoint()
+def pass_k(checkpoint: str, name: str, split: str = "dev", samples: int = 10, parts: int = 4, options: str = ""):
+    # Sample several answers per task and score each one. See calcola_pass_k.py.
+    if checkpoint == "base":
+        checkpoint = LINK
+    folder = f"runs/pass-k/{name}/{split}"
+    options = f"--samples {samples} {options}"
+    list(sample_part.starmap((checkpoint, folder, split, part, parts, options) for part in range(parts)))
+    cases = "dev-v2.2" if split == "dev" else split
+    list(score_sample.starmap((folder, cases, index) for index in range(samples)))
 
 
 @app.function(volumes={VOL: volume}, cpu=8, memory=8192, timeout=1800)
