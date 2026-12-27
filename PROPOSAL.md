@@ -78,7 +78,7 @@ This follow-up was not in the proposal of December 1. We planned it after seeing
 
 - **Question.** Does a larger and more varied training set (3,500 exercises, each read once) improve Pass@1 over V2 family sampling?
 - **New final test.** 100 tasks with 1,200 hidden cases, frozen with the scoring rules on December 22, before V3.3 training. The V2 test had already been examined.
-- **Three extra recipes.** V3.3 did worse than V2 on development. Tests A and B changed the mix of exercises, and test C trained on the same data in random order.
+- **Three extra recipes.** V3.3 did worse than V2 on development. Tests A and B changed the mix of exercises, and test C trained on the same data in random order. Test D, added after all other results, repeated that data for three epochs.
 - **Fifth model on the final test.** The plan had four models: base, V2 family, V2 row and V3.3. On December 23, after the development results and before any model ran on the test, we added V3.3 in random order and made it the main comparison with V2 family.
 - **Outcome.** Every model solves 0 of 100 tasks. The follow-up does not support the idea that more varied data improves Pass@1.
 
@@ -126,5 +126,6 @@ Each row covers seeds 1337, 1338 and 1339. Positions and targets are per seed. D
 | Pass@k on development | V2 family and test C, seed 1337, 10 sampled answers per task | 0 and 0 | 0 | 1.02 (incl. 0.08 of trials) | Done 2026-12-27 | Pass@10 17.3% and 14.6%; 8.1% and 6.4% without the 26 additions |
 | Pass@k on final test V3, exploratory second run | V2 family and test C, seed 1337, 10 sampled answers per task | 0 and 0 | 0 | 0.51 | Done 2026-12-27 | Pass@10 0/100 for both; at least one program compiles for 94 and 83 tasks |
 | Test on 200 training exercises | V2 family and test C, seed 1337 | 0 and 0 | 0 | 0.39 | Done 2026-12-27 | 35 and 18 of 200 solved |
+| Test D | V3.3 data in random order, three epochs | 7,332,558 and 3,430,248 | 0.71 | 1.33 | Done 2026-12-27 | Dev Pass@1 15, 16 and 24; 155, 199 and 228 compile. Last checkpoint of seed 1337: 31 on dev, 56 of 200 seen exercises |
 
-Total spend for the follow-up: about $17, including CPU checks and the diagnosis. [Cost table](docs/RUN_LOG_V33.md#cost-of-the-v33-experiment)
+Total spend for the follow-up: about $20, including CPU checks and the diagnosis. [Cost table](docs/RUN_LOG_V33.md#cost-of-the-v33-experiment)

@@ -76,7 +76,8 @@ All scripts run from the repository root. `miniple_sft.py` is a shared module, t
 | `confronta_esiti.py` | Paired comparison base vs. SFT on the 50 final prompts: tasks gained and lost. | Evaluation |
 | `valuta_loss.py` | Runs the course validation loss with exact token counts, for the retention comparison. | Retention |
 | `dettaglio_sviluppo.py` | Compares V3.3 with V2 family on development v2.2 for the three seeds, and counts unneeded loops. | Evaluation |
-| `ordini_prova.py`, `confronta_prove.py` | Training orders of controlled tests A and B, and the comparison of tests A, B and C with V2 and V3.3. | Test |
+| `ordini_prova.py`, `confronta_prove.py` | Training orders of controlled tests A and B, and the comparison of tests A, B, C and D with V2 and V3.3. | Test |
+| `ordini_epoche.py` | Training orders of test D, three epochs of V3.3 in random order. | Test |
 | `campiona_cobol.py`, `calcola_pass_k.py` | Sample several answers per task on a GPU, and compute Pass@k from their scores. | Evaluation |
 | `esercizi_visti.py` | Picks 200 exercises that V2 family and V3.3 in random order trained on, builds their cases in `dati/preparazione/esercizi-visti/`, and compares the results with development. | Evaluation |
 | `vicinanza_training.py` | Compares the solved tasks with how close they are to the training solutions, from saved results. | Evaluation |
@@ -133,6 +134,8 @@ Claude-authored GnuCOBOL subprogram tasks in COBOLEval format, copied from the o
 | `sviluppo-v2.1/riepilogo.json`, `SHA256SUMS` | Summary and checksums. | Active, frozen |
 | **`sviluppo-v2.2/`** | **2,883 functional cases for the same 260 dev tasks**: the 920 of v2.1 and 1,963 new ones. Read by `valuta_cobol.py --split dev-v2.2`. Prompts stay in v2.1. | **Active, frozen** |
 | `prove-v3.3/` | Training orders of the two controlled tests on V3.3, with checksums. Made by `scripts/ordini_prova.py`. | Test |
+| `epoche-v3.3/` | Training orders of test D, with checksums. Made by `scripts/ordini_epoche.py`. | Test |
+| `esercizi-visti/` | 200 training exercises with 1,885 cases, to test what the models learned. Made by `scripts/esercizi_visti.py`. | Evaluation |
 | `oracoli_v22.py`, `amplia_sviluppo.py` | Python functions and input generators for the new cases, and the script that builds, checks and exports them. | Frozen |
 | `etichette-valutazione.jsonl` | Type of logic for the 260 dev and 50 final tasks, plus dev family IDs. Groups the scores. | Active |
 | `etichetta_valutazione.py` | Writes the labels with the V3.3 training rules. | Regeneration only |

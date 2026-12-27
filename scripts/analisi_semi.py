@@ -19,6 +19,7 @@ RECIPES = (
     ("A, more short", "prova-short"),
     ("B, only older", "prova-older"),
     ("C, random order", "prova-random"),
+    ("D, three epochs", "prova-epoche3"),
 )
 
 
@@ -78,6 +79,8 @@ def main():
     pairs += [(label, "V3.3") for label in recipes if label.startswith(("A", "B", "C"))]
     if {"B, only older", "C, random order"} <= recipes.keys():
         pairs.append(("C, random order", "B, only older"))
+    if {"C, random order", "D, three epochs"} <= recipes.keys():
+        pairs.append(("D, three epochs", "C, random order"))
     for new, old in pairs:
         a, b = recipes[new], recipes[old]
         print(

@@ -219,6 +219,18 @@ python scripts/confronta_prove.py
 python scripts/analisi_semi.py
 ```
 
+## Optional: three epochs (test D)
+
+It costs about $0.80 per seed. Run both commands for seeds 1337, 1338 and 1339, then compare as for test C:
+
+```powershell
+modal run scripts/modal_app.py::pilot --steps 0 --dataset v3.3 --arm righe --seed 1337 --order dati/preparazione/epoche-v3.3/random-3-1337.txt --name prova-epoche3-s1337
+```
+
+```powershell
+modal run scripts/modal_app.py::dev_eval --checkpoint runs/prova-epoche3-s1337 --name prova-epoche3-s1337
+```
+
 ## Optional: Pass@5 and Pass@10
 
 Sample 10 answers per development task for two models and score them. It takes about 15 minutes and costs about $0.90 per model.

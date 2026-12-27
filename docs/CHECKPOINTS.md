@@ -42,6 +42,14 @@ These are the selected checkpoints of the [V3.3 follow-up](REPORT_V33.md). The f
 | V3.3, random order (test C) | 1338 | `prova-random-s1338/step-219.pt` | 2,444,186 | 1,143,416 | `b46389f1db054e0ef0395c74cb32e6ccc399a63146e346f799d9c6baae3986ae` |
 | V3.3, random order (test C) | 1339 | `prova-random-s1339/step-219.pt` | 2,444,186 | 1,143,416 | `5f6827ced0237743241bcd2a3cfa6eac251701f3fa26acd2ee8d52e60b011621` |
 
+These are the selected checkpoints of test D, three epochs in random order. They are only on the Modal volume, not in the Drive folder:
+
+| Seed | File on the volume | SFT input positions | Assistant targets | SHA-256 |
+|---:|---|---:|---:|---|
+| 1337 | `prova-epoche3-s1337/step-328.pt` | 3,670,616 | 1,719,351 | `8782a0a350a31851246cb45b1dad9694298afa1914e99988c8ed0b0c3c7b6db6` |
+| 1338 | `prova-epoche3-s1338/step-329.pt` | 3,676,719 | 1,719,746 | `a28eac7dcffe864be51ab2b08c5a5e1764bfc1f9929e35a87580f572d8aa0d34` |
+| 1339 | `prova-epoche3-s1339/step-493.pt` | 5,505,418 | 2,573,677 | `bbff8d77d61ae76c6a0ba0b880c2b72c8aee94d035214e443fc84cfae425cf6c` |
+
 The hashes of tests A and B are in the `result.json` of each run, under `runs/v33/prova-short-s<seed>/` and `runs/v33/prova-older-s<seed>/`.
 
 The uploaded copies are named `famiglie-v33-s<seed>-step-<n>.pt` and `random-v33-s<seed>-step-<n>.pt`, with a `SHA256SUMS` file. To download the two that ran on the final test from Modal instead, use these commands and check their SHA-256:

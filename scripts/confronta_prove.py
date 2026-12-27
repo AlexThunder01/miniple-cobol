@@ -47,7 +47,7 @@ def main():
     }
     for label, name in (
         ("V3.3", "famiglie-v33"), ("A, more short", "prova-short"), ("B, only older", "prova-older"),
-        ("C, random", "prova-random"),
+        ("C, random", "prova-random"), ("D, 3 epochs", "prova-epoche3"),
     ):
         recipes[label] = [
             (f"v33/{name}-s{seed}", RUNS / f"v33/{name}-s{seed}-dev/dev.jsonl",

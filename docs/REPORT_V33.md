@@ -14,6 +14,7 @@ This report describes the V3.3 experiment in detail. The models are trained and 
 - **On development,** the planned V3.3 solves **fewer** tasks than V2 with every seed (2, 23 and 3 of 260, against 31, 30 and 28), and fewer of its programs compile.
 - **How solid this is:** the drop in programs that compile is clear. The drop in solved tasks comes almost entirely from one family of 26 near-identical additions.
 - **Why:** mostly the order of the exercises. The planned order put most short exercises early. With the same data in random order, V3.3 solves 17, 31 and 30 tasks and about 205 programs compile, close to V2. [Test C](#test-c-the-same-data-in-random-order)
+- **More epochs do not help on new tasks.** With three epochs, the model solves more of the exercises it trained on, but not more new development tasks. [Test D](#test-d-three-epochs)
 - **Fixed before training:** the test, the cases, the scoring rules, the seeds and four of the five models. V3.3 in random order was added later, before the test.
 
 ## Why another experiment
@@ -227,7 +228,7 @@ On 2026-12-27 we gave both models 200 training exercises, one per family, drawn 
 - **There is a gap between seen and new tasks.** Both models solve a larger share of the exercises they had seen.
 - **Even seen exercises mostly fail.** V2 solves 35 of 200 and V3.3 solves 18. The solved ones are mainly short formulas: with a solution longer than 172 tokens, the development median, V2 solves 2 of 102 and V3.3 solves 1. So the models did not learn most of the exercises well enough to write them again.
 - **When a model solves a seen exercise, it usually repeats the solution.** 29 of the 35 answers of V2 and 14 of the 18 of V3.3 have the same text as the training solution.
-- **V2 had seen these exercises more often.** It read each one 1 to 9 times, with a median of 3, while V3.3 read each one once. This may explain part of the difference between them.
+- **V2 had seen these exercises more often.** It read each one 1 to 9 times, with a median of 3, while V3.3 read each one once. This explains at least part of the difference: after three epochs, V3.3 solves 56 of them. [Test D](#test-d-three-epochs)
 
 The intervals draw whole families again. The new inputs are small changes of the original ones, and the training solution gives the expected results. With the original cases alone, V2 passes 40 exercises and V3.3 passes 25. `python scripts/esercizi_visti.py compare` prints these numbers.
 
@@ -389,6 +390,41 @@ Differences in points, with a 95% interval by family:
 
 The development loss hardly shows any of this. It is 0.302 to 0.307 for test C and 0.312 to 0.322 for V3.3, and it was still falling at the last checkpoint of every test C run.
 
+### Test D: three epochs
+
+V3.3 read each exercise once, while V2 repeated its exercises. Test D trains on V3.3 in random order for three epochs, with the same three seeds and a learning rate that falls over all three epochs. We ran it on 2026-12-27, after all other results, so it is exploratory. The rules were written in the [run log](RUN_LOG_V33.md) before the runs.
+
+**Overfitting starts after 1.5 to 2.25 epochs.** Each cell shows the training loss, as a mean of the last 20 updates, and the development loss. The selected checkpoint is in bold.
+
+| Seed | 0.75 epochs | 1.5 epochs | 2.25 epochs | 3 epochs |
+|---|---:|---:|---:|---:|
+| 1337 | 0.077 / 0.327 | **0.031 / 0.284** | 0.015 / 0.295 | 0.013 / 0.300 |
+| 1338 | 0.082 / 0.316 | **0.033 / 0.292** | 0.013 / 0.311 | 0.010 / 0.296 |
+| 1339 | 0.058 / 0.333 | 0.030 / 0.292 | **0.015 / 0.286** | 0.012 / 0.293 |
+
+The training loss keeps falling, while the development loss stops improving. Selecting the lowest development loss works like early stopping, so the scored models had 1.5 to 2.25 epochs.
+
+| Mean of three seeds, development v2.2 | V2 family | Test C, one epoch | Test D, up to three epochs |
+|---|---:|---:|---:|
+| Pass@1, of 260 | 29.7 (28 to 31) | 26.0 (17 to 31) | 18.3 (15 to 24) |
+| Additions solved, of 26 | 25.7 (25 to 26) | 20.3 (11 to 25) | 16.0 (13 to 20) |
+| Other tasks solved, of 234 | 4.0 (3 to 5) | 5.7 (5 to 6) | 2.3 (1 to 4) |
+| Compiles, of 260 | 215 (212 to 220) | 205 (199 to 215) | 194 (155 to 228) |
+
+Test D minus test C is -2.9 points of Pass@1, with a 95% interval by family from -6.4 to -0.2. Test D minus V2 is -4.4 (-11.1 to +0.1).
+
+**Repetition improves learning, not generalization.** As planned, we also tested the last checkpoint of seed 1337, which had all three epochs:
+
+| Seed 1337, one answer | One epoch | Three full epochs |
+|---|---:|---:|
+| Exercises seen in training, of 200 | 18 (9%) | 56 (28%) |
+| New development tasks without the additions, of 234 | 6 (2.6%) | 6 (2.6%) |
+| All development tasks, of 260 | 17 | 31 |
+
+The gain on seen exercises is 19 points, with a 95% interval from 13 to 25. On new tasks, only the additions improve, from 11 to 25, which is where V2 and the other seeds of test C already are. 45 of the 56 solved exercises repeat the text of the training solution.
+
+**The development loss is a weak guide to Pass@1.** For seed 1337, the last checkpoint has a higher loss than the selected one and solves 31 tasks instead of 15. So part of the drop from test C comes from the selection rule. We tested the last checkpoint for one seed only.
+
 ### What the new training data should look like
 
 We recommend stopping the training here, because no recipe shows a gain on new tasks. If the team continues, a new version needs a new final test.
@@ -406,7 +442,7 @@ The new version should be compared with tests B and C over three seeds, not only
 
 ## Limits
 
-- **One change is not isolated.** Data, order and amount of training change together. V3.3 also shows each older exercise once, while V2 repeated each family about four times.
+- **One change is not isolated.** Data, order and amount of training change together. V3.3 also shows each older exercise once, while V2 repeated each family about four times. Test D shows that repeating V3.3 does not close the gap on new tasks.
 - **Development favors the older exercises.** It comes from the same source, so it says little about the new kinds of logic. The checkpoints are also selected on it.
 - **The final test does not separate the models on Pass@1.** All of them score zero, so it is too hard for models of this size and training. It cannot show small improvements.
 - **The final test is now used.** We have seen its results, so it cannot guide new models. A new recipe would need a new test, or a disclosed second run.
@@ -431,3 +467,4 @@ The new version should be compared with tests B and C over three seeds, not only
 | 2026-12-23 | Add V3.3 in random order, seed 1337, as a fifth model on the final test and make it the main comparison with V2 family | Test C showed that the planned order had a flaw. Decided after the development results and before any model ran on the test |
 | 2026-12-27 | Measure Pass@5 and Pass@10 on development for V2 family and V3.3 in random order, seed 1337 | Pass@1 does not show whether a model can solve a task with more tries. Exploratory, after all other results |
 | 2026-12-27 | Run the same two models again on final test V3 with 10 answers per task | Luca asked for more results. Exploratory second run on a test we had already used. No model or setting changed |
+| 2026-12-27 | Train V3.3 in random order for three epochs, three seeds, development only (test D) | V2 repeated its exercises and V3.3 did not. Exploratory, after all other results |

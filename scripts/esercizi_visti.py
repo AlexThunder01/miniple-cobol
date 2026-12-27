@@ -253,7 +253,10 @@ def compare(folder):
     seen = {row["task_id"]: row for row in rows(TASKS)}
     dev = {row["task_id"]: row for row in rows(DATA / "sviluppo-v2.1/dev.jsonl")}
     short = median(row["assistant_targets"] for row in dev.values())
-    for name, _, _, _, dev_score, sampled, _ in MODELS:
+    last = "prova-epoche3-s1337-ultimo"
+    models = [(m[0], m[4], m[5]) for m in MODELS]
+    models.append(("V3.3, three full epochs", f"v33/{last}-dev/dev-v22", last))
+    for name, dev_score, sampled in models:
         result = outcomes(folder / sampled / "score.json")
         answers = {r["task_id"]: r["completion"] for r in rows(folder / sampled / "answers.jsonl")}
         dev_result = outcomes(RUNS / f"{dev_score}.json")

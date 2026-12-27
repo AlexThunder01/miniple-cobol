@@ -21,6 +21,7 @@ The V2 experiment and the preparation up to the review of the new test are in th
 | Measure Pass@5 and Pass@10 on development, two models | Done 2026-12-27: V3.3 is not better than V2 |
 | Repeat it on final test V3, as an exploratory second run | Done 2026-12-27: both models still solve no task |
 | Test two models on 200 exercises they trained on | Done 2026-12-27: V2 solves 35 and V3.3 solves 18 |
+| Train V3.3 for three epochs (test D) | Done 2026-12-27: it learns more training exercises, but solves no more new tasks |
 
 ## How to add an entry
 
@@ -453,6 +454,54 @@ Copy this template and fill in every field with measured values.
 - **Expected cost:** about $2.85, from the times of test C, plus about $0.40 for the secondary result.
 - **Status:** exploratory, because the test was chosen after all other results. The final tests are not used.
 
+### 2026-12-27 18:54 CET · Test D, three epochs of V3.3, results
+
+- **Who:** Claude, approved by Luca. The plan is in the entry above.
+- **Where:** Modal, one A10G per run. CPU for the scoring.
+- **Revision:** `fd430b5` for training. The answers use the same frozen generator.
+- **Commands:** the first two for each seed, then the planned checks on the last checkpoint of seed 1337.
+
+  ```bash
+  python scripts/ordini_epoche.py --out-dir dati/preparazione/epoche-v3.3
+  modal run --detach scripts/modal_app.py::pilot --steps 0 --dataset v3.3 --arm righe --seed 1337 --order dati/preparazione/epoche-v3.3/random-3-1337.txt --name prova-epoche3-s1337
+  modal run --detach scripts/modal_app.py::dev_eval --checkpoint runs/prova-epoche3-s1337 --name prova-epoche3-s1337
+  modal run --detach scripts/modal_app.py::dev_eval --checkpoint runs/prova-epoche3-s1337/step-657.pt --name prova-epoche3-s1337-ultimo
+  modal run --detach scripts/modal_app.py::seen_eval --checkpoint runs/prova-epoche3-s1337/step-657.pt --name prova-epoche3-s1337-ultimo
+  python scripts/confronta_prove.py
+  python scripts/analisi_semi.py
+  python scripts/esercizi_visti.py compare
+  ```
+
+- **Config:** 10,500 examples, 657 updates, 7,332,558 input positions and 3,430,248 assistant targets per seed.
+- **Outputs:** `runs/v33/prova-epoche3-s<seed>/`, `runs/v33/prova-epoche3-s<seed>-dev/`, and the folders ending in `-ultimo` for the last checkpoint. The checkpoints are on the Modal volume.
+- **Training loss (mean of 20 updates) / development loss.** The selected checkpoint is in bold.
+
+  | Seed | 0.75 epochs | 1.5 epochs | 2.25 epochs | 3 epochs |
+  |---|---:|---:|---:|---:|
+  | 1337 | 0.077 / 0.327 | **0.031 / 0.284** | 0.015 / 0.295 | 0.013 / 0.300 |
+  | 1338 | 0.082 / 0.316 | **0.033 / 0.292** | 0.013 / 0.311 | 0.010 / 0.296 |
+  | 1339 | 0.058 / 0.333 | 0.030 / 0.292 | **0.015 / 0.286** | 0.012 / 0.293 |
+
+  | Seed | Selected checkpoint | SHA-256 |
+  |---|---|---|
+  | 1337 | `step-328.pt` | `8782a0a350a31851246cb45b1dad9694298afa1914e99988c8ed0b0c3c7b6db6` |
+  | 1338 | `step-329.pt` | `a28eac7dcffe864be51ab2b08c5a5e1764bfc1f9929e35a87580f572d8aa0d34` |
+  | 1339 | `step-493.pt` | `bbff8d77d61ae76c6a0ba0b880c2b72c8aee94d035214e443fc84cfae425cf6c` |
+
+- **Results on v2.2:**
+
+  | Run | Pass@1 | Compiles | Additions, of 26 | Other tasks, of 234 |
+  |---|---:|---:|---:|---:|
+  | Seed 1337, selected | 15/260 | 155 | 13 | 2 |
+  | Seed 1338, selected | 16/260 | 199 | 15 | 1 |
+  | Seed 1339, selected | 24/260 | 228 | 20 | 4 |
+  | Seed 1337, last checkpoint | 31/260 | 215 | 25 | 6 |
+
+  The last checkpoint of seed 1337 (`f4b36d59…`) solves 56 of the 200 seen exercises.
+- **Checks:** separate code confirmed the three epochs, the learning rate, the selected checkpoints, the checkpoint behind each answer and the scores. The configuration differs from test C only in the order, the number of examples and the revision.
+- **Time and cost:** 861, 854 and 856 seconds of training, then 1,663, 834 and 767 seconds of generation. The two extra checks took 764 and 757 seconds. $3.24 in the Modal billing report, read just after the runs. Generation for seed 1337 was slower than expected.
+- **Notes and decision:** exploratory. More epochs help the model remember its exercises, but not solve new ones. The final tests were not used. [Findings](REPORT_V33.md#test-d-three-epochs)
+
 ## Cost of the V3.3 experiment
 
 | Date | Runs | Cost |
@@ -467,5 +516,6 @@ Copy this template and fill in every field with measured values.
 | 2026-12-27 | Pass@5 and Pass@10 on development, two models | $1.89 |
 | 2026-12-27 | Pass@5 and Pass@10 on final test V3, two models | $1.00 |
 | 2026-12-27 | 200 exercises seen in training, two models | $0.66 |
+| 2026-12-27 | Test D, three epochs of V3.3, three seeds | $3.24 |
 
 The values come from the Modal billing report, which also counts CPU and memory.
