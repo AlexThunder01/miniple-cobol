@@ -13,7 +13,7 @@ Full-weight supervised fine-tuning (SFT) of the 146.5M-parameter MiniPLE 50B che
 - **Correctness not learned:** final-test Pass@1 is 0/50 for all three models. Development Pass@1 is 32/260 for the main arm, but 26 of those 32 come from one family of near-identical tasks.
 - **Sampling ablation:** family sampling beats row sampling on development (Pass@1 32 vs 10; compiled 220 vs 151). The gap in real correctness is small once the dominant family is removed.
 - **Retention:** course validation CE rises from 2.80 to 3.29 (family) and 3.19 (row). It rises steadily during SFT in every run. The four multiple-choice benchmarks move by at most 3.6 percentage points in either direction.
-- **Cost:** about 5 A10G GPU-hours and $7.35 on Modal for the V2 experiment, including failed and superseded runs. The follow-up cost about $15 more.
+- **Cost:** about 5 A10G GPU-hours and $7.35 on Modal for the V2 experiment, including failed and superseded runs. The follow-up cost about $16 more.
 - **Follow-up (V3.3):** we trained on 3,500 more varied exercises and wrote a new final test of 100 tasks. All five models solve 0 of 100, so more varied data did not improve Pass@1 either.
 
 ## Research question and hypothesis
@@ -254,14 +254,16 @@ The first V3.3 runs took one exercise per family in each round. They did much wo
 
 ### Pass@5 and Pass@10
 
-We also let two models try each development task 10 times (temperature 0.8, top-p 0.95, seed 1337). Pass@k counts a task as solved if at least one of k answers passes every case. This was an extra measurement on development, made after the final tests.
+We also let two models try each development task 10 times (temperature 0.8, top-p 0.95, seed 1337). Pass@k counts a task as solved if at least one of k answers passes every case. This was an extra measurement, made after the final tests. The table shows development.
 
 | Model | Pass@1, sampled | Pass@5 | Pass@10 | Pass@10 without the 26 additions |
 | --- | --- | --- | --- | --- |
 | V2 family | 6.7% | 14.6% | 17.3% | 8.1% |
 | V3.3, random order | 3.0% | 10.4% | 14.6% | 6.4% |
 
-More tries help mostly on tasks with one formula or one short loop. V3.3 is not better than V2 at any k, and the differences are within chance. Neither final test was run with several answers. [Details](REPORT_V33.md#pass5-and-pass10)
+More tries help mostly on tasks with one formula or one short loop. V3.3 is not better than V2 at any k, and the differences are within chance.
+
+We then ran the same two models again on final test V3, also with 10 answers per task. This second run is exploratory. Both still solve 0 of 100 tasks. At least one of the 10 programs compiles for 94% of the tasks with V2 and 83% with V3.3. [Details](REPORT_V33.md#pass5-and-pass10)
 
 ### Retention
 
@@ -319,7 +321,7 @@ The negative result is solid for this setup, but the comparisons between arms re
 
 ## Reproducibility, artifacts and cost
 
-The V2 experiment used about 5 A10G GPU-hours and $7.35 of Modal credit. The follow-up used about 7.6 GPU-hours and $15, including CPU checks. The commands to repeat every run are in `docs/REPLICATE.md` for V2 and `docs/REPLICATE_V33.md` for V3.3. This table covers V2, and the V3.3 costs are in its [run log](RUN_LOG_V33.md#cost-of-the-v33-experiment).
+The V2 experiment used about 5 A10G GPU-hours and $7.35 of Modal credit. The follow-up used about 8.1 GPU-hours and $16, including CPU checks. The commands to repeat every run are in `docs/REPLICATE.md` for V2 and `docs/REPLICATE_V33.md` for V3.3. This table covers V2, and the V3.3 costs are in its [run log](RUN_LOG_V33.md#cost-of-the-v33-experiment).
 
 | Work | A10G hours | Approximate cost |
 | --- | --- | --- |
@@ -367,7 +369,7 @@ The story to tell is a controlled negative result: SFT changed how the model ans
 - **"Why is the base model at zero? Isn't the comparison unfair?"** Yes, zero-shot is a floor because the base model never saw the chat markers. We tried few-shot on 20 prompts and it also scored 0, but a full few-shot control was not run; we state this as a limitation.
 - **"Did you tune on the test?"** No. The V2 test was frozen on 2026-12-01, selection used dev CE only, the test ran once after selection, and the V2 models were not changed afterwards. Its results did influence the V3 data, so we froze a new test before training V3.3 and ran it once.
 - **"Did more data help?"** No. V3.3 has more than twice the exercises and families, and every model still solves 0 of 100 new tasks.
-- **"Did you check Pass@5 or Pass@10?"** Yes, on development, with 10 answers per task. V2 goes from 6.7% at Pass@1 to 17.3% at Pass@10, and V3.3 from 3.0% to 14.6%. Without the near-identical additions, Pass@10 is 8.1% and 6.4%. The final tests used one answer per task.
+- **"Did you check Pass@5 or Pass@10?"** Yes, with 10 answers per task. On development, V2 goes from 6.7% at Pass@1 to 17.3% at Pass@10, and V3.3 from 3.0% to 14.6%. Without the near-identical additions, Pass@10 is 8.1% and 6.4%. On final test V3 both stay at 0 of 100. That was a second, exploratory run on a test we had already used.
 - **"Why did V3.3 first look so much worse?"** The planned order put most short exercises early. The same data in random order recovered most of the drop on development.
 - **"Why did you add a fifth model to the final test?"** We found the order problem on development. We added the random-order model before any model ran on the test, wrote the change down first, and report the original comparison too.
 - **"Is family sampling better?"** For format and compilation, yes (220 vs 151 dev programs compile). For correctness the evidence is weak: most of the Pass@1 gap is one family, and the ablation has one seed.

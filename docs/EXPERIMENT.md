@@ -118,7 +118,7 @@ Each case record keeps up to 2,000 characters of program output, or the error me
 modal run scripts/modal_app.py::rescore --names finale/famiglie,famiglie-dev/dev --out replications/rescore
 ```
 
-`--split dev-v2.2` scores development answers on the larger set of cases. `--split finale-v3` is for [final test V3](FINAL_TEST_V3.md), with its own labels. That test was used on 2026-12-23, so disclose any new run on it.
+`--split dev-v2.2` scores development answers on the larger set of cases. `--split finale-v3` is for [final test V3](FINAL_TEST_V3.md), with its own labels. That test was used on 2026-12-23 and again for Pass@k on 2026-12-27, so disclose any new run on it.
 
 These metrics were chosen after the V2 results were known. Applied to the V2 answers, they are exploratory.
 
@@ -143,6 +143,8 @@ modal run --detach scripts/modal_app.py::pass_k --checkpoint runs/famiglie --nam
 modal volume get miniple-cobol runs/pass-k/famiglie/dev replications/pass-k/famiglie
 python scripts/calcola_pass_k.py --split dev-v2.2 --scores replications/pass-k/famiglie/dev
 ```
+
+For final test V3, add `--split finale-v3` to the first command and use `finale-v3` in place of `dev` and `dev-v2.2` in the others. Its tasks have no families, so each one counts on its own.
 
 Add `--minus` with the folder of a second model to get the paired difference. Sampled Pass@1 is not comparable with the published Pass@1, which uses the most likely answer. [Results](REPORT_V33.md#pass5-and-pass10)
 

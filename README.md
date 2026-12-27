@@ -54,7 +54,7 @@ After checkpoint selection, generate one answer per prompt with the same setting
 
 ## COBOL final test V3
 
-This test was written for the V3.3 models and frozen before their training. It contains **100 prompts** and **1,200 hidden cases**. Five models ran on it once, on 2026-12-23, and none solved a task. Report any further use as a follow-up on an examined benchmark. [Contents and checks](docs/FINAL_TEST_V3.md) · [Results](docs/REPORT_V33.md#final-test-v3-1)
+This test was written for the V3.3 models and frozen before their training. It contains **100 prompts** and **1,200 hidden cases**. Five models ran on it once, on 2026-12-23, and none solved a task. On 2026-12-27 two of them ran on it again with 10 sampled answers per task, as an exploratory follow-up, and still solved none. Report any further use as a follow-up on an examined benchmark. [Contents and checks](docs/FINAL_TEST_V3.md) · [Results](docs/REPORT_V33.md#final-test-v3-1)
 
 ## Team documents
 

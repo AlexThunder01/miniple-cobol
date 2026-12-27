@@ -1,0 +1,4444 @@
+{
+  "split": "finale-v3",
+  "scorer_sha256": "a5a89de16f3e58718360cbb41bbc7eb516e33c92767d7ebe64e331ed9733bb77",
+  "labels_sha256": "728a2416e98c9e800700ba3841ffbca2a5a925879de018839bc50101c9367060",
+  "cases_sha256": "a2d12dd8972bc11904deddbebdb8ed9754fb8a16df2e9ca16e896cf32377248e",
+  "generations_sha256": "4c403d87291cdbd2329c4b2548a87e85cb3be8657f0252c44fd5248fd6489b25",
+  "generation": [
+    {
+      "checkpoint_sha256": "1a6ecb8ecf5790264937a55038b7cc724943a7ca9e6b25e52d023e4b9b1e70b5",
+      "prompts_sha256": "4fdde36001ee85f6e20fe951c2dd0a4ebe7e1692873a5416d48205801cc8ba1b",
+      "device": "cuda",
+      "torch": "2.8.0+cu128",
+      "max_new_tokens": 1024,
+      "decoding": "sample t=0.8 top_p=0.95 n=10",
+      "dtype": "torch.bfloat16",
+      "generator_sha256": "0ec07b04b3dcaece63601b4c6d06092ffbb7690de315f4e7c433e8977f4c57ae",
+      "chat_sha256": "d6852353022c4afc632bb235717660f6ec0230bcc1f41611a4b2a1e8d6354367",
+      "miniple_revision": "99aa2da1d91f8873be886a2662cdc4d8d21f2547",
+      "stopping": "assistant_end",
+      "few_shot": 0,
+      "few_shot_format": null
+    }
+  ],
+  "received": 100,
+  "compiler": "cobc (GnuCOBOL) 3.2.0",
+  "total": 100,
+  "passed": 0,
+  "compiled": 18,
+  "prompts_all_checks": 45,
+  "checks_passed": 333,
+  "checks_total": 400,
+  "metrics": {
+    "total": 100,
+    "steps": {
+      "format": 45,
+      "compiles": 18,
+      "runs": 13,
+      "reacts_to_input": 10,
+      "beats_trivial": 0,
+      "passed": 0
+    },
+    "pass_rate": 0.0,
+    "adjusted_pass_rate": 0.0,
+    "adjusted_tasks": 100,
+    "adjusted_excluded": 0
+  },
+  "views": {
+    "logic_category": {
+      "binary search": {
+        "total": 2,
+        "steps": {
+          "format": 2,
+          "compiles": 1,
+          "runs": 1,
+          "reacts_to_input": 1,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0
+      },
+      "caching": {
+        "total": 1,
+        "steps": {
+          "format": 1,
+          "compiles": 1,
+          "runs": 1,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0
+      },
+      "cellular automata": {
+        "total": 2,
+        "steps": {
+          "format": 1,
+          "compiles": 1,
+          "runs": 1,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0
+      },
+      "check digits": {
+        "total": 3,
+        "steps": {
+          "format": 2,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 3,
+        "adjusted_excluded": 0
+      },
+      "code breaking": {
+        "total": 1,
+        "steps": {
+          "format": 0,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0
+      },
+      "conditional": {
+        "total": 16,
+        "steps": {
+          "format": 5,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 16,
+        "adjusted_excluded": 0
+      },
+      "connected groups": {
+        "total": 1,
+        "steps": {
+          "format": 1,
+          "compiles": 1,
+          "runs": 1,
+          "reacts_to_input": 1,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0
+      },
+      "decoding": {
+        "total": 1,
+        "steps": {
+          "format": 0,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0
+      },
+      "dependency ordering": {
+        "total": 1,
+        "steps": {
+          "format": 1,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0
+      },
+      "dynamic programming": {
+        "total": 6,
+        "steps": {
+          "format": 3,
+          "compiles": 1,
+          "runs": 1,
+          "reacts_to_input": 1,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 6,
+        "adjusted_excluded": 0
+      },
+      "elimination circle": {
+        "total": 1,
+        "steps": {
+          "format": 1,
+          "compiles": 1,
+          "runs": 1,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0
+      },
+      "expression evaluation": {
+        "total": 2,
+        "steps": {
+          "format": 1,
+          "compiles": 1,
+          "runs": 1,
+          "reacts_to_input": 1,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0
+      },
+      "fractions": {
+        "total": 2,
+        "steps": {
+          "format": 0,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0
+      },
+      "game scoring": {
+        "total": 2,
+        "steps": {
+          "format": 0,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0
+      },
+      "greedy allocation": {
+        "total": 4,
+        "steps": {
+          "format": 1,
+          "compiles": 1,
+          "runs": 1,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 4,
+        "adjusted_excluded": 0
+      },
+      "grid traversal": {
+        "total": 3,
+        "steps": {
+          "format": 0,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 3,
+        "adjusted_excluded": 0
+      },
+      "long arithmetic": {
+        "total": 1,
+        "steps": {
+          "format": 1,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0
+      },
+      "multiple loops": {
+        "total": 2,
+        "steps": {
+          "format": 0,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0
+      },
+      "nested loops": {
+        "total": 5,
+        "steps": {
+          "format": 4,
+          "compiles": 2,
+          "runs": 1,
+          "reacts_to_input": 1,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 5,
+        "adjusted_excluded": 0
+      },
+      "number formatting": {
+        "total": 1,
+        "steps": {
+          "format": 1,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0
+      },
+      "number parsing": {
+        "total": 1,
+        "steps": {
+          "format": 0,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0
+      },
+      "packed codes": {
+        "total": 2,
+        "steps": {
+          "format": 0,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0
+      },
+      "permutations": {
+        "total": 1,
+        "steps": {
+          "format": 0,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0
+      },
+      "pointer chasing": {
+        "total": 1,
+        "steps": {
+          "format": 0,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0
+      },
+      "positional codes": {
+        "total": 1,
+        "steps": {
+          "format": 1,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0
+      },
+      "shortest path": {
+        "total": 1,
+        "steps": {
+          "format": 0,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0
+      },
+      "simulation": {
+        "total": 2,
+        "steps": {
+          "format": 2,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0
+      },
+      "single loop": {
+        "total": 8,
+        "steps": {
+          "format": 3,
+          "compiles": 1,
+          "runs": 0,
+          "reacts_to_input": 1,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 8,
+        "adjusted_excluded": 0
+      },
+      "sorting and selection": {
+        "total": 3,
+        "steps": {
+          "format": 1,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 3,
+        "adjusted_excluded": 0
+      },
+      "stack or queue": {
+        "total": 4,
+        "steps": {
+          "format": 4,
+          "compiles": 3,
+          "runs": 2,
+          "reacts_to_input": 3,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 4,
+        "adjusted_excluded": 0
+      },
+      "state machine": {
+        "total": 3,
+        "steps": {
+          "format": 2,
+          "compiles": 1,
+          "runs": 1,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 3,
+        "adjusted_excluded": 0
+      },
+      "straight-line": {
+        "total": 8,
+        "steps": {
+          "format": 3,
+          "compiles": 1,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 8,
+        "adjusted_excluded": 0
+      },
+      "tallying": {
+        "total": 1,
+        "steps": {
+          "format": 1,
+          "compiles": 1,
+          "runs": 1,
+          "reacts_to_input": 1,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 1,
+        "adjusted_excluded": 0
+      },
+      "time text": {
+        "total": 3,
+        "steps": {
+          "format": 0,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 3,
+        "adjusted_excluded": 0
+      },
+      "two pointers": {
+        "total": 2,
+        "steps": {
+          "format": 1,
+          "compiles": 1,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0
+      },
+      "window aggregation": {
+        "total": 2,
+        "steps": {
+          "format": 2,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 2,
+        "adjusted_excluded": 0
+      }
+    },
+    "level": {
+      "easy": {
+        "total": 30,
+        "steps": {
+          "format": 8,
+          "compiles": 1,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 30,
+        "adjusted_excluded": 0
+      },
+      "hard": {
+        "total": 30,
+        "steps": {
+          "format": 16,
+          "compiles": 10,
+          "runs": 7,
+          "reacts_to_input": 6,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 30,
+        "adjusted_excluded": 0
+      },
+      "medium": {
+        "total": 40,
+        "steps": {
+          "format": 21,
+          "compiles": 7,
+          "runs": 6,
+          "reacts_to_input": 4,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 40,
+        "adjusted_excluded": 0
+      }
+    },
+    "logic_group": {
+      "new": {
+        "total": 30,
+        "steps": {
+          "format": 12,
+          "compiles": 6,
+          "runs": 6,
+          "reacts_to_input": 3,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 30,
+        "adjusted_excluded": 0
+      },
+      "trained": {
+        "total": 70,
+        "steps": {
+          "format": 33,
+          "compiles": 12,
+          "runs": 7,
+          "reacts_to_input": 7,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 70,
+        "adjusted_excluded": 0
+      }
+    },
+    "level_and_logic_group": {
+      "easy / new": {
+        "total": 6,
+        "steps": {
+          "format": 0,
+          "compiles": 0,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 6,
+        "adjusted_excluded": 0
+      },
+      "easy / trained": {
+        "total": 24,
+        "steps": {
+          "format": 8,
+          "compiles": 1,
+          "runs": 0,
+          "reacts_to_input": 0,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 24,
+        "adjusted_excluded": 0
+      },
+      "hard / new": {
+        "total": 12,
+        "steps": {
+          "format": 6,
+          "compiles": 4,
+          "runs": 4,
+          "reacts_to_input": 2,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 12,
+        "adjusted_excluded": 0
+      },
+      "hard / trained": {
+        "total": 18,
+        "steps": {
+          "format": 10,
+          "compiles": 6,
+          "runs": 3,
+          "reacts_to_input": 4,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 18,
+        "adjusted_excluded": 0
+      },
+      "medium / new": {
+        "total": 12,
+        "steps": {
+          "format": 6,
+          "compiles": 2,
+          "runs": 2,
+          "reacts_to_input": 1,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 12,
+        "adjusted_excluded": 0
+      },
+      "medium / trained": {
+        "total": 28,
+        "steps": {
+          "format": 15,
+          "compiles": 5,
+          "runs": 4,
+          "reacts_to_input": 3,
+          "beats_trivial": 0,
+          "passed": 0
+        },
+        "pass_rate": 0.0,
+        "adjusted_pass_rate": 0.0,
+        "adjusted_tasks": 28,
+        "adjusted_excluded": 0
+      }
+    }
+  },
+  "exercises": [
+    {
+      "task_id": "FT3-BREAK-MINUTES",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:40: error: FUNCTION 'Lallergic' unknown\n   38 |                MOVE 0 TO WS-SCORE\n   39 |                PERFORM VARYING WS-MIN FROM 1 BY 1 UNTIL WS-MIN > L-START\n   40 >                    COMPUTE WS-OK = FUNCTION Lallergic(WS-MIN, 2)\n   41 |                    COMPUTE WS-SCORE = FUNCTION MIN(WS-OK, WS-MAX)\n   42 |                    IF WS-SCORE >= 0\nsub.cob:39: error: PERFORM statement not terminated by END-PERFORM\n   37 |            PERFORM VARYING WS-MIN FROM 1 BY 1 UNTIL WS-MIN > L-",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-PARKING-BLOCKS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 3,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-SNAKE-SEAT",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:42: error: 'L' is not defined\n   40 |                IF WS-OK = 1\n   41 |                    MOVE L-SEAT TO WS-CH\n   42 >                    PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX >= L-W..\n   43 |                    IF WS-OK = 1\n   44 |                        MOVE L-SEAT TO WS-OUTIDX\nsub.cob:42: error: invalid expression: unfinished expression\nsub.cob:42: error: PERFORM statement not terminated by END-PERFORM\nsub.cob:38: error: PERFORM statement not terminated by END-PERFORM\n   ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 4,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-COMFORT-GAP",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:32: error: 'TARGET' is not defined\n   30 | \n   31 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   32 >            COMPUTE WS-N = FUNCTION MIN(L-TEMP - TARGET)\n   33 |            COMPUTE WS-D = FUNCTION MOD(WS-N, WS-D)\n   34 |            COMPUTE RESULT = FUNCTION MIN(WS-N, WS-D) * L-TARGET\n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 3,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-CUBES-IN-BOX",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:17: error: syntax error, unexpected Identifier\n   15 |        01 WS-MID-PREV PIC 9(3).\n   16 |        01 WS-SCORES.\n   17 >           05 WS-B OUTSIDE PIC 9(3).\n   18 | \n   19 |        LINKAGE SECTION.\nsub.cob:16: error: PICTURE clause required for 'WS-SCORES'\n   14 |        01 WS-B PIC 9(3).\n   15 |        01 WS-MID-PREV PIC 9(3).\n   16 >        01 WS-SCORES.\n   17 |           05 WS-B OUTSIDE PIC 9(3).\n   18 | \nsub.cob:51: error: syntax error, unexpected =\n   49 |            PERFORM VARY",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-SPLIT-BILL",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:46: error: 'L-TOTAL' cannot be subscripted\n   44 |            MOVE 0 TO WS-SUM WS-MAX WS-SHARE WS-BEST WS-VALUE\n   45 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-PEOPLE\n   46 >                MOVE L-TOTAL(WS-I) TO WS-X\n   47 |                IF WS-X > 0\n   48 |                    MOVE 1 TO WS-IDX\nsub.cob:60: error: syntax error, unexpected &\n   58 |                        ADD 1 TO WS-POS\n   59 |                        MOVE WS-BEST TO WS-BEST\n   60 >                      ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-LIFT-SECONDS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-LIBRARY-FINE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:36: error: 'L-MEMBE' is not defined\n   34 |            PERFORM VARYING WS-MEMBER FROM 1 BY 1 UNTIL WS-MEMBER = 0\n   35 |                MOVE 0 TO WS-DATE\n   36 >                PERFORM VARYING WS-REM FROM 1 BY 1 UNTIL WS-REM > L-MEMBER\n   37 |                    IF FUNCTION MOD(L-DAYS, WS-MEMBER) = FUNCTION MOD(L-ME..\n   38 |                    ADD 1 TO WS-DATE\nsub.cob:37: error: 'L-M' is not defined\n   35 |                MOVE 0 TO WS-DATE\n   36 |                PERFORM VARYING WS-REM F",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 4,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-CLOCK-HANDS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:38: error: 'L-HOUR' cannot be subscripted\n   36 |            MOVE 0 TO WS-SUM\n   37 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-MINUTE\n   38 >                IF L-HOUR(WS-I) <= L-MINUTE\n   39 |                    ADD 1 TO WS-SUM\n   40 |                END-IF\nsub.cob:42: error: 'L-HOUR' cannot be subscripted\n   40 |                END-IF\n   41 |                ADD 1 TO WS-J\n   42 >                MOVE L-HOUR(WS-I) TO RESULT\n   43 |                PERFORM VARYING WS-J FROM",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-PRICE-NINE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:32: error: 'WS-N' is ambiguous; needs qualification\n   30 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   31 |            MOVE 0 TO RESULT\n   32 >            PERFORM VARYING WS-N FROM 1 BY 1 UNTIL WS-N > L-PRICE\n   33 |                MOVE 0 TO WS-N\n   34 |            END-PERFORM\nsub.cob:11: note: 'WS-N' defined here\n    9 | \n   10 |        WORKING-STORAGE SECTION.\n   11 >        01 WS-N    PIC 9(5).\n   12 |        01 WS-D    PIC 9(5).\n   13 |        01 WS-P    PIC 9(5).\nsub.cob:14: n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 4,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-QUADRANT-CODE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:12: error: syntax error, unexpected Literal\n   10 |        WORKING-STORAGE SECTION.\n   11 |        4\n   12 >        01 WS-I PIC S9(9).\n   13 |        01 WS-J PIC S9(9).\n   14 |        01 WS-Q PIC S9(9).\nsub.cob:38: error: 'WS-I' is not defined\n   36 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   37 |            MOVE 0 TO RESULT\n   38 >            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-X\n   39 |                MOVE 0 TO WS-R\n   40 |                PERFORM VARYING WS-J FROM 1 ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 3,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-PAGE-FILL",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:38: error: 'RESULT' cannot be subscripted\n   36 |                PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-SIZE\n   37 |                    IF WS-BEST = 0\n   38 >                        MOVE L-TOTAL TO RESULT(WS-I)\n   39 |                END-IF\n   40 |                MOVE 0 TO WS-PREV\nsub.cob:46: error: 'RESULT' cannot be subscripted\n   44 |                IF WS-PREV > 0 AND WS-PREV < L-SIZE\n   45 |                    ADD 1 TO WS-BEST\n   46 >                    MOVE L-TOTAL TO RESUL",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 4,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-DIAL-TURN",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:46: error: syntax error, unexpected WHEN\n   44 |                        WHEN WS-B < 1\n   45 |                        EVALUATE\n   46 >                        WHEN PERFORM UNTIL WS-B < L-CLICKS\n   47 |                        COMPUTE WS-IDX = FUNCTION MOD(WS-B, 2)\n   48 |                        IF WS-IDX NOT = WS-TABLE\nsub.cob:38: error: PERFORM statement not terminated by END-PERFORM\n   36 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   37 |            MOVE 0 TO RESULT\n   38 >          ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 3,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-COUPON-CHOICE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:34: error: 'CU-NUM' is not defined\n   32 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   33 |            COMPUTE WS-C = L-PRICE * L-CUT * L-PERCENT\n   34 >            COMPUTE WS-BUFFER = L-PRICE * (CU-NUM / L-CUT)\n   35 |            COMPUTE WS-PRICE = FUNCTION INTEGER(WS-BUFFER / 100)\n   36 |            COMPUTE WS-BUF = FUNCTION MOD(WS-BUF, 4)\nsub.cob:36: error: 'WS-BUF' is not defined\n   34 |            COMPUTE WS-BUFFER = L-PRICE * (CU-NUM / L-CUT)\n   35 |            COMPUTE WS-PRIC",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-KEEL-MARGIN",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:44: error: 'WS-A' is ambiguous; needs qualification\n   42 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   43 |            MOVE 0 TO RESULT\n   44 >            PERFORM VARYING WS-A FROM 1 BY 1 UNTIL WS-A > L-CHART\n   45 |                MOVE 0 TO WS-MID\n   46 |                PERFORM VARYING WS-B FROM 1 BY 1 UNTIL WS-B > L-TIDE\nsub.cob:11: note: 'WS-A' defined here\n    9 | \n   10 |        WORKING-STORAGE SECTION.\n   11 >        01 WS-A PIC S9(9).\n   12 |        01 WS-B PIC S9(9).\n   13 ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-PLATE-SWAP",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-PLATE-SWAP-01",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-PLATE-SWAP-02",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-PLATE-SWAP-03",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-PLATE-SWAP-04",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-PLATE-SWAP-05",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-PLATE-SWAP-06",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-PLATE-SWAP-07",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-PLATE-SWAP-08",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-PLATE-SWAP-09",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-PLATE-SWAP-10",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-PLATE-SWAP-11",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-PLATE-SWAP-12",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-SHORT-REFERENCE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:39: error: 'L-ACCOU' is not defined\n   37 |                ELSE\n   38 |                    MOVE 10 TO WS-POS\n   39 >                    PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-ACCOUN..\n   40 |                        IF WS-POS > 0 AND WS-COUNT NOT = WS-POS\n   41 |                        MOVE 0 TO RESULT\nsub.cob:39: error: PERFORM statement not terminated by END-PERFORM\n",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-EXAM-RESULT",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:34: error: 'L-ATTENDA' is not defined\n   32 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   33 |            MOVE 0 TO RESULT\n   34 >            PERFORM VARYING WS-MARK FROM 1 BY 1 UNTIL WS-MARK > L-ATTENDAN..\n   35 |                MOVE 0 TO WS-OK\n   36 |                IF WS-MARK = 1\nsub.cob:40: error: FUNCTION 'OTHER' unknown\n   38 |                END-IF\n   39 |                IF WS-OK = 0\n   40 >                    MOVE FUNCTION OTHER\n   41 |                    PERFORM VARYING WS-",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 3,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-TRIP-FUEL",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:19: error: PICTURE clause required for 'WS-SQ'\n   17 |        01 WS-MAX PIC S9(7)V99.\n   18 |        01 WS-SQRT PIC S9(7)V99.\n   19 >        01 WS-SQ.\n   20 | \n   21 |        LINKAGE SECTION.\nsub.cob:45: error: 'L-L' is not defined\n   43 |                MOVE 0 TO WS-FINAL\n   44 |                PERFORM VARYING WS-M FROM 1 BY 1 UNTIL WS-M > L-PRICE\n   45 >                    COMPUTE WS-SQRT = L-KM * (FUNCTION INTEGER(WS-M / L-LI..\n   46 |                    IF WS-SQRT >= 0 AND WS-SQUARE ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-CURRENCY-DESK",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:45: error: 'WS-OUT' is not defined\n   43 |                COMPUTE WS-NUM = WS-OUT-NUM / 10\n   44 |            END-PERFORM\n   45 >            COMPUTE WS-ON = FUNCTION MIN(WS-OUT-NUM, WS-OUT)\n   46 |            IF WS-ON = 0\n   47 |                    ADD 0 TO RESULT\nsub.cob:49: error: syntax error, unexpected END-PERFORM\n   47 |                    ADD 0 TO RESULT\n   48 |                END-IF\n   49 >            END-PERFORM\n   50 |            GOBACK.\n   51 | \n",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-NOTE-BREAKDOWN",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: 'WS-SUM' is ambiguous; needs qualification\n   33 | \n   34 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   35 >            MOVE 0 TO WS-SUM\n   36 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 4\n   37 |                MOVE 0 TO WS-SUM\nsub.cob:12: note: 'WS-SUM' defined here\n   10 |        WORKING-STORAGE SECTION.\n   11 |        01 WS-I PIC 9(4).\n   12 >        01 WS-SUM PIC S9(9).\n   13 |        01 WS-ORIG PIC 9(4).\n   14 |        01 WS-SUM  PIC S9(9).\nsub.cob:14",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-TURN-TO-BEARING",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:20: error: syntax error, unexpected Identifier\n   18 |        01 WS-COPY.\n   19 |           05 WS-X  PIC 9(3).\n   20 >        01 WS-BEAR WS-CNT PIC 9(3).\n   21 | \n   22 |        LINKAGE SECTION.\nsub.cob:60: error: 'RESULT' cannot be subscripted\n   58 |                    IF WS-CNT > 0 AND WS-CNT <= WS-SEEN\n   59 |                        MOVE WS-START TO WS-POS\n   60 >                        MOVE WS-CNT TO RESULT(WS-OK)\n   61 |                        ADD 1 TO WS-CNT\n   62 |               ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-SALES-BONUS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:38: error: PERFORM statement not terminated by END-PERFORM\n   36 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   37 |            MOVE 0 TO RESULT\n   38 >            PERFORM VARYING WS-MOD FROM 1 BY 1 UNTIL WS-MOD = 0\n   39 |                MOVE 0 TO WS-NCHARS\n   40 |                PERFORM VARYING WS-CNT FROM 1 BY 1\n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-TANK-AFTER",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:37: error: PERFORM statement not terminated by END-PERFORM\n   35 | \n   36 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   37 >            PERFORM VARYING WS-LO FROM 1 BY 1 UNTIL WS-LO > 0\n   38 |                MOVE 0 TO RESULT\n   39 |            ELSE\nsub.cob:39: error: syntax error, unexpected ELSE\n   37 |            PERFORM VARYING WS-LO FROM 1 BY 1 UNTIL WS-LO > 0\n   38 |                MOVE 0 TO RESULT\n   39 >            ELSE\n   40 |                MOVE 0 TO WS-OUT\n   41 |        ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 3,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-CLOCK-LABEL",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:34: error: 'WS-MINUTES' is ambiguous; needs qualification\n   32 | \n   33 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   34 >            PERFORM VARYING WS-MINUTES FROM 0 BY 1 UNTIL WS-MINUTES > L-SH..\n   35 |                MOVE WS-SUM TO RESULT\n   36 |                IF WS-MINUTES <= L-SHIFT\nsub.cob:11: note: 'WS-MINUTES' defined here\n    9 | \n   10 |        WORKING-STORAGE SECTION.\n   11 >        01 WS-MINUTES   PIC 9(4).\n   12 |        01 WS-MINUTES   PIC 9(4).\n   13 |        01 W",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-TWELVE-HOUR",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:34: error: 'L-MIN' is not defined\n   32 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   33 |            MOVE 0 TO RESULT\n   34 >            PERFORM VARYING WS-MINUTE FROM 0 BY 1 UNTIL WS-MINUTE > L-MINU..\n   35 |                MOVE 0 TO WS-SCORE\n   36 |                PERFORM VARYING WS-HOUR FROM 1 BY 1 UNTIL WS-HOUR > L-MINU..\nsub.cob:37: error: FUNCTION 'toaster' unknown\n   35 |                MOVE 0 TO WS-SCORE\n   36 |                PERFORM VARYING WS-HOUR FROM 1 BY 1 UNTIL WS-HO",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-WHOLE-FROM-PARTS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:47: error: syntax error, unexpected :, expecting ) or - or +\n   45 |                        ADD L-C TO WS-A\n   46 |                        COMPUTE WS-P = L-B + 0\n   47 >                    COMPUTE RESULT = (WS-A:1) / L-C\n   48 |                    SUBTRACT L-D FROM WS-P\n   49 |                END-IF\nsub.cob:37: error: PERFORM statement not terminated by END-PERFORM\n   35 |            MOVE L-A TO WS-A\n   36 |            MOVE L-B TO WS-B\n   37 >            PERFORM VARYING WS-A FROM 1 BY 1 ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-CODE-CHECK-DIGIT",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:37: error: 'L-NUMBER' cannot be subscripted\n   35 |            MOVE 0 TO WS-N WS-D WS-SUM WS-OUT\n   36 |            PERFORM VARYING WS-N FROM 1 BY 1 UNTIL WS-N > L-NUMBER\n   37 >                MOVE L-NUMBER(WS-N) TO WS-MID\n   38 |                IF WS-MID = 1\n   39 |                    ADD 1 TO WS-N\nsub.cob:42: error: syntax error, unexpected Literal\n   40 |                    MOVE WS-D TO WS-HIGH\n   41 |                    PERFORM VARYING WS-N FROM 1 BY 1 UNTIL WS-N > WS-MID\n   42 >   ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-PACKED-STOCK",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-ANGLE-PACK",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-RECORD-JUMPS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:42: error: 'GAP' is not defined\n   40 |                    MOVE WS-J TO RESULT\n   41 |                    WHEN WS-PREV <= L-COUNT\n   42 >                    WHEN GAP points to WS-PREV\n   43 |                    WHEN WS-PREV >= 0 AND WS-J <= 1\n   44 |                        IF WS-PREV >= L-GAP\nsub.cob:42: error: 'points' is not defined\nsub.cob:42: error: invalid expression: unfinished expression\nsub.cob:42: error: syntax error, unexpected TO\nsub.cob:42: error: WHEN without imperative stat",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 3,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-ZIGZAG-TOTAL",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:41: error: PERFORM statement not terminated by END-PERFORM\n   39 |                        MOVE L-DATA(WS-J + 1) TO WS-M\n   40 |                        COMPUTE WS-M = FUNCTION ABS(WS-M)\n   41 >                        PERFORM VARYING WS-J FROM WS-M BY 1 UNTIL WS-J >\n   42 |                            WS-END\n   43 |                        COMPUTE WS-M = FUNCTION ABS(WS-M) +\nsub.cob:37: error: PERFORM statement not terminated by END-PERFORM\n   35 |            PERFORM VARYING WS-I FROM 1 BY 1",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-FALLING-STRETCH",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:41: error: PERFORM statement not terminated by END-PERFORM\n   39 |                COMPUTE WS-HITS = FUNCTION MIN(WS-I WS-J)\n   40 |                MOVE 1 TO WS-M\n   41 >                PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   42 |                    IF L-DATA(WS-I) <= L-COUNT\n   43 |                        MOVE WS-HITS TO WS-M\nsub.cob:48: error: syntax error, unexpected END-PERFORM\n   46 |                    MOVE WS-M TO WS-M\n   47 |                END-IF\n   48 >         ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-DIGIT-ROUNDS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:32: error: FUNCTION 'PERFORM' unknown\n   30 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   31 |            COMPUTE WS-N = FUNCTION MOD(L-NUMBER, 9)\n   32 >            COMPUTE WS-RUN = FUNCTION INTEGER(FUNCTION PERFORM(WS-N)\n   33 |                / 100) + 0\n   34 |            MOVE 0 TO RESULT\nsub.cob:32: error: FUNCTION 'INTEGER' has invalid argument\nsub.cob:40: error: EXIT PERFORM is only valid with inline PERFORM\n   38 |                IF WS-ON = 0\n   39 |                    MOVE W",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-SMOOTHED-LEVEL",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-SMOOTHED-LEVEL-01",
+          "state": "pass",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-SMOOTHED-LEVEL-02",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-SMOOTHED-LEVEL-03",
+          "state": "mismatch",
+          "output": "+000000002\n"
+        },
+        {
+          "case_id": "FT3-SMOOTHED-LEVEL-04",
+          "state": "mismatch",
+          "output": "+000000002\n"
+        },
+        {
+          "case_id": "FT3-SMOOTHED-LEVEL-05",
+          "state": "mismatch",
+          "output": "+000000003\n"
+        },
+        {
+          "case_id": "FT3-SMOOTHED-LEVEL-06",
+          "state": "mismatch",
+          "output": "+000000002\n"
+        },
+        {
+          "case_id": "FT3-SMOOTHED-LEVEL-07",
+          "state": "mismatch",
+          "output": "+000000007\n"
+        },
+        {
+          "case_id": "FT3-SMOOTHED-LEVEL-08",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:37: error: subscript of 'L-DATA' out of bounds: 13\nnote: maximum subscript for 'L-DATA': 12\n\n Last statement of \"FT3-SMOOTHED-LEVEL\" was COMPUTE at line 37 of sub.cob\n\tENTRY FT3-SMOOTHED-LEVEL at sub.cob:35\n Last statement of \"evalcaller\" was CALL at line 178 of caller.cob\n\tENTRY evalcaller at caller.cob:12\n Started by ./runner\n\t8\n"
+        },
+        {
+          "case_id": "FT3-SMOOTHED-LEVEL-09",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:37: error: subscript of 'L-DATA' out of bounds: 13\nnote: maximum subscript for 'L-DATA': 12\n\n Last statement of \"FT3-SMOOTHED-LEVEL\" was COMPUTE at line 37 of sub.cob\n\tENTRY FT3-SMOOTHED-LEVEL at sub.cob:35\n Last statement of \"evalcaller\" was CALL at line 178 of caller.cob\n\tENTRY evalcaller at caller.cob:12\n Started by ./runner\n\t9\n"
+        },
+        {
+          "case_id": "FT3-SMOOTHED-LEVEL-10",
+          "state": "mismatch",
+          "output": "+000000007\n"
+        },
+        {
+          "case_id": "FT3-SMOOTHED-LEVEL-11",
+          "state": "mismatch",
+          "output": "+000000006\n"
+        },
+        {
+          "case_id": "FT3-SMOOTHED-LEVEL-12",
+          "state": "mismatch",
+          "output": "+000000004\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": false,
+        "reacts_to_input": true,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 1,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-NEAREST-SLOT",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:50: error: syntax error, unexpected COMPUTE\n   48 |                        WS-K + 1\n   49 |                        COMPUTE WS-A = FUNCTION INTEGER((WS-J + WS-K) / 2)\n   50 >                        COMPUTE WS-LO = WS-K + 1\n   51 |                    IF WS-A + WS-J + WS-LO >= L-COUNT\n   52 |                        MOVE WS-A TO WS-MID\nsub.cob:47: error: PERFORM statement not terminated by END-PERFORM\n   45 |                IF WS-K = L-TARGET\n   46 |                    COMPUTE WS-LO = WS-K +",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 4,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-DIGIT-COMPLEMENT",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:40: error: PERFORM statement not terminated by END-PERFORM\n   38 |                ELSE\n   39 |                    MOVE 0 TO WS-CH\n   40 >                    PERFORM UNTIL WS-CH >= \"0\"\n   41 |                        COMPUTE WS-IDX = WS-NCHARS + 1\n   42 |                        COMPUTE WS-POS = FUNCTION SQRT(WS-IDX - 1)\nsub.cob:49: error: syntax error, unexpected :\n   47 |                    COMPUTE WS-IDX = WS-POS + 1\n   48 |                        ADD 1 TO WS-NCHARS\n   49 >              ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-MIRROR-MATCHES",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:34: error: MOVE of figurative constant SPACE to numeric item used\n   32 | \n   33 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   34 >            MOVE SPACES TO RESULT\n   35 |            MOVE 0 TO WS-PREV\n   36 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-SPACED-PAIR",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:47: error: 'L-OK' is not defined\n   45 |                        COMPUTE WS-M = FUNCTION ABS(WS-M - WS-J) / 100\n   46 |                    END-PERFORM\n   47 >                    IF WS-M <= L-OK\n   48 |                        MOVE WS-END TO RESULT\n   49 |                    END-IF\nsub.cob:38: error: PERFORM statement not terminated by END-PERFORM\n   36 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   37 |            MOVE 0 TO RESULT\n   38 >            PERFORM VARYING WS-I FROM 1 BY 1 UNT",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-CLEAR-VIEW",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:44: error: syntax error, unexpected ADD\n   42 |                COMPUTE WS-N = WS-P * (FUNCTION ABS(L-DATA(WS-I) -\n   43 |                        FUNCTION ABS(L-DATA(WS-I + 1))\n   44 >                    ADD WS-N TO WS-P\n   45 |                END-IF\n   46 |                MOVE WS-SUM TO RESULT\nsub.cob:37: error: PERFORM statement not terminated by END-PERFORM\n   35 |            MOVE 0 TO RESULT\n   36 |            MOVE 0 TO WS-P\n   37 >            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-LETTER-VARIETY",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-LETTER-VARIETY-01",
+          "state": "pass",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-LETTER-VARIETY-02",
+          "state": "mismatch",
+          "output": "+000000002\n"
+        },
+        {
+          "case_id": "FT3-LETTER-VARIETY-03",
+          "state": "mismatch",
+          "output": "+000000004\n"
+        },
+        {
+          "case_id": "FT3-LETTER-VARIETY-04",
+          "state": "mismatch",
+          "output": "+000000004\n"
+        },
+        {
+          "case_id": "FT3-LETTER-VARIETY-05",
+          "state": "pass",
+          "output": "+000000024\n"
+        },
+        {
+          "case_id": "FT3-LETTER-VARIETY-06",
+          "state": "mismatch",
+          "output": "+000000006\n"
+        },
+        {
+          "case_id": "FT3-LETTER-VARIETY-07",
+          "state": "mismatch",
+          "output": "+000000020\n"
+        },
+        {
+          "case_id": "FT3-LETTER-VARIETY-08",
+          "state": "mismatch",
+          "output": "+000000014\n"
+        },
+        {
+          "case_id": "FT3-LETTER-VARIETY-09",
+          "state": "mismatch",
+          "output": "+000000012\n"
+        },
+        {
+          "case_id": "FT3-LETTER-VARIETY-10",
+          "state": "mismatch",
+          "output": "+000000010\n"
+        },
+        {
+          "case_id": "FT3-LETTER-VARIETY-11",
+          "state": "mismatch",
+          "output": "+000000006\n"
+        },
+        {
+          "case_id": "FT3-LETTER-VARIETY-12",
+          "state": "mismatch",
+          "output": "+000000011\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": true,
+        "reacts_to_input": true,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 2,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-ABOVE-AVERAGE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:37: error: PERFORM statement not terminated by END-PERFORM\n   35 |                MOVE L-DATA(WS-I) TO WS-MIN WS-MAX\n   36 |                MOVE 0 TO WS-SEEN\n   37 >                PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   38 |                    IF WS-MAX = 0\n   39 |                        MOVE WS-I TO WS-SEEN\nsub.cob:34: error: PERFORM statement not terminated by END-PERFORM\n   32 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   33 |            MOVE 0 TO RESULT\n   34 >",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-BALANCE-POINT",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:15: error: invalid PICTURE character 'O'\n   13 |        01 WS-Q PIC 9(2).\n   14 |        01 WS-R PIC S9(9).\n   15 >        01 WS-C PIC OCCURS 12 TIMES PIC S9(6).\n   16 | \n   17 |        LINKAGE SECTION.\nsub.cob:15: error: C must be followed by R\nsub.cob:15: error: C must be followed by R\nsub.cob:15: error: invalid PICTURE character 'R'\nsub.cob:15: error: S must be at start of PICTURE string\nsub.cob:15: error: CR or DB cannot follow S\nsub.cob:15: error: CR or DB may only occur once in a P",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-LATE-PEAKS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:35: error: 'WS-FUNCTION' is not defined\n   33 |            MOVE 0 TO RESULT\n   34 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-SPAN\n   35 >                MOVE L-DATA(WS-I) TO WS-FUNCTION MOD(\n   36 |                  FUNCTION INTEGER-OF-DATE(L-DATA(WS-I)) - 1, 5)\n   37 |                IF WS-FUNCTION MOD(WS-I) >= 2\nsub.cob:35: error: 'MOD' is not defined\nsub.cob:37: error: invalid expression: unfinished expression\n   35 |                MOVE L-DATA(WS-I) TO WS-FUNCTION M",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-PACKING-RATE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:42: error: invalid expression: unfinished expression\n   40 |                    COMPUTE WS-HITS = L-DATA(WS-I) * WS-M\n   41 |                    COMPUTE WS-M = FUNCTION MAX(WS-M WS-HITS)\n   42 >                    IF WS-M > WS-M WS-M\n   43 |                    ADD L-DATA(WS-I) TO RESULT\n   44 |                END-IF\nsub.cob:37: error: PERFORM statement not terminated by END-PERFORM\n   35 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   36 |            MOVE 0 TO RESULT\n   37 >          ",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-CANOE-PAIRS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:38: error: syntax error, unexpected COMPUTE\n   36 |                COMPUTE WS-MIN = FUNCTION MIN(L-DATA(WS-I -\n   37 |                L-COUNT)\n   38 >                COMPUTE WS-MAX = FUNCTION MAX(WS-MAX\n   39 |                L-LIMIT)\n   40 |                COMPUTE WS-SEEN = FUNCTION MIN(WS-SEEN\n",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 4,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-EXTREME-GAP",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:45: error: PERFORM statement not terminated by END-PERFORM\n   43 |                MOVE L-DATA(WS-I) TO WS-A\n   44 |                MOVE WS-I TO WS-MID\n   45 >                PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-COUNT\n   46 |                    IF WS-A = L-TOP\n   47 |                        MOVE WS-MID TO WS-A\nsub.cob:42: error: PERFORM statement not terminated by END-PERFORM\n   40 |            MOVE 0 TO RESULT\n   41 |            MOVE 0 TO WS-LO\n   42 >            PERFORM VARYI",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-BOUNCE-SUM",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:47: error: invalid expression: unfinished expression\n   45 |                    COMPUTE WS-R = FUNCTION INTEGER((WS-I - 1) / 4)\n   46 |                        COMPUTE WS-C = FUNCTION MOD(WS-I - 1, 4)\n   47 >                        PERFORM VARYING WS-J FROM WS-P BY 1 UNTIL WS-J > W..\n   48 |                        IF WS-R = WS-C\n   49 |                        ADD WS-C TO RESULT\n",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-TURNSTILE-LOG",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:38: error: PERFORM VARYING 'WS-C' (line 11 of sub.cob) is not a numeric field\n   36 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   37 |            MOVE 0 TO RESULT\n   38 >            PERFORM VARYING WS-C FROM 1 BY 1 UNTIL WS-C > 24\n   39 |                MOVE 0 TO WS-OK\n   40 |                IF WS-C > L-COUNT\n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-CARET-CAPS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-CARET-CAPS-01",
+          "state": "mismatch",
+          "output": "                        \n"
+        },
+        {
+          "case_id": "FT3-CARET-CAPS-02",
+          "state": "mismatch",
+          "output": "                        \n"
+        },
+        {
+          "case_id": "FT3-CARET-CAPS-03",
+          "state": "mismatch",
+          "output": "                        \n"
+        },
+        {
+          "case_id": "FT3-CARET-CAPS-04",
+          "state": "mismatch",
+          "output": "                        \n"
+        },
+        {
+          "case_id": "FT3-CARET-CAPS-05",
+          "state": "mismatch",
+          "output": "                        \n"
+        },
+        {
+          "case_id": "FT3-CARET-CAPS-06",
+          "state": "mismatch",
+          "output": "                        \n"
+        },
+        {
+          "case_id": "FT3-CARET-CAPS-07",
+          "state": "mismatch",
+          "output": "                        \n"
+        },
+        {
+          "case_id": "FT3-CARET-CAPS-08",
+          "state": "mismatch",
+          "output": "                        \n"
+        },
+        {
+          "case_id": "FT3-CARET-CAPS-09",
+          "state": "mismatch",
+          "output": "                        \n"
+        },
+        {
+          "case_id": "FT3-CARET-CAPS-10",
+          "state": "mismatch",
+          "output": "                        \n"
+        },
+        {
+          "case_id": "FT3-CARET-CAPS-11",
+          "state": "mismatch",
+          "output": "                        \n"
+        },
+        {
+          "case_id": "FT3-CARET-CAPS-12",
+          "state": "mismatch",
+          "output": "                        \n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": true,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-SNACK-MACHINE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:42: error: 'WS-PR' is not defined\n   40 |                PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   41 |                    IF L-DATA(WS-I) < L-PRICE\n   42 >                        COMPUTE WS-PRICE = L-DATA(WS-I) + (WS-MID + WS-PRI..\n   43 |                    END-IF\n   44 |                END-PERFORM\nsub.cob:43: error: syntax error, unexpected END-IF, expecting ) or - or +\n   41 |                    IF L-DATA(WS-I) < L-PRICE\n   42 |                        COMPUTE WS-PRICE ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-PAIR-COLLAPSE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:49: error: 'RESULT' is not a numeric name\n   47 |                MOVE WS-OK TO WS-I\n   48 |                IF WS-I > 1 AND WS-I < L-COUNT\n   49 >                    ADD WS-OK TO RESULT\n   50 |                END-IF\n   51 |            END-PERFORM\n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-ROVER-FACING",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:51: error: 'WS-C' is not a numeric or numeric-edited name\n   49 |                    ELSE\n   50 |                        COMPUTE WS-N = FUNCTION MAX(WS-N)\n   51 >                        COMPUTE WS-C = FUNCTION MIN(WS-N)\n   52 |                        MOVE WS-C TO WS-N\n   53 |                    END-IF\n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-FUEL-ROUTE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:52: error: 'FUEL' is not defined\n   50 |                    ADD 1 TO WS-PREV\n   51 |                    MOVE L-DATA(WS-I + 1) TO WS-A\n   52 >                    MOVE FUEL(WS-B) TO WS-B\n   53 |                    COMPUTE WS-B = L-FILL - L-CAP + 1\n   54 |                ELSE\nsub.cob:55: error: 'FUEL-ROUTE' is not defined\n   53 |                    COMPUTE WS-B = L-FILL - L-CAP + 1\n   54 |                ELSE\n   55 >                    COMPUTE WS-A = FUEL-ROUTE * L-DATA(WS-I)\n   56 |       ",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 3,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-PEAK-CELLS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:36: error: PERFORM statement not terminated by END-PERFORM\n   34 | \n   35 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   36 >            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I >= 12\n   37 |                MOVE 0 TO RESULT\n   38 |            ELSE\nsub.cob:38: error: syntax error, unexpected ELSE\n   36 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I >= 12\n   37 |                MOVE 0 TO RESULT\n   38 >            ELSE\n   39 |                MOVE L-CELLS(1) TO WS-C\n   40 | ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-TALK-PICKER",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-TALK-PICKER-01",
+          "state": "pass",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TALK-PICKER-02",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TALK-PICKER-03",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TALK-PICKER-04",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TALK-PICKER-05",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TALK-PICKER-06",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TALK-PICKER-07",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TALK-PICKER-08",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TALK-PICKER-09",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TALK-PICKER-10",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TALK-PICKER-11",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TALK-PICKER-12",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": true,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 1,
+      "cases_total": 12,
+      "trivial_passed": 4,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-TOLL-STAIRS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-TOLL-STAIRS-01",
+          "state": "pass",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TOLL-STAIRS-02",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TOLL-STAIRS-03",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TOLL-STAIRS-04",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-TOLL-STAIRS-05",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TOLL-STAIRS-06",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TOLL-STAIRS-07",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-TOLL-STAIRS-08",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-TOLL-STAIRS-09",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TOLL-STAIRS-10",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TOLL-STAIRS-11",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TOLL-STAIRS-12",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": true,
+        "reacts_to_input": true,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 1,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-KEYED-SHIFT",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "\nunknown (signal)\n\ncobc: aborting compile of sub.cob at line 45 (PROGRAM-ID: FT3-KEYED-SHIFT)\ncobc: Please report this!\n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-TRAIL-LENGTH",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:41: error: PERFORM statement not terminated by END-PERFORM\n   39 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   40 |                MOVE L-DATA(WS-I) TO WS-LO\n   41 >                PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-COUNT\n   42 |                    IF WS-LO >= L-START\n   43 |                        COMPUTE WS-END = WS-I + 1\nsub.cob:39: error: PERFORM statement not terminated by END-PERFORM\n   37 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   38 | ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-VOTE-MARGIN",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-VOTE-MARGIN-01",
+          "state": "pass",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-VOTE-MARGIN-02",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-VOTE-MARGIN-03",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-VOTE-MARGIN-04",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-VOTE-MARGIN-05",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-VOTE-MARGIN-06",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-VOTE-MARGIN-07",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-VOTE-MARGIN-08",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-VOTE-MARGIN-09",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-VOTE-MARGIN-10",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-VOTE-MARGIN-11",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-VOTE-MARGIN-12",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": true,
+        "reacts_to_input": true,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 1,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-UNPACK-RUNS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:37: error: 'L-OK' is not defined\n   35 |            MOVE 0 TO WS-LA\n   36 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-PAIRS\n   37 >                IF L-TEXT(WS-I:1) = L-OK\n   38 |                    ADD 1 TO WS-LA\n   39 |                END-IF\nsub.cob:38: error: 'WS-LA' is not a numeric name\n   36 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-PAIRS\n   37 |                IF L-TEXT(WS-I:1) = L-OK\n   38 >                    ADD 1 TO WS-LA\n   39 |            ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-MONEY-TEXT",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:44: error: 'Q' is not defined\n   42 | \n   43 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   44 >            MOVE 0 TO WS-N WS-SCORE WS-PREV Q WS-AID WS-BANK\n   45 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 13\n   46 |                MOVE 0 TO WS-P\nsub.cob:53: error: 'WS-B' is ambiguous; needs qualification\n   51 |                    SUBTRACT 1 FROM WS-N\n   52 |                    ADD 1 TO WS-P\n   53 >                    MOVE WS-B TO WS-P\n   54 |                    PERF",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-THOUSANDS-TEXT",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:39: error: 'L-VALUE' cannot be subscripted\n   37 |            MOVE 0 TO WS-N\n   38 |            PERFORM UNTIL WS-N = 0 OR WS-N NOT = WS-C\n   39 >                IF L-VALUE(WS-N) = L-VALUE\n   40 |                    COMPUTE WS-N = WS-N / 100\n   41 |                ELSE\n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-WEIGHTED-CHECK",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:41: error: 'WS-C' is not numeric\n   39 |                END-IF\n   40 |                IF WS-OK = 1\n   41 >                    ADD WS-C TO RESULT\n   42 |                END-IF\n   43 |            END-PERFORM\n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 3,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-FRACTION-SUM",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:59: error: syntax error, unexpected END-PERFORM\n   57 |                COMPUTE WS-DR = WS-DR * 100\n   58 |                END-PERFORM\n   59 >            END-PERFORM\n   60 |            PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > 2\n   61 |                MOVE WS-X  TO WS-DR\nsub.cob:60: error: PERFORM statement not terminated by END-PERFORM\n   58 |                END-PERFORM\n   59 |            END-PERFORM\n   60 >            PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > 2\n   61 |          ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-BANK-CODE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:40: error: 'WS-COUNT' is not defined\n   38 |                PERFORM UNTIL WS-PREV = 0\n   39 |                    COMPUTE WS-OK = FUNCTION SQRT(L-COUNT / 2)\n   40 >                    COMPUTE WS-I = FUNCTION INTEGER(WS-COUNT / 2)\n   41 |                    IF WS-I >= \"0\" AND WS-I <= \"9\"\n   42 |                        MOVE 1 TO WS-OK\nsub.cob:40: error: FUNCTION 'INTEGER' has invalid argument\n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-LAST-CHAIR",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-LAST-CHAIR-01",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-LAST-CHAIR-02",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-LAST-CHAIR-03",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-LAST-CHAIR-04",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-LAST-CHAIR-05",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-LAST-CHAIR-06",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-LAST-CHAIR-07",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-LAST-CHAIR-08",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-LAST-CHAIR-09",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-LAST-CHAIR-10",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-LAST-CHAIR-11",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-LAST-CHAIR-12",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": true,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-RALLY-GAMES",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-CLOCK-GAP",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:39: error: C must be followed by R\n   37 |            MOVE 0 TO WS-POS\n   38 |            PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > L-UNTIL PIC..\n   39 >                COMPUTE WS-POS = L-UNTIL WS-IDX > WS-MOD\n   40 |                    IF L-FROM(WS-IDX:1) = '-' OR '*' OR '-'\n   41 |                        MOVE 1 TO WS-POS\nsub.cob:39: error: invalid PICTURE character 'O'\nsub.cob:39: error: invalid PICTURE character 'M'\nsub.cob:39: error: P must be at start or end of PICTURE strin",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-COLUMN-LETTERS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:39: error: 'RESULT' is not a numeric name\n   37 |                    COMPUTE WS-P = FUNCTION ABS(L-NUMBER - WS-I) + 1\n   38 |                IF WS-P > WS-N\n   39 >                    ADD 1 TO RESULT\n   40 |                END-IF\n   41 |            END-PERFORM\nsub.cob:34: error: PERFORM statement not terminated by END-PERFORM\n   32 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   33 |            MOVE 0 TO RESULT\n   34 >            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-NUMBER\n ",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-EVEN-SPLIT",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:39: error: syntax error, unexpected PICTURE\n   37 | \n   38 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   39 >            MOVE 1 TO WS-N WS-A PIC S9(9).\n   40 |        MOVE 1 TO WS-P PIC S9(9).\n   41 |        PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\nsub.cob:40: error: syntax error, unexpected PICTURE\n   38 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   39 |            MOVE 1 TO WS-N WS-A PIC S9(9).\n   40 >        MOVE 1 TO WS-P PIC S9(9).\n   41 |        PERFORM VARYI",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-WORD-EDITS",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:39: error: PERFORM statement not terminated by END-PERFORM\n   37 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-SECOND\n   38 |                MOVE 0 TO WS-HIT\n   39 >                PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-SECOND\n   40 |                    IF WS-I >= 1 AND L-FIRST(WS-I:1) >= L-SECOND\n   41 |                        MOVE 0 TO WS-HIT\nsub.cob:37: error: PERFORM statement not terminated by END-PERFORM\n   35 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-DAY-READINGS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:55: error: 'WS-C' is not numeric\n   53 |                END-IF\n   54 |                IF WS-OK = 1\n   55 >                    ADD WS-C TO RESULT\n   56 |                END-IF\n   57 |            END-PERFORM\n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-REST-DAY-TRADES",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:41: error: PERFORM statement not terminated by END-PERFORM\n   39 |                MOVE L-DATA(WS-I) TO WS-MIN WS-MAX\n   40 |                MOVE 0 TO WS-SUM\n   41 >                PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-REST\n   42 |                    COMPUTE WS-MAX = FUNCTION MAX(WS-MAX WS-J)\n   43 |                    IF WS-MAX > L-REST\nsub.cob:38: error: PERFORM statement not terminated by END-PERFORM\n   36 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   37 |            MOV",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-LARGEST-PATCH",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:18: error: syntax error, unexpected +\n   16 |        01 WS-A PIC S9(9).\n   17 |        01 WS-B PIC S9(9).\n   18 >        01 WS-MAX + WS-SEEN PIC S9(9).\n   19 |        01 WS-SEEN PIC S9(9).\n   20 |        01 WS-BALANCES.\nsub.cob:23: error: syntax error, unexpected Identifier\n   21 |           05 WS-BAL PIC S9(9).\n   22 |        01 WS-SEEN-WP PIC S9(9).\n   23 >        01 WS-MIN WP PIC S9(9).\n   24 |        01 WS-MAX WP PIC S9(9).\n   25 |        01 WS-SEEN-WP WP WS-BAL OCCURS 12 TIMES PIC S",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-MAGNITUDE-ORDER",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:61: error: 'WS-SUM' is ambiguous; needs qualification\n   59 | \n   60 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   61 >            MOVE 0 TO WS-SUM FUNCTION ORD(L-DATA OCCURS 12 TIMES PIC S9(6)\n   62 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   63 |                MOVE L-DATA(1) TO WS-A\nsub.cob:15: note: 'WS-SUM' defined here\n   13 |        01 WS-MAX PIC S9(9).\n   14 |        01 WS-SEEN PIC S9(9).\n   15 >        01 WS-SUM PIC S9(9).\n   16 |        01 WS-ORD ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-RATE-LIMITER",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-RATE-LIMITER-01",
+          "state": "pass",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-RATE-LIMITER-02",
+          "state": "mismatch",
+          "output": "+000000007\n"
+        },
+        {
+          "case_id": "FT3-RATE-LIMITER-03",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-RATE-LIMITER-04",
+          "state": "mismatch",
+          "output": "+000000009\n"
+        },
+        {
+          "case_id": "FT3-RATE-LIMITER-05",
+          "state": "mismatch",
+          "output": "+000000013\n"
+        },
+        {
+          "case_id": "FT3-RATE-LIMITER-06",
+          "state": "mismatch",
+          "output": "+000000031\n"
+        },
+        {
+          "case_id": "FT3-RATE-LIMITER-07",
+          "state": "mismatch",
+          "output": "+000000018\n"
+        },
+        {
+          "case_id": "FT3-RATE-LIMITER-08",
+          "state": "mismatch",
+          "output": "+000000017\n"
+        },
+        {
+          "case_id": "FT3-RATE-LIMITER-09",
+          "state": "mismatch",
+          "output": "+000000028\n"
+        },
+        {
+          "case_id": "FT3-RATE-LIMITER-10",
+          "state": "mismatch",
+          "output": "+000000032\n"
+        },
+        {
+          "case_id": "FT3-RATE-LIMITER-11",
+          "state": "mismatch",
+          "output": "+000000023\n"
+        },
+        {
+          "case_id": "FT3-RATE-LIMITER-12",
+          "state": "mismatch",
+          "output": "+000000021\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": true,
+        "reacts_to_input": true,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 1,
+      "cases_total": 12,
+      "trivial_passed": 4,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-SHORTEST-JOB",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:45: error: 'W' is not defined\n   43 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   44 |                MOVE L-ARRIVALS(WS-I) TO WS-BEST\n   45 >                PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-LENGTHS(WS..\n   46 |                    IF WS-BEST = L-LENGTHS(WS-I) - WS-J\n   47 |                    ADD 1 TO WS-TOTAL\nsub.cob:46: error: syntax error, unexpected IF\n   44 |                MOVE L-ARRIVALS(WS-I) TO WS-BEST\n   45 |                PERFORM VARYING",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-TIME-SLICES",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-TIME-SLICES-01",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TIME-SLICES-02",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TIME-SLICES-03",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TIME-SLICES-04",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-TIME-SLICES-05",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:45: error: 'L-DATA' (Type: NUMERIC DISPLAY) not numeric: '\\376\\377\\372\\000\\000\\253'\n\n Last statement of \"FT3-TIME-SLICES\" was MOVE at line 45 of sub.cob\n\tENTRY FT3-TIME-SLICES at sub.cob:40\n Last statement of \"evalcaller\" was CALL at line 254 of caller.cob\n\tENTRY evalcaller at caller.cob:14\n Started by ./runner\n\t5\n"
+        },
+        {
+          "case_id": "FT3-TIME-SLICES-06",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:45: error: 'L-DATA' (Type: NUMERIC DISPLAY) not numeric: '\\000\\000\\000\\000\\377\\376'\n\n Last statement of \"FT3-TIME-SLICES\" was MOVE at line 45 of sub.cob\n\tENTRY FT3-TIME-SLICES at sub.cob:40\n Last statement of \"evalcaller\" was CALL at line 254 of caller.cob\n\tENTRY evalcaller at caller.cob:14\n Started by ./runner\n\t6\n"
+        },
+        {
+          "case_id": "FT3-TIME-SLICES-07",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:45: error: 'L-DATA' (Type: NUMERIC DISPLAY) not numeric: '\\000\\000\\000\\000\\000\\000'\n\n Last statement of \"FT3-TIME-SLICES\" was MOVE at line 45 of sub.cob\n\tENTRY FT3-TIME-SLICES at sub.cob:40\n Last statement of \"evalcaller\" was CALL at line 254 of caller.cob\n\tENTRY evalcaller at caller.cob:14\n Started by ./runner\n\t7\n"
+        },
+        {
+          "case_id": "FT3-TIME-SLICES-08",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:45: error: 'L-DATA' (Type: NUMERIC DISPLAY) not numeric: '\\000\\000\\000\\000\\000\\000'\n\n Last statement of \"FT3-TIME-SLICES\" was MOVE at line 45 of sub.cob\n\tENTRY FT3-TIME-SLICES at sub.cob:40\n Last statement of \"evalcaller\" was CALL at line 254 of caller.cob\n\tENTRY evalcaller at caller.cob:14\n Started by ./runner\n\t8\n"
+        },
+        {
+          "case_id": "FT3-TIME-SLICES-09",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:45: error: 'L-DATA' (Type: NUMERIC DISPLAY) not numeric: '000\\000\\000\\000'\n\n Last statement of \"FT3-TIME-SLICES\" was MOVE at line 45 of sub.cob\n\tENTRY FT3-TIME-SLICES at sub.cob:40\n Last statement of \"evalcaller\" was CALL at line 254 of caller.cob\n\tENTRY evalcaller at caller.cob:14\n Started by ./runner\n\t9\n"
+        },
+        {
+          "case_id": "FT3-TIME-SLICES-10",
+          "state": "mismatch",
+          "output": "+000000026\n"
+        },
+        {
+          "case_id": "FT3-TIME-SLICES-11",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:45: error: 'L-DATA' (Type: NUMERIC DISPLAY) not numeric: '\\374\\375\\376\\377\\372\\000'\n\n Last statement of \"FT3-TIME-SLICES\" was MOVE at line 45 of sub.cob\n\tENTRY FT3-TIME-SLICES at sub.cob:40\n Last statement of \"evalcaller\" was CALL at line 254 of caller.cob\n\tENTRY evalcaller at caller.cob:14\n Started by ./runner\n\t11\n"
+        },
+        {
+          "case_id": "FT3-TIME-SLICES-12",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:45: error: 'L-DATA' (Type: NUMERIC DISPLAY) not numeric: '\\373\\372\\377\\000\\372\\373'\n\n Last statement of \"FT3-TIME-SLICES\" was MOVE at line 45 of sub.cob\n\tENTRY FT3-TIME-SLICES at sub.cob:40\n Last statement of \"evalcaller\" was CALL at line 254 of caller.cob\n\tENTRY evalcaller at caller.cob:14\n Started by ./runner\n\t12\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": false,
+        "reacts_to_input": true,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-WARMER-WAIT",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-WARMER-WAIT-01",
+          "state": "pass",
+          "output": "+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n"
+        },
+        {
+          "case_id": "FT3-WARMER-WAIT-02",
+          "state": "mismatch",
+          "output": "+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n"
+        },
+        {
+          "case_id": "FT3-WARMER-WAIT-03",
+          "state": "mismatch",
+          "output": "+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n"
+        },
+        {
+          "case_id": "FT3-WARMER-WAIT-04",
+          "state": "mismatch",
+          "output": "+000000000\n+000000000\n+000000000\n+000000001\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n"
+        },
+        {
+          "case_id": "FT3-WARMER-WAIT-05",
+          "state": "mismatch",
+          "output": "+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n"
+        },
+        {
+          "case_id": "FT3-WARMER-WAIT-06",
+          "state": "mismatch",
+          "output": "+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n"
+        },
+        {
+          "case_id": "FT3-WARMER-WAIT-07",
+          "state": "mismatch",
+          "output": "+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n"
+        },
+        {
+          "case_id": "FT3-WARMER-WAIT-08",
+          "state": "mismatch",
+          "output": "+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n"
+        },
+        {
+          "case_id": "FT3-WARMER-WAIT-09",
+          "state": "mismatch",
+          "output": "+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n"
+        },
+        {
+          "case_id": "FT3-WARMER-WAIT-10",
+          "state": "mismatch",
+          "output": "+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n"
+        },
+        {
+          "case_id": "FT3-WARMER-WAIT-11",
+          "state": "mismatch",
+          "output": "+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n"
+        },
+        {
+          "case_id": "FT3-WARMER-WAIT-12",
+          "state": "mismatch",
+          "output": "+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n+000000000\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": true,
+        "reacts_to_input": true,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 1,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-WIDEST-BANNER",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-WIDEST-BANNER-01",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:41: error: subscript of 'L-DATA' out of bounds: 0\n\n Last statement of \"FT3-WIDEST-BANNER\" was IF at line 41 of sub.cob\n\tENTRY FT3-WIDEST-BANNER at sub.cob:37\n Last statement of \"evalcaller\" was CALL at line 200 of caller.cob\n\tENTRY evalcaller at caller.cob:12\n Started by ./runner\n\t1\n"
+        },
+        {
+          "case_id": "FT3-WIDEST-BANNER-02",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:41: error: subscript of 'L-DATA' out of bounds: 0\n\n Last statement of \"FT3-WIDEST-BANNER\" was IF at line 41 of sub.cob\n\tENTRY FT3-WIDEST-BANNER at sub.cob:37\n Last statement of \"evalcaller\" was CALL at line 200 of caller.cob\n\tENTRY evalcaller at caller.cob:12\n Started by ./runner\n\t2\n"
+        },
+        {
+          "case_id": "FT3-WIDEST-BANNER-03",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:41: error: subscript of 'L-DATA' out of bounds: 0\n\n Last statement of \"FT3-WIDEST-BANNER\" was IF at line 41 of sub.cob\n\tENTRY FT3-WIDEST-BANNER at sub.cob:37\n Last statement of \"evalcaller\" was CALL at line 200 of caller.cob\n\tENTRY evalcaller at caller.cob:12\n Started by ./runner\n\t3\n"
+        },
+        {
+          "case_id": "FT3-WIDEST-BANNER-04",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:41: error: subscript of 'L-DATA' out of bounds: 0\n\n Last statement of \"FT3-WIDEST-BANNER\" was IF at line 41 of sub.cob\n\tENTRY FT3-WIDEST-BANNER at sub.cob:37\n Last statement of \"evalcaller\" was CALL at line 200 of caller.cob\n\tENTRY evalcaller at caller.cob:12\n Started by ./runner\n\t4\n"
+        },
+        {
+          "case_id": "FT3-WIDEST-BANNER-05",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:41: error: subscript of 'L-DATA' out of bounds: 0\n\n Last statement of \"FT3-WIDEST-BANNER\" was IF at line 41 of sub.cob\n\tENTRY FT3-WIDEST-BANNER at sub.cob:37\n Last statement of \"evalcaller\" was CALL at line 200 of caller.cob\n\tENTRY evalcaller at caller.cob:12\n Started by ./runner\n\t5\n"
+        },
+        {
+          "case_id": "FT3-WIDEST-BANNER-06",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:41: error: subscript of 'L-DATA' out of bounds: 0\n\n Last statement of \"FT3-WIDEST-BANNER\" was IF at line 41 of sub.cob\n\tENTRY FT3-WIDEST-BANNER at sub.cob:37\n Last statement of \"evalcaller\" was CALL at line 200 of caller.cob\n\tENTRY evalcaller at caller.cob:12\n Started by ./runner\n\t6\n"
+        },
+        {
+          "case_id": "FT3-WIDEST-BANNER-07",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:41: error: subscript of 'L-DATA' out of bounds: 0\n\n Last statement of \"FT3-WIDEST-BANNER\" was IF at line 41 of sub.cob\n\tENTRY FT3-WIDEST-BANNER at sub.cob:37\n Last statement of \"evalcaller\" was CALL at line 200 of caller.cob\n\tENTRY evalcaller at caller.cob:12\n Started by ./runner\n\t7\n"
+        },
+        {
+          "case_id": "FT3-WIDEST-BANNER-08",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:41: error: subscript of 'L-DATA' out of bounds: 0\n\n Last statement of \"FT3-WIDEST-BANNER\" was IF at line 41 of sub.cob\n\tENTRY FT3-WIDEST-BANNER at sub.cob:37\n Last statement of \"evalcaller\" was CALL at line 200 of caller.cob\n\tENTRY evalcaller at caller.cob:12\n Started by ./runner\n\t8\n"
+        },
+        {
+          "case_id": "FT3-WIDEST-BANNER-09",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:41: error: subscript of 'L-DATA' out of bounds: 0\n\n Last statement of \"FT3-WIDEST-BANNER\" was IF at line 41 of sub.cob\n\tENTRY FT3-WIDEST-BANNER at sub.cob:37\n Last statement of \"evalcaller\" was CALL at line 200 of caller.cob\n\tENTRY evalcaller at caller.cob:12\n Started by ./runner\n\t9\n"
+        },
+        {
+          "case_id": "FT3-WIDEST-BANNER-10",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:41: error: subscript of 'L-DATA' out of bounds: 0\n\n Last statement of \"FT3-WIDEST-BANNER\" was IF at line 41 of sub.cob\n\tENTRY FT3-WIDEST-BANNER at sub.cob:37\n Last statement of \"evalcaller\" was CALL at line 200 of caller.cob\n\tENTRY evalcaller at caller.cob:12\n Started by ./runner\n\t10\n"
+        },
+        {
+          "case_id": "FT3-WIDEST-BANNER-11",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:41: error: subscript of 'L-DATA' out of bounds: 0\n\n Last statement of \"FT3-WIDEST-BANNER\" was IF at line 41 of sub.cob\n\tENTRY FT3-WIDEST-BANNER at sub.cob:37\n Last statement of \"evalcaller\" was CALL at line 200 of caller.cob\n\tENTRY evalcaller at caller.cob:12\n Started by ./runner\n\t11\n"
+        },
+        {
+          "case_id": "FT3-WIDEST-BANNER-12",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\nlibcob: sub.cob:41: error: subscript of 'L-DATA' out of bounds: 0\n\n Last statement of \"FT3-WIDEST-BANNER\" was IF at line 41 of sub.cob\n\tENTRY FT3-WIDEST-BANNER at sub.cob:37\n Last statement of \"evalcaller\" was CALL at line 200 of caller.cob\n\tENTRY evalcaller at caller.cob:12\n Started by ./runner\n\t12\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-SHORT-LINES",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:41: error: PERFORM statement not terminated by END-PERFORM\n   39 |                MOVE 0 TO WS-MIN\n   40 |                MOVE L-COUNT TO WS-MAX\n   41 >                PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-COUNT\n   42 |                    COMPUTE WS-MIN = FUNCTION MIN(WS-J) - WS-MAX\n   43 |                    IF WS-MIN > 0\nsub.cob:38: error: PERFORM statement not terminated by END-PERFORM\n   36 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   37 |            MOVE 0 TO RESULT\n",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-BIGGEST-LABEL",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:40: error: PERFORM statement not terminated by END-PERFORM\n   38 |            MOVE 0 TO RESULT\n   39 |            MOVE 0 TO WS-NCHARS\n   40 >            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   41 |                MOVE L-DATA(WS-I) TO WS-PREV\n   42 |                ADD 1 TO WS-NCHARS\n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-TEAM-BLOCKS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-TEAM-BLOCKS-01",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-TEAM-BLOCKS-02",
+          "state": "mismatch",
+          "output": "+000000005\n"
+        },
+        {
+          "case_id": "FT3-TEAM-BLOCKS-03",
+          "state": "mismatch",
+          "output": "+000000003\n"
+        },
+        {
+          "case_id": "FT3-TEAM-BLOCKS-04",
+          "state": "mismatch",
+          "output": "+000000003\n"
+        },
+        {
+          "case_id": "FT3-TEAM-BLOCKS-05",
+          "state": "mismatch",
+          "output": "+000000004\n"
+        },
+        {
+          "case_id": "FT3-TEAM-BLOCKS-06",
+          "state": "mismatch",
+          "output": "+000000005\n"
+        },
+        {
+          "case_id": "FT3-TEAM-BLOCKS-07",
+          "state": "mismatch",
+          "output": "+000000005\n"
+        },
+        {
+          "case_id": "FT3-TEAM-BLOCKS-08",
+          "state": "mismatch",
+          "output": "+000000008\n"
+        },
+        {
+          "case_id": "FT3-TEAM-BLOCKS-09",
+          "state": "mismatch",
+          "output": "+000000009\n"
+        },
+        {
+          "case_id": "FT3-TEAM-BLOCKS-10",
+          "state": "mismatch",
+          "output": "+000000005\n"
+        },
+        {
+          "case_id": "FT3-TEAM-BLOCKS-11",
+          "state": "mismatch",
+          "output": "+000000005\n"
+        },
+        {
+          "case_id": "FT3-TEAM-BLOCKS-12",
+          "state": "mismatch",
+          "output": "+000000008\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": true,
+        "reacts_to_input": true,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-LINE-WRAP",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:37: error: MOVE of figurative constant SPACE to numeric item used\n   35 | \n   36 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   37 >            MOVE SPACES TO RESULT\n   38 |            IF WS-I > 0 AND WS-I <= L-WIDTH\n   39 |                IF L-TEXT(WS-I:1) = L-TEXT(WS-I:1)\nsub.cob:43: error: syntax error, unexpected TEXT\n   41 |                END-IF\n   42 |                IF WS-I > 0 AND WS-I <= L-WIDTH\n   43 >                    MOVE TEXT(WS-I:1) TO WS-M\n   44 |                   ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-VARIETY-WINDOW",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:36: error: PERFORM statement not terminated by END-PERFORM\n   34 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   35 |            MOVE 0 TO RESULT\n   36 >            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-COUNT\n   37 |                MOVE 0 TO WS-MIN\n   38 |                PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-COUNT\n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 4,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-SHARED-CHUNK",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:38: error: 'WS-CHUNK' is not defined\n   36 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   37 |            MOVE SPACES TO RESULT\n   38 >            MOVE 0 TO WS-CHUNK\n   39 |            PERFORM VARYING WS-CNT FROM 1 BY 1 UNTIL WS-CNT > L-SECOND\n   40 |                MOVE L-FIRST(WS-CNT:1) TO WS-CASE\nsub.cob:39: error: PERFORM VARYING 'WS-CNT' (line 11 of sub.cob) is not a numeric field\n   37 |            MOVE SPACES TO RESULT\n   38 |            MOVE 0 TO WS-CHUNK\n   39 >            P",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-TRIPLE-TARGET",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-TRIPLE-TARGET-01",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-TRIPLE-TARGET-02",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-TRIPLE-TARGET-03",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-TRIPLE-TARGET-04",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-TRIPLE-TARGET-05",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-TRIPLE-TARGET-06",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-TRIPLE-TARGET-07",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-TRIPLE-TARGET-08",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-TRIPLE-TARGET-09",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-TRIPLE-TARGET-10",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-TRIPLE-TARGET-11",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        },
+        {
+          "case_id": "FT3-TRIPLE-TARGET-12",
+          "state": "error",
+          "message": "Warning: program compiled against libxml 212 using older 209\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-POSTFIX-VALUE",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-POSTFIX-VALUE-01",
+          "state": "pass",
+          "output": "+000000008\n"
+        },
+        {
+          "case_id": "FT3-POSTFIX-VALUE-02",
+          "state": "mismatch",
+          "output": "+000000010\n"
+        },
+        {
+          "case_id": "FT3-POSTFIX-VALUE-03",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-POSTFIX-VALUE-04",
+          "state": "mismatch",
+          "output": "+000000002\n"
+        },
+        {
+          "case_id": "FT3-POSTFIX-VALUE-05",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-POSTFIX-VALUE-06",
+          "state": "mismatch",
+          "output": "+000000005\n"
+        },
+        {
+          "case_id": "FT3-POSTFIX-VALUE-07",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-POSTFIX-VALUE-08",
+          "state": "mismatch",
+          "output": "+000000003\n"
+        },
+        {
+          "case_id": "FT3-POSTFIX-VALUE-09",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-POSTFIX-VALUE-10",
+          "state": "mismatch",
+          "output": "+000000004\n"
+        },
+        {
+          "case_id": "FT3-POSTFIX-VALUE-11",
+          "state": "mismatch",
+          "output": "+000000004\n"
+        },
+        {
+          "case_id": "FT3-POSTFIX-VALUE-12",
+          "state": "mismatch",
+          "output": "+000000011\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": true,
+        "reacts_to_input": true,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 1,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-INFIX-VALUE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:37: error: syntax error, unexpected END-PERFORM\n   35 |            ADD 1 TO WS-PAD\n   36 |            SUBTRACT 1 FROM WS-OK\n   37 >            END-PERFORM\n   38 |            ADD 1 TO WS-I\n   39 |            MOVE L-COUNT TO WS-C\nsub.cob:42: error: 'WS-TEXT' is not defined\n   40 |            MOVE 0 TO WS-OK\n   41 |            IF WS-C = L-COUNT OR WS-OK NOT = WS-PAD\n   42 >                MOVE L-TEXT(WS-C:1) TO WS-TEXT(WS-C:1)\n   43 |            ELSE\n   44 |                IF WS-OK = WS-PAD",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-FRIEND-GROUPS",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-FRIEND-GROUPS-01",
+          "state": "mismatch",
+          "output": "+000000005\n"
+        },
+        {
+          "case_id": "FT3-FRIEND-GROUPS-02",
+          "state": "mismatch",
+          "output": "+000000003\n"
+        },
+        {
+          "case_id": "FT3-FRIEND-GROUPS-03",
+          "state": "mismatch",
+          "output": "+000000002\n"
+        },
+        {
+          "case_id": "FT3-FRIEND-GROUPS-04",
+          "state": "mismatch",
+          "output": "+000000004\n"
+        },
+        {
+          "case_id": "FT3-FRIEND-GROUPS-05",
+          "state": "mismatch",
+          "output": "+000000011\n"
+        },
+        {
+          "case_id": "FT3-FRIEND-GROUPS-06",
+          "state": "mismatch",
+          "output": "+000000010\n"
+        },
+        {
+          "case_id": "FT3-FRIEND-GROUPS-07",
+          "state": "mismatch",
+          "output": "+000000006\n"
+        },
+        {
+          "case_id": "FT3-FRIEND-GROUPS-08",
+          "state": "mismatch",
+          "output": "+000000001\n"
+        },
+        {
+          "case_id": "FT3-FRIEND-GROUPS-09",
+          "state": "mismatch",
+          "output": "+000000008\n"
+        },
+        {
+          "case_id": "FT3-FRIEND-GROUPS-10",
+          "state": "mismatch",
+          "output": "+000000008\n"
+        },
+        {
+          "case_id": "FT3-FRIEND-GROUPS-11",
+          "state": "mismatch",
+          "output": "+000000012\n"
+        },
+        {
+          "case_id": "FT3-FRIEND-GROUPS-12",
+          "state": "mismatch",
+          "output": "+000000007\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": true,
+        "reacts_to_input": true,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-CHEAPEST-ROUTE",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:53: error: syntax error, unexpected END-IF\n   51 |                        L-GOAL WS-POINTS)\n   52 |                    COMPUTE WS-TOP = FUNCTION MAX(WS-POINTS, WS-POINTS + 1..\n   53 >                    END-IF\n   54 |                END-PERFORM\n   55 |            END-IF\nsub.cob:55: error: syntax error, unexpected END-IF\n   53 |                    END-IF\n   54 |                END-PERFORM\n   55 >            END-IF\n   56 |            MOVE WS-TOP TO RESULT\n   57 |            GOBACK.\n",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-PROJECT-END",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:48: error: 'L-NEEDS-B' requires one subscript\n   46 |                    END-IF\n   47 |                END-IF\n   48 >                IF WS-M >= L-COUNT AND WS-M <= L-NEEDS-B\n   49 |                    ADD 1 TO WS-OK\n   50 |                END-IF\n",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-RECENT-PAGES",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-RECENT-PAGES-01",
+          "state": "pass",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-RECENT-PAGES-02",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-RECENT-PAGES-03",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-RECENT-PAGES-04",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-RECENT-PAGES-05",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-RECENT-PAGES-06",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-RECENT-PAGES-07",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-RECENT-PAGES-08",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-RECENT-PAGES-09",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-RECENT-PAGES-10",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-RECENT-PAGES-11",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        },
+        {
+          "case_id": "FT3-RECENT-PAGES-12",
+          "state": "mismatch",
+          "output": "+000000000\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": true,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 1,
+      "cases_total": 12,
+      "trivial_passed": 3,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-TENPIN-TOTAL",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:46: error: invalid expression: unfinished expression\n   44 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   45 |            MOVE 0 TO WS-SUM WS-SQUARE WS-FINAL WS-PREV\n   46 >            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-ROLLS(WS-I) *..\n   47 |                MOVE 1 TO WS-N\n   48 |                PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > L-ROLLS(WS-I..\nsub.cob:48: error: 'WS' is not defined\n   46 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-ROLLS(WS-I)",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-LONG-ADD",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:34: error: MOVE of figurative constant SPACE to numeric item used\n   32 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   33 |            MOVE 0 TO RESULT\n   34 >            MOVE SPACES TO WS-P\n   35 |            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > L-SECOND\n   36 |                MOVE L-FIRST(WS-I:1) TO WS-C\nsub.cob:44: error: 'WS-C' is not a numeric name\n   42 |                        ELSE\n   43 |                        IF WS-N = 0 AND WS-P = 0\n   44 >                        ",
+      "steps": {
+        "format": true,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-PEG-FEEDBACK",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": false,
+        "return_instruction": false,
+        "end_program_id": false
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "assembly_error",
+      "message": "Missing start of PROCEDURE DIVISION",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-NEXT-ORDER",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:33: error: syntax error, unexpected PICTURE\n   31 | \n   32 |        PROCEDURE DIVISION USING LINKED-ITEMS.\n   33 >            MOVE 0 TO WS-PREV WS-M PIC S9(9).\n   34 |        PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12\n   35 |                MOVE 0 TO RESULT(WS-I)\n",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 1,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-LIFE-GRID",
+      "checks": {
+        "suffix_only": true,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": true,
+      "passed": false,
+      "cases": [
+        {
+          "case_id": "FT3-LIFE-GRID-01",
+          "state": "mismatch",
+          "output": "+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n"
+        },
+        {
+          "case_id": "FT3-LIFE-GRID-02",
+          "state": "mismatch",
+          "output": "+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n"
+        },
+        {
+          "case_id": "FT3-LIFE-GRID-03",
+          "state": "mismatch",
+          "output": "+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n"
+        },
+        {
+          "case_id": "FT3-LIFE-GRID-04",
+          "state": "mismatch",
+          "output": "+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n"
+        },
+        {
+          "case_id": "FT3-LIFE-GRID-05",
+          "state": "mismatch",
+          "output": "+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n"
+        },
+        {
+          "case_id": "FT3-LIFE-GRID-06",
+          "state": "mismatch",
+          "output": "+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n"
+        },
+        {
+          "case_id": "FT3-LIFE-GRID-07",
+          "state": "mismatch",
+          "output": "+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n"
+        },
+        {
+          "case_id": "FT3-LIFE-GRID-08",
+          "state": "mismatch",
+          "output": "+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n"
+        },
+        {
+          "case_id": "FT3-LIFE-GRID-09",
+          "state": "mismatch",
+          "output": "+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n"
+        },
+        {
+          "case_id": "FT3-LIFE-GRID-10",
+          "state": "mismatch",
+          "output": "+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n"
+        },
+        {
+          "case_id": "FT3-LIFE-GRID-11",
+          "state": "mismatch",
+          "output": "+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n"
+        },
+        {
+          "case_id": "FT3-LIFE-GRID-12",
+          "state": "mismatch",
+          "output": "+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n+000000003\n"
+        }
+      ],
+      "state": "failed_cases",
+      "steps": {
+        "format": true,
+        "compiles": true,
+        "runs": true,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    },
+    {
+      "task_id": "FT3-XOR-ROW",
+      "checks": {
+        "suffix_only": false,
+        "procedure_signature": true,
+        "return_instruction": true,
+        "end_program_id": true
+      },
+      "compiled": false,
+      "passed": false,
+      "cases": [],
+      "state": "compile_error",
+      "message": "sub.cob:45: error: 'WS' is not defined\n   43 |                        MOVE 0 TO WS-HITS\n   44 |                    ELSE\n   45 >                        COMPUTE WS-HITS = FUNCTION MAX(0, FUNCTION MIN(WS-..\n   46 |                            L-DATA(WS-I) - 1)\n   47 |                        COMPUTE WS-HITS = FUNCTION MAX(WS-HITS, FUNCTION\nsub.cob:47: error: syntax error, unexpected COMPUTE\n   45 |                        COMPUTE WS-HITS = FUNCTION MAX(0, FUNCTION MIN(WS-..\n   46 |                    ",
+      "steps": {
+        "format": false,
+        "compiles": false,
+        "runs": false,
+        "reacts_to_input": false,
+        "beats_trivial": false,
+        "passed": false
+      },
+      "cases_passed": 0,
+      "cases_total": 12,
+      "trivial_passed": 2,
+      "adjusted_pass_rate": 0.0
+    }
+  ]
+}

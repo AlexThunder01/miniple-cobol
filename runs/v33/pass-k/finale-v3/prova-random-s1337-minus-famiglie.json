@@ -1,0 +1,62 @@
+{
+  "pass": {
+    "@1": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "family_mean": 0.0
+    },
+    "@5": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "family_mean": 0.0
+    },
+    "@10": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "family_mean": 0.0
+    }
+  },
+  "pass_without_additions": {
+    "@1": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "family_mean": 0.0
+    },
+    "@5": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "family_mean": 0.0
+    },
+    "@10": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "family_mean": 0.0
+    }
+  },
+  "compile": {
+    "@1": {
+      "value": -0.301,
+      "low": -0.363,
+      "high": -0.242,
+      "family_mean": -0.301
+    },
+    "@5": {
+      "value": -0.22805555555555557,
+      "low": -0.30238095238095236,
+      "high": -0.15773809523809523,
+      "family_mean": -0.22805555555555557
+    },
+    "@10": {
+      "value": -0.11,
+      "low": -0.19,
+      "high": -0.04,
+      "family_mean": -0.11
+    }
+  }
+}

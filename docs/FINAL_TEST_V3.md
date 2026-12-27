@@ -1,6 +1,6 @@
 # Final test V3
 
-This is a new final test for the models trained on V3.3. **It was frozen on 2026-12-22, before V3.3 training, and used on 2026-12-23.** Five models ran on it once, after development scoring, and none solved a task. [Results](REPORT_V33.md#final-test-v3-1) Four models were planned. On 2026-12-23, before the test ran, Luca approved a fifth: V3.3 trained in random order. [Reason and rules](RUN_LOG_V33.md)
+This is a new final test for the models trained on V3.3. **It was frozen on 2026-12-22, before V3.3 training, and used on 2026-12-23.** Five models ran on it once, after development scoring, and none solved a task. [Results](REPORT_V33.md#final-test-v3-1) On 2026-12-27 two of them ran on it again with 10 sampled answers per task, as an exploratory follow-up, and still solved none. [Pass@k](REPORT_V33.md#pass5-and-pass10) Four models were planned. On 2026-12-23, before the test ran, Luca approved a fifth: V3.3 trained in random order. [Reason and rules](RUN_LOG_V33.md)
 
 ## What it contains
 

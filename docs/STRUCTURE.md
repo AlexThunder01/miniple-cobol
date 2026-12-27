@@ -54,7 +54,7 @@ miniple-cobol/
 | `REPORT.md` | Full project write-up: V2 experiment, summary of the V3.3 follow-up, interpretation, validity checks, limitations, notes for the oral. |
 | `DEMO.md` | Oral demo with archived answers of the base, V2 and V3.3 models. |
 | `RUN_LOG.md` | Timestamped log of the V2 runs and of the preparation for V3.3. New runs go in `RUN_LOG_V33.md`. |
-| `FINAL_TEST_V3.md` | Final test V3: contents, checks, and what is frozen. Used once on 2026-12-23. |
+| `FINAL_TEST_V3.md` | Final test V3: contents, checks, and what is frozen. Used on 2026-12-23 and, for Pass@k, on 2026-12-27. |
 | `RUN_LOG_V33.md`, `REPLICATE_V33.md`, `REPORT_V33.md` | The V3.3 experiment: log of every run, commands to repeat it by hand, and detailed report. |
 | `risultati/` | Course result metadata of the two V2 models and the two V3.3 models of the final test, written by `scripts/compila_result.py`, and the domain table. |
 | `grafici/` | Report figures (PNG, SVG) and their data (CSV), written by `scripts/grafici.py`. |
@@ -153,7 +153,7 @@ Claude-authored GnuCOBOL subprogram tasks in COBOLEval format, copied from the o
 | `v1/` | First 19-task version. Input to `prepara_v2.py`. | Historical |
 | `esercizi.py` | Task specs and Python oracles. | Regeneration only |
 | `valida_ed_esporta.py`, `estensione_v2.py`, `esporta_v2.py`, `revisione_v2.json` | Build, verify, and freeze v1 and v2. | Regeneration only |
-| **`v3/`** | **Final test for the V3.3 models**: 100 tasks, 1,200 hidden cases, labels, pages for reading them, and a manifest that also pins the scoring scripts. Used once on 2026-12-23. [Guide](FINAL_TEST_V3.md) | **Active, frozen** |
+| **`v3/`** | **Final test for the V3.3 models**: 100 tasks, 1,200 hidden cases, labels, pages for reading them, and a manifest that also pins the scoring scripts. Used on 2026-12-23 and, for Pass@k, on 2026-12-27. [Guide](FINAL_TEST_V3.md) | **Active, frozen** |
 | `casi_revisione_v3.jsonl` | The 23 cases that replaced others after the review of the V3 tasks. | Frozen |
 | `base_v3.py`, `esercizi_v3_facili.py`, `esercizi_v3_medi.py`, `esercizi_v3_difficili.py` | Task builder, and the V3 tasks with their solutions and Python functions. | Frozen |
 | `verifica_v3.py` | Checks the V3 tasks and writes the frozen export. | Frozen |

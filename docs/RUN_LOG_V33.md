@@ -19,6 +19,7 @@ The V2 experiment and the preparation up to the review of the new test are in th
 | Test the order of the exercises (test C) | Done 2026-12-23 |
 | Run five models once on final test V3 | Done 2026-12-23: no model solves a task |
 | Measure Pass@5 and Pass@10 on development, two models | Done 2026-12-27: V3.3 is not better than V2 |
+| Repeat it on final test V3, as an exploratory second run | Done 2026-12-27: both models still solve no task |
 
 ## How to add an entry
 
@@ -381,7 +382,30 @@ Copy this template and fill in every field with measured values.
 - **Results:** Pass@1, Pass@5 and Pass@10 are 6.7%, 14.6% and 17.3% for V2 family, and 3.0%, 10.4% and 14.6% for V3.3 in random order. Without the 26 additions they are 1.6%, 5.3% and 8.1%, and 1.1%, 4.2% and 6.4%. The difference between the models is within chance at every k. [Table](REPORT_V33.md#pass5-and-pass10)
 - **Checks:** each model has 2,600 answers, 10 for each task, from the right checkpoint. Separate code that tries every choice of k answers gives the same values.
 - **Time and cost:** 1,817 GPU seconds for V2 family, 1,564 for V3.3 and 286 for the trials. $1.89 in the Modal billing report, read just after the runs.
-- **Notes and decision:** exploratory, after all other results. It changes no model or choice. The final test was not run with several answers.
+- **Notes and decision:** exploratory, after all other results. It changes no model or choice. This run did not use the final test. The next entry does.
+
+### 2026-12-27 15:03 CET · Pass@5 and Pass@10 on final test V3 (exploratory second run)
+
+- **Who:** Claude, requested by Luca after the development results.
+- **Goal:** See whether 10 tries solve any task of the final test.
+- **Disclosure:** the test was first used on 2026-12-23, and we knew that every model had solved 0 of 100 tasks. This run is an addition and does not replace that result. The models and settings were already fixed on development, and nothing was changed for the test.
+- **Where:** Modal, three A10G GPUs per model at the same time. CPU for the scoring.
+- **Revision:** `f06965a`. It only lets `calcola_pass_k.py` read a test without family labels. The frozen test, generator and scorer are unchanged.
+- **Commands:**
+
+  ```bash
+  modal run --detach scripts/modal_app.py::pass_k --checkpoint runs/famiglie --name famiglie --split finale-v3 --parts 3
+  modal run --detach scripts/modal_app.py::pass_k --checkpoint runs/prova-random-s1337 --name prova-random-s1337 --split finale-v3 --parts 3
+  python scripts/calcola_pass_k.py --split finale-v3 --scores runs/v33/pass-k/finale-v3/famiglie
+  python scripts/calcola_pass_k.py --split finale-v3 --scores runs/v33/pass-k/finale-v3/prova-random-s1337 --minus runs/v33/pass-k/finale-v3/famiglie
+  ```
+
+- **Config:** as in the previous entry: 10 answers per task, temperature 0.8, top-p 0.95, sampling seed 1337.
+- **Outputs:** `runs/v33/pass-k/finale-v3/`, with every answer, 10 score reports per model and the summaries.
+- **Results:** Pass@1, Pass@5 and Pass@10 are 0 for both models. At least one of 10 programs compiles for 94 tasks with V2 family and 83 with V3.3 in random order. An answer beats a program without logic on 7 and 4 tasks. The answers pass 428 and 222 of 12,000 cases. [Table](REPORT_V33.md#pass5-and-pass10)
+- **Checks:** each model has 1,000 answers, 10 for each task, from the right checkpoint and with one setting. Separate code recounts the passed cases from the raw reports and finds the same totals.
+- **Time and cost:** 656 GPU seconds for V2 family and 1,176 for V3.3. $1.00 in the Modal billing report, read just after the runs.
+- **Notes and decision:** the conclusion does not change. No recipe solves a task on this test, even with 10 tries.
 
 ## Cost of the V3.3 experiment
 
@@ -395,5 +419,6 @@ Copy this template and fill in every field with measured values.
 | 2026-12-23 | Final test V3, five models | $1.59 |
 | 2026-12-23 | General ability of V3.3 in random order | $0.09 |
 | 2026-12-27 | Pass@5 and Pass@10 on development, two models | $1.89 |
+| 2026-12-27 | Pass@5 and Pass@10 on final test V3, two models | $1.00 |
 
 The values come from the Modal billing report, which also counts CPU and memory.

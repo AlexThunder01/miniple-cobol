@@ -56,7 +56,7 @@ We start from the official MiniPLE 50B model, which has 146.5 million parameters
 
 The test has 100 new tasks: 30 easy, 40 medium and 30 hard. Each has 12 hidden cases. In 70 tasks the kind of logic is common in the V3.3 training data, and in 30 it is not.
 
-We froze it on 2026-12-22, before training, together with the scripts that score the answers. Each model ran on it once, on 2026-12-23.
+We froze it on 2026-12-22, before training, together with the scripts that score the answers. Each model ran on it once, on 2026-12-23. A second, exploratory run with 10 answers per task followed on 2026-12-27 for [two models](#pass5-and-pass10).
 
 **Who wrote it.** Claude wrote the tasks, the solutions and the Python functions at Luca's request, after reading the training data to avoid copying it. A separate Claude review solved all 100 tasks again from their descriptions, and its corrections were applied. Luca read some of the tasks and approved them. No person or independent reviewer has checked every task. [Details and checks](FINAL_TEST_V3.md)
 
@@ -196,7 +196,19 @@ Each model wrote 10 answers for each of the 260 development tasks, with temperat
 
 **Compiling is not the main obstacle.** For about 95% of the tasks, at least one of the 10 programs compiles. The logic is what is missing.
 
-**Limits.** This covers development only, with one seed per model. The sampled Pass@1 is lower than the published one because random choices replace the most likely ones. For each model, two of the tasks solved outside the additions can also be solved by a program without logic. We did not run Pass@k on the final test, whose results we had already seen, so its 0 of 100 describes one answer per task.
+**Limits.** There is one seed per model. The sampled Pass@1 is lower than the published one because random choices replace the most likely ones. For each model, two of the tasks solved outside the additions can also be solved by a program without logic.
+
+**On final test V3, 10 tries do not solve any task either.** Luca asked for this second run on 2026-12-27. It is exploratory, because we had already seen the results of the first run. The models and settings are the same as on development.
+
+| Final test V3, 10 answers per task | V2 family | V3.3, random order | Difference in points, 95% interval |
+|---|---:|---:|---|
+| Pass@1, Pass@5 and Pass@10 | 0% | 0% | |
+| One program compiles | 56.1% | 26.0% | -30.1 (-36.3 to -24.2) |
+| At least one of 5 compiles | 90.3% | 67.4% | -22.8 (-30.2 to -15.8) |
+| At least one of 10 compiles | 94.0% | 83.0% | -11.0 (-19.0 to -4.0) |
+| Tasks where an answer beats a program without logic | 7 of 100 | 4 of 100 | |
+
+None of the 1,000 answers of either model passes all 12 cases of a task. The best one passes 7. With 0 of 100 tasks solved, the true rate for 10 tries could still be up to about 3.6%. V2 writes programs that compile more often than V3.3 on these new tasks, while on development the two are equal.
 
 ### General ability
 
@@ -380,3 +392,4 @@ The new version should be compared with tests B and C over three seeds, not only
 | 2026-12-23 | Correct four conclusions of this report after a second review | They were stronger than the evidence |
 | 2026-12-23 | Add V3.3 in random order, seed 1337, as a fifth model on the final test and make it the main comparison with V2 family | Test C showed that the planned order had a flaw. Decided after the development results and before any model ran on the test |
 | 2026-12-27 | Measure Pass@5 and Pass@10 on development for V2 family and V3.3 in random order, seed 1337 | Pass@1 does not show whether a model can solve a task with more tries. Exploratory, after all other results |
+| 2026-12-27 | Run the same two models again on final test V3 with 10 answers per task | Luca asked for more results. Exploratory second run on a test we had already used. No model or setting changed |

@@ -153,7 +153,7 @@ Compare with the base model and V2 in the [V2 guide](REPLICATE.md#11-course-benc
 
 > Start only when steps 2 to 4 are finished and logged. Run each model once and report the result whatever it is. If a command fails before it writes any answer, log the failure and run it again. After the first answer, do not change the models, the generator, the scorer or the test.
 
-The team ran this test on 2026-12-23. Disclose any new run on it as a repetition.
+The team ran this test on 2026-12-23, and two models again on 2026-12-27 for [Pass@k](REPORT_V33.md#pass5-and-pass10). Disclose any new run on it as a repetition.
 
 Five models take the test: the base model, V2 with family sampling, V2 with row sampling, V3.3 with seed 1337, and V3.3 in random order with seed 1337. The fifth was added after the development results and before the test. Seed 1337 was chosen before training, so the choice does not depend on the results. Use the same commit for all five. Train the fifth model first, with the commands of [test C](#optional-v33-in-random-order-test-c).
 

@@ -1,0 +1,83 @@
+{
+  "split": "finale-v3",
+  "answers_per_task": 10,
+  "tasks": 100,
+  "generation": {
+    "checkpoint_sha256": "1a6ecb8ecf5790264937a55038b7cc724943a7ca9e6b25e52d023e4b9b1e70b5",
+    "prompts_sha256": "4fdde36001ee85f6e20fe951c2dd0a4ebe7e1692873a5416d48205801cc8ba1b",
+    "device": "cuda",
+    "torch": "2.8.0+cu128",
+    "max_new_tokens": 1024,
+    "decoding": "sample t=0.8 top_p=0.95 n=10",
+    "dtype": "torch.bfloat16",
+    "generator_sha256": "0ec07b04b3dcaece63601b4c6d06092ffbb7690de315f4e7c433e8977f4c57ae",
+    "chat_sha256": "d6852353022c4afc632bb235717660f6ec0230bcc1f41611a4b2a1e8d6354367",
+    "miniple_revision": "99aa2da1d91f8873be886a2662cdc4d8d21f2547",
+    "stopping": "assistant_end",
+    "few_shot": 0,
+    "few_shot_format": null
+  },
+  "solved_at_least_once": 0,
+  "correct_answers": 0,
+  "pass": {
+    "@1": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "family_mean": 0.0
+    },
+    "@5": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "family_mean": 0.0
+    },
+    "@10": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "family_mean": 0.0
+    }
+  },
+  "pass_without_additions": {
+    "@1": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "family_mean": 0.0
+    },
+    "@5": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "family_mean": 0.0
+    },
+    "@10": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "family_mean": 0.0
+    }
+  },
+  "compile": {
+    "@1": {
+      "value": 0.26,
+      "low": 0.218,
+      "high": 0.303,
+      "family_mean": 0.26
+    },
+    "@5": {
+      "value": 0.674484126984127,
+      "low": 0.5994444444444444,
+      "high": 0.7416666666666667,
+      "family_mean": 0.674484126984127
+    },
+    "@10": {
+      "value": 0.83,
+      "low": 0.75,
+      "high": 0.9,
+      "family_mean": 0.83
+    }
+  },
+  "correct_by_task": {}
+}
