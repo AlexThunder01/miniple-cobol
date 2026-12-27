@@ -65,7 +65,7 @@ def main():
     parser.add_argument("--split", choices=PROMPTS, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--samples", type=int, default=10)
-    parser.add_argument("--temperature", type=float, default=0.8)
+    parser.add_argument("--temperature", type=float, default=0.85)
     parser.add_argument("--top-p", type=float, default=0.95)
     parser.add_argument("--seed", type=int, default=1337)
     parser.add_argument("--max-new-tokens", type=int, default=1024)
